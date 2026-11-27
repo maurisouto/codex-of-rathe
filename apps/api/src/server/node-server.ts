@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { app } from "@/server/http-app";
 import { attachCoopRealtime, type CoopRealtimeHub } from "@/server/realtime/coop-realtime";
 import { prisma } from "@/lib/prisma";
+import { closeThreeOfAKindRuntime } from "@/server/three-of-a-kind/api-pool";
 import {
   markApplicationShuttingDown,
   markApplicationStopped,
@@ -57,6 +58,7 @@ export async function closeApiNodeServer(
     await Promise.race([closeResult, timeout]);
   } finally {
     if (shutdownTimer) clearTimeout(shutdownTimer);
+    await closeThreeOfAKindRuntime();
     await prisma.$disconnect();
     markApplicationStopped();
   }

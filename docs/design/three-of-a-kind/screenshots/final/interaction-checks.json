@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "One failed, two failed and compound feedback: single200 deduction and retainedquery",
+    "Used canonical name excluded",
+    "Valid scripteddeadlock nocharge; atomic correction100 and restoration",
+    "Technicalretry nocharge/duplicate",
+    "Minimum3characters/noresults/no-pitch"
+  ],
+  "errors": []
+}

@@ -1,0 +1,482 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "scenario": "Empty board",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Partially completed",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Nearly complete",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Incorrect answer",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Both conditions fail",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Strategic placement",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Deadlocked",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Low score",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Victory",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Defeat",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Perfect Grid",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Penalty breakdown",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Mobile stress",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Board preparation",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Start failure",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Search loading",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Search failure",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Submission failure",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Connectivity interrupted",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Unavailable configuration",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Empty leaderboard",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Leaderboard loading",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Leaderboard error",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Unranked player",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Tied results",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Personal best",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Missing records",
+      "client": 320,
+      "scroll": 320,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Initial loading",
+      "client": 320,
+      "scroll": 320,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Recovery",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Abandonment",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Historical result",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Missing artwork",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Compound feedback",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "scenario": "Codex profile",
+      "client": 305,
+      "scroll": 305,
+      "inner": 320
+    },
+    {
+      "width": 390,
+      "scenario": "Empty board",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Partially completed",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Nearly complete",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Incorrect answer",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Both conditions fail",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Strategic placement",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Deadlocked",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Low score",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Victory",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Defeat",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Perfect Grid",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Penalty breakdown",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Mobile stress",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Board preparation",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Start failure",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Search loading",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Search failure",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Submission failure",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Connectivity interrupted",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Unavailable configuration",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Empty leaderboard",
+      "client": 390,
+      "scroll": 390,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Leaderboard loading",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Leaderboard error",
+      "client": 390,
+      "scroll": 390,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Unranked player",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Tied results",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Personal best",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Missing records",
+      "client": 390,
+      "scroll": 390,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Initial loading",
+      "client": 390,
+      "scroll": 390,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Recovery",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Abandonment",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Historical result",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Missing artwork",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Compound feedback",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "scenario": "Codex profile",
+      "client": 375,
+      "scroll": 375,
+      "inner": 390
+    }
+  ],
+  "pass": true,
+  "note": "Uses actual document clientWidth including classic scrollbar; all cell rectangle pairs checked for overlap"
+}

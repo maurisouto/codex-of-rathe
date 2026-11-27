@@ -1,0 +1,115 @@
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/cinzel.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+}
+
+html {
+  --font-inter: Inter, Arial, sans-serif;
+  --font-cinzel: Cinzel, Georgia, serif;
+  font-family: var(--font-inter);
+  font-size: 16px;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+button, select { font: inherit; }
+button:not(:disabled), summary, select { cursor: pointer; }
+.review summary { padding-block: 6px; }
+.review label, .review select { min-inline-size: 0; max-inline-size: 100%; }
+.boardViewport {
+  overflow-x: auto;
+  padding: 3px;
+  margin-inline: -3px;
+}
+.boardViewport:focus-visible { outline: 3px solid #b4edca; outline-offset: 2px; }
+.board {
+  min-inline-size: min(17.5rem, 540px);
+  grid-template-columns: minmax(58px, 19%) repeat(var(--board-size), minmax(0, 1fr));
+}
+.board[data-size="5"] {
+  grid-template-columns: minmax(58px, 15%) repeat(var(--board-size), minmax(0, 1fr));
+}
+.condition { min-width: 0; }
+.lineRule {
+  display: block;
+  width: 100%;
+  border-top: 1px solid #819b89;
+  padding-top: 5px;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.lineProgress {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: #d6e2d9;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.ruleCue { font-weight: 700; }
+.lineRule[data-state="satisfied"] .lineProgress,
+.lineRule[data-state="so-far"] .lineProgress { color: #b4edca; }
+.lineRule[data-state="violated"],
+.lineRule[data-state="impossible"] { border-top-color: #c5aa7a; }
+.condition[data-active="true"] .lineRule { border-top-color: #a5bcae; }
+.lineRule[data-state="violated"] .lineProgress,
+.lineRule[data-state="impossible"] .lineProgress { color: #ffe1aa; }
+.compactRule, .compactProgress { display: none; }
+.ruleLegend { color: #d4e4d9; font-size: .75rem; }
+.ruleSummary { margin-bottom: 12px; }
+.sectionHeading { margin: 24px 0 10px; }
+.dialogBody > section + section { border-top: 1px solid #526b59; margin-top: 16px; padding-top: 16px; }
+.dialogBody h3 { font: 600 1rem var(--font-cinzel); margin-bottom: 6px; }
+.dialogBody p + p { margin-top: 8px; }
+.dialogBody .guideGrid p { margin-bottom: 12px; }
+.dialogBody .actions { margin-top: 12px; }
+.reviewButton { font-size: .875rem; padding: 8px 12px; min-height: 44px; border: 1px solid; border-radius: 6px; }
+.previewImage { margin-top: 12px; }
+.resultContext { margin-top: 8px; }
+.breakdown summary { padding-top: 8px; }
+
+@media (max-width: 540px) {
+  .reserve { white-space: normal; }
+  .board[data-size="5"] .lineRule, .board[data-size="4"] .lineRule { padding-top: 4px; }
+  .board[data-size="5"] .fullRule, .board[data-size="4"] .fullRule,
+  .board[data-size="5"] .fullProgress, .board[data-size="4"] .fullProgress { display: none; }
+  .board[data-size="5"] .compactRule, .board[data-size="4"] .compactRule,
+  .board[data-size="5"] .compactProgress, .board[data-size="4"] .compactProgress { display: inline-block; }
+  .board[data-size="5"] .lineProgress, .board[data-size="4"] .lineProgress {
+    gap: 2px;
+    align-content: center;
+    min-block-size: calc(2.3em + 2px);
+  }
+  .board[data-size="5"] .lineRule, .board[data-size="4"] .lineRule { overflow-wrap: normal; }
+  .board[data-size="5"] .lineRule .compactRule { max-width: 100%; }
+  .board[data-size="5"] .shortCondition, .board[data-size="4"] .shortCondition { overflow-wrap: normal; }
+  .board[data-size="3"] .conditionLabel { display: block; }
+  .board[data-size="3"] .shortCondition { display: none; }
+}
+
+@media (max-width: 360px) {
+  .board[data-size] {
+    grid-template-columns: max(44px, calc(3.5rem - 12px)) repeat(var(--board-size), minmax(0, 1fr)) !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .boardViewport:focus-visible { outline: 3px solid Highlight; }
+  .lineRule, .lineRule[data-state] { border-color: ButtonText; }
+  .condition[data-active="true"] .lineRule { border-color: ButtonText; }
+  .lineRule[data-state] .lineProgress { color: ButtonText; }
+}

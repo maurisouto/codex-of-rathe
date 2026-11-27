@@ -236,6 +236,12 @@ export default function HubHomePage() {
               </Link>
             </Button>
           </Panel>
+          <Panel variant="subtle" className="relative overflow-hidden border border-[#829a87]/50 bg-[linear-gradient(145deg,#1b3023,#111f17)] p-6 sm:p-8">
+            <div className="flex justify-center"><Image src="/design/three-of-a-kind/hub-logo.webp" width={320} height={110} alt="" className="h-16 w-auto max-w-full object-contain" /></div>
+            <h3 className="font-codex mt-3 text-xl font-semibold tracking-[0.08em] text-[#f4ead8]">Three of a Kind</h3>
+            <p className="mt-3 text-sm leading-relaxed text-[#c2d3c7]">Every card has its place. Match each intersection and meet the rules of the whole line.</p>
+            <Button asChild size="lg" variant="outline" className="mt-6 w-full border-[#829a87] text-[#f4ead8] sm:w-auto"><Link href="/three-of-a-kind" target="_blank" rel="noopener noreferrer">Enter Three of a Kind</Link></Button>
+          </Panel>
         </div>
 
         <Panel

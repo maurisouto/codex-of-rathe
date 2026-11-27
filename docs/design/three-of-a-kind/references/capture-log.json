@@ -1,0 +1,316 @@
+[
+  {
+    "route": "/",
+    "width": 1280,
+    "title": "Codex",
+    "headings": [
+      "Choose your path",
+      "Choose your path"
+    ],
+    "buttons": [
+      "Sign in",
+      ""
+    ],
+    "overflow": false,
+    "errors": [
+      "Could not establish guest session."
+    ]
+  },
+  {
+    "route": "/guess",
+    "width": 1280,
+    "title": "Guess the Card · Codex",
+    "headings": [
+      "Guess the Card. Any Card.",
+      "How to Play",
+      "Game Modes",
+      "Your results, saved and ranked",
+      "Common questions"
+    ],
+    "buttons": [
+      "Sign in",
+      "Do I need an account?+",
+      "Is this an official Flesh and Blood product?+",
+      "How many guesses do I get?+",
+      "What affects my score?+",
+      "What counts on the leaderboard?+",
+      "Can I challenge a friend with a specific card?+",
+      "Does abandoning a game count as a loss?+",
+      "Are all Flesh and Blood cards included?+",
+      "Can I play on mobile?+",
+      ""
+    ],
+    "overflow": false,
+    "errors": [
+      "Could not establish guest session."
+    ]
+  },
+  {
+    "route": "/puzzle",
+    "width": 1280,
+    "title": "Fragments of Rathe · Codex",
+    "headings": [
+      "Fragment Puzzle",
+      "Sliding Puzzle"
+    ],
+    "buttons": [
+      "Sign in",
+      "Fragment PuzzleTap a piece, then a slot. Rebuild the card from shards of real Rathe art.",
+      "Sliding PuzzleTap tiles beside the gap. Slide until the portrait is whole.",
+      "No sets from the catalog yet — try again shortly.▼",
+      "Easy3×4 — forgiving pace",
+      "Normal4×5 — balanced",
+      "Hard5×6 — dense fragments",
+      "Start puzzle",
+      "Rendering..."
+    ],
+    "overflow": false,
+    "errors": [
+      "Could not establish guest session."
+    ]
+  },
+  {
+    "route": "/chronicle",
+    "width": 1280,
+    "title": "Chronicle of Rathe · Codex",
+    "headings": [
+      "Chronicle of Rathe",
+      "How to play",
+      "FAQ"
+    ],
+    "buttons": [
+      "Sign in",
+      "Start round",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/tome",
+    "width": 1280,
+    "title": "Tome of Fyendal · Codex",
+    "headings": [
+      "Tome of Fyendal",
+      "How to play",
+      "FAQ"
+    ],
+    "buttons": [
+      "Sign in",
+      "Begin trivia",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/runes",
+    "width": 1280,
+    "title": "Read the Runes · Codex",
+    "headings": [
+      "",
+      "How to play",
+      "FAQ",
+      "How to play & FAQ"
+    ],
+    "buttons": [
+      "Sign in",
+      "Start round",
+      "Retry round check",
+      "",
+      "01 Issue",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/runes/leaderboard",
+    "width": 1280,
+    "title": "Read the Runes Leaderboard · Codex",
+    "headings": [
+      "Leaderboard"
+    ],
+    "buttons": [
+      "Sign in",
+      "",
+      "01 Issue",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/profile",
+    "width": 1280,
+    "title": "Codex",
+    "headings": [
+      "Codex Profile"
+    ],
+    "buttons": [
+      "Sign in",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "title": "Codex",
+    "headings": [
+      "Choose your path",
+      "Choose your path"
+    ],
+    "buttons": [
+      "Sign in",
+      ""
+    ],
+    "overflow": false,
+    "errors": [
+      "Could not establish guest session."
+    ]
+  },
+  {
+    "route": "/guess",
+    "width": 390,
+    "title": "Guess the Card · Codex",
+    "headings": [
+      "Guess the Card. Any Card.",
+      "How to Play",
+      "Game Modes",
+      "Your results, saved and ranked",
+      "Common questions"
+    ],
+    "buttons": [
+      "Sign in",
+      "",
+      "Do I need an account?+",
+      "Is this an official Flesh and Blood product?+",
+      "How many guesses do I get?+",
+      "What affects my score?+",
+      "What counts on the leaderboard?+",
+      "Can I challenge a friend with a specific card?+",
+      "Does abandoning a game count as a loss?+",
+      "Are all Flesh and Blood cards included?+",
+      "Can I play on mobile?+",
+      ""
+    ],
+    "overflow": false,
+    "errors": [
+      "Could not establish guest session."
+    ]
+  },
+  {
+    "route": "/puzzle",
+    "width": 390,
+    "title": "Fragments of Rathe · Codex",
+    "headings": [
+      "Fragment Puzzle",
+      "Sliding Puzzle"
+    ],
+    "buttons": [
+      "",
+      "Sign in",
+      "Fragment PuzzleTap a piece, then a slot. Rebuild the card from shards of real Rathe art.",
+      "Sliding PuzzleTap tiles beside the gap. Slide until the portrait is whole.",
+      "No sets from the catalog yet — try again shortly.▼",
+      "Easy3×4 — forgiving pace",
+      "Normal4×5 — balanced",
+      "Hard5×6 — dense fragments",
+      "Start puzzle",
+      "",
+      "12 Issues",
+      ""
+    ],
+    "overflow": false,
+    "errors": [
+      "Could not establish guest session."
+    ]
+  },
+  {
+    "route": "/chronicle",
+    "width": 390,
+    "title": "Chronicle of Rathe · Codex",
+    "headings": [
+      "Chronicle of Rathe",
+      "How to play",
+      "FAQ"
+    ],
+    "buttons": [
+      "Sign in",
+      "Start round",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/tome",
+    "width": 390,
+    "title": "Tome of Fyendal · Codex",
+    "headings": [
+      "Tome of Fyendal",
+      "How to play",
+      "FAQ"
+    ],
+    "buttons": [
+      "Sign in",
+      "Begin trivia",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/runes",
+    "width": 390,
+    "title": "Read the Runes · Codex",
+    "headings": [
+      "",
+      "How to play",
+      "FAQ",
+      "How to play & FAQ"
+    ],
+    "buttons": [
+      "Sign in",
+      "Start round",
+      "Retry round check",
+      "",
+      "01 Issue",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/runes/leaderboard",
+    "width": 390,
+    "title": "Read the Runes Leaderboard · Codex",
+    "headings": [
+      "Leaderboard"
+    ],
+    "buttons": [
+      "Sign in",
+      "",
+      "01 Issue",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "route": "/profile",
+    "width": 390,
+    "title": "Codex",
+    "headings": [
+      "Codex Profile"
+    ],
+    "buttons": [
+      "Sign in",
+      ""
+    ],
+    "overflow": false,
+    "errors": []
+  }
+]

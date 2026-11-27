@@ -1,0 +1,1329 @@
+{
+  "schemaVersion": 1,
+  "state": "READY_FOR_FINAL_DESIGN_FREEZE_APPROVAL_NOT_FROZEN",
+  "candidateCommit": "Resolve git log -1 --format=%H -- docs/design/three-of-a-kind/release.json; the commit containing this manifest pins all referenced files. A hash of this self-containing commit cannot be embedded in itself.",
+  "branch": "design/three-of-a-kind",
+  "originalBase": "1cd93b8a0090afcf57302f65f2664d9f23f19658",
+  "previousDesignCommit": "42b7b50778b14f8252c32284e4a1f4cce5ab95c2",
+  "latestMainInspected": "1e716a427a01731ebd6067b8a58164183cc9634a",
+  "ownerFreezeApproved": false,
+  "ownerAcceptanceRequired": [
+    "Final candidate design freeze",
+    "AF-1 raster extraction/detail-fidelity exception",
+    "Working defaults in decisions.md"
+  ],
+  "delivery": "Actual push outcome is in the delivery response and Git remote ref; this manifest does not assert successful publication.",
+  "evidence": {
+    "mainChecks": 107,
+    "mainScreenshots": 77,
+    "scenarios": 34,
+    "strictViewportCases": 68,
+    "explicitContrastPairs": 13,
+    "prototypeSha256": "b7e3dce386d4e9d69af749f99752aa2fe360e60804692acff9c4899d4e587847"
+  },
+  "scope": {
+    "productionEngine": false,
+    "api": false,
+    "persistence": false,
+    "migrations": false,
+    "productionStats": false,
+    "designPrototypeOnly": true
+  },
+  "files": [
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/amplifying-arrow-yellow.jpg",
+      "bytes": 115764,
+      "sha256": "229cb5edd0468358cc6eb7c801bb24471d15456dded04a707fcdd2f1e1d0441f"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/ancestral-empowerment-red.jpg",
+      "bytes": 98828,
+      "sha256": "f22c03747ac93a1bc4e2f30f3a1bbf334443ab3b6390052e1c00f1cbaaa36998"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/art-of-war-yellow.jpg",
+      "bytes": 101920,
+      "sha256": "f533a262d130a1054851f7fc95b6be9bab14008512e4ce757bb99adf6d1fa4e7"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/battlefield-blitz-blue.jpg",
+      "bytes": 114086,
+      "sha256": "480a193e644f7e651b3ba4ec4a8a096645b5a07b70059b7d08035eca9434980f"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/battlefield-blitz-red.jpg",
+      "bytes": 113811,
+      "sha256": "19f5361724e10feadf89a0ff4891ca2e94edbc46725c62095f23e48709a0b1b0"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/battlefield-blitz-yellow.jpg",
+      "bytes": 92578,
+      "sha256": "ff5deba7b329eccda91e976163427e96496e3a6a5ecc1c8613a51ad0874e6351"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/biting-blade-blue.jpg",
+      "bytes": 93695,
+      "sha256": "67f62f21a6ca4cd9a0d99c2f9fd42266162fd417639c1569dccb7df5cb537ec6"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/biting-blade-red.jpg",
+      "bytes": 93495,
+      "sha256": "ac343eab20ef75ee180d38a468d86a42d47fc897e400773f2421f468c25b70d0"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/biting-blade-yellow.jpg",
+      "bytes": 93690,
+      "sha256": "6f6378ea3a1e0f1543568d426768b905e789bdbb13c503592c1cd8675fd9ddb2"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blackout-kick-blue.jpg",
+      "bytes": 112671,
+      "sha256": "277e2ff1c3f2341c5b76bef0b5627eca45dcebd633eeb58475233765d1af5efb"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blackout-kick-red.jpg",
+      "bytes": 112363,
+      "sha256": "0a060ea23f13f844f58b5ce2e1ab9020d78a835b85cb0b7ed231172e0043af06"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blackout-kick-yellow.jpg",
+      "bytes": 112615,
+      "sha256": "0f83f6347315ab290c18427ef38f92d7b9d08a657e84f62cf2d5e3450f1ddd3c"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blade-runner-blue.jpg",
+      "bytes": 104509,
+      "sha256": "1ff5497fa0a222c2f208ebaa0e086f282b76df76418463f4a4e7831657a2da36"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blade-runner-red.jpg",
+      "bytes": 104450,
+      "sha256": "0d6dcef37a5881c5ecfcd50cf3341c1e126774673f818b74f4ffb0bd6f890228"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blade-runner-yellow.jpg",
+      "bytes": 104403,
+      "sha256": "33481bc108f9d8637ab01b95b24344ac53569e6f1037b1a8e572273ad677a82f"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blessing-of-deliverance-blue.jpg",
+      "bytes": 105890,
+      "sha256": "cedde0e6e0dc6c498b7c65a8cd3becc2f3bfbefeeb1f1c92de61c2796a14b02c"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blessing-of-deliverance-red.jpg",
+      "bytes": 105859,
+      "sha256": "edd76fe2bce33e304d5ceb4cd2544de71afeaf2e24010d702e241f2f47b838e0"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blessing-of-deliverance-yellow.jpg",
+      "bytes": 106120,
+      "sha256": "a45148d5548e4307c910baca7d5b99847c6064eed5aada0deb810de7bc23a533"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blessing-of-steel-blue.jpg",
+      "bytes": 95603,
+      "sha256": "1a1f56534791c5d2f8f4766b9e7445f4571a1d0fe9b3fa8c86f86c2ba8446615"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blessing-of-steel-red.jpg",
+      "bytes": 95437,
+      "sha256": "8e049ae8d5d2e7094ff67ab9b2c288e8851cc02dcc8982172073c6e336722903"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blessing-of-steel-yellow.jpg",
+      "bytes": 95476,
+      "sha256": "59f8d0e478bb50f7fa13d7bae778ec3025f2f54dc18d7a063f9fd19643dc3720"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blizzard-bolt-blue.jpg",
+      "bytes": 109996,
+      "sha256": "ac0d9cb01396207d6dd16132c4a936af65865f861bf238abedfe6f5eb2b8919e"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blizzard-bolt-red.jpg",
+      "bytes": 109712,
+      "sha256": "55a35badacb36e98e75023698578f6f7e1b54f131762412a384161f50fd3b00b"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/blizzard-bolt-yellow.jpg",
+      "bytes": 109753,
+      "sha256": "bacff66b82a517d8fcdfab9c7c6d4f1956ac9acead52779c951a1c4de1b6f5a5"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/bolt-of-courage-blue.jpg",
+      "bytes": 120107,
+      "sha256": "efee9a2c3693be1c6008f7bd8b61335ab9f3817929be76dd6e03cf59a459fdc7"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/bolt-of-courage-red.jpg",
+      "bytes": 101638,
+      "sha256": "9df59c86e7e819fc68c8cb32e29add6ea427fc00ef03540a53000f4090d182fc"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/bolt-of-courage-yellow.jpg",
+      "bytes": 101698,
+      "sha256": "4fc31fa76a20382ff15ba71234623823f026df982055f70eaf95630358188dd1"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/boltn-shot-blue.jpg",
+      "bytes": 115263,
+      "sha256": "61475989ed4eea184869497e3551857b2420101fbaca113294ea54b9f8d77046"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/boltn-shot-red.jpg",
+      "bytes": 103236,
+      "sha256": "fa259364ad9b594bde5edc7b0ffc4acda32ec5583fb0b54863a251839a13715b"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/boltn-shot-yellow.jpg",
+      "bytes": 115160,
+      "sha256": "379de75bdcae90a8ac106e9f8f946afcd9693c9e0f7fe2203518d26801d509d4"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/buckling-blow-blue.jpg",
+      "bytes": 92672,
+      "sha256": "f2308bb40ab453a784d270368d8ccbbc18c8613329ddd320a6a861f94fb11a61"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/buckling-blow-red.jpg",
+      "bytes": 92396,
+      "sha256": "e793bb54434971674a3ecf269980bfe13cef4acf8b44235906973ca6ea2fed94"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/buckling-blow-yellow.jpg",
+      "bytes": 93863,
+      "sha256": "3d4b5c1f7e19f377798cfecac1220b771dc5f738341a8ac3f0852d03b3e6fe6d"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/cartilage-crush-blue.jpg",
+      "bytes": 95397,
+      "sha256": "6eaf8ab44a1d0f175ec62982811dfa2c845cae317b6566ce60d961fdb08966f6"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/cartilage-crush-red.jpg",
+      "bytes": 92424,
+      "sha256": "a09309b455bbf9f865ab3c3db06a48c26b2539b0b51ce319bdfef98502c4547e"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/cartilage-crush-yellow.jpg",
+      "bytes": 95867,
+      "sha256": "bae9829d0b4b5b0297f695a505ba17862659c9c8e1fa38754c0963b3a7a376fd"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/command-and-conquer-red.jpg",
+      "bytes": 107194,
+      "sha256": "fb2468ede0dcf4cf35bdb8b7320331dd60f257c8fb045b8f70618f50acbf426a"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/crippling-crush-red.jpg",
+      "bytes": 115391,
+      "sha256": "597da63411142c75fe41f9e14bc08878b7ff66f322f02490edbbdff334761b17"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/distant-rumbling-blue.jpg",
+      "bytes": 109196,
+      "sha256": "10e690596be8565cc3ed3f63a28ec7b1f913d9b9d9ce95bd7ab9901d21e35e31"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/distant-rumbling-red.jpg",
+      "bytes": 109158,
+      "sha256": "6c8d27cc9a86422f906b34beea8d8cb11ff07a82930a43002412dd306eaaf39d"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/distant-rumbling-yellow.jpg",
+      "bytes": 109329,
+      "sha256": "f11cd1ef015a225cbd670483343381c38005901967c2698bfe2e3b2bb0e6a46f"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/enlightened-strike-red.jpg",
+      "bytes": 102235,
+      "sha256": "07303e889d1cd03176ee1cdc7e5e34d22377a9dcbc9bb4378dd7a24d27eed45d"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/flic-flak-blue.jpg",
+      "bytes": 108344,
+      "sha256": "d8cdf9d2452682ed0df195c97eab9614d14474c24cf1324563954d51571b82c7"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/flic-flak-red.jpg",
+      "bytes": 108128,
+      "sha256": "fdbdda4af7d572c874645fa35adb811efcdca7075b5c6e62d64c3b54cf34677e"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/flic-flak-yellow.jpg",
+      "bytes": 108265,
+      "sha256": "76f8693f0b7370dbb80925434532a28930b6059a8f446e05d2b486bd0936c4ce"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/fluster-fist-blue.jpg",
+      "bytes": 96252,
+      "sha256": "937e251336f20720caccc0989e44da155c18ac69c09b558595497787aa4a1a8c"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/fluster-fist-red.jpg",
+      "bytes": 97931,
+      "sha256": "fff6afa74237cb0d00b80bd9018118833c7372eaea50dd8771e734bd6f064e76"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/fluster-fist-yellow.jpg",
+      "bytes": 96212,
+      "sha256": "29d4a9c066dabc73a7a78cee5baa783e0ef7af8ec27e4fb5284912faa32d74f8"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/fyendals-spring-tunic.jpg",
+      "bytes": 109741,
+      "sha256": "0388f13bdd2c03b9dd76b79f206ca6818995920b01aa8ae43ea1e0c1a83ab14c"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/ravenous-rabble-blue.jpg",
+      "bytes": 92986,
+      "sha256": "c3e9cf14296ad06b01f3fcb480f69fe3671704108805636f34a53a2086050478"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/ravenous-rabble-red.jpg",
+      "bytes": 90348,
+      "sha256": "2521a7499ff0b7b9fc86e73f796474f4fab996e498ff39686b654d9562c4f9f0"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/ravenous-rabble-yellow.jpg",
+      "bytes": 93060,
+      "sha256": "bff224c5948073f7dc682af8e574cfdd7ab31447f8a04365e2898230b5197b73"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/remorseless-red.jpg",
+      "bytes": 118997,
+      "sha256": "9c61c555f5e58a53b11ba8521ff9d81cb454d77bb769c5f0792b605535fa3acb"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/scar-for-a-scar-blue.jpg",
+      "bytes": 104216,
+      "sha256": "8a12391cd51b342d0d675a29cc7507c00c7ecf1200c311aaa69578c5bd8fa0ac"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/scar-for-a-scar-red.jpg",
+      "bytes": 88040,
+      "sha256": "cb68f80c7f7134d22f6ef7c22aad6720ef53523cdf6bc55a43b1d15e1aa6103b"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/scar-for-a-scar-yellow.jpg",
+      "bytes": 104376,
+      "sha256": "03f9a49670b032a5bd6f3efa6dd9649ef5cef9543316905919b476d65335678d"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/snatch-blue.jpg",
+      "bytes": 88426,
+      "sha256": "c7d2a50cb33dc21a0346ccb63eca8c44da82035bd6157c41b10765bcc27fe1b0"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/snatch-red.jpg",
+      "bytes": 74402,
+      "sha256": "0e6eb8c717875eb74b04942d6a447235bfb86fd0a0e65fd5ebbe24bd2475f9f3"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/snatch-yellow.jpg",
+      "bytes": 88501,
+      "sha256": "f173022ed3312b17a85eb0ad0216486a1571b2738627cbcf1d6a80c5304b4087"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/steelblade-supremacy-red.jpg",
+      "bytes": 120239,
+      "sha256": "312f71594b6e56b609cfcc9f729efd3cc0688c8926b5692119e7e74868011c3a"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/three-of-a-kind-red.jpg",
+      "bytes": 103001,
+      "sha256": "3ebd8c3738f7c389dbe0d54d40aa7bc0e75b71d6a870d5e27688fdc9683a6de1"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/whelming-gustwave-blue.jpg",
+      "bytes": 109133,
+      "sha256": "d53a57ddf216b45dd62348c1dbe44cf98d2ac8a99b1b8d94ddd9e552d17989bd"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/whelming-gustwave-red.jpg",
+      "bytes": 109033,
+      "sha256": "e5ddfe61144ace37b1569f33275fa02b3fa1079f973cc7f585f6bf641c9f9d25"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/cards/whelming-gustwave-yellow.jpg",
+      "bytes": 114752,
+      "sha256": "47b51bbe5509e23a7d6abfdd8821f806bf90243de72a51d1d7b71906e1d44932"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/chronicle.svg",
+      "bytes": 25010,
+      "sha256": "e4f7a0f9608b66aba87dbe23666253de5e3b7b4c012c40bcbb653e00bed60cdb"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/emblem-draft.png",
+      "bytes": 1528780,
+      "sha256": "5fe27647a2cbf09c73f59deef72000e556153a6cb91de3df2a720f81b7f0b459"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/emblem.webp",
+      "bytes": 31828,
+      "sha256": "8aa62bfb5caae069e277f21286e5c204c460dd8dffeb9e2dfa58842bf3f4f479"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/hub-logo.webp",
+      "bytes": 126520,
+      "sha256": "95e5e82c0fc5f10002b5dd6325d9f18b9b14cbf1615d7eb20e576ae9611c9c9f"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/icon-24.png",
+      "bytes": 1536,
+      "sha256": "4b06d4fd97e3455c8ead5cb42af14feab15c34998f4797e07840bfb1605055c6"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/icon-48.png",
+      "bytes": 4435,
+      "sha256": "417e9cede295c4fcd8489a7124430b9b4bf1d470c1dab5c2f07a6d55c3ba874c"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/logo-draft.png",
+      "bytes": 1774078,
+      "sha256": "5ae504efae26c625ef3b244cb3385ba2b28780bacc84e791d8cd6bd4ad446811"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/logo-header.webp",
+      "bytes": 81968,
+      "sha256": "758b136d02f2cba62d621d587eb1a331653e30b6899b3ee5ed250b0919102893"
+    },
+    {
+      "path": "apps/web/public/design/three-of-a-kind/logo-horizontal.webp",
+      "bytes": 226324,
+      "sha256": "f1ea799dab369b11c29b9b9ef90fd686dc1aeb2c12069f3286acfe204719d22e"
+    },
+    {
+      "path": "apps/web/src/app/design/three-of-a-kind/page.tsx",
+      "bytes": 407,
+      "sha256": "3b139103a85748207a9d1df4360c33ff6d613c2ade4dae7ed8913d89811cd8b2"
+    },
+    {
+      "path": "apps/web/src/design/three-of-a-kind/fixtures.ts",
+      "bytes": 114581,
+      "sha256": "736576dc5e3d49e40c38ada17cd7a40ed572cca51d7ace07d142df72894ced1a"
+    },
+    {
+      "path": "apps/web/src/design/three-of-a-kind/platform-context.module.css",
+      "bytes": 2515,
+      "sha256": "c81c4293c01a70e413d76eef69fcee9a8a7a8560f7afdd1ef0d2b144be256eb3"
+    },
+    {
+      "path": "apps/web/src/design/three-of-a-kind/platform-context.tsx",
+      "bytes": 6705,
+      "sha256": "91e427b63664af167e2d5a0a84337e76524529182d49d4e5643b4d1540f96bae"
+    },
+    {
+      "path": "apps/web/src/design/three-of-a-kind/prototype.module.css",
+      "bytes": 13759,
+      "sha256": "8561e8d25a3065efa1011d986e9c481f026781fe96ceeeed94a33ca4d090a012"
+    },
+    {
+      "path": "apps/web/src/design/three-of-a-kind/prototype.tsx",
+      "bytes": 57696,
+      "sha256": "b7e3dce386d4e9d69af749f99752aa2fe360e60804692acff9c4899d4e587847"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/HANDOFF.md",
+      "bytes": 5710,
+      "sha256": "4c62a2e35c484a992080b1f27a076a5be88768b62524dfc878ec8609c804b554"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/README.md",
+      "bytes": 2765,
+      "sha256": "b1d954f330e5314d54659adfe2b6a82af69c1ce62a404051a84db4bcfae9ea05"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/acceptance.md",
+      "bytes": 10704,
+      "sha256": "93891d575ab3707060cd13e6f95ba377ca207c43ffc327e8211d355e996c12f1"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/art-direction.md",
+      "bytes": 4124,
+      "sha256": "b8bebf82fc3c589ca02693cfd9a9d49ee73794218ea2d08f07b23daa1602f6b3"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/assets-review.html",
+      "bytes": 705884,
+      "sha256": "b612e4818ef2f01c7a3bdcce2c407982de72bb45a6f251a0b27922abd8d72dad"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/assets/README.md",
+      "bytes": 5617,
+      "sha256": "1fa665b2305c25487efa203049d7e9b1588997dbed0fbe7e5f82eeb5d62d09af"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/assets/manifest.json",
+      "bytes": 1747,
+      "sha256": "a6f3e812f229bd866b7c6287a570ba007868908e1ea9a9cdc86b589c3e469f3e"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/assets/owner-source-forest-crest.png",
+      "bytes": 2362938,
+      "sha256": "f693df2d28a04fd13f970da28db283f6b82db5c87ef78b27d95f49035ef0cb55"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/assets/three-of-a-kind-transparent-v2-draft.png",
+      "bytes": 1696178,
+      "sha256": "3d3b535b2472758d317f5875becc3ebe8b4c521d0051fa3fbee3b4d74f38682a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/assets/three-of-a-kind-transparent.png",
+      "bytes": 1774078,
+      "sha256": "5ae504efae26c625ef3b244cb3385ba2b28780bacc84e791d8cd6bd4ad446811"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/capture-baseline.cjs",
+      "bytes": 1298,
+      "sha256": "8e8dfb8802435300b6084c9c44cdbb20190f4c7acdbe040d49f5c733a36caecc"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/capture-supporting.cjs",
+      "bytes": 2007,
+      "sha256": "dc1f112ebc57249505be7a9a8c014b4dc39c039ec0fde38b16820934d8b74eae"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/catalog-fixtures.md",
+      "bytes": 6712,
+      "sha256": "611652dba88f7f885be1d9b6fe6ee857bb25b63a25049553a92eb121ff994e40"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/completion-flow-check.cjs",
+      "bytes": 3681,
+      "sha256": "313c887404cb1caeb97203d0aed2bdf99eff5b8113bd8af369c46db5db532004"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/configuration-smoke.cjs",
+      "bytes": 1520,
+      "sha256": "5e35da39e013fa067acc8fe4a578949f9751370de333c9386d122251808168ee"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/contrast-check.cjs",
+      "bytes": 1437,
+      "sha256": "d7dba6b68606e3a6cd8719e000feb7de89cc9845b6f933bd5746ee4995bca92a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/decisions.md",
+      "bytes": 7935,
+      "sha256": "0289ecf09a41d918bdb4f269d4dd3934d290de78b0beb4a5eb238a0ec17f11e0"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/final-independent-review.md",
+      "bytes": 11743,
+      "sha256": "b5a670e7361f7f3f2bcbfcffa762fd090c212cdd82efa92b4548c584145c9ac5"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/final-validation.cjs",
+      "bytes": 9082,
+      "sha256": "2c296a323136d17dcbc761520e40d226747d7777a3ced14e2017d63a517e7805"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/gate-one.html",
+      "bytes": 742292,
+      "sha256": "74a535483283845d9f1d884025b2951d9c755cd5e15cee2dc900eab019bb1b4c"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/independent-review.md",
+      "bytes": 11595,
+      "sha256": "c9b39013ae8a9300ac59ed55393d3c2dbc36e475aed99b6ee99d532a1e923571"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/interaction-contract-check.cjs",
+      "bytes": 4414,
+      "sha256": "8571c3e829e46de6df01c1470f011b825334769bfdce185fd737c3e1252e96fd"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/penalty-contract-check.cjs",
+      "bytes": 2079,
+      "sha256": "e23a6ab5664ad5c74c4aed702ac7ce199370e43255f5b26baee47368671bdbe2"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/platform-comparison.md",
+      "bytes": 12046,
+      "sha256": "e0332529eccc30ad441422aff8aefcbec8427115b8012226fcd162bc680af6c7"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/prototype-access.md",
+      "bytes": 6494,
+      "sha256": "044d2c2f7f80e8579ae9cb825d32a0d31698b8dcea80b3d5373d372d3ffa0440"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/prototype-smoke.cjs",
+      "bytes": 6711,
+      "sha256": "e265754729e2a3095593149fa3c7cfaca4c7a36350c2587de626cc21bfeafd78"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/--1280.png",
+      "bytes": 1448837,
+      "sha256": "fb621b7aad3ce8a5863523cf345db60dd851f35ecdbc63a0510dfe96e32e3528"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/--390.png",
+      "bytes": 766779,
+      "sha256": "c90a78558a772f693541c4b454f75b9441810c7a4118b6d7b6889838076a59c8"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-chronicle-1280.png",
+      "bytes": 3006377,
+      "sha256": "af8812098566e94e30fec30e34fd33d3d9435aa13057075f1684c15ddd6c1a44"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-chronicle-390.png",
+      "bytes": 1398578,
+      "sha256": "962635194bd111ba51f555f5f84536a0c477523cc9d27ad720c6bae510961edf"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-guess-1280.png",
+      "bytes": 1762193,
+      "sha256": "c122e8a251545a9361dc6910350319f20fe1d35f11697b9995d415fd1423916b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-guess-390.png",
+      "bytes": 782123,
+      "sha256": "bfc4218ebf7ee96f73f66c4723144cd21f6952d3a07a460a0a447a7dd74aa235"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-profile-1280.png",
+      "bytes": 834823,
+      "sha256": "8f05b329f27efd3ac30169ea986d8fe115aa0507435e70028eb788d0910c140b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-profile-390.png",
+      "bytes": 276708,
+      "sha256": "a1319d12208a66c82b8dc1819bac1b6485b6b96a5e00c95c765f41c73f16f050"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-puzzle-1280.png",
+      "bytes": 938644,
+      "sha256": "b5ec96831122fc0bca7ed0afb2776b0cce923c708116279d9f0a58168daf51e1"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-puzzle-390.png",
+      "bytes": 430338,
+      "sha256": "cdbe85975534b28396d25ba4efd1b8c003260eddaaf2cc9c46988e76475ce6b8"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-runes-1280.png",
+      "bytes": 1969148,
+      "sha256": "44bfec38a5298bce55c7aad3e7de6687ac56b8f6cfd72e31e65bcf2b2084c1a3"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-runes-390.png",
+      "bytes": 999392,
+      "sha256": "4564df39182b8d6c14e439fc56228bcbf95f05c2576e421ea32c100e25161dbf"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-runes-leaderboard-1280.png",
+      "bytes": 1064975,
+      "sha256": "4ad50146dadd87da53350f5b57db152f62bab0092299f053e07ada1652dd07cc"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-runes-leaderboard-390.png",
+      "bytes": 385258,
+      "sha256": "2e3ad5a764546da94532b2b80a4dc9b22d3440c5ab5f148f57c58e83b9dcf377"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-tome-1280.png",
+      "bytes": 856545,
+      "sha256": "1ddb62ac61aec4393273dda82e7d769f4ba82feac6f1cd1e16efa6b4ed8f9ab6"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/-tome-390.png",
+      "bytes": 408877,
+      "sha256": "53accf9fcedca8134c818d324a2eb93b08483502983726575734697fa28bcee5"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/references/capture-log.json",
+      "bytes": 6399,
+      "sha256": "7ca154860255a86369b34c54fe8f88fe6643a031a242a5510fbf84acc4e59f82"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/review-refinement.md",
+      "bytes": 5322,
+      "sha256": "061e25c03c6648cce1720e8b485bcba7fec9703d7f139143bb61c07a779e76d6"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/scenarios.md",
+      "bytes": 6734,
+      "sha256": "6ce5c38c2f805dd371ddd738b08601469606bbf06212e8d25877e6ac4464852e"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/3x3-1280.png",
+      "bytes": 366297,
+      "sha256": "85debc6c77951af959de10f4f0afb229a014bf115d03c117e02ca0a9da2a6251"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/3x3-320.png",
+      "bytes": 125095,
+      "sha256": "3b5c33aa1399385388854075324a383d395a1dfdef2687624ecc805267535df2"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/3x3-390.png",
+      "bytes": 149509,
+      "sha256": "3d209622aeec520536e04ed05facbf5babfc78113c033be0a85c7a9ed8d32042"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/3x3-desktop.png",
+      "bytes": 366302,
+      "sha256": "3c35dc7b77052a73b4c3bbde14f8fa930620084b9ac668fb4667850849d8add2"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/4x4-1280.png",
+      "bytes": 319891,
+      "sha256": "be04fb242ba13f1d97ef322c39b1385e061beb987fa0f5a0e8542fea2955a95b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/4x4-320.png",
+      "bytes": 129891,
+      "sha256": "e9c1fad84dcebbfc4fb9cf80c774382e6893460be9337720a43e2e85f35db378"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/4x4-390.png",
+      "bytes": 139225,
+      "sha256": "d0054a0425e05b7716ce6b922bbdeb5734407c05bae4bb67ef38457eeed5e8de"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/5x5-1280.png",
+      "bytes": 397539,
+      "sha256": "a9ad5bfdd518873da28a67de54d7f28163eecc1c74936f6b71fb03b8996e1433"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/5x5-320.png",
+      "bytes": 148098,
+      "sha256": "7a8b0f510df11a8b12dc4ee4d38e597df59ca0061c6bcab7da32951ebbd8121a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/5x5-390.png",
+      "bytes": 152702,
+      "sha256": "e2e86d0ec80b62d606503188d8309f98211374125c7c56a1e85fec3ea874e075"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/card-preview-desktop.png",
+      "bytes": 370951,
+      "sha256": "8d06535bc5ac6f2a6fe3274e0fa24245943ec195a2b38b665728bf63e51e4b5a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/card-preview-mobile.png",
+      "bytes": 239244,
+      "sha256": "bd74ce6f7241d386a73b1699b321cbe8e9982b47207543461f64375dcf0a9ef8"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/completed-actions-mobile.png",
+      "bytes": 114824,
+      "sha256": "577f99de79a72a76eedf1b59955a5f3213bc4573e39429119118367d0cfefd8b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/configuration-checks.json",
+      "bytes": 265,
+      "sha256": "562bf44bdbd3e8a28ec8d69315c34784f5f2f90e399e356fd33abd421148712d"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/deadlock-desktop.png",
+      "bytes": 457584,
+      "sha256": "32fdae20253b2aea1baf8dd1ec0b7bc42bfbccba07928f71b00b5c21f0656049"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/defeat-mobile.png",
+      "bytes": 237883,
+      "sha256": "133f76d8af13e440153b5f9c4bbbe83d49efb6c072855b4f08b00c558a9407cb"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/3x3-1280.png",
+      "bytes": 362820,
+      "sha256": "cf553dac4cbb29932b33ae3c564f98cbaf8e7d9f1e7eb476dc3024f17b334442"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/3x3-320.png",
+      "bytes": 145304,
+      "sha256": "9886c70e05c39eead35efcaffdd648d8b3c9a0e3034ee95f6c6a7e56ed809be4"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/3x3-390.png",
+      "bytes": 157922,
+      "sha256": "7322a7c160c00eeab7c118757c9d1b6a3ceef41c7472863dab52d59570d39b17"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/3x3-768.png",
+      "bytes": 243708,
+      "sha256": "51a60e700c247eebf058ebaad8c311f05a39730f2b99ae0a034de23ed0d4a009"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/4x4-1280.png",
+      "bytes": 349203,
+      "sha256": "54e2ff32339f63d64e6a00ca628f6a00fabfdb0ddcb4582cefb502f2d2fd2809"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/4x4-320.png",
+      "bytes": 134465,
+      "sha256": "23c92068d7f08d287ff9554aa2fd70034be9c0616c422d6f7fb4b550754ecad5"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/4x4-390.png",
+      "bytes": 133474,
+      "sha256": "4ae0bd0325f9a63f48211b8378fa9109271a5dffc0a0a34e49d11b81f95413f5"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/4x4-768.png",
+      "bytes": 232380,
+      "sha256": "3ced899ff690646cf11a2283f075835f343572c73a8ab8b4889c804c4e6874ea"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/5x5-1280.png",
+      "bytes": 393876,
+      "sha256": "9ff599594201ccaa19fe47110a1f9363d4b39b8569ad8a096ae92bd86c800be3"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/5x5-320.png",
+      "bytes": 147206,
+      "sha256": "2e5db877d4a6b1bd53c2aac1eb16812499db4acd757ff67574cfc748275c3de0"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/5x5-390.png",
+      "bytes": 152747,
+      "sha256": "683a064ecb24665149df8e17c24ca32411dab57b444a3448570d04c4a9bf5420"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/5x5-768.png",
+      "bytes": 262595,
+      "sha256": "c570f619b59800b219cc48cdae56a232561e44b94cff477d3c4405a94b17a984"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/abandonment-390.png",
+      "bytes": 288499,
+      "sha256": "6e60fcff6b189c2b5abc51101c3faf368dbab6103e35346ac4cdfd663e1ed316"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/archive-records-history-1280.png",
+      "bytes": 481336,
+      "sha256": "477f6771d0ad9fd4b849bfb4ba355183eae057266d980fce4ca7f466e10cab5b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/archive-records-history-390.png",
+      "bytes": 308160,
+      "sha256": "b476a40dc640d00d4a7f75317c3f73162d89a35514dc4da5d0db1463573e1570"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/assets-dark-light-1024.png",
+      "bytes": 568679,
+      "sha256": "60c81d4b8d6df46def83c5729b927c703668297a5d13df89c3656805cfd379dd"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/board-preparation-390.png",
+      "bytes": 254599,
+      "sha256": "2b76c774716044f361858fe47b35bfe35c36e75840a85a60f50eacc699e8c9bf"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/both-conditions-fail-390.png",
+      "bytes": 133165,
+      "sha256": "423fcdff20e6a500ec3f69658e6d7d82802fd8b643e1e239e3a09eb2f7ce9cd2"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/both-conditions-fail-feedback-390.png",
+      "bytes": 109864,
+      "sha256": "8c0c5cae8652f033dac1713e9b306f2700e0fcde22c92e938eac7e46637bf48d"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/codex-profile-1280.png",
+      "bytes": 831791,
+      "sha256": "fe8d7d9126527bd65392e4b9c112a618e729d0fecd31886e1383d5d76c9ee3b5"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/codex-profile-320.png",
+      "bytes": 285975,
+      "sha256": "c7e4a83dafe646a326c2e192ce7adf344394442aab729f171ebb0fbc3ec0c560"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/codex-profile-390.png",
+      "bytes": 329006,
+      "sha256": "4ad55b7b69b04cb3d36b4f8b01efc564d2c8112723964a15b65769cf61180649"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/codex-profile-768.png",
+      "bytes": 521308,
+      "sha256": "2e176eb4eeaeadbe498dddf6b15f907409fdc8c0ad134bd7f4b579d3561ff8a6"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/completed-actions-390.png",
+      "bytes": 150618,
+      "sha256": "c1fdd991dc3f12c272f17f85896624918cf36e72dfbb95ca77dacbd2ddb56fa2"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/completion-flow.log",
+      "bytes": 234,
+      "sha256": "93766ab52066f8b178a3822b95c7696b87c32ca721f04c7cfcb862780c87adb4"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/compound-feedback-390.png",
+      "bytes": 157263,
+      "sha256": "27be4f3d1491a117692f70f9851c38e127866fa04894d3b3a7db766b51028fbd"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/compound-feedback-feedback-390.png",
+      "bytes": 128637,
+      "sha256": "96d7843e7a64e54e7cbec4293b701296398bf92fdc6bfd3bba59c591260a934e"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/connectivity-interrupted-390.png",
+      "bytes": 145066,
+      "sha256": "83327afe959593ff081ae87ae7eb153a6ce33098cb329c0511ec64d54fc339c0"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/contrast.json",
+      "bytes": 2419,
+      "sha256": "4d697e269aea44372b6c974ed197b4e30892d7a3de4775432869e4513c9f5cfe"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/created-deadlock-390.png",
+      "bytes": 184509,
+      "sha256": "36b1dab7245792d4688df39e94cdc2d8869b49e9c565a076217392983a74ccae"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/deadlocked-390.png",
+      "bytes": 272471,
+      "sha256": "53eb3671117305f14612d8ffb041cae16b22c139cf6a8901ef637cb3be779344"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/defeat-390.png",
+      "bytes": 203950,
+      "sha256": "807133dfbd14fea02692dc8f3f5245bd4465053530e1cd658442c14944bae52d"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/empty-board-390.png",
+      "bytes": 145690,
+      "sha256": "b44683ee2f6566a0fd456441698ff0ecd1beb393bbb2e508b5fca4a02d702dc4"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/empty-leaderboard-390.png",
+      "bytes": 125262,
+      "sha256": "67a1fa38d0ad59db91b560e8b6e58601dfe4e34e19982e393c5c7a651ca8584d"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/full-card-preview-390.png",
+      "bytes": 272796,
+      "sha256": "9b46c61f86a060e92db1ea32b650e1209cda0f1c606a6b9efdb5890043930914"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/help-faq-1280.png",
+      "bytes": 574342,
+      "sha256": "1bf41a6ecf98e034842c0ba292cc62c97fb9eebdb09042cc07fdcee22c77b47e"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/help-faq-390.png",
+      "bytes": 391381,
+      "sha256": "8c6fb20c202733cd33c9b397d05f29e7f1d0176c2ce5ac07599f36e1100a7c5b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/historical-result-1280.png",
+      "bytes": 1105516,
+      "sha256": "1b1c8201e8efebd6506b1890183c5de2dc484efcdd1e1def90e7059c7d19808e"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/historical-result-320.png",
+      "bytes": 328173,
+      "sha256": "13ae103ebc067cd128780cc78ce76f9725e2b9b2338624711297510925bac956"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/historical-result-390.png",
+      "bytes": 395606,
+      "sha256": "7c495678ef46f23b0802f1d496226eab9b9d41bc6e8cc6aa542ca2adff79c54d"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/historical-result-768.png",
+      "bytes": 696252,
+      "sha256": "aee6cb4705875d7512cc8574be3f0a7d9a3f2d22be8058b6cc15790e5918783b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/hub-1280.png",
+      "bytes": 1576622,
+      "sha256": "9c5bd4a6fd543d66ab3e27ca17275faa4ba7d15891b269de8ef368688be45f44"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/hub-390.png",
+      "bytes": 862678,
+      "sha256": "bb3bd38eaba70bed126ab0b059dde2a65ae1bed637aad32e48f2a4e2b435b918"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/incorrect-answer-390.png",
+      "bytes": 105158,
+      "sha256": "7473db2c698847d3c30bfee1c227ba0860b13c51a618975f2556261808349130"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/incorrect-answer-feedback-390.png",
+      "bytes": 111302,
+      "sha256": "0224b52a2bbbceb50eddef7e79f45b752594a2e53fc26e3ab3c963849728823a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/initial-loading-390.png",
+      "bytes": 95675,
+      "sha256": "cdf38c3d6bd7e16effc068084332353a49fc7ea55a30227fb6894ebf6ec38132"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/interaction-checks.json",
+      "bytes": 344,
+      "sha256": "28819105b9ec1de99473333d8b2f4d0db68b6a51b2be55724b18efa0a7517c36"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/leaderboard-error-1280.png",
+      "bytes": 200392,
+      "sha256": "10e68a99d1ef600fc09f7c4eacf54c41cd722d5304954f9b4bea81e386d5ea9f"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/leaderboard-error-320.png",
+      "bytes": 108702,
+      "sha256": "c89a079fcfb25b276642be15a59fdefaa07281d7dbdadf00dfe4a4836dbbb66c"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/leaderboard-error-390.png",
+      "bytes": 108003,
+      "sha256": "7840e5508fe3339087c128b1cfc5f594639bcbe03e986ac07e2ab28e9d2a62b0"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/leaderboard-error-768.png",
+      "bytes": 153365,
+      "sha256": "1113b723915b6f7072cb03e5c6cf448dd2d290623c21121030c73b169f4f0f41"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/leaderboard-loading-390.png",
+      "bytes": 124390,
+      "sha256": "60e8110ab88b58182c1eac7bd323a67f7dc049ae6bfc2091eddd8ab0fd95633d"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/low-score-390.png",
+      "bytes": 256767,
+      "sha256": "1fc3564f3d6119388dacefda0480bf9c05e1d4e51071686ae24de957245e69dc"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/missing-art-preview-390.png",
+      "bytes": 103388,
+      "sha256": "5cc32051a450ea1e95a627a4644faeed9820b4484cbfab7b8668808bab040a65"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/missing-artwork-390.png",
+      "bytes": 176092,
+      "sha256": "b137d5b6941f6daa077b5c366ec96a488d28ee4459abbb180a3d57b2b0ca3499"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/missing-records-390.png",
+      "bytes": 103306,
+      "sha256": "4e0febce73b60de82a00435dffab36e7736bc2bc4ff476a1046d22e2d3954aff"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/mobile-stress-1280.png",
+      "bytes": 748215,
+      "sha256": "64b6b7fc790a3171c3408ab89d035680697af3c304d301b6f2890caea45c4366"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/mobile-stress-320.png",
+      "bytes": 208410,
+      "sha256": "a3495856770e8a60026c491a4dc1735e7b67e6c80a3d7711deff422eb932e10e"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/mobile-stress-390.png",
+      "bytes": 258366,
+      "sha256": "8465c4a09d97b49fb16a17e3f5b226568ac27439134b640a1d117e053e2b20da"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/mobile-stress-768.png",
+      "bytes": 480114,
+      "sha256": "bbbc2434afb8097dfb17cf7bd57d7e7a9d5917dc902f33140a12963f7b046a33"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/name-search-pitches-390.png",
+      "bytes": 145015,
+      "sha256": "9aafa3b6455297ad73e082124f935e2dedffabc833db3d14f374b26d83298398"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/nearly-complete-390.png",
+      "bytes": 336871,
+      "sha256": "6e4bbbf69382c590ab8cfac84300a6237b718ebe6a41ddca808c8f4f4a39a0b5"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/partially-completed-390.png",
+      "bytes": 254607,
+      "sha256": "ab2f0902b70c13ebc1e55f9ce5bf9d7e9e6fb859b05a0d430f931db900c8992c"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/penalty-breakdown-1280.png",
+      "bytes": 1517873,
+      "sha256": "c0890eb495aa8e19d61f299b9b8d03a454c100bdf2d49bfc0e0b7ea60e0ced47"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/penalty-breakdown-320.png",
+      "bytes": 480654,
+      "sha256": "c169a6d3e185e2f06482b530a0b85f20d42f1e678bd1c63894cd812490f96910"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/penalty-breakdown-390.png",
+      "bytes": 386776,
+      "sha256": "8eeda6880e06aac072c7f4b0dd9d3ddc49aa3ae3c2a716acf1f11ba4049a8355"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/penalty-breakdown-768.png",
+      "bytes": 992339,
+      "sha256": "f59a10d882c3e7c3a3438a9d0470a20061457ecd7fbd0a9d87698caf42944772"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/penalty-breakdown-expanded-390.png",
+      "bytes": 627047,
+      "sha256": "043e8db71d41b878a5cd61349e80ada4b909b8049e124aa93b6c8a19917b33d7"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/penalty-contract.log",
+      "bytes": 70,
+      "sha256": "6d56a4a40d0ffc675ed63d4f933c8f4ce8a99ff10cc16739ea256f0e1d243701"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/perfect-grid-390.png",
+      "bytes": 377506,
+      "sha256": "7e522354ea061bc01fc9fa2cd6d3ef10787876cacf51ed5145914e5ee8c76208"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/personal-best-390.png",
+      "bytes": 376628,
+      "sha256": "23af44c5966377365bdf07f8eba517ab7f4dc87d54a9cba05eb606652d243f29"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/protected-practice-1280.png",
+      "bytes": 184367,
+      "sha256": "28813d04045f6a280889d7c66815cad9de8ae8ced8b6b06ba8cc8bc53adb5a59"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/recovery-1280.png",
+      "bytes": 760429,
+      "sha256": "a9138b7e30b40a7248f0471b448fced409fcfb65c3006b1197ee3fe2b6d5e519"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/recovery-320.png",
+      "bytes": 242133,
+      "sha256": "e26313b7d52fa61daacf2ae4f7b27dbaa1de2e0a73fc18becbd581e6a9757a9c"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/recovery-390.png",
+      "bytes": 276778,
+      "sha256": "6cafaf3fee54ce0dbb7378341e2063409fcee9135038d9fc36d1031f85dd728b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/recovery-768.png",
+      "bytes": 491767,
+      "sha256": "dc885c3245852d684986d9022a4fc3476dbcb4fe365df99522a988844334ead1"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/reduced-motion-320.png",
+      "bytes": 208777,
+      "sha256": "d04cf7b47ba2f03f5a0e8faf4547acf54aafc0e33b5b80ad8ac7916dc7cb845b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/restored-board-390.png",
+      "bytes": 166579,
+      "sha256": "1467a6f22a364a0d9e970053bc718b2d5e5cf47deb87789f5eea4065745e2294"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/search-below-threshold-390.png",
+      "bytes": 105481,
+      "sha256": "e55b03a982e8ec5d74d5b410d58a590245b8fba6f8ffecca06d48ffb217c51f0"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/search-empty-390.png",
+      "bytes": 106751,
+      "sha256": "4c8f8be54895833940e7ac72a279f7126ed75172b41089fd252feb3cc29ea6fb"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/search-failure-390.png",
+      "bytes": 145066,
+      "sha256": "83327afe959593ff081ae87ae7eb153a6ce33098cb329c0511ec64d54fc339c0"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/search-loading-390.png",
+      "bytes": 89516,
+      "sha256": "27d9602512afe8c4006e74bc2b021102a8d29ff949dc6f424ac185ef982c3fc5"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/search-no-pitch-390.png",
+      "bytes": 111448,
+      "sha256": "3efce75a278d09f25c1e930fa8c24bbf4ed8dce0015d92e6753ac9091e6d3bed"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/search-reduced-height-390x500.png",
+      "bytes": 243365,
+      "sha256": "c323732343861a0bb5f5035ae50e7d91ba9537bedc9602f279f02034288861ea"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/settings-silent-1280.png",
+      "bytes": 175345,
+      "sha256": "07535d36819c740eae13f7f4fbe83187ffd95d6f4b99e5fc0405542b33bfb79d"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/setup-1280.png",
+      "bytes": 403028,
+      "sha256": "26e05f4e4cea71c85d5b5ea5a7f515a6bdbfa26ecd3f0c0b64d9a2becb299281"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/setup-390.png",
+      "bytes": 243867,
+      "sha256": "91d882c9279216a8fd54db708d5b5f32d4f55b58b783c47cd433ee28517a708b"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/start-failure-390.png",
+      "bytes": 240318,
+      "sha256": "82c1c4ccf53b9ffcc24504d3a6bf0930833d8e35e8b5bac8bd6139802b1ba33e"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/strategic-placement-390.png",
+      "bytes": 153404,
+      "sha256": "9652e6da8ff55aa1d805995580eaf36df416afb9e1ebf29cc482284b19a79517"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/strict-layout.json",
+      "bytes": 9050,
+      "sha256": "43ddcc6235f6f62cc3d6144fd5c118882908850bf8e7b8857a935ac7ccea0ecb"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/submission-error-feedback-390.png",
+      "bytes": 105328,
+      "sha256": "c6e95f89470756bd9d8f4ac915a37bfe4a99ed00480a0ba15b66f16b84a1493a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/submission-failure-390.png",
+      "bytes": 97687,
+      "sha256": "a47a15c7029986a9aaf430d88272de97b937a587c88971756afaec4dba5052f6"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/text-reflow-200percent-640.png",
+      "bytes": 766782,
+      "sha256": "75e01312e7b15fc06dc87e8087013c6207ed0604b93146c1b47e968c8357df1a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/tied-results-1280.png",
+      "bytes": 295260,
+      "sha256": "9449e7d4c103eba1c095aee802f243075dd522bb60625c4beaa2e07829c7b9d1"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/tied-results-320.png",
+      "bytes": 191389,
+      "sha256": "ca61e6f485a3e9a908b8fa8a44f500ad81d49be68c1043f8065917466fd54c95"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/tied-results-390.png",
+      "bytes": 198328,
+      "sha256": "f44458b4ecdd96803affdbec102f818deb15967ac8b9f827c528dd620af29ae7"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/tied-results-768.png",
+      "bytes": 253389,
+      "sha256": "24990bf7363d5aea58a49f0ba9b05fbf8a6e5474c0195c337f814518c2d21c23"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/unavailable-configuration-390.png",
+      "bytes": 242149,
+      "sha256": "6873eb7065a5e504061227039819bd2da958edaae21489ebc881f0b8adc371db"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/unranked-player-390.png",
+      "bytes": 171724,
+      "sha256": "f2e5114e71e368edf78679f2b3e35414f37afb32240cf0aa696830a26e75f74d"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/validation-log.json",
+      "bytes": 16430,
+      "sha256": "ba2e60dcb1ff5b635e95c4126e172d7f4e45b0becd248b5b54f0c721bb500cd1"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/final/victory-390.png",
+      "bytes": 387218,
+      "sha256": "17d2544f9d91edb17c89c6e7f9f124d455462079db0f42fa6ae163e991f4f9e8"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/hub-desktop.png",
+      "bytes": 313865,
+      "sha256": "b08f38986426dc155ec563e579e439291c0e5c8c0c194db70e9a3b1065074bc6"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/incorrect-both-desktop.png",
+      "bytes": 237055,
+      "sha256": "daaa49f70f5df9b2d72f79b4b66898f1bb6562c93946bf5251ea1ab55e8d86d2"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/incorrect-mobile.png",
+      "bytes": 93064,
+      "sha256": "1f6e6ff3a9394ddc751aafb3bff0f45426608ff7f407b33cf8fa11757ce7b43a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/leaderboard-mobile.png",
+      "bytes": 181378,
+      "sha256": "1656ae60f544a7ad8795582678f5491f3f681d922a85468a9b2f853c045f1e4a"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/perfect-grid-mobile.png",
+      "bytes": 287561,
+      "sha256": "2fc0bd105e3b4ff00e979149fa3403b57bdf0a45f71603b8def5bef768115809"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/results-mobile.png",
+      "bytes": 295793,
+      "sha256": "91fb64e3d6e69a30f6e6ea0d56f91f6e6fa33f14387ab2f30513d5d09083f2fb"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/score-breakdown-mobile.png",
+      "bytes": 477690,
+      "sha256": "7b458b1c8e1c2a75c8ddc84bcfc635f5cb11c1e1f91fd219252eee6ac02b1b24"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/search-mobile.png",
+      "bytes": 116836,
+      "sha256": "e06cfa2c508eddeb543391ca930f2114d8b6a367cdd19561b2b601cda365f2b6"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/setup-desktop.png",
+      "bytes": 405109,
+      "sha256": "944f72cd45bb3c3b84ac25bb852515c41e107afeaa5fb0ee500b218a71f2d8db"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/smoke-log.json",
+      "bytes": 890,
+      "sha256": "0115c9c06aeecc461d83a7d0848c6921255eece1de6d26e6bdf3b3fa8cfc5c9f"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/screenshots/tutorial-faq-mobile.png",
+      "bytes": 370786,
+      "sha256": "99c0eb8480c4e93fae355b6651d751f3584638aefbb9a19fc7c741554813ec71"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/source-inventory.md",
+      "bytes": 17548,
+      "sha256": "a27093db579d130a63638e3b3d492eec7a8fdf1bf14eaaaf2f4f672de1185770"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/specification.md",
+      "bytes": 39512,
+      "sha256": "40cff5c6b83578a7e6eb9f458a350ff379a03d20e30e8bcd00fb450fee565bef"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/state-matrix.md",
+      "bytes": 15401,
+      "sha256": "25fecd680b379b2d67a3afa65be0168f32034eeadb8c69fc2919251b43a394fe"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/strict-layout-check.cjs",
+      "bytes": 3060,
+      "sha256": "bb94819eeb44e7fde24bd8025266d49390c3fee6e2bd7e4382e2da480b3c10d9"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/three-of-a-kind-gate-1.html",
+      "bytes": 828634,
+      "sha256": "99041b63c3d9e4ddab3301a4cfd9e753d127020cd83d7db1d7639a8841a9a9fa"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/validation.md",
+      "bytes": 9562,
+      "sha256": "ded74af8956bee7eb5534589863f8433286ba483be2453fd2033756a9014cf56"
+    },
+    {
+      "path": "docs/design/three-of-a-kind/visual-audit.md",
+      "bytes": 4167,
+      "sha256": "c20c5fa85c1e3be8cc10d2c17430c6ca278caec813424291289a41d304520c79"
+    }
+  ]
+}
