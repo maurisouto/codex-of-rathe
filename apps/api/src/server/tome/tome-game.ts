@@ -124,10 +124,20 @@ export function createTomeGame(
 ) {
   const runs = new Map<string, Run>();
   const completedRuns = new Map<string, CompletedRun>();
+  const labelCache = new WeakMap<readonly TomeArtwork[], Map<TomeCategory, Map<string, string>>>();
+
+  function labelsFor(pool: readonly TomeArtwork[]) {
+    let labels = labelCache.get(pool);
+    if (!labels) {
+      labels = labelsByCategory(pool);
+      labelCache.set(pool, labels);
+    }
+    return labels;
+  }
 
   function deal(used: readonly Question[], category?: TomeCategory): Question {
     const pool = getPool();
-    const labels = labelsByCategory(pool);
+    const labels = labelsFor(pool);
     const usedFamilies = new Set(used.map(({ artwork }) => artwork.family));
     const usedArt = new Set(used.map(({ artwork }) => artwork.artUrl));
 
@@ -158,7 +168,7 @@ export function createTomeGame(
     if (runs.size >= maxRuns) throw new TomeError(503, "The Tome is busy. Try again in a moment.");
     const runId = randomUUID();
     const questions: Question[] = [];
-    const categories = shuffled([...labelsByCategory(getPool()).keys()], pick);
+    const categories = shuffled([...labelsFor(getPool()).keys()], pick);
     for (let i = 0; i < TOTAL; i++) {
       questions.push(deal(questions, categories[i % categories.length]));
     }

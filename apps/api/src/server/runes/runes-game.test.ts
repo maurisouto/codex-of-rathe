@@ -40,8 +40,9 @@ describe("Read the Runes game", () => {
     expect(answer.status).toBe("complete");
     expect(answer.result?.outcome).toBe("correct");
     expect(answer.result?.elapsedMs).toBe(700);
-    expect(answer.result?.correctArtwork.name).toBe("Target secret");
-    expect(answer.result?.correctArtwork.fullImageUrl).toBe("https://example.test/target.png");
+    const target = run.artworks.find(({ id }) => id === targetId)!;
+    expect(answer.result?.correctArtwork.name).toBe(target.name);
+    expect(answer.result?.correctArtwork.fullImageUrl).toBe(target.fullImageUrl);
     expect(applyRunesAction(run, { action: "confirm", requestId: "confirm-1", artworkId: artworks[1]!.id }, 1_500)).toEqual(answer);
     expect(() => applyRunesAction(run, { action: "reveal", requestId: "after-end", expectedCluesRevealed: 2 }, 1_600)).toThrow(RunesError);
     expect(() => applyRunesAction(run, { action: "confirm", requestId: "confirm-2", artworkId: targetId }, 1_600)).toThrow(RunesError);
