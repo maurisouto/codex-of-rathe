@@ -600,6 +600,37 @@ function summarizeGrid(
   };
 }
 
+function satisfiesCollectiveDifficulty(
+  definition: GridDefinition,
+  difficulty: GridDifficulty,
+  witness: readonly CardVariant[],
+  domains: readonly (readonly CardVariant[])[],
+  stop: () => unknown,
+): boolean {
+  const { lines } = definition;
+  if (lines.length !== GRID_LINE_COUNTS[difficulty]) return false;
+  if (difficulty === "EASY") return true;
+  if (difficulty === "EXPERT" && new Set(lines.map(({ type }) => type)).size < 2) return false;
+  for (const [index, line] of lines.entries()) {
+    if (stop()) return false;
+    if (!hasInterdependentLine(line, witness, domains, lines.filter((_, other) => other !== index), stop)) return false;
+  }
+  if (lines.length < 2) return !stop();
+
+  const connected = new Set<number>([0]);
+  const pending = [0];
+  const used = new Set(witness.map(({ nameKey }) => nameKey));
+  while (pending.length) {
+    const index = pending.pop()!;
+    for (const [other, line] of lines.entries()) {
+      if (connected.has(other) || !hasMutableLineCrossing(lines[index]!, line, witness, domains, used, stop)) continue;
+      connected.add(other);
+      pending.push(other);
+    }
+  }
+  return !stop() && connected.size === lines.length;
+}
+
 function difficultyRating(difficulty: GridDifficulty, quality: GridQuality, size: GridSize): number {
   const tier = GRID_DIFFICULTIES.indexOf(difficulty);
   const compound = Math.max(0, quality.individualComplexity - size * 2);
@@ -711,6 +742,9 @@ export function analyzeGrid(input: {
   }
   const quality = summarizeGrid(definition, domains, witness, budget.stop);
   if (!quality) return { status: "unavailable", reason: budget.stop()!, attempts: 1 };
+  if (!satisfiesCollectiveDifficulty(definition, difficulty, witness, domains, budget.stop)) {
+    return { status: "unavailable", reason: budget.stop() ?? "no-grid", attempts: 1 };
+  }
   const grid = outputGrid(definition, difficulty, domains, witness, quality);
   const stopped = budget.stop();
   return stopped ? { status: "unavailable", reason: stopped, attempts: 1 } : { status: "generated", grid, attempts: 1 };

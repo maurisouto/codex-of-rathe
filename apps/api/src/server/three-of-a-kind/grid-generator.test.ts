@@ -74,15 +74,37 @@ describe("Three of a Kind grid quality", () => {
     const catalog = definition.rows.flatMap((_, row) => definition.columns.map((_, column) => ({
       ...synthetic(`card ${row} ${column}`, 1), classes: [`class ${row}`], subtypes: [`subtype ${column}`],
     })));
-    expect(analyzeGrid({ definition, difficulty: "EASY", catalog })).toMatchObject({
+    expect(analyzeGrid({ definition, difficulty: "EASY", catalog, witness: catalog })).toMatchObject({
       status: "generated", grid: { quality: { minimumCandidateCount: 1 }, witness: catalog },
     });
-    const lines = [[0, 1, 2], [0, 3, 6], [3, 4, 5]].map((cells): LineConstraint => ({
+    const lines = [[0, 1, 2], [0, 3, 6]].map((cells): LineConstraint => ({
       scope: "LINE", version: 1, type: "exact-sum", attribute: "cost", target: 3, cells,
     }));
-    const alternative = { ...synthetic("alternative", 2), classes: ["class 0"], subtypes: ["subtype 0"] };
-    expect(analyzeGrid({ definition: { ...definition, lines }, difficulty: "EXPERT", catalog: [...catalog, alternative] })).toMatchObject({
+    const choices = [[0, 0, 2], [0, 1, 0], [0, 2, 2], [1, 0, 0], [2, 0, 2]].map(([row, column, cost]) => ({
+      ...synthetic(`choice ${row} ${column}`, cost!), classes: [`class ${row}`], subtypes: [`subtype ${column}`],
+    }));
+    expect(analyzeGrid({ definition: { ...definition, lines }, difficulty: "HARD", catalog: [...catalog, ...choices], witness: catalog })).toMatchObject({
       status: "generated", grid: { quality: { constrainedIntersections: 1 } },
+    });
+  });
+
+  it("rejects a revalidated Expert grid whose collective rules became redundant", () => {
+    const categories = (attribute: "class" | "subtype") => Array.from({ length: 3 }, (_, index) => ({
+      scope: "CELL" as const, version: 1 as const, type: "category" as const, attribute, value: `${attribute} ${index}`,
+    }));
+    const definition: GridDefinition = {
+      size: 3,
+      rows: categories("class"),
+      columns: categories("subtype"),
+      lines: [[0, 1, 2], [0, 3, 6], [3, 4, 5]].map((cells): LineConstraint => ({
+        scope: "LINE", version: 1, type: "exact-sum", attribute: "cost", target: 3, cells,
+      })),
+    };
+    const catalog = definition.rows.flatMap((_, row) => definition.columns.map((_, column) => ({
+      ...synthetic(`fixed ${row} ${column}`, 1), classes: [`class ${row}`], subtypes: [`subtype ${column}`],
+    })));
+    expect(analyzeGrid({ definition, difficulty: "EXPERT", catalog })).toEqual({
+      status: "unavailable", reason: "no-grid", attempts: 1,
     });
   });
 });
@@ -146,7 +168,7 @@ describe("Three of a Kind real catalog generation", () => {
     expect(quality.constrainedIntersections).toBe(mutableCrossings);
     if (difficulty === "HARD" || difficulty === "EXPERT") expect(mutableCrossings).toBeGreaterThanOrEqual(definition.lines.length - 1);
     if (difficulty === "EXPERT") expect(quality.collectiveFamilies).toBeGreaterThan(1);
-    expect(analyzeGrid({ definition, difficulty, catalog, budget: { timeoutMs: 5_000 } }).status).toBe("generated");
+    expect(analyzeGrid({ definition, difficulty, catalog, witness, budget: { timeoutMs: 5_000 } }).status).toBe("generated");
   });
 
   it("generates a Hard board with a legal substitution that changes both crossing projections for review-7", () => {
@@ -169,16 +191,17 @@ describe("Three of a Kind real catalog generation", () => {
     if (result.status !== "generated") return;
     const { definition, difficulty, fingerprint, witness } = result.grid;
     expect(fingerprint).toBe("d01953ba2dfe432637f47fccd47ad1526400dcee5bf60a3b7a5f18507dee01ab");
-    const input = { definition, difficulty, catalog, budget: { timeoutMs: 5_000 } };
+    const input = { definition, difficulty, catalog, witness, budget: { timeoutMs: 5_000 } };
     const staleFacts = witness.map((card) => ({ ...card, nameKey: "stale" }));
     const preserved = analyzeGrid({ ...input, witness: staleFacts });
     expect(preserved).toMatchObject({ status: "generated", grid: { fingerprint, witness } });
     const invalidWitness = [{ ...witness[0]!, id: "unavailable" }, ...witness.slice(1)];
-    for (const proposed of [undefined, invalidWitness]) {
-      const alternate = analyzeGrid({ ...input, witness: proposed });
-      expect(alternate).toMatchObject({ status: "generated", grid: { fingerprint } });
-      if (alternate.status !== "generated") continue;
+    const alternate = analyzeGrid({ ...input, witness: invalidWitness });
+    if (alternate.status === "generated") {
+      expect(alternate.grid.fingerprint).toBe(fingerprint);
       expect(validateGridAssignment({ size: 3, domains: alternate.grid.domains, lines: definition.lines }, alternate.grid.witness)).toBe(true);
+    } else {
+      expect(alternate).toMatchObject({ status: "unavailable", reason: "no-grid" });
     }
   });
 
@@ -264,7 +287,7 @@ describe("Three of a Kind real catalog generation", () => {
     const result = generateGrid({ size: 3, difficulty: "NORMAL", catalog, prepared, seed: "revalidate", budget: { timeoutMs: 5_000 } });
     expect(result.status).toBe("generated");
     if (result.status !== "generated") return;
-    const input = { definition: result.grid.definition, difficulty: "NORMAL", catalog, budget: { timeoutMs: 5_000 } } as const;
+    const input = { definition: result.grid.definition, difficulty: "NORMAL", catalog, witness: result.grid.witness, budget: { timeoutMs: 5_000 } } as const;
     const revalidated = analyzeGrid(input);
     expect(revalidated.status, revalidated.status === "unavailable" ? JSON.stringify(revalidated) : undefined).toBe("generated");
     if (revalidated.status === "generated") {

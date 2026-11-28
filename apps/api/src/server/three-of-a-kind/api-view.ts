@@ -6,7 +6,7 @@ import type { MoveTransition, ScoreEvent, ThreeOfAKindRunState } from "./game-en
 import { individualConditionDescription, individualConditionLabel, type IndividualCondition } from "./individual-conditions";
 
 export type RunCards = Record<string, SnapshotCard>;
-export type StoredOutcome = { ranked: boolean; personalBest: boolean };
+export type StoredOutcome = { ranked: boolean; personalBest: boolean; rank?: number | null };
 
 function pitchLabel({ pitch, pitchLabel }: SnapshotCard): string | null {
   if (pitch.kind === "number") return ["Red", "Yellow", "Blue"][pitch.value - 1] ?? pitchLabel;
@@ -104,6 +104,7 @@ export function presentRun(
     },
     ranked: outcome?.ranked,
     personalBest: outcome?.personalBest,
+    rank: outcome?.rank,
     isGuest: state.userId === null,
     events,
     result: result ? {
@@ -115,6 +116,7 @@ export function presentRun(
       errors: result.errors,
       corrections: result.corrections,
       perfectGrid: result.perfectGrid,
+      rank: outcome?.rank,
       events,
     } : null,
     ...(feedback && { feedback }),

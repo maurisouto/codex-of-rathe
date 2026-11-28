@@ -36,7 +36,8 @@ vi.mock("@/lib/prisma", () => {
     Object.entries(where).every(([key, value]) => row[key as keyof ThreeOfAKindRun] === value) &&
     (!state || (row.state as { feasibility: string }).feasibility === state.equals);
   const tx = {
-    $queryRaw: async (_query: TemplateStringsArray, id: string, ownerKey: string) => {
+    $queryRaw: async (query: TemplateStringsArray, id: string, ownerKey: string) => {
+      if (query.join("").includes("rank() OVER")) return [{ rank: 1 }];
       const row = fake.runs.get(id);
       return row?.ownerKey === ownerKey ? [{ id }] : [];
     },
@@ -131,7 +132,7 @@ beforeEach(() => {
   fake.runs.clear();
   fake.commands.clear();
   vi.clearAllMocks();
-  fake.grid.mockResolvedValue({ id: gridId, catalogHash: "saved-catalog", constraintVersion: 1, definition });
+  fake.grid.mockResolvedValue({ id: gridId, catalogHash: "saved-catalog", constraintVersion: 1, difficultyRating: 57, definition });
   fake.solve.mockImplementation(async (_input, { revision }) => ({ revision, result: { status: "SAT" } }));
 });
 
@@ -141,6 +142,7 @@ describe("Three of a Kind API", () => {
     expect((await request("/runs", { ...guest, authorization: "Bearer invalid" })).status).toBe(401);
     const initial = await start();
     expect(initial).toMatchObject({ status: "ACTIVE", revision: 0, score: 3000, result: null });
+    expect(fake.runs.get(initial.runId)?.snapshot).toMatchObject({ difficultyRating: 57 });
     expect(initial.assistance?.candidateCounts).toEqual(Array(9).fill(9));
     expect(JSON.stringify(initial)).not.toMatch(/snapshot|domain|witness|arc-blue|saved-catalog/);
     expect((await request("/runs", guest, { size: 3, difficulty: "EASY", practice: true })).status).toBe(400);
@@ -155,7 +157,7 @@ describe("Three of a Kind API", () => {
     const abandoned = await action(initial, { action: "abandon" });
     expect(abandoned.status).toBe(200);
     expect(await (await request("/runs")).json()).toMatchObject({ runId: initial.runId, status: "ABANDONED" });
-    fake.grid.mockResolvedValueOnce({ id: nextGridId, catalogHash: "saved-catalog", constraintVersion: 1, definition });
+    fake.grid.mockResolvedValueOnce({ id: nextGridId, catalogHash: "saved-catalog", constraintVersion: 1, difficultyRating: 58, definition });
     const next = await start();
     expect(await (await request("/runs")).json()).toMatchObject({ runId: next.runId, status: "ACTIVE" });
     expect(await (await request(`/runs/${initial.runId}`)).json()).toMatchObject({ runId: initial.runId, status: "ABANDONED" });
@@ -164,8 +166,8 @@ describe("Three of a Kind API", () => {
   it("reselects after a concurrent start consumes the chosen grid", async () => {
     const first = await start();
     await action(first, { action: "abandon" });
-    fake.grid.mockResolvedValueOnce({ id: gridId, catalogHash: "saved-catalog", constraintVersion: 1, definition });
-    fake.grid.mockResolvedValueOnce({ id: nextGridId, catalogHash: "saved-catalog", constraintVersion: 1, definition });
+    fake.grid.mockResolvedValueOnce({ id: gridId, catalogHash: "saved-catalog", constraintVersion: 1, difficultyRating: 57, definition });
+    fake.grid.mockResolvedValueOnce({ id: nextGridId, catalogHash: "saved-catalog", constraintVersion: 1, difficultyRating: 58, definition });
     const next = await start();
     expect(fake.runs.get(next.runId)?.gridId).toBe(nextGridId);
   });
@@ -258,7 +260,7 @@ describe("Three of a Kind API", () => {
         terminal = await response.json() as PublicRun;
       }
       expect(terminal).toMatchObject({ status: "WON", personalBest: headers === member,
-        result: { perfectGrid: true, completedCells: 9 } });
+        result: { perfectGrid: true, completedCells: 9, ...(headers === member ? { rank: 1 } : {}) } });
       expect(await (await request(`/runs/${initial.runId}`, headers)).json()).toMatchObject({ status: "WON" });
     }
     await win(guest);

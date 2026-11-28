@@ -25,6 +25,7 @@ export type ThreeOfAKindSnapshot = {
   gridId: string;
   size: GridSize;
   difficulty: GridDifficulty;
+  difficultyRating: number;
   rows: IndividualCondition[];
   columns: IndividualCondition[];
   lines: LineConstraint[];
@@ -132,7 +133,8 @@ export function createThreeOfAKindRun(input: {
 }): ThreeOfAKindRunState {
   const now = input.now ?? Date.now();
   const { snapshot } = input;
-  if (!snapshot.gridId || !Number.isSafeInteger(snapshot.maximumScore) || snapshot.maximumScore <= 0 ||
+  if (!snapshot.gridId || !Number.isSafeInteger(snapshot.difficultyRating) || snapshot.difficultyRating < 0 ||
+      !Number.isSafeInteger(snapshot.maximumScore) || snapshot.maximumScore <= 0 ||
       !Number.isSafeInteger(snapshot.errorPenalty) || !Number.isSafeInteger(snapshot.correctionPenalty) ||
       snapshot.errorPenalty <= snapshot.correctionPenalty || snapshot.correctionPenalty < 0 ||
       snapshot.domains.length !== snapshot.size ** 2 || snapshot.rows.length !== snapshot.size ||

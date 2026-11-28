@@ -31,7 +31,7 @@ const line: LineConstraint = { scope: "LINE", version: 1, cells: [0, 1, 2], type
 
 function snapshot(overrides: Partial<ThreeOfAKindSnapshot> = {}): ThreeOfAKindSnapshot {
   return {
-    gridId: "grid-1", size: 3, difficulty: "NORMAL", rows: [...rows], columns: [...columns], lines: [line],
+    gridId: "grid-1", size: 3, difficulty: "NORMAL", difficultyRating: 42, rows: [...rows], columns: [...columns], lines: [line],
     variants, domains: Array.from({ length: 9 }, (_, cell) => Object.keys(variants).filter((id) =>
       cell % 3 === 2 ? ["card-8", "card-10", "card-11"].includes(id) : !["card-8", "card-10", "card-11", "card-7"].includes(id))),
     catalogHash: "catalog-1", constraintVersion: 1, scoringVersion: 1,

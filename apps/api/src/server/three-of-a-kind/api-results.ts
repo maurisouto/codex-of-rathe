@@ -39,7 +39,7 @@ export async function recordThreeOfAKindResult(
       lastPlayedAt: completedAt,
     },
   });
-  if (!ranked) return { ranked, personalBest: false };
+  if (!ranked) return { ranked, personalBest: false, rank: null };
 
   const updated = await tx.$executeRaw`
     INSERT INTO three_of_a_kind_bests (user_id, board_size, difficulty, score, elapsed_ms, run_id, scoring_version, achieved_at, updated_at)
@@ -51,7 +51,14 @@ export async function recordThreeOfAKindResult(
     WHERE EXCLUDED.score > three_of_a_kind_bests.score
       OR (EXCLUDED.score = three_of_a_kind_bests.score AND EXCLUDED.elapsed_ms < three_of_a_kind_bests.elapsed_ms)
   `;
-  return { ranked, personalBest: updated === 1 };
+  const [standing] = await tx.$queryRaw<{ rank: number }[]>`
+    SELECT rank FROM (
+      SELECT user_id, (rank() OVER (ORDER BY score DESC, elapsed_ms ASC))::int AS rank
+      FROM three_of_a_kind_bests
+      WHERE board_size = ${size}::int AND difficulty = ${difficulty}
+    ) AS standings WHERE user_id = ${userId}::uuid
+  `;
+  return { ranked, personalBest: updated === 1, rank: standing?.rank ?? null };
 }
 
 type RankRow = {

@@ -14,7 +14,7 @@ export type Game = {
   score: number; maximumScore: number; errorPenalty: number; correctionPenalty: number;
   errors: number; corrections: number; feasibility: "SAT" | "UNSAT" | "UNKNOWN" | "PENDING";
   personalBest?: boolean; ranked?: boolean; isGuest?: boolean; events?: ScoreEvent[]; assistance?: { counts?: number[]; initialCounts?: boolean; updatedCounts?: boolean; criticalCells?: number[]; deadlockCells?: number[] };
-  result: { elapsedMs: number; perfectGrid: boolean; events: ScoreEvent[] } | null;
+  result: { elapsedMs: number; perfectGrid: boolean; rank?: number | null; events: ScoreEvent[] } | null;
   feedback?: { kind: string; actualDeduction: number; reason?: string; failures: { explanation: string }[] };
 };
 export type SearchCard = { name: string; imageUrl?: string; variants: { id: string; pitchLabel: string | null; current?: boolean }[] };

@@ -88,6 +88,7 @@ export async function startThreeOfAKindRun(actor: Actor, size: GridSize, difficu
       gridId: grid.id,
       size,
       difficulty,
+      difficultyRating: grid.difficultyRating,
       rows: definition.rows,
       columns: definition.columns,
       lines: definition.lines,
