@@ -74,7 +74,7 @@ export type GeneratedGrid = {
 export type GenerationBudget = { maxAttempts?: number; timeoutMs?: number; shouldCancel?: () => boolean };
 type Unavailable = {
   status: "unavailable";
-  reason: "no-grid" | "invalid-definition" | SolverUnknownReason;
+  reason: "no-grid" | "invalid-definition" | "quality-unverified" | SolverUnknownReason;
   attempts: number;
 };
 export type GridGenerationResult = { status: "generated"; grid: GeneratedGrid; attempts: number } | Unavailable;
@@ -729,7 +729,13 @@ export function analyzeGrid(input: {
   const preferred = input.witness;
   let witness: CardVariant[] | undefined;
   if (preferred?.length === domains.length) {
-    const current = domains.map((domain, cell) => domain.find(({ id }) => id === preferred[cell]?.id));
+    const current = domains.map((domain, cell) => {
+      const saved = preferred[cell];
+      return domain.find(({ id }) => id === saved?.id) ?? domain.find((candidate) =>
+        candidate.nameKey === saved?.nameKey && definition.lines
+          .filter((line) => line.cells.includes(cell))
+          .every((line) => projectLineValue(line, candidate) === projectLineValue(line, saved!)));
+    });
     if (current.every((card): card is CardVariant => card !== undefined) && validateGridAssignment(problem, current)) witness = current;
   }
   if (!witness) {
@@ -742,8 +748,11 @@ export function analyzeGrid(input: {
   }
   const quality = summarizeGrid(definition, domains, witness, budget.stop);
   if (!quality) return { status: "unavailable", reason: budget.stop()!, attempts: 1 };
+  if (difficulty === "EXPERT" && new Set(definition.lines.map(({ type }) => type)).size < 2) {
+    return { status: "unavailable", reason: "no-grid", attempts: 1 };
+  }
   if (!satisfiesCollectiveDifficulty(definition, difficulty, witness, domains, budget.stop)) {
-    return { status: "unavailable", reason: budget.stop() ?? "no-grid", attempts: 1 };
+    return { status: "unavailable", reason: budget.stop() ?? "quality-unverified", attempts: 1 };
   }
   const grid = outputGrid(definition, difficulty, domains, witness, quality);
   const stopped = budget.stop();

@@ -195,6 +195,10 @@ describe("Three of a Kind real catalog generation", () => {
     const staleFacts = witness.map((card) => ({ ...card, nameKey: "stale" }));
     const preserved = analyzeGrid({ ...input, witness: staleFacts });
     expect(preserved).toMatchObject({ status: "generated", grid: { fingerprint, witness } });
+    const changedPrintingCatalog = catalog.filter(({ id }) => id !== witness[0]!.id);
+    const rebound = analyzeGrid({ ...input, catalog: changedPrintingCatalog, witness });
+    expect(rebound).toMatchObject({ status: "generated", grid: { fingerprint } });
+    if (rebound.status === "generated") expect(rebound.grid.witness[0]?.nameKey).toBe(witness[0]?.nameKey);
     const invalidWitness = [{ ...witness[0]!, id: "unavailable" }, ...witness.slice(1)];
     const alternate = analyzeGrid({ ...input, witness: invalidWitness });
     if (alternate.status === "generated") {
