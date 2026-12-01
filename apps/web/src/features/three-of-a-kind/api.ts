@@ -14,13 +14,13 @@ export type Game = {
   score: number; maximumScore: number; errorPenalty: number; correctionPenalty: number;
   errors: number; corrections: number; feasibility: "SAT" | "UNSAT" | "UNKNOWN" | "PENDING";
   personalBest?: boolean; ranked?: boolean; isGuest?: boolean; events?: ScoreEvent[]; assistance?: { counts?: number[]; initialCounts?: boolean; updatedCounts?: boolean; criticalCells?: number[]; deadlockCells?: number[] };
-  result: { elapsedMs: number; perfectGrid: boolean; rank?: number | null; events: ScoreEvent[] } | null;
+  result: { elapsedMs: number; perfectGrid: boolean; provenDeadlocks?: number; rank?: number | null; events: ScoreEvent[] } | null;
   feedback?: { kind: string; actualDeduction: number; reason?: string; failures: { explanation: string }[] };
 };
 export type SearchCard = { name: string; imageUrl?: string; variants: { id: string; pitchLabel: string | null; current?: boolean }[] };
 export type Standing = { rank: number; player: string; score: number; elapsedMs: number; perfectGrid: boolean; completedAt: string };
 export type Standings = { entries: Standing[]; yourBest: Standing | null; yourRank: number | null; total?: number };
-export type Archive = { fastestTimes?: { size: Size; difficulty: Difficulty; elapsedMs: number }[]; recent?: { runId: string; size: Size; difficulty: Difficulty; outcome: string; score: number; elapsedMs: number; completedAt: string }[]; stats: { completedGames?: number; victories?: number; defeats?: number; abandoned?: number; perfectGrids?: number; winRate?: number }; bests: { size: Size; difficulty: Difficulty; score: number; elapsedMs: number }[] };
+export type Archive = { fastestTimes?: { size: Size; difficulty: Difficulty; elapsedMs: number }[]; recent?: { runId: string; size: Size; difficulty: Difficulty; outcome: string; score: number; elapsedMs: number; completedAt: string }[]; stats: { completedGames?: number; victories?: number; defeats?: number; abandoned?: number; perfectGrids?: number; totalProvenDeadlocks?: number; winRate?: number }; bests: { size: Size; difficulty: Difficulty; score: number; elapsedMs: number }[] };
 export type Action = { action: "place"; cell: number; variantId: string } | { action: "remove"; cell: number } | { action: "abandon" };
 export class ApiError extends Error { constructor(message: string, public status: number) { super(message); } }
 export async function request<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {

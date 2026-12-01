@@ -577,22 +577,23 @@ model ThreeOfAKindEvent {
 
 /// One immutable terminal result per run, including guest/abandoned outcomes. Only authenticated wins rank.
 model ThreeOfAKindResult {
-  runId          String   @id @map("run_id") @db.Uuid
-  ownerKey       String   @map("owner_key")
-  userId         String?  @map("user_id") @db.Uuid
-  boardSize      Int      @map("board_size")
-  difficulty     String
-  outcome        String
-  finalScore     Int      @map("final_score")
-  maxScore       Int      @map("max_score")
-  elapsedMs      BigInt   @map("elapsed_ms")
-  completedCells Int      @map("completed_cells")
-  errors         Int
-  corrections    Int
-  perfectGrid    Boolean  @map("perfect_grid")
-  ranked         Boolean  @default(false)
-  resultSnapshot Json     @map("result_snapshot")
-  completedAt    DateTime @default(now()) @map("completed_at") @db.Timestamptz(6)
+  runId           String   @id @map("run_id") @db.Uuid
+  ownerKey        String   @map("owner_key")
+  userId          String?  @map("user_id") @db.Uuid
+  boardSize       Int      @map("board_size")
+  difficulty      String
+  outcome         String
+  finalScore      Int      @map("final_score")
+  maxScore        Int      @map("max_score")
+  elapsedMs       BigInt   @map("elapsed_ms")
+  completedCells  Int      @map("completed_cells")
+  errors          Int
+  corrections     Int
+  provenDeadlocks Int      @default(0) @map("proven_deadlocks")
+  perfectGrid     Boolean  @map("perfect_grid")
+  ranked          Boolean  @default(false)
+  resultSnapshot  Json     @map("result_snapshot")
+  completedAt     DateTime @default(now()) @map("completed_at") @db.Timestamptz(6)
 
   run         ThreeOfAKindRun    @relation(fields: [runId], references: [id], onDelete: Cascade)
   user        User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -606,16 +607,17 @@ model ThreeOfAKindResult {
 
 /// Aggregate, idempotently updated only from terminal authenticated runs.
 model ThreeOfAKindStat {
-  userId           String    @id @map("user_id") @db.Uuid
-  gamesPlayed      Int       @default(0) @map("games_played")
-  victories        Int       @default(0)
-  defeats          Int       @default(0)
-  abandoned        Int       @default(0)
-  perfectGrids     Int       @default(0) @map("perfect_grids")
-  totalErrors      Int       @default(0) @map("total_errors")
-  totalCorrections Int       @default(0) @map("total_corrections")
-  lastPlayedAt     DateTime? @map("last_played_at") @db.Timestamptz(6)
-  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  userId               String    @id @map("user_id") @db.Uuid
+  gamesPlayed          Int       @default(0) @map("games_played")
+  victories            Int       @default(0)
+  defeats              Int       @default(0)
+  abandoned            Int       @default(0)
+  perfectGrids         Int       @default(0) @map("perfect_grids")
+  totalErrors          Int       @default(0) @map("total_errors")
+  totalCorrections     Int       @default(0) @map("total_corrections")
+  totalProvenDeadlocks Int       @default(0) @map("total_proven_deadlocks")
+  lastPlayedAt         DateTime? @map("last_played_at") @db.Timestamptz(6)
+  updatedAt            DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

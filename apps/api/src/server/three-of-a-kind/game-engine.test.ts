@@ -144,6 +144,23 @@ describe("Three of a Kind authoritative game engine", () => {
     expect(applyFeasibilityResult(state, revision, "SAT", [0])).toBe(false);
   });
 
+  it("counts each proven deadlock episode once and records the total in the result", () => {
+    const state = run();
+    const prove = (cell: number, variantId: string, result: "SAT" | "UNSAT" | "UNKNOWN") => {
+      applyBoardAction(state, { type: "submit", cell, variantId });
+      expect(applyFeasibilityResult(state, state.revision, result)).toBe(true);
+    };
+    prove(0, "card-0", "UNSAT");
+    prove(1, "card-1", "UNSAT");
+    prove(1, "card-2", "UNKNOWN");
+    prove(1, "card-3", "UNSAT");
+    expect(state.provenDeadlocks).toBe(1);
+    prove(0, "card-9", "SAT");
+    prove(1, "card-4", "UNSAT");
+    expect(state.provenDeadlocks).toBe(2);
+    expect(abandonThreeOfAKindRun(state).result?.provenDeadlocks).toBe(2);
+  });
+
   it("records abandonment as a distinct outcome and clamps oversized penalties", () => {
     const state = run({ snapshot: snapshot({ maximumScore: 100 }) });
     applyBoardAction(state, { type: "submit", cell: 0, variantId: "card-0" });

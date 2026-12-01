@@ -11,19 +11,20 @@ export async function recordThreeOfAKindResult(
   const { result, userId, runId, ownerKey, snapshot } = state;
   if (!result || !userId) return { ranked: false, personalBest: false };
   const { outcome, score, maximumScore, elapsedMs, completedCells, errors, corrections, perfectGrid } = result;
+  const provenDeadlocks = result.provenDeadlocks ?? 0;
   const { size, difficulty, scoringVersion } = snapshot;
   const ranked = outcome === "WON";
   await tx.threeOfAKindResult.create({ data: {
     runId, userId, ownerKey, boardSize: size, difficulty, outcome,
     finalScore: score, maxScore: maximumScore, elapsedMs: BigInt(elapsedMs),
-    completedCells, errors, corrections, perfectGrid, ranked, completedAt,
+    completedCells, errors, corrections, provenDeadlocks, perfectGrid, ranked, completedAt,
     resultSnapshot: result as Prisma.InputJsonValue,
   } });
 
   const totals = {
     gamesPlayed: Number(outcome !== "ABANDONED"), victories: Number(outcome === "WON"),
     defeats: Number(outcome === "LOST"), abandoned: Number(outcome === "ABANDONED"),
-    perfectGrids: Number(perfectGrid), totalErrors: errors, totalCorrections: corrections,
+    perfectGrids: Number(perfectGrid), totalErrors: errors, totalCorrections: corrections, totalProvenDeadlocks: provenDeadlocks,
   };
   await tx.threeOfAKindStat.upsert({
     where: { userId },
@@ -36,6 +37,7 @@ export async function recordThreeOfAKindResult(
       perfectGrids: { increment: totals.perfectGrids },
       totalErrors: { increment: totals.totalErrors },
       totalCorrections: { increment: totals.totalCorrections },
+      totalProvenDeadlocks: { increment: totals.totalProvenDeadlocks },
       lastPlayedAt: completedAt,
     },
   });
@@ -127,6 +129,7 @@ export async function getThreeOfAKindArchive(userId: string) {
       perfectGrids: stats?.perfectGrids ?? 0,
       totalErrors: stats?.totalErrors ?? 0,
       totalCorrections: stats?.totalCorrections ?? 0,
+      totalProvenDeadlocks: stats?.totalProvenDeadlocks ?? 0,
       winRate: stats?.gamesPlayed ? stats.victories / stats.gamesPlayed : 0,
     },
     bests: bests.map(({ boardSize, difficulty, runId, score, elapsedMs, achievedAt, result }) => ({

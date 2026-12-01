@@ -115,6 +115,7 @@ export function presentRun(
       completedCells: result.completedCells,
       errors: result.errors,
       corrections: result.corrections,
+      provenDeadlocks: result.provenDeadlocks ?? 0,
       perfectGrid: result.perfectGrid,
       rank: outcome?.rank,
       events,

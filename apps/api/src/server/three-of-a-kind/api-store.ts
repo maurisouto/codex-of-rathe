@@ -30,7 +30,7 @@ export class ThreeOfAKindError extends Error {
 }
 
 type StoredSnapshot = Omit<ThreeOfAKindSnapshot, "variants">;
-type StoredState = Pick<ThreeOfAKindRunState, "cells" | "score" | "errors" | "corrections" | "events" | "feasibility" | "deadlockCells" | "result"> & {
+type StoredState = Pick<ThreeOfAKindRunState, "cells" | "score" | "errors" | "corrections" | "events" | "feasibility" | "provenDeadlocks" | "lastProof" | "deadlockCells" | "result"> & {
   outcome: StoredOutcome | null;
 };
 
@@ -58,6 +58,9 @@ async function hydrate(run: ThreeOfAKindRun, tx?: Prisma.TransactionClient) {
     status: run.status as ThreeOfAKindRunState["status"],
     startedAt: run.startedAt.getTime(),
     updatedAt: run.updatedAt.getTime(),
+    // Runs stored before deadlock tracking count from their next proof.
+    provenDeadlocks: data.provenDeadlocks ?? 0,
+    lastProof: data.lastProof ?? (data.feasibility === "UNSAT" ? "UNSAT" : "SAT"),
     deadlockCells: data.deadlockCells ?? [],
     snapshot: { ...snapshot, variants: cards },
     commands: {},
@@ -66,8 +69,8 @@ async function hydrate(run: ThreeOfAKindRun, tx?: Prisma.TransactionClient) {
 }
 
 function storeState(state: ThreeOfAKindRunState, outcome: StoredOutcome | null): Prisma.InputJsonValue {
-  const { cells, score, errors, corrections, events, feasibility, deadlockCells, result } = state;
-  return { cells, score, errors, corrections, events, feasibility, deadlockCells, result, outcome } as Prisma.InputJsonValue;
+  const { cells, score, errors, corrections, events, feasibility, provenDeadlocks, lastProof, deadlockCells, result } = state;
+  return { cells, score, errors, corrections, events, feasibility, provenDeadlocks, lastProof, deadlockCells, result, outcome } as Prisma.InputJsonValue;
 }
 
 const notFound = () => new ThreeOfAKindError(404, "Three of a Kind grid not found.");

@@ -265,8 +265,11 @@ describe("Three of a Kind API", () => {
     }
     await win(guest);
     await win(member);
-    expect(fake.result).toHaveBeenCalledExactlyOnceWith({ data: expect.objectContaining({ userId: memberId, ranked: true, outcome: "WON" }) });
-    expect(fake.stat).toHaveBeenCalledTimes(1);
+    expect(fake.result).toHaveBeenCalledExactlyOnceWith({ data: expect.objectContaining({ userId: memberId, ranked: true, outcome: "WON", provenDeadlocks: 0 }) });
+    expect(fake.stat).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+      create: expect.objectContaining({ totalProvenDeadlocks: 0 }),
+      update: expect.objectContaining({ totalProvenDeadlocks: { increment: 0 } }),
+    }));
     expect(fake.best).toHaveBeenCalledTimes(1);
   });
 

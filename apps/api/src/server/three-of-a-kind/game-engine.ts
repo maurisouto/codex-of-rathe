@@ -66,6 +66,8 @@ export type ThreeOfAKindResult = {
   completedCells: number;
   errors: number;
   corrections: number;
+  /** Global deadlocks the solver proved during the run, counted once per episode. */
+  provenDeadlocks: number;
   perfectGrid: boolean;
   events: ScoreEvent[];
   lineStates: ReturnType<typeof presentLineConstraint>[];
@@ -86,6 +88,9 @@ export type ThreeOfAKindRunState = {
   corrections: number;
   events: ScoreEvent[];
   feasibility: FeasibilityStatus;
+  provenDeadlocks: number;
+  /** Last definitive solver result; a new deadlock episode starts only after a SAT proof. */
+  lastProof: "SAT" | "UNSAT";
   /** Easy-mode correction candidates that restore a completion when individually relaxed. */
   deadlockCells: number[];
   result: ThreeOfAKindResult | null;
@@ -156,6 +161,8 @@ export function createThreeOfAKindRun(input: {
     corrections: 0,
     events: [],
     feasibility: "SAT",
+    provenDeadlocks: 0,
+    lastProof: "SAT",
     deadlockCells: [],
     result: null,
     commands: {},
@@ -187,6 +194,7 @@ function terminalResult(state: ThreeOfAKindRunState, outcome: GameOutcome, now: 
     completedCells: countFilled(state.cells),
     errors: state.errors,
     corrections: state.corrections,
+    provenDeadlocks: state.provenDeadlocks,
     perfectGrid: outcome === "WON" && state.errors === 0 && state.corrections === 0,
     events: state.events.map((event) => ({ ...event, failures: event.failures.map((failure) => ({ ...failure })) })),
     lineStates: lineStates(state),
@@ -323,6 +331,8 @@ export function applyFeasibilityResult(
 ): boolean {
   if (state.status !== "ACTIVE" || state.revision !== revision || state.feasibility !== "PENDING") return false;
   state.feasibility = result;
+  if (result === "UNSAT" && state.lastProof === "SAT") state.provenDeadlocks += 1;
+  if (result !== "UNKNOWN") state.lastProof = result;
   state.deadlockCells = result === "UNSAT" ? [...deadlockCells] : [];
   state.updatedAt = now;
   return true;
