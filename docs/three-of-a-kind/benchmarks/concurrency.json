@@ -1,0 +1,120 @@
+{
+  "catalogHash": "54bd9b9b8ce5b968dc8298bba026e303bd5c4aff961cd3f762f7a884b250afe8",
+  "states": 32,
+  "timeoutMs": 1000,
+  "node": "v22.23.5",
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 4,
+      "wallMs": 161,
+      "latencyMs": {
+        "p50": 29.14600900000005,
+        "p95": 61.20854300000019,
+        "p99": 61.20854300000019,
+        "max": 61.20854300000019
+      },
+      "statuses": {
+        "SAT": 3,
+        "UNSAT": 1
+      },
+      "eventLoopDelayMs": {
+        "p50": 10.502143,
+        "p99": 26.361855,
+        "max": 26.361855
+      },
+      "rssBeforeMb": 527,
+      "rssAfterMb": 535
+    },
+    {
+      "concurrency": 4,
+      "requests": 16,
+      "wallMs": 646,
+      "latencyMs": {
+        "p50": 78.79029999999966,
+        "p95": 191.22169399999984,
+        "p99": 191.22169399999984,
+        "max": 191.22169399999984
+      },
+      "statuses": {
+        "SAT": 12,
+        "UNSAT": 4
+      },
+      "eventLoopDelayMs": {
+        "p50": 10.420223,
+        "p99": 50.331647,
+        "max": 50.331647
+      },
+      "rssBeforeMb": 528,
+      "rssAfterMb": 614
+    },
+    {
+      "concurrency": 16,
+      "requests": 64,
+      "wallMs": 1942,
+      "latencyMs": {
+        "p50": 205.38647300000048,
+        "p95": 449.5933649999997,
+        "p99": 509.58392300000014,
+        "max": 509.58392300000014
+      },
+      "statuses": {
+        "SAT": 42,
+        "UNSAT": 22
+      },
+      "eventLoopDelayMs": {
+        "p50": 10.559487,
+        "p99": 50.331647,
+        "max": 54.919167
+      },
+      "rssBeforeMb": 531,
+      "rssAfterMb": 658
+    },
+    {
+      "concurrency": 32,
+      "requests": 128,
+      "wallMs": 2129,
+      "latencyMs": {
+        "p50": 63.217828000000736,
+        "p95": 489.22949700000026,
+        "p99": 546.301743,
+        "max": 559.0517689999997
+      },
+      "statuses": {
+        "UNKNOWN:queue-full": 56,
+        "SAT": 56,
+        "UNSAT": 16
+      },
+      "eventLoopDelayMs": {
+        "p50": 10.493951,
+        "p99": 54.263807,
+        "max": 58.261503
+      },
+      "rssBeforeMb": 531,
+      "rssAfterMb": 631
+    },
+    {
+      "concurrency": 64,
+      "requests": 256,
+      "wallMs": 2135,
+      "latencyMs": {
+        "p50": 0.08688100000108534,
+        "p95": 456.08508599999914,
+        "p99": 507.3510009999991,
+        "max": 550.7863180000004
+      },
+      "statuses": {
+        "UNKNOWN:queue-full": 184,
+        "SAT": 56,
+        "UNSAT": 16
+      },
+      "eventLoopDelayMs": {
+        "p50": 10.633215,
+        "p99": 46.825471,
+        "max": 59.506687
+      },
+      "rssBeforeMb": 518,
+      "rssAfterMb": 642
+    }
+  ]
+}
