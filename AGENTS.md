@@ -31,6 +31,12 @@ When a Development PR is ready or a correction is pushed for another review, Dev
 - The agent provides a technical verdict. Formal GitHub approval requires an authorized identity other than the PR author. The coordinator shares the verdict so an eligible reviewer can approve in GitHub.
 - Merging and deploying require explicit authorization. GitHub branch protection rules apply as configured for the repository.
 
+### Routine Git and PR operations
+
+For an assigned task, routine repository administration needed to complete and deliver the work is pre-authorized. Agents must not ask the user for per-command confirmation before `git add`, commits on the assigned task branch, pushing that branch, creating or switching task branches, or updating the existing task PR (including its title, description, and review requests). Keep these operations within the approved task scope and use the feature branch/PR named by the coordinator. If the work is already on an authorized PR, update that PR instead of creating another one.
+
+This standing authorization does not include merging or deploying, force-pushing, deleting branches, resetting or discarding user changes, or changing `main`; those actions remain prohibited unless the user explicitly authorizes them. If a credential or platform policy blocks a routine operation, report the specific blocker and continue with the work that remains possible rather than asking for approval to run each command.
+
 ## Next.js (required)
 
 This is **not** classic Next.js 14. APIs and conventions may differ.
