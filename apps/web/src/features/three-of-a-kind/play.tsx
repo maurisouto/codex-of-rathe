@@ -103,8 +103,10 @@ function ActorGame({ initialRunId }: { initialRunId?: string }) {
   useEffect(() => {
     if (!game || !active || game.feasibility !== "PENDING") return;
     let cancelled = false;
-    const timer = setInterval(() => { api.game(game.runId).then(next => { if (!cancelled) setGame(current => current && current.revision <= next.revision ? next : current); }).catch(() => { if (!cancelled) setNotice("Completion check unavailable. You can keep playing."); }); }, 1800);
-    return () => { cancelled = true; clearInterval(timer); };
+    // Most checks finish within tens of milliseconds, so ask early and then back off.
+    const poll = () => api.game(game.runId).then(next => { if (cancelled) return; if (next.revision === game.revision && next.feasibility === "PENDING") timer = setTimeout(poll, 1800); else setGame(current => current && current.revision <= next.revision ? next : current); }).catch(() => { if (cancelled) return; setNotice("Completion check unavailable. You can keep playing."); timer = setTimeout(poll, 1800); });
+    let timer = setTimeout(poll, 250);
+    return () => { cancelled = true; clearTimeout(timer); };
   }, [game, active]);
   function close() { if (!lock.current) { setModal(null); setFeedback(""); } }
   async function start() {

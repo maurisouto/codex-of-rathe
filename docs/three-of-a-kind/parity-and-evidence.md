@@ -96,6 +96,10 @@ On 2026-11-30, `apps/api/scripts/three-of-a-kind-benchmark.ts` generated 1,200 s
 
 The same 1,200 boards were used to calibrate scoring, difficulty boundaries and collective density. Scoring version 1 (3,000 / 3,025 / 3,050 reserve, error 200, correction 100) is kept with documented rationale, and no parameter changed. Completion rates and perceived difficulty of scarce boards need human playtesting, which has not taken place. Details: [calibration.md](calibration.md).
 
+## Agent-driven playtest of all configurations (§42) and refinement (§43)
+
+On 2026-11-30 an agent played all 12 configurations through the real UI against the production web build, the API and PostgreSQL. 5×5 ran under Pixel 7 emulation. Easy and Normal were played as a guest, and Hard and Expert with a signed-in account (local Supabase Auth mock with real ES256 JWT verification). Every scenario reached its expected outcome. The runs covered incorrect answers, pitch changes, harmful but valid placements, proven deadlocks, full but invalid boards, recovery, victory, defeat, abandonment, the archive and the leaderboard. There were 0 console errors and no horizontal overflow. Stored `total_proven_deadlocks` matched the per-result sum. One refinement came out of it: the board now checks feasibility 250 ms after a move instead of 1,800 ms, so the deadlock notice appears with the stored result instead of about 1.8 s later. This is agent-driven, not human, playtesting. Report, screenshots and per-move logs: [playtest/agent-driven-2026-11-30/README.md](playtest/agent-driven-2026-11-30/README.md). Harness: [playtest/harness/](playtest/harness/).
+
 ## Delivery and verification ledger
 
 This file records repository facts and target evidence. Add actual commands, catalog hashes, seed ranges, benchmark raw results, tests, gameplay sessions, reviews, refinements, and any deviation only when performed. Never copy the supplied spike numbers into implementation results without reproducing them.

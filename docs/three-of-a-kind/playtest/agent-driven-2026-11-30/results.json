@@ -1,0 +1,772 @@
+[
+ {
+  "tag": "3x3-easy-guest",
+  "size": 3,
+  "difficulty": "EASY",
+  "account": "guest",
+  "mobile": false,
+  "lines": [],
+  "maximumScore": 3050,
+  "outcome": "LOST",
+  "score": 0,
+  "errors": 16,
+  "corrections": 0,
+  "provenDeadlocks": 0,
+  "resultProvenDeadlocks": 0,
+  "heading": "Score depleted",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 17,
+   "p50": 2087,
+   "max": 3792
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [],
+  "screenshots": [
+   null,
+   "3x3-easy-guest-defeat.jpg"
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3050)",
+   "incorrect answer in cell 1: invalid -> SAT (2850)",
+   "repeat error: invalid -> SAT (2650)",
+   "repeat error: invalid -> SAT (2450)",
+   "repeat error: invalid -> SAT (2250)",
+   "repeat error: invalid -> SAT (2050)",
+   "repeat error: invalid -> SAT (1850)",
+   "repeat error: invalid -> SAT (1650)",
+   "repeat error: invalid -> SAT (1450)",
+   "repeat error: invalid -> SAT (1250)",
+   "repeat error: invalid -> SAT (1050)",
+   "repeat error: invalid -> SAT (850)",
+   "repeat error: invalid -> SAT (650)",
+   "repeat error: invalid -> SAT (450)",
+   "repeat error: invalid -> SAT (250)",
+   "repeat error: invalid -> SAT (50)",
+   "repeat error: accepted -> SAT (0)"
+  ]
+ },
+ {
+  "tag": "3x3-easy-guest",
+  "size": 3,
+  "difficulty": "EASY",
+  "account": "guest",
+  "mobile": false,
+  "lines": [],
+  "maximumScore": 3050,
+  "outcome": "WON",
+  "score": 2750,
+  "errors": 1,
+  "corrections": 1,
+  "provenDeadlocks": 0,
+  "resultProvenDeadlocks": 0,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 11,
+   "p50": 1921,
+   "max": 14247
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [],
+  "screenshots": [
+   null,
+   "3x3-easy-guest-incorrect.jpg",
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3050)",
+   "incorrect answer in cell 1: invalid -> SAT (2850)",
+   "pitch change cell 0: accepted -> SAT (2750)",
+   "witness 1: accepted -> SAT (2750)",
+   "witness 2: accepted -> SAT (2750)",
+   "witness 3: accepted -> SAT (2750)",
+   "witness 4: accepted -> SAT (2750)",
+   "witness 5: accepted -> SAT (2750)",
+   "witness 6: accepted -> SAT (2750)",
+   "witness 7: accepted -> SAT (2750)",
+   "witness 8: accepted -> SAT (2750)"
+  ]
+ },
+ {
+  "tag": "3x3-expert-user",
+  "size": 3,
+  "difficulty": "EXPERT",
+  "account": "user",
+  "mobile": false,
+  "lines": [
+   "exact-count:defense",
+   "all-different:cost",
+   "maximum-sum:cost"
+  ],
+  "maximumScore": 3025,
+  "outcome": "WON",
+  "score": 2725,
+  "errors": 1,
+  "corrections": 1,
+  "provenDeadlocks": 1,
+  "resultProvenDeadlocks": 1,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 12,
+   "p50": 2638,
+   "max": 3832
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [
+   "Full board not complete (feasibility UNSAT)."
+  ],
+  "screenshots": [
+   "3x3-expert-user-start.jpg",
+   null,
+   null,
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3025)",
+   "incorrect answer in cell 1: invalid -> SAT (2825)",
+   "harmful exact-count cell 6: accepted -> SAT (2825)",
+   "pitch change cell 0: skipped -> SAT (2825)",
+   "witness 1: accepted -> SAT (2825)",
+   "witness 2: accepted -> SAT (2825)",
+   "witness 3: accepted -> SAT (2825)",
+   "witness 4: accepted -> SAT (2825)",
+   "witness 5: accepted -> SAT (2825)",
+   "witness 7: accepted -> SAT (2825)",
+   "witness 8: accepted -> UNSAT (2825)",
+   "recover 6: accepted -> SAT (2725)"
+  ]
+ },
+ {
+  "tag": "3x3-hard-user",
+  "size": 3,
+  "difficulty": "HARD",
+  "account": "user",
+  "mobile": false,
+  "lines": [
+   "minimum-sum:pitch",
+   "exact-count:attack"
+  ],
+  "maximumScore": 3000,
+  "outcome": "WON",
+  "score": 2800,
+  "errors": 1,
+  "corrections": 0,
+  "provenDeadlocks": 0,
+  "resultProvenDeadlocks": 0,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 11,
+   "p50": 3220,
+   "max": 5174
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [],
+  "screenshots": [
+   null,
+   "3x3-hard-user-incorrect.jpg",
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3000)",
+   "incorrect answer in cell 1: invalid -> SAT (2800)",
+   "harmful minimum-sum cell 1: accepted -> SAT (2800)",
+   "pitch change cell 0: skipped -> SAT (2800)",
+   "witness 2: accepted -> SAT (2800)",
+   "witness 3: accepted -> SAT (2800)",
+   "witness 4: accepted -> SAT (2800)",
+   "witness 5: accepted -> SAT (2800)",
+   "witness 6: accepted -> SAT (2800)",
+   "witness 7: accepted -> SAT (2800)",
+   "witness 8: accepted -> SAT (2800)"
+  ]
+ },
+ {
+  "tag": "3x3-normal-guest",
+  "size": 3,
+  "difficulty": "NORMAL",
+  "account": "guest",
+  "mobile": false,
+  "lines": [
+   "minimum-sum:cost"
+  ],
+  "maximumScore": 3025,
+  "outcome": "WON",
+  "score": 2725,
+  "errors": 1,
+  "corrections": 1,
+  "provenDeadlocks": 1,
+  "resultProvenDeadlocks": 1,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 12,
+   "p50": 2044,
+   "max": 2671
+  },
+  "deadlockBannerMs": 2105,
+  "submitToSettledMs": 2093,
+  "notes": [
+   "Global deadlock shown after a valid harmful placement.",
+   "Full board not complete (feasibility UNSAT)."
+  ],
+  "screenshots": [
+   null,
+   "3x3-normal-guest-deadlock.jpg",
+   null,
+   "3x3-normal-guest-result.jpg"
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3025)",
+   "incorrect answer in cell 1: invalid -> SAT (2825)",
+   "harmful minimum-sum cell 2: accepted -> UNSAT (2825)",
+   "pitch change cell 0: skipped -> UNSAT (2825)",
+   "witness 1: accepted -> UNSAT (2825)",
+   "witness 3: accepted -> UNSAT (2825)",
+   "witness 4: accepted -> UNSAT (2825)",
+   "witness 5: accepted -> UNSAT (2825)",
+   "witness 6: accepted -> UNSAT (2825)",
+   "witness 7: accepted -> UNSAT (2825)",
+   "witness 8: accepted -> UNSAT (2825)",
+   "recover 2: accepted -> SAT (2725)"
+  ]
+ },
+ {
+  "tag": "4x4-easy-guest",
+  "size": 4,
+  "difficulty": "EASY",
+  "account": "guest",
+  "mobile": false,
+  "lines": [],
+  "maximumScore": 3000,
+  "outcome": "WON",
+  "score": 2800,
+  "errors": 1,
+  "corrections": 0,
+  "provenDeadlocks": 0,
+  "resultProvenDeadlocks": 0,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 18,
+   "p50": 2691,
+   "max": 8008
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [],
+  "screenshots": [
+   null,
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3000)",
+   "incorrect answer in cell 1: invalid -> SAT (2800)",
+   "pitch change cell 0: skipped -> SAT (2800)",
+   "witness 1: accepted -> SAT (2800)",
+   "witness 2: accepted -> SAT (2800)",
+   "witness 3: accepted -> SAT (2800)",
+   "witness 4: accepted -> SAT (2800)",
+   "witness 5: accepted -> SAT (2800)",
+   "witness 6: accepted -> SAT (2800)",
+   "witness 7: accepted -> SAT (2800)",
+   "witness 8: accepted -> SAT (2800)",
+   "witness 9: accepted -> SAT (2800)",
+   "witness 10: accepted -> SAT (2800)",
+   "witness 11: accepted -> SAT (2800)",
+   "witness 12: accepted -> SAT (2800)",
+   "witness 13: accepted -> SAT (2800)",
+   "witness 14: accepted -> SAT (2800)",
+   "witness 15: accepted -> SAT (2800)"
+  ]
+ },
+ {
+  "tag": "4x4-expert-user",
+  "size": 4,
+  "difficulty": "EXPERT",
+  "account": "user",
+  "mobile": false,
+  "lines": [
+   "exact-count:pitch",
+   "exact-sum:attack",
+   "required-distribution:attack"
+  ],
+  "maximumScore": 3025,
+  "outcome": "WON",
+  "score": 2725,
+  "errors": 1,
+  "corrections": 1,
+  "provenDeadlocks": 1,
+  "resultProvenDeadlocks": 1,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 18,
+   "p50": 3140,
+   "max": 5661
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [
+   "Full board not complete (feasibility UNSAT)."
+  ],
+  "screenshots": [
+   null,
+   null,
+   "4x4-expert-user-result.jpg"
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3025)",
+   "incorrect answer in cell 1: invalid -> SAT (2825)",
+   "harmful exact-count cell 1: accepted -> SAT (2825)",
+   "witness 2: accepted -> SAT (2825)",
+   "witness 3: accepted -> SAT (2825)",
+   "witness 4: accepted -> SAT (2825)",
+   "witness 5: accepted -> SAT (2825)",
+   "witness 6: accepted -> SAT (2825)",
+   "witness 7: accepted -> SAT (2825)",
+   "witness 8: accepted -> SAT (2825)",
+   "witness 9: accepted -> SAT (2825)",
+   "witness 10: accepted -> SAT (2825)",
+   "witness 11: accepted -> SAT (2825)",
+   "witness 12: accepted -> SAT (2825)",
+   "witness 13: accepted -> UNSAT (2825)",
+   "witness 14: accepted -> UNSAT (2825)",
+   "witness 15: accepted -> UNSAT (2825)",
+   "recover 1: accepted -> SAT (2725)"
+  ]
+ },
+ {
+  "tag": "4x4-hard-user",
+  "size": 4,
+  "difficulty": "HARD",
+  "account": "user",
+  "mobile": false,
+  "lines": [
+   "exact-sum:cost",
+   "maximum-sum:defense"
+  ],
+  "maximumScore": 3025,
+  "outcome": "WON",
+  "score": 2725,
+  "errors": 1,
+  "corrections": 1,
+  "provenDeadlocks": 1,
+  "resultProvenDeadlocks": 1,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 19,
+   "p50": 2207,
+   "max": 4793
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [
+   "Full board not complete (feasibility UNSAT)."
+  ],
+  "screenshots": [
+   null,
+   "4x4-hard-user-full-invalid.jpg",
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3025)",
+   "incorrect answer in cell 1: invalid -> SAT (2825)",
+   "harmful exact-sum cell 12: accepted -> SAT (2825)",
+   "pitch change cell 0: skipped -> SAT (2825)",
+   "witness 1: accepted -> SAT (2825)",
+   "witness 2: accepted -> SAT (2825)",
+   "witness 3: accepted -> SAT (2825)",
+   "witness 4: accepted -> SAT (2825)",
+   "witness 5: accepted -> SAT (2825)",
+   "witness 6: accepted -> SAT (2825)",
+   "witness 7: accepted -> SAT (2825)",
+   "witness 8: accepted -> SAT (2825)",
+   "witness 9: accepted -> SAT (2825)",
+   "witness 10: accepted -> SAT (2825)",
+   "witness 11: accepted -> SAT (2825)",
+   "witness 13: accepted -> SAT (2825)",
+   "witness 14: accepted -> SAT (2825)",
+   "witness 15: accepted -> UNSAT (2825)",
+   "recover 12: accepted -> SAT (2725)"
+  ]
+ },
+ {
+  "tag": "4x4-normal-guest",
+  "size": 4,
+  "difficulty": "NORMAL",
+  "account": "guest",
+  "mobile": false,
+  "lines": [
+   "exact-count:pitch"
+  ],
+  "maximumScore": 3025,
+  "outcome": "WON",
+  "score": 2825,
+  "errors": 1,
+  "corrections": 0,
+  "provenDeadlocks": 0,
+  "resultProvenDeadlocks": 0,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 18,
+   "p50": 2789,
+   "max": 6051
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [],
+  "screenshots": [
+   null,
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3025)",
+   "incorrect answer in cell 1: invalid -> SAT (2825)",
+   "harmful exact-count cell 8: accepted -> SAT (2825)",
+   "pitch change cell 0: skipped -> SAT (2825)",
+   "witness 1: accepted -> SAT (2825)",
+   "witness 2: accepted -> SAT (2825)",
+   "witness 3: accepted -> SAT (2825)",
+   "witness 4: accepted -> SAT (2825)",
+   "witness 5: accepted -> SAT (2825)",
+   "witness 6: accepted -> SAT (2825)",
+   "witness 7: accepted -> SAT (2825)",
+   "witness 9: accepted -> SAT (2825)",
+   "witness 10: accepted -> SAT (2825)",
+   "witness 11: accepted -> SAT (2825)",
+   "witness 12: accepted -> SAT (2825)",
+   "witness 13: accepted -> SAT (2825)",
+   "witness 14: accepted -> SAT (2825)",
+   "witness 15: accepted -> SAT (2825)"
+  ]
+ },
+ {
+  "tag": "4x4-normal-user-abandon",
+  "size": 4,
+  "difficulty": "NORMAL",
+  "account": "user",
+  "mobile": false,
+  "lines": [
+   "exact-count:cost"
+  ],
+  "maximumScore": 3050,
+  "outcome": "ABANDONED",
+  "score": 2850,
+  "errors": 1,
+  "corrections": 0,
+  "provenDeadlocks": 0,
+  "resultProvenDeadlocks": 0,
+  "heading": "Grid abandoned",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 2,
+   "p50": 5405,
+   "max": 5405
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [],
+  "screenshots": [
+   null,
+   "4x4-normal-user-abandon-abandoned.jpg"
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3050)",
+   "incorrect answer in cell 1: invalid -> SAT (2850)"
+  ]
+ },
+ {
+  "tag": "5x5-easy-guest-mobile",
+  "size": 5,
+  "difficulty": "EASY",
+  "account": "guest",
+  "mobile": true,
+  "lines": [],
+  "maximumScore": 3000,
+  "outcome": "WON",
+  "score": 2800,
+  "errors": 1,
+  "corrections": 0,
+  "provenDeadlocks": 0,
+  "resultProvenDeadlocks": 0,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 27,
+   "p50": 1747,
+   "max": 3810
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [],
+  "screenshots": [
+   null,
+   "5x5-easy-guest-mobile-incorrect.jpg",
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3000)",
+   "incorrect answer in cell 1: invalid -> SAT (2800)",
+   "pitch change cell 0: skipped -> SAT (2800)",
+   "witness 1: accepted -> SAT (2800)",
+   "witness 2: accepted -> SAT (2800)",
+   "witness 3: accepted -> SAT (2800)",
+   "witness 4: accepted -> SAT (2800)",
+   "witness 5: accepted -> SAT (2800)",
+   "witness 6: accepted -> SAT (2800)",
+   "witness 7: accepted -> SAT (2800)",
+   "witness 8: accepted -> SAT (2800)",
+   "witness 9: accepted -> SAT (2800)",
+   "witness 10: accepted -> SAT (2800)",
+   "witness 11: accepted -> SAT (2800)",
+   "witness 12: accepted -> SAT (2800)",
+   "witness 13: accepted -> SAT (2800)",
+   "witness 14: accepted -> SAT (2800)",
+   "witness 15: accepted -> SAT (2800)",
+   "witness 16: accepted -> SAT (2800)",
+   "witness 17: accepted -> SAT (2800)",
+   "witness 18: accepted -> SAT (2800)",
+   "witness 19: accepted -> SAT (2800)",
+   "witness 20: accepted -> SAT (2800)",
+   "witness 21: accepted -> SAT (2800)",
+   "witness 22: accepted -> SAT (2800)",
+   "witness 23: accepted -> SAT (2800)",
+   "witness 24: accepted -> SAT (2800)"
+  ]
+ },
+ {
+  "tag": "5x5-expert-user-mobile",
+  "size": 5,
+  "difficulty": "EXPERT",
+  "account": "user",
+  "mobile": true,
+  "lines": [
+   "exact-sum:pitch",
+   "minimum-sum:cost",
+   "exact-count:attack"
+  ],
+  "maximumScore": 3000,
+  "outcome": "WON",
+  "score": 2700,
+  "errors": 1,
+  "corrections": 1,
+  "provenDeadlocks": 1,
+  "resultProvenDeadlocks": 1,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 27,
+   "p50": 1086,
+   "max": 3055
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [
+   "Full board not complete (feasibility UNSAT)."
+  ],
+  "screenshots": [
+   "5x5-expert-user-mobile-start.jpg",
+   null,
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3000)",
+   "incorrect answer in cell 1: invalid -> SAT (2800)",
+   "harmful exact-sum cell 5: accepted -> SAT (2800)",
+   "witness 1: accepted -> SAT (2800)",
+   "witness 2: accepted -> SAT (2800)",
+   "witness 3: accepted -> SAT (2800)",
+   "witness 4: accepted -> SAT (2800)",
+   "witness 6: accepted -> SAT (2800)",
+   "witness 7: accepted -> SAT (2800)",
+   "witness 8: accepted -> UNSAT (2800)",
+   "witness 9: accepted -> UNSAT (2800)",
+   "witness 10: accepted -> UNSAT (2800)",
+   "witness 11: accepted -> UNSAT (2800)",
+   "witness 12: accepted -> UNSAT (2800)",
+   "witness 13: accepted -> UNSAT (2800)",
+   "witness 14: accepted -> UNSAT (2800)",
+   "witness 15: accepted -> UNSAT (2800)",
+   "witness 16: accepted -> UNSAT (2800)",
+   "witness 17: accepted -> UNSAT (2800)",
+   "witness 18: accepted -> UNSAT (2800)",
+   "witness 19: accepted -> UNSAT (2800)",
+   "witness 20: accepted -> UNSAT (2800)",
+   "witness 21: accepted -> UNSAT (2800)",
+   "witness 22: accepted -> UNSAT (2800)",
+   "witness 23: accepted -> UNSAT (2800)",
+   "witness 24: accepted -> UNSAT (2800)",
+   "recover 5: accepted -> SAT (2700)"
+  ]
+ },
+ {
+  "tag": "5x5-hard-user-mobile",
+  "size": 5,
+  "difficulty": "HARD",
+  "account": "user",
+  "mobile": true,
+  "lines": [
+   "minimum-sum:defense",
+   "exact-sum:pitch"
+  ],
+  "maximumScore": 3000,
+  "outcome": "WON",
+  "score": 2700,
+  "errors": 1,
+  "corrections": 1,
+  "provenDeadlocks": 1,
+  "resultProvenDeadlocks": 1,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 28,
+   "p50": 1183,
+   "max": 2869
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [
+   "Full board not complete (feasibility UNSAT)."
+  ],
+  "screenshots": [
+   null,
+   null,
+   "5x5-hard-user-mobile-result.jpg"
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3000)",
+   "incorrect answer in cell 1: invalid -> SAT (2800)",
+   "harmful minimum-sum cell 5: accepted -> SAT (2800)",
+   "pitch change cell 0: skipped -> SAT (2800)",
+   "witness 1: accepted -> SAT (2800)",
+   "witness 2: accepted -> SAT (2800)",
+   "witness 3: accepted -> SAT (2800)",
+   "witness 4: accepted -> SAT (2800)",
+   "witness 6: accepted -> SAT (2800)",
+   "witness 7: accepted -> SAT (2800)",
+   "witness 8: accepted -> SAT (2800)",
+   "witness 9: accepted -> SAT (2800)",
+   "witness 10: accepted -> SAT (2800)",
+   "witness 11: accepted -> SAT (2800)",
+   "witness 12: accepted -> SAT (2800)",
+   "witness 13: accepted -> SAT (2800)",
+   "witness 14: accepted -> SAT (2800)",
+   "witness 15: accepted -> SAT (2800)",
+   "witness 16: accepted -> SAT (2800)",
+   "witness 17: accepted -> SAT (2800)",
+   "witness 18: accepted -> SAT (2800)",
+   "witness 19: accepted -> SAT (2800)",
+   "witness 20: accepted -> UNSAT (2800)",
+   "witness 21: accepted -> UNSAT (2800)",
+   "witness 22: accepted -> UNSAT (2800)",
+   "witness 23: accepted -> UNSAT (2800)",
+   "witness 24: accepted -> UNSAT (2800)",
+   "recover 5: accepted -> SAT (2700)"
+  ]
+ },
+ {
+  "tag": "5x5-normal-guest-mobile",
+  "size": 5,
+  "difficulty": "NORMAL",
+  "account": "guest",
+  "mobile": true,
+  "lines": [
+   "exact-sum:defense"
+  ],
+  "maximumScore": 3000,
+  "outcome": "WON",
+  "score": 2500,
+  "errors": 1,
+  "corrections": 3,
+  "provenDeadlocks": 1,
+  "resultProvenDeadlocks": 1,
+  "heading": "Grid completed",
+  "horizontalOverflow": false,
+  "consoleErrors": [],
+  "moveMs": {
+   "n": 29,
+   "p50": 1538,
+   "max": 4739
+  },
+  "deadlockBannerMs": null,
+  "submitToSettledMs": null,
+  "notes": [
+   "Full board not complete (feasibility UNSAT)."
+  ],
+  "screenshots": [
+   null,
+   "5x5-normal-guest-mobile-full-invalid.jpg",
+   null
+  ],
+  "moves": [
+   "witness 0: accepted -> SAT (3000)",
+   "incorrect answer in cell 1: invalid -> SAT (2800)",
+   "harmful exact-sum cell 1: accepted -> SAT (2800)",
+   "pitch change cell 0: accepted -> SAT (2700)",
+   "witness 2: accepted -> SAT (2700)",
+   "witness 3: accepted -> UNSAT (2700)",
+   "witness 4: accepted -> UNSAT (2700)",
+   "witness 5: accepted -> UNSAT (2700)",
+   "witness 6: accepted -> UNSAT (2700)",
+   "witness 7: accepted -> UNSAT (2700)",
+   "witness 8: accepted -> UNSAT (2700)",
+   "witness 9: accepted -> UNSAT (2700)",
+   "witness 10: accepted -> UNSAT (2700)",
+   "witness 11: accepted -> UNSAT (2700)",
+   "witness 12: accepted -> UNSAT (2700)",
+   "witness 13: accepted -> UNSAT (2700)",
+   "witness 14: accepted -> UNSAT (2700)",
+   "witness 15: accepted -> UNSAT (2700)",
+   "witness 16: accepted -> UNSAT (2700)",
+   "witness 17: accepted -> UNSAT (2700)",
+   "witness 18: accepted -> UNSAT (2700)",
+   "witness 19: accepted -> UNSAT (2700)",
+   "witness 20: accepted -> UNSAT (2700)",
+   "witness 21: accepted -> UNSAT (2700)",
+   "witness 22: accepted -> UNSAT (2700)",
+   "witness 23: accepted -> UNSAT (2700)",
+   "witness 24: accepted -> UNSAT (2700)",
+   "recover 0: accepted -> UNSAT (2600)",
+   "recover 1: accepted -> SAT (2500)"
+  ]
+ },
+ {
+  "tag": "records",
+  "stat": {
+   "games_played": 6,
+   "victories": 6,
+   "defeats": 0,
+   "abandoned": 6,
+   "perfect_grids": 0,
+   "total_errors": 8,
+   "total_corrections": 6,
+   "total_proven_deadlocks": 6
+  },
+  "screenshots": [
+   "registered-archive.jpg",
+   "registered-leaderboard-3x3-hard.jpg"
+  ]
+ }
+]
