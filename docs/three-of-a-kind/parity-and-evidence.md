@@ -92,6 +92,10 @@ The earlier 1,200-board study covered generation only. The full feasibility vali
 
 On 2026-11-30, `apps/api/scripts/three-of-a-kind-benchmark.ts` generated 1,200 seeded boards (100 per configuration) and replayed successive moves on each. The moves included harmful placements, pitch changes, removals, recoveries and late adversarial placements. The run covered 29,524 production-budget feasibility checks, each verified by an independent checker. Results: 25,304 SAT, 4,220 UNSAT, 0 UNKNOWN, **0 false deadlocks** and 0 unsound SAT. An exhaustive naive search confirmed 1,473 of the UNSAT results. Latency was p95 24.6 ms and p99 56.5 ms overall, and every configuration met p95 < 100 ms and p99 < 500 ms. The worst configuration p99 was 115.9 ms (3×3 Normal). Through the production worker pool, up to 16 concurrent checks returned real results within the timeout, with main-thread event loop delay under 60 ms. Above that load, requests degrade to `UNKNOWN` (`queue-full`) and the board shows as indeterminate, never as a deadlock. Method, per-configuration tables, raw JSONL and limits: [benchmarks/README.md](benchmarks/README.md). Production-scale load on the deployed host is not measured.
 
+## Calibration (§40)
+
+The same 1,200 boards were used to calibrate scoring, difficulty boundaries and collective density. Scoring version 1 (3,000 / 3,025 / 3,050 reserve, error 200, correction 100) is kept with documented rationale, and no parameter changed. Completion rates and perceived difficulty of scarce boards need human playtesting, which has not taken place. Details: [calibration.md](calibration.md).
+
 ## Delivery and verification ledger
 
 This file records repository facts and target evidence. Add actual commands, catalog hashes, seed ranges, benchmark raw results, tests, gameplay sessions, reviews, refinements, and any deviation only when performed. Never copy the supplied spike numbers into implementation results without reproducing them.
