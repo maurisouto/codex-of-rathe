@@ -20,10 +20,6 @@ describe("Three of a Kind API boundary", () => {
     const url = new URL(fetcher.mock.calls[0][0], "https://codex.example");
     expect(Object.fromEntries(url.searchParams)).toEqual({ cell: "8", q: "Bolt’n’ Shot" });
   });
-  it("distinguishes no resumable grid from connection failures", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: "No active grid" }), { status: 404 })));
-    await expect(api.resume()).rejects.toMatchObject({ status: 404, message: "No active grid" });
-  });
   it("formats elapsed time as m:ss and h:mm:ss", () => {
     expect([clock(65_999), clock(3_665_000)]).toEqual(["1:05", "1:01:05"]);
   });

@@ -34,7 +34,6 @@ export async function request<T>(path: string, body?: unknown, signal?: AbortSig
   return response.json() as Promise<T>;
 }
 export const api = {
-  resume: () => request<Game>("/runs"),
   start: (size: Size, difficulty: Difficulty) => request<Game>("/runs", { size, difficulty }),
   game: (id: string) => request<Game>(`/runs/${encodeURIComponent(id)}`),
   search: (id: string, cell: number, q: string, signal: AbortSignal) => request<{ results: SearchCard[]; current?: SearchCard | null }>(`/runs/${encodeURIComponent(id)}/search?${new URLSearchParams({ cell: String(cell), q })}`, undefined, signal),

@@ -137,30 +137,40 @@ beforeEach(() => {
 });
 
 describe("Three of a Kind API", () => {
-  it("resumes an owned run and keeps solution data private", async () => {
-    expect((await request("/runs")).status).toBe(404);
-    expect((await request("/runs", { ...guest, authorization: "Bearer invalid" })).status).toBe(401);
+  it("serves an owned run by id and keeps solution data private", async () => {
+    expect((await request("/runs", { ...guest, authorization: "Bearer invalid" }, { size: 3, difficulty: "EASY" })).status).toBe(401);
     const initial = await start();
     expect(initial).toMatchObject({ status: "ACTIVE", revision: 0, score: 3000, result: null });
     expect(fake.runs.get(initial.runId)?.snapshot).toMatchObject({ difficultyRating: 57 });
     expect(initial.assistance?.candidateCounts).toEqual(Array(9).fill(9));
     expect(JSON.stringify(initial)).not.toMatch(/snapshot|domain|witness|arc-blue|saved-catalog/);
     expect((await request("/runs", guest, { size: 3, difficulty: "EASY", practice: true })).status).toBe(400);
-    expect(await (await request("/runs")).json()).toMatchObject({ runId: initial.runId });
+    expect(await (await request(`/runs/${initial.runId}`)).json()).toMatchObject({ runId: initial.runId, status: "ACTIVE" });
+    expect((await request("/runs")).status).toBe(404);
     const outsider = { "x-guest-id": "other-guest" };
     expect((await request(`/runs/${initial.runId}`, outsider)).status).toBe(404);
     expect((await action(initial, { action: "abandon" }, outsider)).status).toBe(404);
   });
 
-  it("recovers a terminal result after refresh and prioritizes a newly started game", async () => {
+  it("keeps a terminal result readable by id after a new game starts", async () => {
     const initial = await start();
     const abandoned = await action(initial, { action: "abandon" });
     expect(abandoned.status).toBe(200);
-    expect(await (await request("/runs")).json()).toMatchObject({ runId: initial.runId, status: "ABANDONED" });
+    expect(await (await request(`/runs/${initial.runId}`)).json()).toMatchObject({ runId: initial.runId, status: "ABANDONED" });
     fake.grid.mockResolvedValueOnce({ id: nextGridId, catalogHash: "saved-catalog", constraintVersion: 1, difficultyRating: 58, definition });
     const next = await start();
-    expect(await (await request("/runs")).json()).toMatchObject({ runId: next.runId, status: "ACTIVE" });
+    expect(await (await request(`/runs/${next.runId}`)).json()).toMatchObject({ runId: next.runId, status: "ACTIVE" });
     expect(await (await request(`/runs/${initial.runId}`)).json()).toMatchObject({ runId: initial.runId, status: "ABANDONED" });
+  });
+
+  it("ends an unfinished grid as abandoned when its owner starts another instead of restoring it", async () => {
+    const left = await start();
+    fake.grid.mockResolvedValueOnce({ id: nextGridId, catalogHash: "saved-catalog", constraintVersion: 1, difficultyRating: 58, definition });
+    const next = await start();
+    expect(next.runId).not.toBe(left.runId);
+    expect(await (await request(`/runs/${left.runId}`)).json()).toMatchObject({ status: "ABANDONED" });
+    expect(await (await request(`/runs/${next.runId}`)).json()).toMatchObject({ status: "ACTIVE", revision: 0 });
+    expect((await request(`/runs/${left.runId}`, { "x-guest-id": "other-guest" })).status).toBe(404);
   });
 
   it("reselects after a concurrent start consumes the chosen grid", async () => {

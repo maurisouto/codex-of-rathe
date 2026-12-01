@@ -78,11 +78,24 @@ const activeConflict = () => new ThreeOfAKindError(409, "You already have an act
 const revisionConflict = () => new ThreeOfAKindError(409, "This grid changed. Refresh it before making another move.");
 const finished = () => new ThreeOfAKindError(409, "This Three of a Kind grid has already ended.");
 
+/** Ends the owner's open grid as abandoned. Returns false when a concurrent move changed it, so the caller should look again. */
+async function abandonActiveRun(actor: Actor, ownerKey: string) {
+  const active = await prisma.threeOfAKindRun.findFirst({ where: { ownerKey, status: "ACTIVE" }, select: { id: true, revision: true } });
+  if (!active) return true;
+  try {
+    await actOnThreeOfAKindRun(actor, active.id, { action: "abandon", requestId: randomUUID(), expectedRevision: active.revision });
+    return true;
+  } catch (error) {
+    if (error instanceof ThreeOfAKindError && error.status === 409) return false;
+    throw error;
+  }
+}
+
 export async function startThreeOfAKindRun(actor: Actor, size: GridSize, difficulty: GridDifficulty) {
   const owner = ownerFor(actor);
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    const active = await prisma.threeOfAKindRun.findFirst({ where: { ownerKey: owner.ownerKey, status: "ACTIVE" }, select: { id: true } });
-    if (active) throw activeConflict();
+    // Grids are not restored: one left open is ended as abandoned when its owner starts another.
+    if (!await abandonActiveRun(actor, owner.ownerKey)) continue;
     const grid = await takeThreeOfAKindGrid(size, difficulty, owner.ownerKey);
     if (!grid) throw new ThreeOfAKindError(503, "This configuration is still preparing. Try again shortly.");
     const { definition, domainIds, rarity } = grid.definition as StoredGridDefinition;
@@ -122,18 +135,14 @@ export async function startThreeOfAKindRun(actor: Actor, size: GridSize, difficu
   throw new ThreeOfAKindError(503, "Could not reserve a fresh grid. Try again shortly.");
 }
 
-async function ownedRun(actor: Actor, runId?: string) {
+async function ownedRun(actor: Actor, runId: string) {
   const { ownerKey } = ownerFor(actor);
-  const run = await prisma.threeOfAKindRun.findFirst({
-    where: { ownerKey, ...(runId && { id: runId }) },
-    // Active rows have no completion date and take precedence over reconnecting to a finished game.
-    orderBy: [{ completedAt: { sort: "desc", nulls: "first" } }, { startedAt: "desc" }],
-  });
+  const run = await prisma.threeOfAKindRun.findFirst({ where: { ownerKey, id: runId } });
   if (!run) throw notFound();
   return hydrate(run);
 }
 
-export async function getThreeOfAKindRun(actor: Actor, runId?: string) {
+export async function getThreeOfAKindRun(actor: Actor, runId: string) {
   const { state, cards, outcome } = await ownedRun(actor, runId);
   scheduleFeasibility(state, cards);
   return presentRun(state, cards, outcome);
