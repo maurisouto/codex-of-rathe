@@ -61,12 +61,6 @@ threeOfAKindRoutes.use("*", async (c, next) => {
   await next();
 });
 
-threeOfAKindRoutes.get("/runs", async (c) => {
-  try {
-    return c.json(await getThreeOfAKindRun(await resolveActorFromRequest(c.req.raw.headers)));
-  } catch (error) { return errorResponse(error, c); }
-});
-
 threeOfAKindRoutes.post("/runs", async (c) => {
   const body: unknown = await c.req.json().catch(() => null);
   if (!isRecord(body) || !isSize(body.size) || !isDifficulty(body.difficulty) || body.practice !== undefined) {
