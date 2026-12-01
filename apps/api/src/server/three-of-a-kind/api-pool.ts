@@ -2,7 +2,7 @@ import { randomInt, randomUUID } from "node:crypto";
 import type { Prisma, ThreeOfAKindGrid } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getApplicationLifecycleState } from "@/server/app-lifecycle";
-import { closeThreeOfAKindCatalogWorkers, getCurrentCatalog } from "./api-catalog";
+import { closeThreeOfAKindCatalogWorkers, getCurrentCatalog, readRunCatalog } from "./api-catalog";
 import {
   GRID_CONSTRAINT_VERSION,
   GRID_DIFFICULTIES,
@@ -95,7 +95,9 @@ async function fillGrid(size: GridSize, difficulty: GridDifficulty, allowOverflo
   if (closing) return "unavailable";
   if (previous) {
     const stored = previous.definition as StoredGridDefinition;
-    const { result } = await pool.analyze({ definition: stored.definition, difficulty, witnessIds: stored.witnessIds },
+    const oldCatalog = await readRunCatalog(previous.catalogHash);
+    const witnessSnapshots = stored.witnessIds.map((id) => oldCatalog[id]).filter((card) => card !== undefined);
+    const { result } = await pool.analyze({ definition: stored.definition, difficulty, witnessIds: stored.witnessIds, witnessSnapshots },
       { revision: hash, timeoutMs: REVALIDATION_TIMEOUT_MS });
     if (closing) return "unavailable";
     if (result.status === "generated") return publishGrid(result.grid, hash, allowOverflow, previous);

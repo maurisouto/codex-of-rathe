@@ -215,4 +215,32 @@ describe("Three of a Kind worker pool", () => {
     const analyzed = await pool.analyze({ definition: grid.definition, difficulty: grid.difficulty, witnessIds: grid.witnessIds }, options);
     expect(analyzed.result).toMatchObject({ status: "generated", grid: { fingerprint: grid.fingerprint } });
   }, 15_000);
+
+  it("revalidates a stored witness through the worker when its printing disappeared", async () => {
+    initCardCatalog();
+    const catalog = getThreeOfAKindCatalog();
+    pool = new SolverWorkerPool(catalog, "old-catalog");
+    const generated = await pool.generate({ size: 3, difficulty: "NORMAL", seed: "review-11" }, {
+      revision: "old-catalog", timeoutMs: 10_000,
+    });
+    expect(generated.result.status).toBe("generated");
+    if (generated.result.status !== "generated") return;
+    const { grid } = generated.result;
+    const witnessSnapshots = grid.witnessIds.map((id) => catalog.find((candidate) => candidate.id === id)!);
+    const missingId = grid.witnessIds[0]!;
+    const missingWitness = witnessSnapshots[0]!;
+    const revisedCatalog = catalog.filter((candidate) => candidate.id !== missingId);
+    expect(revisedCatalog.some((candidate) => candidate.nameKey === missingWitness.nameKey &&
+      candidate.pitchLabel === missingWitness.pitchLabel)).toBe(true);
+
+    await pool.close();
+    pool = new SolverWorkerPool(revisedCatalog, "new-catalog");
+    const revalidated = await pool.analyze({
+      definition: grid.definition,
+      difficulty: grid.difficulty,
+      witnessIds: grid.witnessIds,
+      witnessSnapshots,
+    }, { revision: "new-catalog", timeoutMs: 10_000 });
+    expect(revalidated.result).toMatchObject({ status: "generated", grid: { fingerprint: grid.fingerprint } });
+  }, 20_000);
 });

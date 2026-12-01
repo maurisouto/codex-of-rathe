@@ -27,7 +27,12 @@ export type GenerateInput = {
   excludeFingerprints?: ReadonlySet<string>;
 };
 
-export type AnalyzeInput = { definition: GridDefinition; difficulty: GridDifficulty; witnessIds?: readonly string[] };
+export type AnalyzeInput = {
+  definition: GridDefinition;
+  difficulty: GridDifficulty;
+  witnessIds?: readonly string[];
+  witnessSnapshots?: readonly CardVariant[];
+};
 
 export type SolverWorkerRequest =
   | { kind: "solve"; input: GridProblem | (SolveByIdsInput & SolveCatalogVersion); maxNodes?: number }
@@ -120,8 +125,9 @@ function runWorker(port: NonNullable<typeof parentPort>, catalog: WorkerCatalog)
       const generated = generateGrid({ ...job.input, catalog: catalog.cards, prepared, budget });
       return reply(compactGeneration(generated));
     }
-    const { definition, difficulty, witnessIds } = job.input;
-    const witness = witnessIds?.map((id) => cardsById.get(id)).filter((card) => card !== undefined);
+    const { definition, difficulty, witnessIds, witnessSnapshots } = job.input;
+    const witnessIndex = witnessSnapshots ? indexCards(witnessSnapshots) : cardsById;
+    const witness = witnessIds?.map((id) => witnessIndex.get(id)).filter((card) => card !== undefined);
     const analyzed = analyzeGrid({ definition, difficulty, witness, catalog: catalog.cards, budget: { timeoutMs: remaining(), shouldCancel } });
     return reply(compactGeneration(analyzed));
   });
