@@ -1610,9 +1610,9 @@
     "pass": true
   },
   {
-    "error": "archive: locator.evaluate: Target page, context or browser has been closed\n    at measure (/sessions/rcw-01eedgpcysnzejt3uhh23vhe/pt/contrast.cjs:32:14)\n    at async /sessions/rcw-01eedgpcysnzejt3uhh23vhe/pt/contrast.cjs:90:7"
+    "error": "archive: locator.evaluate: Target page, context or browser has been closed\n    at measure ($HOME/pt/contrast.cjs:32:14)\n    at async $HOME/pt/contrast.cjs:90:7"
   },
   {
-    "error": "leaderboard: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/three-of-a-kind/leaderboard?size=3&difficulty=HARD\nCall log:\n  - navigating to \"http://127.0.0.1:3000/three-of-a-kind/leaderboard?size=3&difficulty=HARD\", waiting until \"networkidle\"\n\n    at /sessions/rcw-01eedgpcysnzejt3uhh23vhe/pt/contrast.cjs:89:18"
+    "error": "leaderboard: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/three-of-a-kind/leaderboard?size=3&difficulty=HARD\nCall log:\n  - navigating to \"http://127.0.0.1:3000/three-of-a-kind/leaderboard?size=3&difficulty=HARD\", waiting until \"networkidle\"\n\n    at $HOME/pt/contrast.cjs:89:18"
   }
 ]

@@ -2,11 +2,11 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const { Client } = require(process.env.HOME + '/work/node_modules/pg');
-const BIN = '/sessions/rcw-01eedgpcysnzejt3uhh23vhe/pg/node_modules/@embedded-postgres/linux-x64/native/bin', DIR = process.env.HOME + '/pt/pgdata';
+const BIN = process.env.HOME + '/pg/node_modules/@embedded-postgres/linux-x64/native/bin', DIR = process.env.HOME + '/pt/pgdata';
 module.exports.startDb = async function startDb() {
   if (!fs.existsSync(DIR + '/PG_VERSION')) {
-    fs.writeFileSync('/tmp/pgpw', 'postgres');
-    execFileSync(BIN + '/initdb', ['-D', DIR, '-U', 'postgres', '--pwfile=/tmp/pgpw', '-A', 'md5'], { stdio: 'ignore' });
+    fs.writeFileSync(DIR + '.pw', 'postgres');
+    execFileSync(BIN + '/initdb', ['-D', DIR, '-U', 'postgres', '--pwfile=' + DIR + '.pw', '-A', 'md5'], { stdio: 'ignore' });
   }
   try { execFileSync(BIN + '/pg_ctl', ['-D', DIR, 'status'], { stdio: 'ignore' }); }
   catch { execFileSync(BIN + '/pg_ctl', ['-D', DIR, '-l', DIR + '/../pg.log', '-o', '-p 54329 -k /tmp', '-w', 'start'], { stdio: 'ignore' }); }

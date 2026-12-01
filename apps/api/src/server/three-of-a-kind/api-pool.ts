@@ -108,13 +108,13 @@ async function fillGrid(size: GridSize, difficulty: GridDifficulty, allowOverflo
       { revision: hash, timeoutMs: REVALIDATION_TIMEOUT_MS });
     if (closing) return "unavailable";
     if (result.status === "generated") return publishGrid(result.grid, hash, allowOverflow, previous);
-    // A proof of invalidity keeps this grid out of future deals. Unknown validations remain retryable.
-    if (result.reason === "no-grid" || result.reason === "invalid-definition") {
-      await prisma.threeOfAKindGrid.updateMany({
-        where: { id: previous.id, catalogHash: previous.catalogHash, generatorVersion: previous.generatorVersion },
-        data: { status: "INACTIVE", lastValidatedAt: new Date() },
-      });
-    }
+    // A proof of invalidity keeps this grid out of future deals. Unknown validations remain retryable, but move to
+    // the back of the revalidation queue so one slow grid cannot consume every fill.
+    const invalid = result.reason === "no-grid" || result.reason === "invalid-definition";
+    await prisma.threeOfAKindGrid.updateMany({
+      where: { id: previous.id, catalogHash: previous.catalogHash, generatorVersion: previous.generatorVersion },
+      data: invalid ? { status: "INACTIVE", lastValidatedAt: new Date() } : { lastValidatedAt: new Date() },
+    });
   }
   const fingerprints = await prisma.threeOfAKindGrid.findMany({ where: { size }, select: { fingerprint: true } });
   if (closing) return "unavailable";

@@ -258,6 +258,8 @@ async function verifyFeasibility(state: ThreeOfAKindRunState, cards: RunCards, s
       signal,
     });
     if (signal.aborted || typeof revision !== "number") return;
+    // A pool closed for shutdown proves nothing; leave the run PENDING so the next read reschedules the check.
+    if (result.status === "UNKNOWN" && result.reason === "closed") return;
     if (attempt === 0 && result.status === "UNKNOWN" &&
         (result.reason === "budget" || result.reason === "queue-full" || result.reason === "worker-failed")) {
       await delay(FEASIBILITY_RETRY_DELAY_MS, undefined, { ref: false });
@@ -280,7 +282,7 @@ async function verifyFeasibility(state: ThreeOfAKindRunState, cards: RunCards, s
             revision,
             catalogHash: snapshot.catalogHash,
             variantSnapshots: localizationSnapshots,
-            timeoutMs: Math.max(1, Math.min(80, localizationDeadline - performance.now())),
+            timeoutMs: Math.max(1, Math.floor(Math.min(80, localizationDeadline - performance.now()))),
             signal,
           },
         );

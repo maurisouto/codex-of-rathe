@@ -141,9 +141,11 @@ function ActorGame({ initialRunId }: { initialRunId?: string }) {
     } catch (e) {
       if (e instanceof ApiError && [401, 403, 404, 409].includes(e.status)) {
         setPending(null); setModal(null);
+        let refreshed = true;
         try { const fresh = await api.game(game.runId); setGame(fresh); setNotice("Your grid was refreshed. Review the current board before choosing another action."); }
-        catch { setGame(null); }
-        setError("The grid changed or this session no longer owns it. The current state has been refreshed; no action was replayed.");
+        // Without a board, Try again must recover the existing grid rather than start a new one.
+        catch { refreshed = false; setGame(null); setRecoveryFailed(true); }
+        setError(refreshed ? "The grid changed or this session no longer owns it. The current state has been refreshed; no action was replayed." : "The grid changed or this session no longer owns it, and it could not be refreshed. No action was replayed.");
         return;
       }
       setPending({ action, requestId, expectedRevision }); setError(`${e instanceof Error ? e.message : "Connection interrupted."} Retry the same action to safely confirm its result.`); }

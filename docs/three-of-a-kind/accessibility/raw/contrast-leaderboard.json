@@ -1,6 +1,6 @@
 [
   {
-    "error": "Error: skip\n    at /sessions/rcw-01eedgpcysnzejt3uhh23vhe/pt/contrast.cjs:64:50"
+    "error": "Error: skip\n    at $HOME/pt/contrast.cjs:64:50"
   },
   {
     "state": "leaderboard",
