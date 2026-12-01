@@ -60,7 +60,10 @@ type Definition<T extends LineBase> = {
   describe: (rule: T) => string;
   complete: (rule: T, values: readonly number[]) => boolean;
   partial: (rule: T, domains: readonly (readonly number[])[], checkpoint?: () => boolean) => LocalFeasibility;
+  /** Short header progress, such as "4 now" or "3/5 fit". */
   progress: (rule: T, values: readonly number[]) => string;
+  /** Full sentence for the inspector and the header's accessible name. */
+  detail: (rule: T, values: readonly number[]) => string;
   meetsSoFar?: (rule: T, values: readonly number[]) => boolean;
   complexity: number;
   fromWitness: (base: LineBase, cards: readonly CardVariant[]) => T[];
@@ -103,6 +106,14 @@ function attributeValueText(attribute: CountAttribute, value: CountValue): strin
 function countValueDescription(attribute: CountAttribute, value: CountValue): string {
   if (attribute === "pitch") return `${attributeValueText(attribute, value)} pitch`;
   return attributeValueText(attribute, value);
+}
+
+function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function times(count: number): string {
+  return count === 2 ? "twice" : `${count} times`;
 }
 
 function sum(values: readonly number[]): number {
@@ -158,6 +169,7 @@ function sumDefinition<K extends SumKind>(
   type: K,
   sign: string,
   requirement: string,
+  targetWord: string,
   compare: (value: number, target: number) => boolean,
   partial: Definition<SumRule<K>>["partial"],
 ): Definition<SumRule<K>> {
@@ -170,7 +182,8 @@ function sumDefinition<K extends SumKind>(
     describe: ({ attribute, target }) => `The cards in this line must have a total ${attribute} ${requirement} ${target}.`,
     complete: ({ target }, values) => compare(sum(values), target),
     partial,
-    progress: ({ target }, values) => `${sum(values)} ${sign} ${target}`,
+    progress: (_, values) => `${sum(values)} now`,
+    detail: ({ attribute, target }, values) => `Current ${attribute} ${sum(values)}, ${targetWord} ${target}.`,
     meetsSoFar: ({ target }, values) => compare(sum(values), target),
     complexity: type === "exact-sum" ? 2 : 1,
     fromWitness: (base, cards) => NUMERIC_ATTRIBUTES.flatMap((attribute) => {
@@ -190,14 +203,23 @@ function distributionMask(rule: DistributionRule, card: CardVariant): number | u
   return mask;
 }
 
+// Coverage counts each card toward a required bucket only up to that bucket's target.
 function distributionProgress(rule: DistributionRule, masks: readonly number[]): string {
-  return rule.counts.map(({ value, count }, index) => {
+  const fit = rule.counts.reduce((total, { count }, index) =>
+    total + Math.min(count, masks.filter((mask) => mask === 1 << index).length), 0);
+  return `${fit}/${rule.cells.length} fit`;
+}
+
+function distributionDetail(rule: DistributionRule, masks: readonly number[]): string {
+  const buckets = rule.counts.map(({ value, count }, index) => {
     const bit = 1 << index;
     const definite = masks.filter((mask) => mask === bit).length;
     const possible = masks.filter((mask) => (mask & bit) !== 0).length;
     const current = definite === possible ? String(definite) : `${definite}–${possible}`;
-    return `${attributeValueText(rule.attribute, value)} ${current}/${count}`;
-  }).join(" · ");
+    return `${capitalize(attributeValueText(rule.attribute, value))}: ${current} of ${count}.`;
+  });
+  const extra = masks.filter((mask) => mask === 0).length;
+  return [...buckets, ...(extra ? [`Other values: ${extra}.`] : [])].join(" ");
 }
 
 function distributionPossible(rule: DistributionRule, domains: readonly (readonly number[])[]): boolean {
@@ -240,14 +262,14 @@ function distinctValuesPossible(domains: readonly (readonly number[])[]): boolea
 }
 
 export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definition<Rule<K>> } = {
-  "exact-sum": sumDefinition("exact-sum", "=", "equal to", (value, target) => value === target,
+  "exact-sum": sumDefinition("exact-sum", "=", "equal to", "target", (value, target) => value === target,
     ({ target }, domains, checkpoint) => exactSum(target, domains, checkpoint)),
-  "minimum-sum": sumDefinition("minimum-sum", "≥", "of at least", (value, target) => value >= target,
+  "minimum-sum": sumDefinition("minimum-sum", "≥", "of at least", "minimum", (value, target) => value >= target,
     ({ target }, domains, checkpoint) => {
       const bounds = sumBounds(domains, checkpoint);
       return bounds ? (bounds[1] >= target ? "feasible" : "impossible") : "unknown";
     }),
-  "maximum-sum": sumDefinition("maximum-sum", "≤", "of at most", (value, target) => value <= target,
+  "maximum-sum": sumDefinition("maximum-sum", "≤", "of at most", "maximum", (value, target) => value <= target,
     ({ target }, domains, checkpoint) => {
       const bounds = sumBounds(domains, checkpoint);
       return bounds ? (bounds[0] <= target ? "feasible" : "impossible") : "unknown";
@@ -270,7 +292,11 @@ export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definiti
       const [low, high] = bounds;
       return count >= low && count <= high ? "feasible" : "impossible";
     },
-    progress: ({ count }, values) => `${sum(values)}/${count}`,
+    progress: (_, values) => `${sum(values)} now`,
+    detail: ({ attribute, value, count }, values) => {
+      const placed = sum(values);
+      return `${placed} ${placed === 1 ? "card" : "cards"} with ${countValueDescription(attribute, value)} placed, target ${count}.`;
+    },
     meetsSoFar: ({ count }, values) => sum(values) === count,
     complexity: 1,
     fromWitness: (base, cards) => NUMERIC_ATTRIBUTES.flatMap((attribute) => {
@@ -304,6 +330,7 @@ export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definiti
     complete: (rule, values) => distributionPossible(rule, values.map((value) => [value])),
     partial: (rule, domains) => distributionPossible(rule, domains) ? "feasible" : "impossible",
     progress: distributionProgress,
+    detail: distributionDetail,
     complexity: 3,
     fromWitness: (base, cards) => NUMERIC_ATTRIBUTES.flatMap((attribute) => {
       const values = witnessNumericValues(cards, attribute);
@@ -322,7 +349,15 @@ export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definiti
     describe: ({ attribute }) => `Each card in this line must have a different ${attribute} value.`,
     complete: (_, values) => new Set(values).size === values.length,
     partial: (_, domains) => distinctValuesPossible(domains) ? "feasible" : "impossible",
-    progress: ({ cells }, values) => `${new Set(values).size}/${cells.length} different`,
+    progress: ({ cells }, values) => `${new Set(values).size}/${cells.length} diff`,
+    detail: ({ attribute, cells }, values) => {
+      const repeated = [...new Set(values)].flatMap((value) => {
+        const count = values.filter((candidate) => candidate === value).length;
+        return count > 1 ? [`${capitalize(attributeValueText(attribute, value))} appears ${times(count)}.`] : [];
+      });
+      const distinct = new Set(values).size;
+      return [`${distinct} distinct ${attribute} ${distinct === 1 ? "value" : "values"}, ${cells.length} required.`, ...repeated].join(" ");
+    },
     complexity: 2,
     fromWitness: (base, cards) => NUMERIC_ATTRIBUTES.flatMap((attribute) => {
       const values = witnessNumericValues(cards, attribute);
@@ -345,6 +380,8 @@ export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definiti
       return first.some((value) => rest.every((options) => options.includes(value))) ? "feasible" : "impossible";
     },
     progress: (_, values) => values.length ? `${new Set(values).size === 1 ? "Matching" : "Different"} · ${[...new Set(values)].join(", ")}` : "No cards yet",
+    detail: ({ attribute }, values) => values.length
+      ? `Placed ${attribute} values: ${[...new Set(values)].join(", ")}.` : "No cards placed yet.",
     meetsSoFar: (_, values) => new Set(values).size === 1,
     complexity: 1,
     fromWitness: (base, cards) => NUMERIC_ATTRIBUTES.flatMap((attribute) => {
@@ -445,6 +482,7 @@ export type LineProgress = {
   description: string;
   state: LineProgressState;
   progress: string;
+  detail: string;
   completed: number;
   total: number;
   missing: number[];
@@ -479,8 +517,11 @@ export function presentLineConstraint(
   if (missing.length > 0) explanation = `A placed card has no supported ${rule.attribute} value for this line.`;
   else if (state === "violated") explanation = "The placed cards do not meet this line’s requirement.";
   else if (state === "impossible") explanation = "This line cannot meet its requirement without a change.";
+  // With an unusable value, show only what the known cards contribute, or no number when none are known.
+  const progress = missing.length === 0 ? implementation.progress(rule, values)
+    : values.length ? implementation.progress(rule, values).replace(/ now$/, " known") : "";
   return {
     label: lineConstraintLabel(rule), description: lineConstraintDescription(rule),
-    state, progress: implementation.progress(rule, values), completed, total, missing, explanation,
+    state, progress, detail: implementation.detail(rule, values), completed, total, missing, explanation,
   };
 }

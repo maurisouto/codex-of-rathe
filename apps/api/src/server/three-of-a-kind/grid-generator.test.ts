@@ -107,6 +107,19 @@ describe("Three of a Kind grid quality", () => {
       status: "unavailable", reason: "no-grid", attempts: 1,
     });
   });
+
+  it("rejects a Normal grid whose line rule is not introductory during revalidation", () => {
+    const categories = (attribute: "class" | "subtype") => Array.from({ length: 3 }, (_, index) => ({
+      scope: "CELL" as const, version: 1 as const, type: "category" as const, attribute, value: `${attribute} ${index}`,
+    }));
+    const definition: GridDefinition = {
+      size: 3, rows: categories("class"), columns: categories("subtype"),
+      lines: [{ scope: "LINE", version: 1, type: "all-different", attribute: "cost", cells: [0, 1, 2] }],
+    };
+    expect(analyzeGrid({ definition, difficulty: "NORMAL", catalog: [] })).toEqual({
+      status: "unavailable", reason: "invalid-definition", attempts: 0,
+    });
+  });
 });
 
 let catalog: CardVariant[];

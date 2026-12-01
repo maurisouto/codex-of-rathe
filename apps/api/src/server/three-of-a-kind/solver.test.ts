@@ -91,9 +91,32 @@ describe("Three of a Kind collective constraints", () => {
     expect(evaluateLocalLineFeasibility(rule, [[a], [noCost, variableCost]])).toBe("impossible");
     expect(presentLineConstraint(rule, [noCost, null])).toMatchObject({ state: "impossible", missing: [0], completed: 1 });
     expect(presentLineConstraint(rule, [noCost, c])).toMatchObject({ state: "violated", missing: [0], completed: 2 });
-    expect(presentLineConstraint(rule, [a, c])).toMatchObject({ state: "satisfied", progress: "0 = 0" });
+    expect(presentLineConstraint(rule, [a, c])).toMatchObject({ state: "satisfied", progress: "0 now", detail: "Current cost 0, target 0." });
     expect(presentLineConstraint(rule, [a, null], "feasible").state).toBe("meets-target");
     expect(presentLineConstraint(rule, [a, null], "unknown").state).toBe("indeterminate");
+  });
+
+  it("shows only known contributions when a placed card has no usable value", () => {
+    const rule = costExactly([0, 1, 2], 2);
+    expect(presentLineConstraint(rule, [b, card("no cost", missing), null])).toMatchObject({ progress: "1 known", missing: [1] });
+    expect(presentLineConstraint(rule, [card("no cost", missing), null, null])).toMatchObject({ progress: "", missing: [0] });
+  });
+
+  it("describes count, distribution and all-different progress in words", () => {
+    const blue = numeric(3);
+    const count: LineConstraint = { ...lineBase, cells: [0, 1, 2], type: "exact-count", attribute: "pitch", value: 3, count: 2 };
+    expect(presentLineConstraint(count, [card("x", numeric(0), blue), b, null])).toMatchObject({
+      progress: "1 now", detail: "1 card with blue pitch placed, target 2.",
+    });
+    const mix: LineConstraint = { ...lineBase, cells: [0, 1, 2], type: "required-distribution", attribute: "cost",
+      counts: [{ value: 0, count: 1 }, { value: 1, count: 2 }] };
+    expect(presentLineConstraint(mix, [a, c, card("two", numeric(2))])).toMatchObject({
+      progress: "1/3 fit", detail: "Cost 0: 2 of 1. Cost 1: 0 of 2. Other values: 1.",
+    });
+    const different: LineConstraint = { ...lineBase, cells: [0, 1, 2], type: "all-different", attribute: "cost" };
+    expect(presentLineConstraint(different, [a, c, null])).toMatchObject({
+      progress: "1/3 diff", detail: "1 distinct cost value, 3 required. Cost 0 appears twice.",
+    });
   });
 
   it("catches a gap in possible exact sums and keeps large local state spaces indeterminate", () => {

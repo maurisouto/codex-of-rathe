@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/auth/game-api-headers", () => ({ buildGameApiRequestHeaders: async () => new Headers({ "x-guest-id": "actor-token" }) }));
-import { api } from "./api";
+import { api, clock } from "./api";
 afterEach(() => vi.unstubAllGlobals());
 describe("Three of a Kind API boundary", () => {
   it("preserves actor identity and a stable request id when retrying a placement", async () => {
@@ -23,5 +23,8 @@ describe("Three of a Kind API boundary", () => {
   it("distinguishes no resumable grid from connection failures", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: "No active grid" }), { status: 404 })));
     await expect(api.resume()).rejects.toMatchObject({ status: 404, message: "No active grid" });
+  });
+  it("formats elapsed time as m:ss and h:mm:ss", () => {
+    expect([clock(65_999), clock(3_665_000)]).toEqual(["1:05", "1:01:05"]);
   });
 });

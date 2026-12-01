@@ -718,7 +718,8 @@ export function analyzeGrid(input: {
 }): GridGenerationResult {
   const { definition, difficulty, catalog } = input;
   if (!isGridDefinition(definition) || !GRID_DIFFICULTIES.includes(difficulty) ||
-      definition.lines.length !== GRID_LINE_COUNTS[difficulty]) {
+      definition.lines.length !== GRID_LINE_COUNTS[difficulty] ||
+      (difficulty === "NORMAL" && !definition.lines.every(({ type }) => isIntroductoryLineConstraint(type)))) {
     return { status: "unavailable", reason: "invalid-definition", attempts: 0 };
   }
   const budget = setupBudget(input.budget);

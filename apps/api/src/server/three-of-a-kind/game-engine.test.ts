@@ -64,6 +64,7 @@ describe("Three of a Kind authoritative game engine", () => {
       state: { cells: ["card-0", null, null, null, null, null, null, null, null], score: 2800, errors: 1 },
       feedback: { kind: "invalid", reason: "variant-not-eligible", nominalPenalty: 200, actualDeduction: 200 },
     });
+    expect(invalid.feedback.failures).toEqual([expect.objectContaining({ attribute: "class", condition: "row" })]);
     expect(state.events[0]).toMatchObject({ type: "ERROR", previousVariantId: "card-0", remainingScore: 2800 });
   });
 

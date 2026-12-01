@@ -124,6 +124,31 @@ Open for the owner:
 - A budget `UNKNOWN` retries once even when the cause was the node cap rather than time. The benchmark recorded 0 `UNKNOWN` results, so this is left as is.
 - Edits outside the feature folders: the Tome label cache and Tome and Runes test timeouts. None affect leaderboards or stats.
 
+## Spec conformance audit
+
+On 2026-12-01 a separate agent compared the implementation with the [specification](../design/three-of-a-kind/specification.md), the [collective rule addendum](../design/three-of-a-kind/collective-constraint-addendum.md) and the state matrix by reading the code. It found nothing that changes a score, a penalty, an end condition or the ranking order. Resolved from its findings:
+
+- Pitch buttons stay in place, disabled, while a submission is checked, instead of being replaced by a status line.
+- An incorrect answer shows a titled block: points deducted, the submitted card, whether the row and the column are satisfied with the card's actual values, and points remaining. An incorrect replacement says that the original card stays.
+- Line headers use the addendum's short progress ("4 now", "3/5 fit", "2/3 diff"). The inspector and the header's accessible name use full sentences without symbols, such as "Current pitch 4, target 6." A placed card without a usable value shows "3 known", or no number when nothing is known.
+- The deadlock, full-board and completion-check notices are also sent through the polite status region, because a region inserted with its text is often not read.
+- Correction actions read "Replace card · −100 if valid" and "Remove card · −100". The current card is marked as the change-pitch option. Removal and correction announcements name the card, the deduction and the points remaining.
+- Score breakdown: an incorrect replacement says which card was kept, and a removal lists the removed card once.
+- After a win that is not a personal best, the result shows "Your best result ranks #N" instead of a position for this run.
+- Times of an hour or more show as h:mm:ss.
+- Expert no longer shows a "Candidate counts: off" line.
+- Compact collective text is 12px at 540px and below, up from 11px.
+- Revalidation rejects a Normal grid whose line rule is not an introductory family, as generation already did.
+- How to play adds failed-condition explanations, correction costs, deadlock recovery and assistance. The FAQ adds starting reserves and new catalog cards, explains same-cell pitch changes and uses the addendum's text for rules per difficulty.
+
+Owner decisions on 2026-12-01:
+
+- The leaderboard keeps ranking by milliseconds and shows whole seconds.
+- Pitch stays shown as a color name.
+- There is one scoring version for now, so the leaderboard does not separate versions.
+
+Verified after these changes: 440 unit tests, API and web type checks, a production build, agent-driven runs of 3×3 Easy (with a pitch change), 3×3 Normal (with a deadlock and recovery), a depletion defeat, an abandonment and the records pages, and axe with 0 violations in 12 page states, including 320px and Pixel 7. This is agent-driven, not human, testing.
+
 ## Test effectiveness check
 
 On 2026-12-01, 20 deliberate faults were injected one at a time into the server rules (scoring, penalties, end conditions, assistance by difficulty, grid pool and leaderboard order) to check that the tests catch them. The existing tests caught 14. New tests now catch 5 more: assistance by difficulty and localization scoring in `api-routes.test.ts`, the grid pool and its overflow cap in `api-pool.test.ts`, and ranking, personal bests and the one-active-run index against PostgreSQL in `src/integration/three-of-a-kind.integration.test.ts`. The remaining fault, removing the score floor at 0, cannot change any result because the deduction is already capped, so no test can detect it.

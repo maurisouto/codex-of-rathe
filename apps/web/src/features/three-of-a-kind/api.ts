@@ -4,7 +4,7 @@ export type Size = 3 | 4 | 5;
 export type Difficulty = "EASY" | "NORMAL" | "HARD" | "EXPERT";
 export const DIFFICULTIES: Difficulty[] = ["EASY", "NORMAL", "HARD", "EXPERT"];
 export type Condition = { label: string; description: string };
-export type Line = Condition & { cells: number[]; state: "incomplete" | "meets-target" | "satisfied" | "impossible" | "violated" | "indeterminate"; progress: string; completed: number; total: number; missing: number[]; explanation: string | null; missingDetails?: { cell: number; attribute: string; kind: "missing" | "special"; token?: string }[] };
+export type Line = Condition & { cells: number[]; state: "incomplete" | "meets-target" | "satisfied" | "impossible" | "violated" | "indeterminate"; progress: string; detail?: string; completed: number; total: number; missing: number[]; explanation: string | null; missingDetails?: { cell: number; attribute: string; kind: "missing" | "special"; token?: string }[] };
 export type Placement = { variantId: string; name: string; pitchLabel: string | null; artUrl?: string; imageUrl?: string; fullImageUrl?: string };
 export type ScoreEvent = { sequence: number; type: "ERROR" | "CORRECTION"; cell: number; actualDeduction: number; nominalPenalty: number; remainingScore: number; elapsedMs: number; failures: { explanation: string }[]; submittedCard?: Placement | null; previousCard?: Placement | null; reason?: string };
 export type Game = {
@@ -15,7 +15,7 @@ export type Game = {
   errors: number; corrections: number; feasibility: "SAT" | "UNSAT" | "UNKNOWN" | "PENDING";
   personalBest?: boolean; ranked?: boolean; isGuest?: boolean; events?: ScoreEvent[]; assistance?: { counts?: number[]; initialCounts?: boolean; updatedCounts?: boolean; criticalCells?: number[]; deadlockCells?: number[] };
   result: { elapsedMs: number; perfectGrid: boolean; provenDeadlocks?: number; rank?: number | null; events: ScoreEvent[] } | null;
-  feedback?: { kind: string; actualDeduction: number; reason?: string; failures: { explanation: string }[] };
+  feedback?: { kind: string; actualDeduction: number; nominalPenalty?: number; reason?: string; failures: { explanation: string; condition?: "row" | "column" }[] };
 };
 export type SearchCard = { name: string; imageUrl?: string; variants: { id: string; pitchLabel: string | null; current?: boolean }[] };
 export type Standing = { rank: number; player: string; score: number; elapsedMs: number; perfectGrid: boolean; completedAt: string };
@@ -48,6 +48,10 @@ export const api = {
     return request<Archive>("/stats");
   },
 };
-export function clock(ms: number) { const seconds = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`; }
+export function clock(ms: number) {
+  const seconds = Math.max(0, Math.floor(ms / 1000)), minutes = Math.floor(seconds / 60) % 60, hours = Math.floor(seconds / 3600);
+  const tail = `${String(seconds % 60).padStart(2, "0")}`;
+  return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${tail}` : `${minutes}:${tail}`;
+}
 export function title(value: string) { return value.charAt(0) + value.slice(1).toLowerCase(); }
 export function pitchColor(label: string | null) { return /1|red/i.test(label ?? "") ? "#ce6667" : /2|yellow/i.test(label ?? "") ? "#d7ba58" : /3|blue/i.test(label ?? "") ? "#6798cf" : "#a4aaa6"; }

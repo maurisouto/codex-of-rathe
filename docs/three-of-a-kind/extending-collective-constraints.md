@@ -15,7 +15,8 @@ All LINE families are entries in `collectiveConstraintRegistry` in `apps/api/src
 | `label`, `describe` | board UI, results, accessibility text | Short label and full sentence. Both are shown verbatim, so write them in player-facing English. |
 | `complete(rule, values)` | final validation, solver | Exact check for a full line. |
 | `partial(rule, domains, check?)` | runtime feasibility, solver propagation | Given the projected values each cell can still take, returns `"feasible"`, `"impossible"` or `"unknown"`. It must never return `"impossible"` for a satisfiable line. `"unknown"` is always sound. |
-| `progress(rule, values)` | line feedback | Neutral progress text such as `"Total 4 / 6"`. |
+| `progress(rule, values)` | line header | Short neutral progress such as `"4 now"` or `"3/5 fit"`. A trailing `" now"` becomes `" known"` when a placed card has no usable value. |
+| `detail(rule, values)` | inspector and accessible name | Full sentence such as `"Current pitch 4, target 6."`, without symbols. |
 | `meetsSoFar?(rule, values)` | line feedback | Optional. Lets a partial line show `meets-target`. |
 | `complexity` | generator quality and scoring rarity | Relative difficulty weight. Existing families use 1–3. |
 | `fromWitness(base, cards)` | generation | Returns every rule of this family that the witness line satisfies. |

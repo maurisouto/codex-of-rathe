@@ -174,8 +174,9 @@ function conditionFailures(state: ThreeOfAKindRunState, cell: number, card: Card
   const row = Math.floor(cell / size);
   const column = cell % size;
   return [
-    ...evaluateIndividualCondition(state.snapshot.rows[row]!, card).failures,
-    ...evaluateIndividualCondition(state.snapshot.columns[column]!, card).failures,
+    // The side lets feedback mark each condition satisfied or not.
+    ...evaluateIndividualCondition(state.snapshot.rows[row]!, card).failures.map((failure) => ({ ...failure, condition: "row" as const })),
+    ...evaluateIndividualCondition(state.snapshot.columns[column]!, card).failures.map((failure) => ({ ...failure, condition: "column" as const })),
   ];
 }
 
