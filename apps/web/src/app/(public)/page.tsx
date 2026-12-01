@@ -3,14 +3,15 @@ import Link from "next/link";
 import { FragmentsLogo } from "@/components/brand/fragments-logo";
 import { GameLogo } from "@/components/brand/game-logo";
 import { Button } from "@/components/ui/button";
+import hub from "@/components/hub/hub-tile.module.css";
 import { Panel } from "@/components/ui/panel";
 import chronicleCompact from "@/features/chronicle/assets/wayfinders-arc-compact.svg";
 import chronicleStyles from "@/features/chronicle/chronicle.module.css";
 import runesStyles from "@/features/runes/runes.module.css";
+import threeStyles from "@/features/three-of-a-kind/three-of-a-kind.module.css";
 import tomeStyles from "@/features/tome/tome.module.css";
 import { cn } from "@/lib/utils/cn";
 
-const homeLogoHover = "motion-safe:transition-[filter] motion-safe:duration-300 hover:drop-shadow-[0_0_20px_rgba(201,162,39,0.5)]";
 
 export default function HubHomePage() {
   return (
@@ -47,12 +48,12 @@ export default function HubHomePage() {
           <Panel
             variant="textured"
             className={cn(
+              hub.tile,
               "relative overflow-hidden border border-[var(--gold)]/28 p-6 backdrop-blur-sm sm:p-8",
               "shadow-[0_0_30px_rgba(201,162,39,0.10),inset_0_1px_0_rgba(250,204,21,0.08)]",
-              "transition-[transform,box-shadow,border-color] duration-300",
-              "hover:-translate-y-0.5 hover:border-[var(--gold)]/38 hover:shadow-[0_0_40px_rgba(201,162,39,0.16),0_0_28px_rgba(59,130,246,0.12),inset_0_1px_0_rgba(250,204,21,0.1)]",
             )}
             style={{
+              ["--hub-rgb" as string]: "201 162 39",
               backgroundImage: `
                 linear-gradient(165deg, rgba(32,14,24,0.68) 0%, rgba(127,29,29,0.18) 50%, rgba(18,8,20,0.74) 100%),
                 url("/assets/guess-bg.png")
@@ -66,13 +67,13 @@ export default function HubHomePage() {
               className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[var(--gold)]/08 blur-3xl"
               aria-hidden
             />
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center" data-hub-logo>
               <GameLogo
                 brand="guess"
                 placement="header"
                 href="/guess"
                 openInNewTab
-                className="h-12 max-h-12 sm:h-14 sm:max-h-14"
+                className="h-12 max-h-12 hover:drop-shadow-none sm:h-14 sm:max-h-14"
               />
             </div>
             <h3 className="font-codex mt-3 text-xl font-semibold tracking-[0.08em] text-[var(--gold-bright)] sm:text-2xl">
@@ -83,7 +84,7 @@ export default function HubHomePage() {
               modes await within.
             </p>
             <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button asChild size="lg" className="w-full sm:w-auto">
+              <Button asChild size="lg" data-hub-cta className="w-full hover:text-[var(--gold-bright)] sm:w-auto">
                 <Link href="/guess" target="_blank" rel="noopener noreferrer">
                   Enter Guess the Card
                 </Link>
@@ -94,11 +95,12 @@ export default function HubHomePage() {
           <Panel
             variant="subtle"
             className={cn(
+              hub.tile,
               "relative overflow-hidden border border-[#2F7F5F]/38 p-6 shadow-[0_0_28px_rgba(74,222,128,0.08)] backdrop-blur-sm sm:p-8",
-              "transition-[transform,box-shadow,border-color] duration-300",
-              "hover:-translate-y-0.5 hover:border-[#4ADE80]/48 hover:shadow-[0_0_36px_rgba(74,222,128,0.16),0_0_22px_rgba(134,239,172,0.12)]",
             )}
             style={{
+              ["--hub-rgb" as string]: "74 222 128",
+              ["--hub-logo-rgb" as string]: "74 222 128",
               backgroundImage: `
                 linear-gradient(165deg, rgba(11,18,16,0.72) 0%, rgba(47,127,95,0.18) 52%, rgba(11,18,16,0.78) 100%),
                 url("/assets/fragments-bg.png")
@@ -112,15 +114,12 @@ export default function HubHomePage() {
               className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#4ADE80]/14 blur-3xl"
               aria-hidden
             />
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center" data-hub-logo>
               <FragmentsLogo
                 placement="header"
                 href="/puzzle"
                 openInNewTab
-                className={cn(
-                  "max-w-max [&_img]:object-center [&_img]:h-14 [&_img]:max-h-14 hover:[&_img]:brightness-100 sm:[&_img]:h-16 sm:[&_img]:max-h-16",
-                  homeLogoHover,
-                )}
+                className="max-w-max [&_img]:object-center [&_img]:h-14 [&_img]:max-h-14 hover:[&_img]:brightness-100 sm:[&_img]:h-16 sm:[&_img]:max-h-16"
               />
             </div>
             <h3 className="font-codex mt-3 text-xl font-semibold tracking-[0.08em] text-[#DDFEEA] sm:text-2xl">
@@ -133,7 +132,8 @@ export default function HubHomePage() {
               <Button
                 asChild
                 size="lg"
-                className="w-full border-[#4ADE80]/45 bg-[linear-gradient(180deg,#2F7F5F_0%,#1F5A44_100%)] text-[#E9FFEF] hover:border-[#86EFAC]/75 hover:shadow-[0_0_24px_rgba(74,222,128,0.24)] sm:w-auto"
+                data-hub-cta
+                className="w-full border-[#4ADE80]/45 bg-[linear-gradient(180deg,#2F7F5F_0%,#1F5A44_100%)] text-[#E9FFEF] sm:w-auto"
               >
                 <Link href="/puzzle" target="_blank" rel="noopener noreferrer">
                   Enter Fragments
@@ -145,18 +145,18 @@ export default function HubHomePage() {
           <Panel
             variant="subtle"
             className={cn(
+              hub.tile,
               chronicleStyles.hubTile,
               "relative overflow-hidden border border-[#BE8455]/45 p-6 shadow-[0_0_28px_rgba(192,132,83,0.12)] sm:p-8",
-              "motion-safe:transition-[translate,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-0.5",
-              "hover:border-[#DEAD82]/60 hover:shadow-[0_0_36px_rgba(192,132,83,0.20),0_0_22px_rgba(242,188,112,0.12)]",
             )}
+            style={{ ["--hub-rgb" as string]: "222 173 130", ["--hub-logo-rgb" as string]: "242 188 112" }}
           >
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center" data-hub-logo>
               <Image
                 src={chronicleCompact}
                 alt=""
                 unoptimized
-                className={cn("block h-12 w-auto max-w-full object-contain sm:h-14", homeLogoHover)}
+                className="block h-12 w-auto max-w-full object-contain sm:h-14"
               />
             </div>
             <h3 className="font-codex mt-3 text-xl font-semibold tracking-[0.08em] text-[#FFE1B9] sm:text-2xl">
@@ -168,7 +168,8 @@ export default function HubHomePage() {
             <Button
               asChild
               size="lg"
-              className={cn(chronicleStyles.entryButton, "mt-6 w-full border-[#DEAD82]/55 text-[#FFF0DA] hover:border-[#FFE1B9] sm:w-auto")}
+              data-hub-cta
+              className={cn(chronicleStyles.entryButton, "mt-6 w-full border-[#DEAD82]/55 text-[#FFF0DA] sm:w-auto")}
             >
               <Link href="/chronicle" target="_blank" rel="noopener noreferrer">
                 Enter Chronicle
@@ -179,19 +180,19 @@ export default function HubHomePage() {
           <Panel
             variant="subtle"
             className={cn(
+              hub.tile,
               tomeStyles.hubTile,
               "relative overflow-hidden border border-[#7089AA]/50 p-6 shadow-[0_0_28px_rgba(153,201,255,0.1)] sm:p-8",
-              "motion-safe:transition-[translate,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-0.5",
-              "hover:border-[#99C9FF]/75 hover:shadow-[0_0_32px_rgba(153,201,255,0.18)]",
             )}
+            style={{ ["--hub-rgb" as string]: "153 201 255", ["--hub-logo-rgb" as string]: "153 201 255" }}
           >
-            <div className="flex justify-center">
+            <div className="flex justify-center" data-hub-logo>
               <Image
                 src="/assets/tome-of-fyendal-logo.png"
                 alt=""
                 width={2106}
                 height={593}
-                className={cn("h-12 w-auto max-w-full object-contain sm:h-14", homeLogoHover)}
+                className="h-12 w-auto max-w-full object-contain sm:h-14"
               />
             </div>
             <h3 className="font-codex mt-3 text-xl font-semibold tracking-[0.08em] text-[#F1F7FF] sm:text-2xl">
@@ -200,7 +201,7 @@ export default function HubHomePage() {
             <p className="mt-3 max-w-prose text-sm leading-relaxed text-[#BDCCE2] sm:text-[0.95rem]">
               Read the artwork. Recall its artist, its card, or its first release.
             </p>
-            <Button asChild size="lg" variant="outline" className={cn(tomeStyles.entryButton, "mt-6 w-full motion-reduce:transition-none sm:w-auto")}>
+            <Button asChild size="lg" variant="outline" data-hub-cta className={cn(tomeStyles.entryButton, "mt-6 w-full sm:w-auto")}>
               <Link href="/tome" target="_blank" rel="noopener noreferrer">
                 Enter Tome of Fyendal
               </Link>
@@ -210,11 +211,13 @@ export default function HubHomePage() {
           <Panel
             variant="textured"
             className={cn(
+              hub.tile,
               runesStyles.hubTile,
-              "group relative overflow-hidden border border-[#8B68B4]/55 p-6 backdrop-blur-sm sm:p-8",
+              "relative overflow-hidden border border-[#8B68B4]/55 p-6 backdrop-blur-sm sm:p-8",
               "bg-[radial-gradient(ellipse_at_90%_0%,#50366a88,transparent_60%),linear-gradient(155deg,#211532,#130d1f)]",
               "shadow-[0_0_28px_rgba(199,164,255,0.1),inset_0_1px_0_rgba(228,205,255,0.08)]",
             )}
+            style={{ ["--hub-rgb" as string]: "199 164 255", ["--hub-logo-rgb" as string]: "199 164 255" }}
           >
             <h3 className={runesStyles.hubBrand} data-runes-hub-brand>
               <Image
@@ -223,6 +226,7 @@ export default function HubHomePage() {
                 width={56}
                 height={56}
                 data-runes-hub-seal
+                data-hub-logo
                 className={runesStyles.hubSeal}
               />
               <span>Read the Runes</span>
@@ -230,17 +234,29 @@ export default function HubHomePage() {
             <p className="mt-3 max-w-prose text-sm leading-relaxed text-[#D8CBE7] sm:text-[0.95rem]">
               Uncover the verified clues, study the artwork, and make one decisive answer.
             </p>
-            <Button asChild variant="ghost" size="lg" className={cn(runesStyles.hubEntryButton, "mt-6 w-full sm:w-auto")}>
+            <Button asChild variant="ghost" size="lg" data-hub-cta className={cn(runesStyles.hubEntryButton, "mt-6 w-full sm:w-auto")}>
               <Link href="/runes" target="_blank" rel="noopener noreferrer">
                 Enter Read the Runes
               </Link>
             </Button>
           </Panel>
-          <Panel variant="subtle" className="group relative overflow-hidden border border-[#829a87]/50 bg-[linear-gradient(145deg,#1b3023,#111f17)] p-6 shadow-[0_0_28px_rgba(130,154,135,0.1)] motion-safe:transition-[translate,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-0.5 hover:border-[#c2d3c7]/75 hover:shadow-[0_0_36px_rgba(130,154,135,0.2)] focus-within:border-[#c2d3c7]/75 focus-within:shadow-[0_0_36px_rgba(130,154,135,0.2)] sm:p-8">
-            <div className="flex justify-center"><Image src="/design/three-of-a-kind/hub-logo.webp" width={320} height={110} alt="" className="h-12 w-auto max-w-full object-contain motion-safe:transition-[filter] motion-safe:duration-300 group-hover:drop-shadow-[0_0_18px_rgba(194,211,199,0.4)] sm:h-14" /></div>
+          <Panel
+            variant="subtle"
+            className={cn(
+              hub.tile,
+              threeStyles.hubCard,
+              "relative overflow-hidden border border-[#829a87]/50 p-6 shadow-[0_0_28px_rgba(130,154,135,0.1)] sm:p-8",
+            )}
+            style={{ ["--hub-rgb" as string]: "194 211 199", ["--hub-logo-rgb" as string]: "194 211 199" }}
+          >
+            <div className="flex justify-center" data-hub-logo>
+              <Image src="/design/three-of-a-kind/hub-logo.webp" width={320} height={110} alt="" className="h-12 w-auto max-w-full object-contain sm:h-14" />
+            </div>
             <h3 className="font-codex mt-3 text-xl font-semibold tracking-[0.08em] text-[#f4ead8] sm:text-2xl">Three of a Kind</h3>
             <p className="mt-3 text-sm leading-relaxed text-[#c2d3c7]">Every card has its place. Match each intersection and meet the rules of the whole line.</p>
-            <Button asChild size="lg" variant="outline" className="mt-6 w-full border-[#829a87] text-[#f4ead8] sm:w-auto"><Link href="/three-of-a-kind" target="_blank" rel="noopener noreferrer">Enter Three of a Kind</Link></Button>
+            <Button asChild size="lg" variant="outline" data-hub-cta className="mt-6 w-full border-[#829a87] text-[#f4ead8] hover:bg-transparent hover:text-[#f4ead8] sm:w-auto">
+              <Link href="/three-of-a-kind" target="_blank" rel="noopener noreferrer">Enter Three of a Kind</Link>
+            </Button>
           </Panel>
         </div>
 

@@ -15,13 +15,6 @@
   box-shadow: inset 0 1px 0 #ffdeb45c, 0 3px 10px #1b120d70;
 }
 
-.entryButton:hover {
-  background:
-    linear-gradient(151deg, #815139ea, #563124f5),
-    url("./assets/hero.webp") 61% 34% / 185% auto no-repeat,
-    #74472e;
-}
-
 body:has(.siteHeader) {
   background:
     radial-gradient(ellipse at 12% 14rem, #94533738, transparent 33rem),

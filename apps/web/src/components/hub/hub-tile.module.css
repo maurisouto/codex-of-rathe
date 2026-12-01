@@ -1,0 +1,36 @@
+/* Shared hover behaviour for every experience tile on the Codex hub. Based on the Three of a Kind tile.
+   Each tile sets --hub-rgb (accent, space-separated channels) and --hub-logo-rgb (logo glow). */
+.tile {
+  --hub-rgb: 201 162 39;
+  --hub-logo-rgb: 201 162 39;
+  isolation: isolate;
+  transition: translate 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+}
+.tile [data-hub-logo] { transition: filter 300ms ease; }
+.tile [data-hub-cta] {
+  transition: translate 180ms ease, box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease;
+}
+@media (hover: hover) {
+  .tile:hover {
+    border-color: rgb(var(--hub-rgb) / 75%);
+    box-shadow: 0 0 36px rgb(var(--hub-rgb) / 20%);
+  }
+  .tile:hover [data-hub-logo] { filter: drop-shadow(0 0 18px rgb(var(--hub-logo-rgb) / 40%)); }
+  .tile [data-hub-cta]:hover {
+    border-color: rgb(var(--hub-rgb) / 95%);
+    box-shadow: 0 0 18px rgb(var(--hub-rgb) / 35%);
+    filter: brightness(1.12);
+  }
+}
+.tile:focus-within {
+  border-color: rgb(var(--hub-rgb) / 75%);
+  box-shadow: 0 0 36px rgb(var(--hub-rgb) / 20%);
+}
+.tile:focus-within [data-hub-logo] { filter: drop-shadow(0 0 18px rgb(var(--hub-logo-rgb) / 40%)); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile:hover { translate: 0 -2px; }
+  .tile [data-hub-cta]:hover { translate: 0 -1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile, .tile [data-hub-logo], .tile [data-hub-cta] { transition: none; }
+}
