@@ -309,6 +309,34 @@ describe("card-catalog-service", () => {
     expect(searchPlayableCatalogCardNames("vis", 20)).toEqual(["Visible Strike"]);
   });
 
+  it("keeps a card whose only Token rarity is on one printing and its legacy card-level rarity", () => {
+    const source: Card[] = [
+      {
+        ...fab({
+          name: "Starter Weapon",
+          cardIdentifier: "starter-weapon",
+          types: [Type.Weapon],
+          printings: [
+            printing({ identifier: "W1", set: Release.Monarch, image: "W1", rarity: Rarity.Token }),
+            printing({ identifier: "C1", set: Release.Monarch, image: "C1", rarity: Rarity.Common }),
+          ],
+        }),
+        rarity: Rarity.Token,
+      } as Card,
+      {
+        ...fab({
+          name: "Starter Hero",
+          cardIdentifier: "starter-hero",
+          types: [Type.Hero],
+          printings: [printing({ identifier: "H1", set: Release.Monarch, image: "H1", rarity: Rarity.Legendary })],
+        }),
+        rarity: Rarity.Token,
+      } as Card,
+    ];
+    const built = buildCatalogFromFaBCards(source);
+    expect(built.allCards.map((row) => row.printingIdentifier)).toEqual(["C1"]);
+  });
+
   it("searchPlayableCatalogCardNames returns [] when playable list is empty", () => {
     __applyCatalogForTests(buildCatalogFromFaBCards([]));
     expect(searchPlayableCatalogCardNames("vis", 20)).toEqual([]);

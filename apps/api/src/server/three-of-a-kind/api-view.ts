@@ -1,4 +1,5 @@
 import { normalizeGuessText } from "@/lib/game/guess-normalize";
+import { isTcgplayerArtUrl } from "@/lib/card-art-url";
 import type { SnapshotCard } from "./api-catalog";
 import { isNumericAttribute } from "./constraint-model";
 import { evaluateLocalLineFeasibility, presentLineConstraint } from "./collective-constraints";
@@ -126,6 +127,12 @@ export function presentRun(
 
 export type PublicRun = ReturnType<typeof presentRun>;
 
+/** Prefer a printing whose art is known to resolve; otherwise keep the first printing. */
+function preferReliableArt(current: SnapshotCard | undefined, candidate: SnapshotCard) {
+  if (!current) return candidate;
+  return !isTcgplayerArtUrl(current.imageUrl) && isTcgplayerArtUrl(candidate.imageUrl) ? candidate : current;
+}
+
 function presentSearchGroup(variants: Map<string, SnapshotCard>, representative?: SnapshotCard) {
   const first = representative ?? variants.values().next().value!;
   return {
@@ -153,13 +160,14 @@ export function searchRunCatalog(state: ThreeOfAKindRunState, cards: RunCards, c
   const currentVariants = new Map<string, SnapshotCard>();
   for (const card of Object.values(cards)) {
     if (selected && card.nameKey === selected.nameKey) {
-      if (!currentVariants.has(card.cardIdentifier) || card.id === selected.id) currentVariants.set(card.cardIdentifier, card);
+      if (card.id === selected.id) currentVariants.set(card.cardIdentifier, card);
+      else if (currentVariants.get(card.cardIdentifier)?.id !== selected.id) currentVariants.set(card.cardIdentifier, preferReliableArt(currentVariants.get(card.cardIdentifier), card));
       continue;
     }
     if (!hasQuery || !card.nameKey.includes(term) || used.has(card.nameKey)) continue;
     const group = groups.get(card.nameKey) ?? new Map<string, SnapshotCard>();
     // A pitch option represents a logical card variant. Its reprints share the same playable facts.
-    if (!group.has(card.cardIdentifier)) group.set(card.cardIdentifier, card);
+    group.set(card.cardIdentifier, preferReliableArt(group.get(card.cardIdentifier), card));
     groups.set(card.nameKey, group);
   }
   const results = [...groups.entries()].sort(([left], [right]) => {
