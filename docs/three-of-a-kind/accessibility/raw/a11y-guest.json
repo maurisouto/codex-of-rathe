@@ -1,0 +1,176 @@
+{
+  "axe": [
+    {
+      "name": "setup (guest, desktop)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 42,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 22
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "board 3×3 Normal (guest, desktop)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 39,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 33
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "search dialog with results",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 20,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "search dialog after a submission",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 24,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "How to play dialog",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 13,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 5
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "abandon dialog",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 12,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "result (abandoned, guest)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 40,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 12
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "board 4×4 Hard (dark scheme, reduced motion)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 39,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 47
+        }
+      ],
+      "violations": []
+    }
+  ],
+  "keyboard": {
+    "guest": {
+      "tabsToFirstRadio": 9,
+      "sizeRadio": {
+        "tag": "input",
+        "name": "",
+        "focusVisible": true,
+        "inDialog": false
+      },
+      "difficultyRadio": {
+        "tag": "input",
+        "name": "",
+        "focusVisible": true,
+        "inDialog": false
+      },
+      "startButton": {
+        "tag": "button",
+        "name": "Start grid",
+        "focusVisible": true,
+        "inDialog": false
+      },
+      "focusAfterStart": {
+        "tag": "h1",
+        "name": "Three of a Kind grid",
+        "focusVisible": true,
+        "inDialog": false
+      },
+      "tabsToFirstCell": 7,
+      "cell": {
+        "tag": "button",
+        "name": "R1 C1. Selected. Defense at least 4. Defense at most 4. Empt",
+        "focusVisible": true,
+        "inDialog": false
+      },
+      "focusOnDialogOpen": {
+        "tag": "button",
+        "name": "Close",
+        "focusVisible": true,
+        "inDialog": true
+      },
+      "focusAfterDialogSettles": {
+        "tag": "input",
+        "name": "three-card-search",
+        "focusVisible": true,
+        "inDialog": true
+      },
+      "submit": {
+        "tag": "button",
+        "name": "Submit Snag, Blue",
+        "focusVisible": true,
+        "inDialog": true
+      },
+      "focusTrappedInDialog": true,
+      "focusAfterEscape": {
+        "tag": "button",
+        "name": "R1 C1. Selected. Defense at least 4. Defense at most 4. Empt",
+        "focusVisible": true,
+        "inDialog": false
+      },
+      "missingFocusIndicator": []
+    },
+    "abandonDialogFocus": {
+      "tag": "button",
+      "name": "Close",
+      "focusVisible": false,
+      "inDialog": true
+    },
+    "focusOnResult": {
+      "tag": "h1",
+      "name": "Grid abandoned",
+      "focusVisible": false,
+      "inDialog": false
+    }
+  },
+  "reflow": [],
+  "reducedMotion": {
+    "reduce": [],
+    "noPreferenceAnimated": 2
+  },
+  "errors": []
+}
