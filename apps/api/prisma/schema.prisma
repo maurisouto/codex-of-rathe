@@ -539,6 +539,8 @@ model ThreeOfAKindRun {
   @@index([ownerKey, status, startedAt])
   @@index([userId, startedAt])
   @@unique([ownerKey, gridId], map: "three_of_a_kind_runs_owner_grid_key")
+  // Raw SQL in 20261126120000_three_of_a_kind: partial unique index three_of_a_kind_runs_one_active_per_owner
+  // (owner_key) WHERE status = 'ACTIVE'. Prisma cannot express it; remove any generated DROP INDEX for it.
   @@map("three_of_a_kind_runs")
 }
 
@@ -575,7 +577,7 @@ model ThreeOfAKindEvent {
   @@map("three_of_a_kind_events")
 }
 
-/// One immutable terminal result per run, including guest/abandoned outcomes. Only authenticated wins rank.
+/// One immutable terminal result per signed-in run, including abandoned outcomes. Guest outcomes stay in the run state. Only wins rank.
 model ThreeOfAKindResult {
   runId           String   @id @map("run_id") @db.Uuid
   ownerKey        String   @map("owner_key")
@@ -624,7 +626,7 @@ model ThreeOfAKindStat {
   @@map("three_of_a_kind_stats")
 }
 
-/// Configuration-scoped personal bests; historical rows remain intact when scoring evolves.
+/// Configuration-scoped personal bests. Scores are compared across scoring versions, so a scoring change must reset or migrate them.
 model ThreeOfAKindBest {
   userId         String   @map("user_id") @db.Uuid
   boardSize      Int      @map("board_size")

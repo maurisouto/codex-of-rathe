@@ -13,6 +13,8 @@ import { Help } from "./help";
 import styles from "./three-of-a-kind.module.css";
 
 type Modal = "search" | "card" | "condition" | "help" | "faq" | "abandon" | null;
+const CHECK_UNAVAILABLE = "Completion check unavailable. You can keep playing.";
+
 export function ThreeOfAKindPlay({ initialRunId }: { initialRunId?: string }) {
   const { user, isLoading } = useAuth();
   if (isLoading) return <p role="status">Loading your session…</p>;
@@ -104,7 +106,7 @@ function ActorGame({ initialRunId }: { initialRunId?: string }) {
     if (!game || !active || game.feasibility !== "PENDING") return;
     let cancelled = false;
     // Most checks finish within tens of milliseconds, so ask early and then back off.
-    const poll = () => api.game(game.runId).then(next => { if (cancelled) return; if (next.revision === game.revision && next.feasibility === "PENDING") timer = setTimeout(poll, 1800); else setGame(current => current && current.revision <= next.revision ? next : current); }).catch(() => { if (cancelled) return; setNotice("Completion check unavailable. You can keep playing."); timer = setTimeout(poll, 1800); });
+    const poll = () => api.game(game.runId).then(next => { if (cancelled) return; setNotice(current => current === CHECK_UNAVAILABLE ? "" : current); if (next.revision === game.revision && next.feasibility === "PENDING") timer = setTimeout(poll, 1800); else setGame(current => current && current.revision <= next.revision ? next : current); }).catch(() => { if (cancelled) return; setNotice(CHECK_UNAVAILABLE); timer = setTimeout(poll, 1800); });
     let timer = setTimeout(poll, 250);
     return () => { cancelled = true; clearTimeout(timer); };
   }, [game, active]);
@@ -129,7 +131,9 @@ function ActorGame({ initialRunId }: { initialRunId?: string }) {
   async function act(action: Action, requestId = crypto.randomUUID(), expectedRevision = game?.revision ?? 0) {
     if (!game || lock.current) return; lock.current = true; setBusy(true); setError(""); setFeedback("");
     try {
-      const next = await api.act(game.runId, action, requestId, expectedRevision); setPending(null); setGame(next);
+      const next = await api.act(game.runId, action, requestId, expectedRevision); setPending(null);
+      // A completion check may already have delivered this revision with its proof; keep that over the pending copy.
+      setGame(current => !current || next.revision > current.revision || current.feasibility === "PENDING" ? next : current);
       const fb = next.feedback;
       if (fb?.kind === "invalid" && next.status === "ACTIVE") setFeedback(`${action.action === "place" ? submissionLabel(action.variantId) + ". " : ""}${fb.failures.map(f => f.explanation).join(" ") || (fb.reason === "name-already-used" ? "This card name is already on the board." : "This card does not satisfy both individual conditions.")} ${fb.actualDeduction} points deducted. ${next.score} points remain.`);
       else if (fb?.kind === "terminal" || next.status !== "ACTIVE") { trigger.current = null; setModal(null); setNotice(""); if (destination && action.action === "abandon") { navigating.current = true; window.location.assign(destination); return; } }

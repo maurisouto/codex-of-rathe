@@ -104,6 +104,23 @@ On 2026-11-30 an agent played all 12 configurations through the real UI against 
 
 Automated checks against the real application found 0 axe violations (WCAG 2.2 A/AA) in 15 page states, including 320 px and Pixel 7 layouts, dialogs, dark scheme and reduced motion. A pixel-level measurement of the 133 text nodes axe could not decide found no contrast failures (lowest near-worst ratio 6.0:1). Keyboard-only play, dialog focus handling, 320 px reflow and reduced motion all passed. Two fixes came out of it: focus now moves to the board after a grid starts, instead of falling to the document body, and plain text links are underlined. Screen readers, physical devices and forced colors remain unverified. Details: [accessibility/README.md](accessibility/README.md).
 
+## Independent review of the full branch (§44)
+
+On 2026-12-01 a separate agent, with no part in the implementation, reviewed the full diff against `main` by reading the code. Verdict: ready for a draft PR, no blockers. It confirmed run ownership checks, idempotency and revision guards, that the witness never reaches the client, solver soundness (no false deadlocks), the safety of the `proven_deadlocks` migration, and that the docs do not claim human playtesting.
+
+Resolved:
+
+- Overflow grid generation is capped at 250 grids per configuration. Before, repeated abandon-and-start loops could grow the pool and keep a worker busy without limit.
+- The partial unique index `three_of_a_kind_runs_one_active_per_owner` cannot be declared in `schema.prisma`. A schema note and `migrations.test.ts` now guard it against a generated `DROP INDEX`. A `prisma migrate diff` drift check could not run in the review environment because the schema engine download was blocked.
+- Schema comments for guest results and personal bests now match the code.
+- The client clears the "completion check unavailable" notice after a successful check. An action response no longer replaces a completion proof that already arrived for the same revision.
+
+Open for the owner:
+
+- Because abandoning is free and the reserve tier shows at start, a player can restart until a 3,050 board comes up. Guest play can also scout grids from the shared pool. Options: rank perfect runs by time across tiers, add a cost or cooldown to abandoning, or accept and document it.
+- A budget `UNKNOWN` retries once even when the cause was the node cap rather than time. The benchmark recorded 0 `UNKNOWN` results, so this is left as is.
+- Edits outside the feature folders: the Tome label cache and Tome and Runes test timeouts. None affect leaderboards or stats.
+
 ## Delivery and verification ledger
 
 This file records repository facts and target evidence. Add actual commands, catalog hashes, seed ranges, benchmark raw results, tests, gameplay sessions, reviews, refinements, and any deviation only when performed. Never copy the supplied spike numbers into implementation results without reproducing them.

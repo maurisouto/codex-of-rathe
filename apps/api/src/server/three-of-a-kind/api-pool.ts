@@ -18,6 +18,9 @@ import type { WorkerGenerationResult } from "./solver-worker";
 const requestedTarget = Number(process.env.THREE_OF_A_KIND_POOL_TARGET);
 export const THREE_OF_A_KIND_POOL_TARGET = Number.isInteger(requestedTarget) && requestedTarget >= 1 && requestedTarget <= 100
   ? requestedTarget : 10;
+// Overflow grids keep replays fresh for a player who has seen the whole pool. The cap bounds pool growth and
+// generation work when starts are repeated deliberately; past it, that player waits for catalog or version turnover.
+const MAX_GRIDS_PER_CONFIGURATION = 250;
 const WARMUP_BUDGET_MS = 120_000;
 const WARMUP_EXTRA_ATTEMPTS = 2;
 const GENERATION_TIMEOUT_MS = 4_000;
@@ -52,7 +55,7 @@ async function publishGrid(grid: ValidatedGrid, hash: string, allowOverflow: boo
   return prisma.$transaction(async (tx): Promise<FillStatus> => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(${POOL_LOCK_NAMESPACE}::int, ${key}::int)`;
     const active = currentGridFilter(grid.size, grid.difficulty, hash);
-    if (!allowOverflow && await tx.threeOfAKindGrid.count({ where: active }) >= THREE_OF_A_KIND_POOL_TARGET) return "full";
+    if (await tx.threeOfAKindGrid.count({ where: active }) >= gridLimit(allowOverflow)) return "full";
     const data = {
       ...active,
       definition: definition as Prisma.InputJsonValue,
@@ -74,6 +77,10 @@ async function publishGrid(grid: ValidatedGrid, hash: string, allowOverflow: boo
   });
 }
 
+function gridLimit(allowOverflow: boolean) {
+  return allowOverflow ? MAX_GRIDS_PER_CONFIGURATION : THREE_OF_A_KIND_POOL_TARGET;
+}
+
 function ensureGrid(size: GridSize, difficulty: GridDifficulty, allowOverflow = false): Promise<FillStatus> {
   if (closing) return Promise.resolve("unavailable");
   const key = `${size}:${difficulty}:${allowOverflow}`;
@@ -88,7 +95,7 @@ function ensureGrid(size: GridSize, difficulty: GridDifficulty, allowOverflow = 
 async function fillGrid(size: GridSize, difficulty: GridDifficulty, allowOverflow: boolean): Promise<FillStatus> {
   const { hash, pool, persist } = getCurrentCatalog();
   const where = currentGridFilter(size, difficulty, hash);
-  if (!allowOverflow && await prisma.threeOfAKindGrid.count({ where }) >= THREE_OF_A_KIND_POOL_TARGET) return "full";
+  if (await prisma.threeOfAKindGrid.count({ where }) >= gridLimit(allowOverflow)) return "full";
   if (closing) return "unavailable";
   const createdAt = await persist();
   const previous = allowOverflow ? null : await getRevalidationCandidate(size, difficulty, hash, createdAt);
