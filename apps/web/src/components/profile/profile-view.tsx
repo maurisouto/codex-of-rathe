@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { PublicProfileResponse } from "@/lib/profile/types";
+import { ExperienceSummaryCards } from "@/components/profile/experience-cards";
 import { Button } from "@/components/ui/button";
 import { EmptyStateWell } from "@/components/ui/empty-state";
 import { Panel } from "@/components/ui/panel";
@@ -478,6 +479,15 @@ export function ProfileView({
                 </>
               )}
             </Panel>
+            {data.experiences ? (
+              <ExperienceSummaryCards
+                summaries={data.experiences}
+                isOwnProfile={isOwnProfile}
+                isCodex={isCodex}
+                linkProps={codexExperienceLinkProps}
+                formatLastPlayed={formatRelativeLastPlayed}
+              />
+            ) : null}
           </div>
         </section>
       ) : (

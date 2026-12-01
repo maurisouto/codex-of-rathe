@@ -28,6 +28,15 @@ export type ProfileRecentChallengeHosted = {
   createdAt: string;
 };
 
+/** Per-minigame highlights; zero or empty values mean the player has not played it. */
+export type ProfileExperienceSummaries = {
+  /** Streak is the best level; Timed and Untimed are the fastest time in milliseconds. */
+  chronicle: { bests: { mode: "streak" | "timed" | "untimed"; score: number }[] };
+  tome: { runs: number; bestScore: number | null; lastPlayedAt: string | null };
+  runes: { rounds: number; wins: number; bestClues: number | null; lastPlayedAt: string | null };
+  threeOfAKind: { gamesPlayed: number; victories: number; perfectGrids: number; lastPlayedAt: string | null };
+};
+
 export type PublicProfileResponse = {
   id: string;
   displayName: string;
@@ -38,4 +47,5 @@ export type PublicProfileResponse = {
   stats: PublicProfileStats;
   recentGames: ProfileRecentGame[];
   recentChallengesHosted: ProfileRecentChallengeHosted[];
+  experiences?: ProfileExperienceSummaries;
 };

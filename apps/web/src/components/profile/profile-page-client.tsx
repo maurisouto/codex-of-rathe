@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/auth-context";
 import { ProfileSignInCta, ProfileView } from "@/components/profile/profile-view";
@@ -129,7 +128,6 @@ export function ProfilePageClient({ brand = "guess", scope = "global" }: Profile
           : "Your Guess performance, records, and challenge trail."
       }
     >
-      {scope === "global" && <p className="mb-4 text-sm text-[var(--mist)]"><Link href="/three-of-a-kind/stats" className="underline">Three of a Kind · Your archive and personal records</Link></p>}
       <ProfileView
         data={data}
         showEmail
