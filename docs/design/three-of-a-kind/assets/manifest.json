@@ -1,0 +1,56 @@
+[
+  {
+    "path": "apps/web/public/design/three-of-a-kind/logo-horizontal.webp",
+    "width": 1200,
+    "height": 400,
+    "format": "webp",
+    "hasAlpha": true,
+    "bytes": 226324,
+    "status": "candidate derivative; AF-1 source extraction fidelity exception; not a certified editable master"
+  },
+  {
+    "path": "apps/web/public/design/three-of-a-kind/logo-header.webp",
+    "width": 640,
+    "height": 213,
+    "format": "webp",
+    "hasAlpha": true,
+    "bytes": 81968,
+    "status": "candidate derivative; AF-1 source extraction fidelity exception; not a certified editable master"
+  },
+  {
+    "path": "apps/web/public/design/three-of-a-kind/hub-logo.webp",
+    "width": 840,
+    "height": 280,
+    "format": "webp",
+    "hasAlpha": true,
+    "bytes": 126520,
+    "status": "candidate derivative; AF-1 source extraction fidelity exception; not a certified editable master"
+  },
+  {
+    "path": "apps/web/public/design/three-of-a-kind/emblem.webp",
+    "width": 256,
+    "height": 256,
+    "format": "webp",
+    "hasAlpha": true,
+    "bytes": 31828,
+    "status": "candidate derivative; AF-1 source extraction fidelity exception; not a certified editable master"
+  },
+  {
+    "path": "apps/web/public/design/three-of-a-kind/icon-48.png",
+    "width": 48,
+    "height": 48,
+    "format": "png",
+    "hasAlpha": true,
+    "bytes": 4435,
+    "status": "candidate derivative; AF-1 source extraction fidelity exception; not a certified editable master"
+  },
+  {
+    "path": "apps/web/public/design/three-of-a-kind/icon-24.png",
+    "width": 24,
+    "height": 24,
+    "format": "png",
+    "hasAlpha": true,
+    "bytes": 1536,
+    "status": "candidate derivative; AF-1 source extraction fidelity exception; not a certified editable master"
+  }
+]

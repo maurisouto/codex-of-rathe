@@ -1,0 +1,109 @@
+{
+  "scope": "Explicit candidate CSS color pairs, including brighter panel endpoint; not whole-site automated WCAG certification or bitmap typography contrast",
+  "pairs": [
+    {
+      "role": "Body on forest",
+      "foreground": "#f4ead8",
+      "background": "#101a16",
+      "target": 4.5,
+      "ratio": 14.9,
+      "pass": true
+    },
+    {
+      "role": "Body on lightest hunter panel",
+      "foreground": "#f4ead8",
+      "background": "#263d30",
+      "target": 4.5,
+      "ratio": 9.82,
+      "pass": true
+    },
+    {
+      "role": "Supporting on hunter",
+      "foreground": "#bdc8c0",
+      "background": "#263d30",
+      "target": 4.5,
+      "ratio": 6.8,
+      "pass": true
+    },
+    {
+      "role": "Selected condition text",
+      "foreground": "#e5eee7",
+      "background": "#355640",
+      "target": 4.5,
+      "ratio": 6.93,
+      "pass": true
+    },
+    {
+      "role": "Dynamic count",
+      "foreground": "#d4e4d9",
+      "background": "#294335",
+      "target": 4.5,
+      "ratio": 8.16,
+      "pass": true
+    },
+    {
+      "role": "Error details",
+      "foreground": "#ffdedb",
+      "background": "#382226",
+      "target": 4.5,
+      "ratio": 11.74,
+      "pass": true
+    },
+    {
+      "role": "Deadlock warning",
+      "foreground": "#f0ddbc",
+      "background": "#342d1e",
+      "target": 4.5,
+      "ratio": 10.24,
+      "pass": true
+    },
+    {
+      "role": "Review toolbar",
+      "foreground": "#d9e9dd",
+      "background": "#243b30",
+      "target": 4.5,
+      "ratio": 9.55,
+      "pass": true
+    },
+    {
+      "role": "Focus outline on panel",
+      "foreground": "#b4edca",
+      "background": "#263d30",
+      "target": 3,
+      "ratio": 8.87,
+      "pass": true
+    },
+    {
+      "role": "Selected outline on cell",
+      "foreground": "#c6ebce",
+      "background": "#294335",
+      "target": 3,
+      "ratio": 8.3,
+      "pass": true
+    },
+    {
+      "role": "Pitch text backing",
+      "foreground": "#ffffff",
+      "background": "#08130f",
+      "target": 4.5,
+      "ratio": 18.91,
+      "pass": true
+    },
+    {
+      "role": "Condition structural border",
+      "foreground": "#819b89",
+      "background": "#203628",
+      "target": 3,
+      "ratio": 4.31,
+      "pass": true
+    },
+    {
+      "role": "Cell boundary",
+      "foreground": "#819b89",
+      "background": "#203a2a",
+      "target": 3,
+      "ratio": 4.11,
+      "pass": true
+    }
+  ]
+}

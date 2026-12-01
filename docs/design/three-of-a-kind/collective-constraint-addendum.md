@@ -1,0 +1,67 @@
+# Three of a Kind — Collective Constraint Design Addendum
+
+**Approved by the product owner on 2026-11-26.** Independent design review verdict: ready for implementation. This addendum supplements the original Design Freeze, candidate `fd0a4d8a662e4c0fb281bc867730e8628d64e0bb`, recorded by freeze commit `c37718956fbfff83a873d20586974c0ddd14579c`. It covers only collective constraint presentation, associated board states, and related help and result content. The owner approval was received in this conversation after review of this exact preview and evidence set; the original Design Freeze remains byte-for-byte unchanged.
+
+## Board and line inspection
+
+Keep the HUD, selected-cell summary and board in the frozen order. Put a collective rule inside its own existing row or column header, directly below the individual condition and separated by an aged silver divider. The line keeps a single button and its existing position and width. Unconstrained headers show only the individual condition. Preserve the card art, pitch bar, name overlay, and existing cell actions. Easy retains the frozen board without the collective row or column affordance.
+
+Use a short label and progress on separate lines when space permits. At a narrow width, use up to two lines for the rule shorthand, with the absolute current value beneath or alongside the status symbol. Keep the target and its comparison visible. The same header button opens the existing native condition inspector showing the individual condition, full collective rule, current progress, and line state in that order. A row uses its existing left header, a column uses its existing top header. Row and column codes remain available when individual labels abbreviate. Add a short “Collective rules apply to the whole row or column” legend to the existing intersection area on applicable boards.
+
+| Rule | Desktop label | Compact label | Typical progress in the header and inspector |
+| --- | --- | --- | --- |
+| Exact sum | Total pitch = 6 | Pitch =6 | “4 now” and “Current pitch 4, target 6, 2 of 3 cards placed” |
+| Minimum sum | Total attack ≥ 12 | Atk ≥12 | “9 now” and “Current attack 9, minimum 12, 2 of 3 cards placed” |
+| Maximum sum | Total cost ≤ 5 | Cost ≤5 | “3 now” and “Current cost 3, maximum 5, 2 of 3 cards placed” |
+| Exact count | Exactly 2 blue cards | Blue ×2 | “1 now” and “1 blue card placed, target 2, 2 of 3 cards placed” |
+| Required distribution | Defense 3 × 4, 4 × 1 | Def mix | “3/5 fit” and “Defense 3: 2 of 4. Defense 4: 1 of 1. 3 of 5 cards placed.” Narrow headers show coverage using the capped contribution for each required bucket. The inspector immediately shows all bucket targets, actual counts and any extra values. |
+| All different | All costs different | Cost ≠ | “2/3 diff” and “2 distinct costs, 3 required. Cost 1 appears twice.” |
+
+The label examples describe the UI contract and leave production family and attribute combinations to the measured generation and rules process. Narrow labels can use `Atk` and `Def`. The inspector and accessible name use “attack” and “defense” and speak operators as “equals”, “at least” and “at most”. Use color for reinforcement and a symbol for visual scanning. Render the symbol with `aria-hidden` and include the full state in the button's accessible name. Selected headers retain the frozen selection background. Their collective divider uses a brighter silver edge to keep the two rules visibly separate.
+
+## States and feedback
+
+| State | Visible cue and inspector wording | Meaning |
+| --- | --- | --- |
+| Open line | `○` and “In progress” | Cards remain open and no local impossibility is proven. Keep the visible contribution and target. |
+| Currently meets target with open cells | `≈` and “Meets target so far” | The present total meets the rule, but the line is incomplete. Future placements can change it. |
+| Complete and satisfied | `✓` and “Satisfied” | The full line meets its collective rule. |
+| Proven locally impossible | `!` and “Cannot satisfy this line as placed” | Current fixed cards preclude satisfying this line. Preserve valid placements and their usual cell actions. |
+| Complete and violated | `×` and “Rule not met” | The full line fails direct evaluation. Show the final contribution and state which requirement remains unmet. |
+| Analysis pending or unavailable | `…` and “Checking possible completions” or “Completion check unavailable” | Validation budget has not resolved feasibility. Keep the contribution and target. Do not use violation language or a deadlock symbol for an indeterminate result. |
+
+Use the frozen forest surfaces for progress, emerald plus a check for a satisfied line, and the frozen amber warning family for proven impossible or violated rules. Keep rose for rejected submissions in the frozen search feedback. Header states and symbols use fixed spacing so a change of state does not shift the cells or cause an announcement on every line. A line state describes that line. Local satisfaction or open feasibility does not establish a global completion.
+
+When a placed card has no supported value for a required attribute, give the header a visible `—` indicator. Display known contribution as “3 known” when there are supported values and omit the numeric progress when there are none. The inspector identifies the affected card and cell and explains the difference between “has no printed defense” and “has a variable defense value, X, that this rule cannot use”. Preserve the printed token when the catalog supplies one. Missing and unsupported values cannot satisfy the rule. Numeric zero remains a known value and is displayed as `0`. An unsupported fixed contribution proves local impossibility if every card in the line requires a supported value. Show `!` on an incomplete line or `×` on a completed line alongside `—`.
+
+An accepted move retains its placed card even if it violates a collective rule. A global proof of no completion uses the frozen amber board-status strip and a polite announcement. Use “Board cannot currently be completed. Your placement is valid. Change a placed card to continue toward a solution. No extra points deducted.” Easy keeps existing localization assistance. On Normal, Hard and Expert the global strip does not call out or focus a specific line or cell. Players inspect line details through the headers. A timed-out or indeterminate global check can announce “Completion check unavailable. You can keep playing.” It may update on a later verification of the same board revision. Clear a stale warning when the board changes and present only status that belongs to the displayed revision. After correcting a proven deadlock, announce “The board can be completed again” only after a valid global completion is verified for the current revision.
+
+For a full board that fails collective evaluation, keep the board active. Use a single warning strip: “All cells are filled. A collective rule still needs attention. Change a placed card to meet the remaining rules.” Add “No extra points deducted” when applicable, keep the existing actions usable, and do not open a result or failure dialog. If the move depletes the reserve, the existing zero-score defeat takes precedence. There is no collective penalty entry. Corrections still show their existing price.
+
+## Keyboard, screen reader and responsive behavior
+
+- Native header buttons appear in unchanged reading order. Enter, Space and touch open the existing inspector, Escape closes it, and focus returns to the initiating header. The inspector uses a proper dialog name and readable, separate headings for individual condition and collective rule.
+- Use an accessible header name such as “Row 1. Individual condition: Ranger. Collective rule: total cost equals 2. Current cost 1 of 2. 3 of 3 cards placed. Rule not met.” Use the native dialog for longer distributions and missing-value details. Never require hover, a glyph or hue to identify a rule. Announce significant board transitions once using the existing polite status channel; exclude static rule updates and timer ticks from live regions.
+- Keep the frozen maximum board width and use the frozen cell aspect ratio as the height floor. A compact constrained row can grow above that floor so its header can show both conditions and keep a stable status area. Cells in that row stay aligned and preserve the artwork's natural proportions through cropping. On desktop, show the collective text inside the aligned individual header. On 3×3 at phone widths, wrap the individual label when room permits. On 4×4 and 5×5 at phone widths, use the existing R/C codes and short individual label, then a compact rule and progress beneath the divider. The 4×4 header rail remains `minmax(58px, 19%)` above 360px. At ≤360px and normal text size use the frozen 44px row-header track, 3px gaps and full-width cells.
+- At extreme text enlargement in a narrow viewport, allow scrolling inside the grid region if its minimum readable width exceeds the available space. In this case the rail grows with text size. Make the scrolling region focusable with an accessible name and preserve native scrolling and header inspection. The rest of the page reflows without horizontal scrolling. At standard text sizes the grid keeps its regular width and tab order. Retain the frozen no-overflow expectation for 200% root text at a 640px CSS viewport.
+- Keep a minimum 44×44px target, reserve space for a short status line on each constrained header, and allow vertical page reflow. For 5×5, inspect long names, cost and defense labels, intersecting constraints, filled cells, and a full but invalid state. Use tabular numerals, a clearly visible focus outline and system active borders in forced colors. Honor reduced motion. Carry forward the frozen test targets of 1280×900, 768×1024, 390×844, 320×900 and text reflow. The preview supplies browser screenshots and leaves mobile OS keyboard, supported browsers and assistive technology for production validation.
+
+## Results and help
+
+In the frozen results area, add “Collective rules · 2 of 3 satisfied” directly above the read-only Final board when at least one collective rule applies. Easy and other unconstrained boards omit that row. Where a result includes unfinished or violated lines, keep them inspectable in their headers and count only complete satisfied lines. Defeat and abandonment retain their existing titles and metrics. Victory requires a full board, individual and collective requirements, canonical-name uniqueness, and positive reserve. Preserve the frozen Perfect Grid outcome for a victory with zero errors and corrections. The existing expandable score breakdown continues to show only actual errors and corrections. No displayed rule text or interaction gives a solution, card recommendation, or candidate domain.
+
+Add an existing-style How to Play step, “Read the whole line,” and use the 3×3 Ranger row as the verified example. Three of a Kind red costs 1, Amplifying Arrow yellow costs 0, and Blizzard Bolt blue costs 1. They sum to 2. Bolt’n’ Shot blue costs 0 and fits the Ranger and blue individual conditions. Using it in the third cell instead gives a cost total of 1. The placement is valid. A completed board with that unmet rule stays active. Card facts and full artwork files come from the frozen design's catalog fixtures from `@flesh-and-blood/cards@3.6.239`. Practice retains its existing protection for an active game and its exclusion from records.
+
+| FAQ | Proposed copy |
+| --- | --- |
+| How do collective rules work? | Some lines have a rule for the cards together. Tap its header for the target and what your placed cards contribute. Each card must still meet both individual conditions. |
+| Can a valid placement leave my grid stuck? | Yes. A card can fit its cell and leave no way to complete the grid. Change a placed card to open up options. The warning itself costs no points. |
+| What if a card has no number for a rule? | A missing or unsupported value cannot satisfy that numeric rule. You may still place the card if it fits both individual conditions. Tap the line header to see which value is unavailable. |
+| Why is a filled grid still active? | Every collective rule must also be met. If points remain, you can replace or remove cards to correct the grid. The existing correction cost applies. |
+| Which difficulties have collective rules? | Easy uses individual conditions and unique card names. Other difficulties may add line rules. More advanced grids can have more interacting rules. |
+
+## Review artifacts
+
+Run `node docs/design/three-of-a-kind/collective-preview/serve.mjs /tmp/rathe-three-of-a-kind` from the implementation worktree and open `http://127.0.0.1:3051`. The review page reads the verified freeze checkout's artwork, optional built font files, styles and fixtures. Select 3×3, 4×4 or 5×5 and switch among the staged states. Open a header to inspect full wording. At 3×3, correct the card at R1/C3 in both the proven deadlock and full-board example. The first correction restores a possible completion and leaves play active. The second satisfies all rules and shows a result. The switcher, fixed scenarios and demonstrative score values are review controls.
+
+Verify the art-led cell geometry, the distinction between individual and collective rules, the visual states, the full-board correction flow and readability at the small viewport. The screenshots and their capture conditions are listed in [preview evidence](collective-preview/evidence.md).

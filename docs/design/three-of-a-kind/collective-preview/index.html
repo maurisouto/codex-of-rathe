@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three of a Kind · Collective rule design review</title>
+  <link rel="stylesheet" href="/frozen.css">
+  <link rel="stylesheet" href="/preview.css">
+  <script type="module" src="/preview.mjs"></script>
+</head>
+<body>
+  <div class="root">
+    <aside class="review" aria-label="Design review controls">
+      <details open>
+        <summary>Collective rule design review · scripted states</summary>
+        <div class="reviewControls">
+          <label>Board size
+            <select id="board-size">
+              <option value="3">3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="5" selected>5 × 5</option>
+            </select>
+          </label>
+          <label>Sample state
+            <select id="scenario">
+              <option value="playing">In progress</option>
+              <option value="pending">Completion check pending</option>
+              <option value="unavailable">Completion check unavailable</option>
+              <option value="missing">Missing numeric attribute</option>
+              <option value="deadlock">Proven deadlock</option>
+              <option value="recovered">Solvable after correction</option>
+              <option value="full-invalid">Full grid, rule unmet</option>
+              <option value="victory">Victory result</option>
+              <option value="defeat">Defeat result</option>
+              <option value="easy">Easy board</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </aside>
+    <header class="header">
+      <div class="headerInner">
+        <div class="brand">
+          <img src="/design/three-of-a-kind/emblem.webp" alt="" width="54" height="54">
+          <span>Three of a Kind</span>
+        </div>
+        <nav class="nav" aria-label="Three of a Kind">
+          <button id="how-to" type="button">How to play &amp; FAQ</button>
+        </nav>
+        <span class="account">GUEST</span>
+      </div>
+    </header>
+    <main id="scene" class="main">
+      <h1>Three of a Kind</h1>
+      <p class="muted">Loading the design fixtures…</p>
+    </main>
+    <p id="announcement" class="srOnly" role="status"></p>
+    <dialog id="inspector" class="dialog" aria-labelledby="dialog-title">
+      <header class="dialogHeader">
+        <h2 id="dialog-title" tabindex="-1"></h2>
+        <form method="dialog"><button class="close" type="submit">Close</button></form>
+      </header>
+      <div id="dialog-content" class="dialogBody"></div>
+    </dialog>
+  </div>
+</body>
+</html>

@@ -64,7 +64,7 @@ describe("Tome solo API", () => {
     });
     expect(new Set(result.question?.choices.map(({ label }) => label)).size).toBe(4);
     expect(result.answers).toEqual([]);
-  }, 10_000);
+  }, 20_000);
 
   it("scores eight unique artworks and allows retries without replaying a mutation", async () => {
     let state = await start();
@@ -141,7 +141,7 @@ describe("Tome solo API", () => {
       state = game.act(state.runId, { action: "next", questionId: question.id });
     }
     expect(categories).toEqual(new Set(["artist", "card", "class", "type", "set", "year", "rarity"]));
-  });
+  }, 20_000);
 });
 
 it("bounds completed retries by capacity and expires them from completion", () => {

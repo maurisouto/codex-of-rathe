@@ -100,6 +100,10 @@ model User {
   tomeResults               TomeResult[]
   runeRuns                  RuneRun[]
   runeResults               RuneResult[]
+  threeOfAKindRuns          ThreeOfAKindRun[]
+  threeOfAKindResults       ThreeOfAKindResult[]
+  threeOfAKindStats         ThreeOfAKindStat?
+  threeOfAKindBests         ThreeOfAKindBest[]
 
   @@map("users")
 }
@@ -473,4 +477,172 @@ model RuneResult {
 
   @@index([userId, outcome, clues, elapsedMs])
   @@map("rune_results")
+}
+
+/// Reusable, catalog-versioned puzzle definition. Definitions are immutable after activation;
+/// catalog changes update validation metadata or deactivate the row.
+model ThreeOfAKindGrid {
+  id                String   @id @default(uuid()) @db.Uuid
+  fingerprint       String   @unique
+  size              Int
+  difficulty        String
+  definition        Json
+  catalogHash       String   @map("catalog_hash")
+  constraintVersion Int      @map("constraint_version")
+  generatorVersion  Int      @map("generator_version")
+  difficultyRating  Int      @map("difficulty_rating")
+  status            String   @default("ACTIVE")
+  lastValidatedAt   DateTime @default(now()) @map("last_validated_at") @db.Timestamptz(6)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  catalogSnapshot ThreeOfAKindCatalogSnapshot @relation(fields: [catalogHash], references: [catalogHash], onDelete: Restrict)
+  runs ThreeOfAKindRun[]
+
+  @@index([size, difficulty, status])
+  @@map("three_of_a_kind_grids")
+}
+
+/// Immutable complete playable catalog view, retained once per content hash for active-run search.
+model ThreeOfAKindCatalogSnapshot {
+  catalogHash   String   @id @map("catalog_hash")
+  packageVersion String  @map("package_version")
+  adapterVersion Int     @map("adapter_version")
+  variants      Json
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  grids ThreeOfAKindGrid[]
+
+  @@map("three_of_a_kind_catalog_snapshots")
+}
+
+/// Authoritative mutable lifecycle state plus an immutable rules/catalog snapshot per started game.
+model ThreeOfAKindRun {
+  id          String    @id @default(uuid()) @db.Uuid
+  ownerKey    String    @map("owner_key")
+  userId      String?   @map("user_id") @db.Uuid
+  gridId      String    @map("grid_id") @db.Uuid
+  status      String
+  snapshot    Json
+  state       Json
+  revision    Int       @default(0)
+  startedAt   DateTime  @default(now()) @map("started_at") @db.Timestamptz(6)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user   User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  grid   ThreeOfAKindGrid    @relation(fields: [gridId], references: [id], onDelete: Restrict)
+  events ThreeOfAKindEvent[]
+  result ThreeOfAKindResult?
+  commands ThreeOfAKindCommand[]
+
+  @@index([ownerKey, status, startedAt])
+  @@index([userId, startedAt])
+  @@unique([ownerKey, gridId], map: "three_of_a_kind_runs_owner_grid_key")
+  // Raw SQL in 20261126120000_three_of_a_kind: partial unique index three_of_a_kind_runs_one_active_per_owner
+  // (owner_key) WHERE status = 'ACTIVE'. Prisma cannot express it; remove any generated DROP INDEX for it.
+  @@map("three_of_a_kind_runs")
+}
+
+/// Durable idempotency records; cached responses are scoped to their owned run and request UUID.
+model ThreeOfAKindCommand {
+  id          String   @id @default(uuid()) @db.Uuid
+  runId       String   @map("run_id") @db.Uuid
+  requestId   String   @map("request_id")
+  payloadHash String   @map("payload_hash")
+  response    Json
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  run ThreeOfAKindRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, requestId])
+  @@index([createdAt])
+  @@map("three_of_a_kind_commands")
+}
+
+/// Immutable, chronological score-affecting event. Sequence is assigned transactionally by the run service.
+model ThreeOfAKindEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  runId     String   @map("run_id") @db.Uuid
+  sequence  Int
+  eventType String   @map("event_type")
+  payload   Json
+  elapsedMs BigInt   @map("elapsed_ms")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  run ThreeOfAKindRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, sequence])
+  @@index([runId, elapsedMs])
+  @@map("three_of_a_kind_events")
+}
+
+/// One immutable terminal result per signed-in run, including abandoned outcomes. Guest outcomes stay in the run state. Only wins rank.
+model ThreeOfAKindResult {
+  runId           String   @id @map("run_id") @db.Uuid
+  ownerKey        String   @map("owner_key")
+  userId          String?  @map("user_id") @db.Uuid
+  boardSize       Int      @map("board_size")
+  difficulty      String
+  outcome         String
+  finalScore      Int      @map("final_score")
+  maxScore        Int      @map("max_score")
+  elapsedMs       BigInt   @map("elapsed_ms")
+  completedCells  Int      @map("completed_cells")
+  errors          Int
+  corrections     Int
+  provenDeadlocks Int      @default(0) @map("proven_deadlocks")
+  perfectGrid     Boolean  @map("perfect_grid")
+  ranked          Boolean  @default(false)
+  resultSnapshot  Json     @map("result_snapshot")
+  completedAt     DateTime @default(now()) @map("completed_at") @db.Timestamptz(6)
+
+  run         ThreeOfAKindRun    @relation(fields: [runId], references: [id], onDelete: Cascade)
+  user        User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bestRecords ThreeOfAKindBest[]
+
+  @@index([boardSize, difficulty, ranked, finalScore, elapsedMs], map: "tok_results_rank_idx")
+  @@index([userId, completedAt])
+  @@index([ownerKey, completedAt])
+  @@map("three_of_a_kind_results")
+}
+
+/// Aggregate, idempotently updated only from terminal authenticated runs.
+model ThreeOfAKindStat {
+  userId               String    @id @map("user_id") @db.Uuid
+  gamesPlayed          Int       @default(0) @map("games_played")
+  victories            Int       @default(0)
+  defeats              Int       @default(0)
+  abandoned            Int       @default(0)
+  perfectGrids         Int       @default(0) @map("perfect_grids")
+  totalErrors          Int       @default(0) @map("total_errors")
+  totalCorrections     Int       @default(0) @map("total_corrections")
+  totalProvenDeadlocks Int       @default(0) @map("total_proven_deadlocks")
+  lastPlayedAt         DateTime? @map("last_played_at") @db.Timestamptz(6)
+  updatedAt            DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("three_of_a_kind_stats")
+}
+
+/// Configuration-scoped personal bests. Scores are compared across scoring versions, so a scoring change must reset or migrate them.
+model ThreeOfAKindBest {
+  userId         String   @map("user_id") @db.Uuid
+  boardSize      Int      @map("board_size")
+  difficulty     String
+  score          Int
+  elapsedMs      BigInt   @map("elapsed_ms")
+  runId          String   @map("run_id") @db.Uuid
+  scoringVersion Int      @map("scoring_version")
+  achievedAt     DateTime @default(now()) @map("achieved_at") @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  result ThreeOfAKindResult @relation(fields: [runId], references: [runId], onDelete: Cascade)
+
+  @@id([userId, boardSize, difficulty])
+  @@index([boardSize, difficulty, score, elapsedMs], map: "tok_bests_rank_idx")
+  @@index([runId], map: "tok_bests_run_idx")
+  @@map("three_of_a_kind_bests")
 }

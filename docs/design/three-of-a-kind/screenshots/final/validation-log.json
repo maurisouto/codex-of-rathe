@@ -1,0 +1,662 @@
+{
+  "date": "2026-11-26T15:09:27.553Z",
+  "prototypeSha256": "b7e3dce386d4e9d69af749f99752aa2fe360e60804692acff9c4899d4e587847",
+  "checks": [
+    "3x3 normal fits {\"width\":1280,\"height\":900}",
+    "4x4 normal fits {\"width\":1280,\"height\":900}",
+    "5x5 normal fits {\"width\":1280,\"height\":900}",
+    "3x3 normal fits {\"width\":768,\"height\":900}",
+    "4x4 normal fits {\"width\":768,\"height\":900}",
+    "5x5 normal fits {\"width\":768,\"height\":900}",
+    "3x3 normal fits {\"width\":390,\"height\":900}",
+    "4x4 normal fits {\"width\":390,\"height\":900}",
+    "5x5 normal fits {\"width\":390,\"height\":900}",
+    "3x3 normal fits {\"width\":320,\"height\":900}",
+    "4x4 normal fits {\"width\":320,\"height\":900}",
+    "5x5 normal fits {\"width\":320,\"height\":900}",
+    "configuration 3 Easy fits {\"width\":1280,\"height\":900}",
+    "configuration 3 Normal fits {\"width\":1280,\"height\":900}",
+    "configuration 3 Hard fits {\"width\":1280,\"height\":900}",
+    "configuration 3 Expert fits {\"width\":1280,\"height\":900}",
+    "configuration 4 Easy fits {\"width\":1280,\"height\":900}",
+    "configuration 4 Normal fits {\"width\":1280,\"height\":900}",
+    "configuration 4 Hard fits {\"width\":1280,\"height\":900}",
+    "configuration 4 Expert fits {\"width\":1280,\"height\":900}",
+    "configuration 5 Easy fits {\"width\":1280,\"height\":900}",
+    "configuration 5 Normal fits {\"width\":1280,\"height\":900}",
+    "configuration 5 Hard fits {\"width\":1280,\"height\":900}",
+    "configuration 5 Expert fits {\"width\":1280,\"height\":900}",
+    "configuration 3 Easy fits {\"width\":390,\"height\":900}",
+    "configuration 3 Normal fits {\"width\":390,\"height\":900}",
+    "configuration 3 Hard fits {\"width\":390,\"height\":900}",
+    "configuration 3 Expert fits {\"width\":390,\"height\":900}",
+    "configuration 4 Easy fits {\"width\":390,\"height\":900}",
+    "configuration 4 Normal fits {\"width\":390,\"height\":900}",
+    "configuration 4 Hard fits {\"width\":390,\"height\":900}",
+    "configuration 4 Expert fits {\"width\":390,\"height\":900}",
+    "configuration 5 Easy fits {\"width\":390,\"height\":900}",
+    "configuration 5 Normal fits {\"width\":390,\"height\":900}",
+    "configuration 5 Hard fits {\"width\":390,\"height\":900}",
+    "configuration 5 Expert fits {\"width\":390,\"height\":900}",
+    "configuration 3 Easy fits {\"width\":320,\"height\":900}",
+    "configuration 3 Normal fits {\"width\":320,\"height\":900}",
+    "configuration 3 Hard fits {\"width\":320,\"height\":900}",
+    "configuration 3 Expert fits {\"width\":320,\"height\":900}",
+    "configuration 4 Easy fits {\"width\":320,\"height\":900}",
+    "configuration 4 Normal fits {\"width\":320,\"height\":900}",
+    "configuration 4 Hard fits {\"width\":320,\"height\":900}",
+    "configuration 4 Expert fits {\"width\":320,\"height\":900}",
+    "configuration 5 Easy fits {\"width\":320,\"height\":900}",
+    "configuration 5 Normal fits {\"width\":320,\"height\":900}",
+    "configuration 5 Hard fits {\"width\":320,\"height\":900}",
+    "configuration 5 Expert fits {\"width\":320,\"height\":900}",
+    "Empty board fits {\"width\":390,\"height\":844}",
+    "Partially completed fits {\"width\":390,\"height\":844}",
+    "Nearly complete fits {\"width\":390,\"height\":844}",
+    "Incorrect answer fits {\"width\":390,\"height\":844}",
+    "Both conditions fail fits {\"width\":390,\"height\":844}",
+    "Strategic placement fits {\"width\":390,\"height\":844}",
+    "Deadlocked fits {\"width\":390,\"height\":844}",
+    "Low score fits {\"width\":390,\"height\":844}",
+    "Victory fits {\"width\":390,\"height\":844}",
+    "Defeat fits {\"width\":390,\"height\":844}",
+    "Perfect Grid fits {\"width\":390,\"height\":844}",
+    "Penalty breakdown fits {\"width\":390,\"height\":844}",
+    "Mobile stress fits {\"width\":390,\"height\":844}",
+    "Board preparation fits {\"width\":390,\"height\":844}",
+    "Start failure fits {\"width\":390,\"height\":844}",
+    "Search loading fits {\"width\":390,\"height\":844}",
+    "Search failure fits {\"width\":390,\"height\":844}",
+    "Submission failure fits {\"width\":390,\"height\":844}",
+    "Connectivity interrupted fits {\"width\":390,\"height\":844}",
+    "Unavailable configuration fits {\"width\":390,\"height\":844}",
+    "Empty leaderboard fits {\"width\":390,\"height\":844}",
+    "Leaderboard loading fits {\"width\":390,\"height\":844}",
+    "Leaderboard error fits {\"width\":390,\"height\":844}",
+    "Unranked player fits {\"width\":390,\"height\":844}",
+    "Tied results fits {\"width\":390,\"height\":844}",
+    "Personal best fits {\"width\":390,\"height\":844}",
+    "Missing records fits {\"width\":390,\"height\":844}",
+    "Initial loading fits {\"width\":390,\"height\":844}",
+    "Recovery fits {\"width\":390,\"height\":844}",
+    "Abandonment fits {\"width\":390,\"height\":844}",
+    "Historical result fits {\"width\":390,\"height\":844}",
+    "Missing artwork fits {\"width\":390,\"height\":844}",
+    "Compound feedback fits {\"width\":390,\"height\":844}",
+    "Codex profile fits {\"width\":390,\"height\":844}",
+    "Mobile stress fits {\"width\":1280,\"height\":900}",
+    "Penalty breakdown fits {\"width\":1280,\"height\":900}",
+    "Tied results fits {\"width\":1280,\"height\":900}",
+    "Historical result fits {\"width\":1280,\"height\":900}",
+    "Codex profile fits {\"width\":1280,\"height\":900}",
+    "Leaderboard error fits {\"width\":1280,\"height\":900}",
+    "Recovery fits {\"width\":1280,\"height\":900}",
+    "Mobile stress fits {\"width\":768,\"height\":900}",
+    "Penalty breakdown fits {\"width\":768,\"height\":900}",
+    "Tied results fits {\"width\":768,\"height\":900}",
+    "Historical result fits {\"width\":768,\"height\":900}",
+    "Codex profile fits {\"width\":768,\"height\":900}",
+    "Leaderboard error fits {\"width\":768,\"height\":900}",
+    "Recovery fits {\"width\":768,\"height\":900}",
+    "Mobile stress fits {\"width\":320,\"height\":900}",
+    "Penalty breakdown fits {\"width\":320,\"height\":900}",
+    "Tied results fits {\"width\":320,\"height\":900}",
+    "Historical result fits {\"width\":320,\"height\":900}",
+    "Codex profile fits {\"width\":320,\"height\":900}",
+    "Leaderboard error fits {\"width\":320,\"height\":900}",
+    "Recovery fits {\"width\":320,\"height\":900}",
+    "reduced-height search (not OS keyboard) fits {\"width\":390,\"height\":500}",
+    "reduced-motion animation none",
+    "200% text reflow at640 fits {\"width\":640,\"height\":900}",
+    "keyboard Enter/search focus/Escape trigger return"
+  ],
+  "scenarios": 34,
+  "screenshots": [
+    {
+      "file": "hub-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "setup-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "3x3-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "4x4-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "5x5-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "3x3-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "4x4-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "5x5-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "3x3-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      }
+    },
+    {
+      "file": "4x4-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      }
+    },
+    {
+      "file": "5x5-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      }
+    },
+    {
+      "file": "3x3-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "4x4-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "5x5-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "empty-board-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "partially-completed-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "nearly-complete-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "incorrect-answer-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "both-conditions-fail-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "strategic-placement-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "deadlocked-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "low-score-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "victory-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "defeat-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "perfect-grid-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "penalty-breakdown-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "penalty-breakdown-expanded-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "mobile-stress-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "board-preparation-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "start-failure-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "search-loading-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "search-failure-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "submission-failure-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "connectivity-interrupted-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "unavailable-configuration-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "empty-leaderboard-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "leaderboard-loading-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "leaderboard-error-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "unranked-player-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "tied-results-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "personal-best-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "missing-records-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "initial-loading-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "recovery-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "abandonment-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "historical-result-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "missing-artwork-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "missing-art-preview-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "compound-feedback-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "codex-profile-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "completed-actions-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "full-card-preview-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "name-search-pitches-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "mobile-stress-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "penalty-breakdown-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "tied-results-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "historical-result-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "codex-profile-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "leaderboard-error-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "recovery-1280.png",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "mobile-stress-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "penalty-breakdown-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "tied-results-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "historical-result-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "codex-profile-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "leaderboard-error-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "recovery-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      }
+    },
+    {
+      "file": "mobile-stress-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "penalty-breakdown-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "tied-results-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "historical-result-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "codex-profile-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "leaderboard-error-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "recovery-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "search-reduced-height-390x500.png",
+      "viewport": {
+        "width": 390,
+        "height": 500
+      }
+    },
+    {
+      "file": "reduced-motion-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      }
+    },
+    {
+      "file": "text-reflow-200percent-640.png",
+      "viewport": {
+        "width": 640,
+        "height": 900
+      }
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "limitations": [
+    "No OS keyboard or physical-device test",
+    "No screen-reader run or formal WCAG certification",
+    "No engine/solver/security/balance validation"
+  ]
+}

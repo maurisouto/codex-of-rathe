@@ -1,0 +1,105 @@
+{
+  "axe": [
+    {
+      "name": "board 5×5 Expert (320px)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 39,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 40
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "search dialog (320px)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 20,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "board 5×5 Expert (Pixel 7)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 39,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 39
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "search dialog (Pixel 7)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 20,
+      "incomplete": [],
+      "violations": []
+    }
+  ],
+  "keyboard": {},
+  "reflow": [
+    {
+      "name": "setup 320px",
+      "vw": 320,
+      "sw": 320,
+      "bw": 320,
+      "clipped": 0
+    },
+    {
+      "name": "board 5×5 Expert 320px",
+      "vw": 320,
+      "sw": 320,
+      "bw": 320,
+      "clipped": 0
+    },
+    {
+      "name": "search dialog 320px",
+      "vw": 320,
+      "sw": 320,
+      "bw": 320,
+      "clipped": 0
+    },
+    {
+      "name": "result 320px",
+      "vw": 320,
+      "sw": 320,
+      "bw": 320,
+      "clipped": 0
+    },
+    {
+      "name": "setup Pixel 7",
+      "vw": 412,
+      "sw": 412,
+      "bw": 412,
+      "clipped": 0
+    },
+    {
+      "name": "board 5×5 Expert Pixel 7",
+      "vw": 412,
+      "sw": 412,
+      "bw": 412,
+      "clipped": 0
+    },
+    {
+      "name": "search dialog Pixel 7",
+      "vw": 412,
+      "sw": 412,
+      "bw": 412,
+      "clipped": 0
+    },
+    {
+      "name": "result Pixel 7",
+      "vw": 412,
+      "sw": 412,
+      "bw": 412,
+      "clipped": 0
+    }
+  ],
+  "reducedMotion": {},
+  "errors": []
+}

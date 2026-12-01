@@ -1,0 +1,915 @@
+{
+  "node": "v22.23.5",
+  "totals": {
+    "boardsAttempted": 1200,
+    "boardsGenerated": 1200,
+    "feasibilityChecks": 29524,
+    "sat": 25304,
+    "unsat": 4220,
+    "unknown": 0,
+    "falseDeadlocks": 0,
+    "unsoundSat": 0,
+    "confirmedUnsat": 1473,
+    "unverifiedUnsat": 2747,
+    "witnessConsistentUnknown": 0,
+    "feasibilityMs": {
+      "n": 29524,
+      "p50": 5.26,
+      "p95": 24.57,
+      "p99": 56.54,
+      "max": 410.31
+    },
+    "collectiveFeasibilityMs": {
+      "n": 23189,
+      "p50": 4.92,
+      "p95": 21.99,
+      "p99": 51.82,
+      "max": 410.31
+    },
+    "matchingBaselineMs": {
+      "n": 23189,
+      "p50": 3.89,
+      "p95": 15.3,
+      "p99": 33.68,
+      "max": 298.07
+    }
+  },
+  "configurations": [
+    {
+      "size": 3,
+      "difficulty": "EASY",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 53,
+        "p95": 141.24,
+        "p99": 158.5,
+        "max": 302.29
+      },
+      "feasibilityChecks": 1327,
+      "sat": 1327,
+      "unsat": 0,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 1327,
+        "p50": 2.88,
+        "p95": 19.52,
+        "p99": 38.42,
+        "max": 102.47
+      },
+      "matchingBaselineMs": {
+        "n": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "verdicts": {
+        "sound-sat": 1327
+      },
+      "phases": {
+        "initial": 100,
+        "strategic": 484,
+        "harmful": 416,
+        "late-adversarial": 300,
+        "pitch-change": 27
+      },
+      "unsatByPhase": {},
+      "boardsReachingVictory": 100,
+      "lineFamilies": {},
+      "maximumScoreTiers": {
+        "3000": 65,
+        "3025": 29,
+        "3050": 6
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 5,
+        "p95": 7,
+        "p99": 7,
+        "max": 9
+      },
+      "peakRssMb": 369
+    },
+    {
+      "size": 3,
+      "difficulty": "NORMAL",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 99.37,
+        "p95": 444.64,
+        "p99": 609.42,
+        "max": 694.25
+      },
+      "feasibilityChecks": 1457,
+      "sat": 1260,
+      "unsat": 197,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 1457,
+        "p50": 3.99,
+        "p95": 45.94,
+        "p99": 115.93,
+        "max": 410.31
+      },
+      "matchingBaselineMs": {
+        "n": 1457,
+        "p50": 3.41,
+        "p95": 35.21,
+        "p99": 76.1,
+        "max": 143.93
+      },
+      "verdicts": {
+        "sound-sat": 1260,
+        "unverified-unsat": 46,
+        "confirmed-unsat": 151
+      },
+      "phases": {
+        "initial": 100,
+        "strategic": 475,
+        "harmful": 458,
+        "late-adversarial": 298,
+        "recovery": 77,
+        "removal": 30,
+        "pitch-change": 19
+      },
+      "unsatByPhase": {
+        "late-adversarial": 90,
+        "harmful": 39,
+        "recovery": 47,
+        "removal": 12,
+        "strategic": 8,
+        "pitch-change": 1
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "exact-sum": 20,
+        "exact-count": 39,
+        "maximum-sum": 21,
+        "minimum-sum": 20
+      },
+      "maximumScoreTiers": {
+        "3000": 46,
+        "3025": 34,
+        "3050": 20
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 33,
+        "p95": 35,
+        "p99": 38,
+        "max": 38
+      },
+      "peakRssMb": 366
+    },
+    {
+      "size": 3,
+      "difficulty": "HARD",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 164.79,
+        "p95": 503.79,
+        "p99": 739.5,
+        "max": 753.62
+      },
+      "feasibilityChecks": 1600,
+      "sat": 1263,
+      "unsat": 337,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 1600,
+        "p50": 4.21,
+        "p95": 47.7,
+        "p99": 111.19,
+        "max": 323.09
+      },
+      "matchingBaselineMs": {
+        "n": 1600,
+        "p50": 2.64,
+        "p95": 30.31,
+        "p99": 67.36,
+        "max": 111.64
+      },
+      "verdicts": {
+        "sound-sat": 1263,
+        "unverified-unsat": 81,
+        "confirmed-unsat": 256
+      },
+      "phases": {
+        "initial": 100,
+        "harmful": 471,
+        "strategic": 489,
+        "recovery": 173,
+        "removal": 51,
+        "pitch-change": 18,
+        "late-adversarial": 298
+      },
+      "unsatByPhase": {
+        "harmful": 81,
+        "recovery": 92,
+        "removal": 24,
+        "late-adversarial": 113,
+        "strategic": 25,
+        "pitch-change": 2
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "exact-sum": 30,
+        "minimum-sum": 43,
+        "maximum-sum": 35,
+        "required-distribution": 26,
+        "exact-count": 55,
+        "all-different": 11
+      },
+      "maximumScoreTiers": {
+        "3000": 40,
+        "3025": 45,
+        "3050": 15
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 62,
+        "p95": 66,
+        "p99": 67,
+        "max": 67
+      },
+      "peakRssMb": 367
+    },
+    {
+      "size": 3,
+      "difficulty": "EXPERT",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 73.32,
+        "p95": 528.29,
+        "p99": 779.16,
+        "max": 854.49
+      },
+      "feasibilityChecks": 1620,
+      "sat": 1256,
+      "unsat": 364,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 1620,
+        "p50": 3.29,
+        "p95": 26.18,
+        "p99": 72.1,
+        "max": 183.2
+      },
+      "matchingBaselineMs": {
+        "n": 1620,
+        "p50": 2.39,
+        "p95": 17.64,
+        "p99": 45.21,
+        "max": 151.39
+      },
+      "verdicts": {
+        "sound-sat": 1256,
+        "unverified-unsat": 165,
+        "confirmed-unsat": 199
+      },
+      "phases": {
+        "initial": 100,
+        "strategic": 513,
+        "harmful": 446,
+        "pitch-change": 25,
+        "recovery": 184,
+        "removal": 52,
+        "late-adversarial": 300
+      },
+      "unsatByPhase": {
+        "strategic": 37,
+        "recovery": 83,
+        "removal": 20,
+        "harmful": 88,
+        "late-adversarial": 128,
+        "pitch-change": 8
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "all-different": 20,
+        "exact-count": 74,
+        "exact-sum": 56,
+        "maximum-sum": 59,
+        "required-distribution": 31,
+        "minimum-sum": 60
+      },
+      "maximumScoreTiers": {
+        "3000": 53,
+        "3025": 35,
+        "3050": 12
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 91,
+        "p95": 93,
+        "p99": 94,
+        "max": 94
+      },
+      "peakRssMb": 374
+    },
+    {
+      "size": 4,
+      "difficulty": "EASY",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 182.99,
+        "p95": 478.37,
+        "p99": 701.71,
+        "max": 707.97
+      },
+      "feasibilityChecks": 2030,
+      "sat": 2030,
+      "unsat": 0,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 2030,
+        "p50": 11.84,
+        "p95": 55.74,
+        "p99": 89.67,
+        "max": 154.34
+      },
+      "matchingBaselineMs": {
+        "n": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "verdicts": {
+        "sound-sat": 2030
+      },
+      "phases": {
+        "initial": 100,
+        "strategic": 803,
+        "harmful": 797,
+        "pitch-change": 37,
+        "late-adversarial": 293
+      },
+      "unsatByPhase": {},
+      "boardsReachingVictory": 100,
+      "lineFamilies": {},
+      "maximumScoreTiers": {
+        "3000": 53,
+        "3025": 42,
+        "3050": 5
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 5,
+        "p95": 7,
+        "p99": 8,
+        "max": 9
+      },
+      "peakRssMb": 371
+    },
+    {
+      "size": 4,
+      "difficulty": "NORMAL",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 55.51,
+        "p95": 199.92,
+        "p99": 813.01,
+        "max": 1013.94
+      },
+      "feasibilityChecks": 2384,
+      "sat": 2036,
+      "unsat": 348,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 2384,
+        "p50": 4.48,
+        "p95": 19.21,
+        "p99": 52.35,
+        "max": 299.4
+      },
+      "matchingBaselineMs": {
+        "n": 2384,
+        "p50": 3.93,
+        "p95": 14.75,
+        "p99": 38.76,
+        "max": 298.07
+      },
+      "verdicts": {
+        "sound-sat": 2036,
+        "unverified-unsat": 233,
+        "confirmed-unsat": 115
+      },
+      "phases": {
+        "initial": 100,
+        "harmful": 847,
+        "strategic": 835,
+        "late-adversarial": 297,
+        "pitch-change": 46,
+        "recovery": 191,
+        "removal": 68
+      },
+      "unsatByPhase": {
+        "strategic": 23,
+        "recovery": 133,
+        "removal": 46,
+        "late-adversarial": 89,
+        "harmful": 56,
+        "pitch-change": 1
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "exact-sum": 23,
+        "exact-count": 40,
+        "maximum-sum": 16,
+        "minimum-sum": 21
+      },
+      "maximumScoreTiers": {
+        "3000": 45,
+        "3025": 47,
+        "3050": 8
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 33,
+        "p95": 35,
+        "p99": 35,
+        "max": 36
+      },
+      "peakRssMb": 399
+    },
+    {
+      "size": 4,
+      "difficulty": "HARD",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 68.07,
+        "p95": 208.57,
+        "p99": 280.87,
+        "max": 336.24
+      },
+      "feasibilityChecks": 2460,
+      "sat": 2044,
+      "unsat": 416,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 2460,
+        "p50": 4.22,
+        "p95": 19.3,
+        "p99": 39.22,
+        "max": 257.94
+      },
+      "matchingBaselineMs": {
+        "n": 2460,
+        "p50": 3.61,
+        "p95": 13.15,
+        "p99": 24.4,
+        "max": 179.33
+      },
+      "verdicts": {
+        "sound-sat": 2044,
+        "unverified-unsat": 282,
+        "confirmed-unsat": 134
+      },
+      "phases": {
+        "initial": 100,
+        "harmful": 793,
+        "strategic": 907,
+        "recovery": 243,
+        "removal": 83,
+        "pitch-change": 46,
+        "late-adversarial": 288
+      },
+      "unsatByPhase": {
+        "strategic": 28,
+        "recovery": 160,
+        "removal": 49,
+        "harmful": 82,
+        "late-adversarial": 90,
+        "pitch-change": 7
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "minimum-sum": 38,
+        "maximum-sum": 45,
+        "exact-count": 65,
+        "required-distribution": 21,
+        "exact-sum": 27,
+        "all-different": 4
+      },
+      "maximumScoreTiers": {
+        "3000": 43,
+        "3025": 44,
+        "3050": 13
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 62,
+        "p95": 65,
+        "p99": 66,
+        "max": 67
+      },
+      "peakRssMb": 397
+    },
+    {
+      "size": 4,
+      "difficulty": "EXPERT",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 83.89,
+        "p95": 197.56,
+        "p99": 262.79,
+        "max": 275
+      },
+      "feasibilityChecks": 2710,
+      "sat": 2059,
+      "unsat": 651,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 2710,
+        "p50": 3.86,
+        "p95": 19.73,
+        "p99": 34.62,
+        "max": 120.63
+      },
+      "matchingBaselineMs": {
+        "n": 2710,
+        "p50": 2.76,
+        "p95": 11.47,
+        "p99": 18.09,
+        "max": 41.8
+      },
+      "verdicts": {
+        "sound-sat": 2059,
+        "confirmed-unsat": 194,
+        "unverified-unsat": 457
+      },
+      "phases": {
+        "initial": 100,
+        "harmful": 843,
+        "strategic": 904,
+        "pitch-change": 50,
+        "recovery": 395,
+        "removal": 125,
+        "late-adversarial": 293
+      },
+      "unsatByPhase": {
+        "harmful": 154,
+        "recovery": 246,
+        "late-adversarial": 131,
+        "strategic": 44,
+        "removal": 74,
+        "pitch-change": 2
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "maximum-sum": 62,
+        "minimum-sum": 66,
+        "exact-count": 70,
+        "required-distribution": 44,
+        "exact-sum": 52,
+        "all-different": 6
+      },
+      "maximumScoreTiers": {
+        "3000": 45,
+        "3025": 47,
+        "3050": 8
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 91,
+        "p95": 94,
+        "p99": 94,
+        "max": 94
+      },
+      "peakRssMb": 382
+    },
+    {
+      "size": 5,
+      "difficulty": "EASY",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 68.86,
+        "p95": 230.23,
+        "p99": 262.91,
+        "max": 269.92
+      },
+      "feasibilityChecks": 2978,
+      "sat": 2978,
+      "unsat": 0,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 2978,
+        "p50": 6.42,
+        "p95": 20.39,
+        "p99": 35.91,
+        "max": 143.44
+      },
+      "matchingBaselineMs": {
+        "n": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "verdicts": {
+        "sound-sat": 2978
+      },
+      "phases": {
+        "initial": 100,
+        "strategic": 1282,
+        "harmful": 1218,
+        "late-adversarial": 291,
+        "pitch-change": 87
+      },
+      "unsatByPhase": {},
+      "boardsReachingVictory": 100,
+      "lineFamilies": {},
+      "maximumScoreTiers": {
+        "3000": 70,
+        "3025": 27,
+        "3050": 3
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 5,
+        "p95": 7,
+        "p99": 8,
+        "max": 9
+      },
+      "peakRssMb": 401
+    },
+    {
+      "size": 5,
+      "difficulty": "NORMAL",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 75.51,
+        "p95": 212.98,
+        "p99": 261.53,
+        "max": 286.54
+      },
+      "feasibilityChecks": 3375,
+      "sat": 2994,
+      "unsat": 381,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 3375,
+        "p50": 6.49,
+        "p95": 20.89,
+        "p99": 38.16,
+        "max": 104.63
+      },
+      "matchingBaselineMs": {
+        "n": 3375,
+        "p50": 5.89,
+        "p95": 16.86,
+        "p99": 26.81,
+        "max": 89.88
+      },
+      "verdicts": {
+        "sound-sat": 2994,
+        "confirmed-unsat": 106,
+        "unverified-unsat": 275
+      },
+      "phases": {
+        "initial": 100,
+        "harmful": 1276,
+        "strategic": 1313,
+        "pitch-change": 83,
+        "removal": 74,
+        "late-adversarial": 299,
+        "recovery": 230
+      },
+      "unsatByPhase": {
+        "harmful": 49,
+        "late-adversarial": 77,
+        "removal": 54,
+        "recovery": 176,
+        "strategic": 23,
+        "pitch-change": 2
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "minimum-sum": 25,
+        "maximum-sum": 22,
+        "exact-count": 43,
+        "exact-sum": 10
+      },
+      "maximumScoreTiers": {
+        "3000": 76,
+        "3025": 23,
+        "3050": 1
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 32,
+        "p95": 34,
+        "p99": 35,
+        "max": 35
+      },
+      "peakRssMb": 439
+    },
+    {
+      "size": 5,
+      "difficulty": "HARD",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 66.42,
+        "p95": 159.02,
+        "p99": 213.13,
+        "max": 226.38
+      },
+      "feasibilityChecks": 3699,
+      "sat": 3030,
+      "unsat": 669,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 3699,
+        "p50": 4.99,
+        "p95": 17.91,
+        "p99": 28.02,
+        "max": 57.63
+      },
+      "matchingBaselineMs": {
+        "n": 3699,
+        "p50": 4.1,
+        "p95": 12.54,
+        "p99": 17.02,
+        "max": 46.64
+      },
+      "verdicts": {
+        "sound-sat": 3030,
+        "unverified-unsat": 506,
+        "confirmed-unsat": 163
+      },
+      "phases": {
+        "initial": 100,
+        "harmful": 1309,
+        "strategic": 1360,
+        "recovery": 404,
+        "removal": 148,
+        "late-adversarial": 297,
+        "pitch-change": 81
+      },
+      "unsatByPhase": {
+        "harmful": 108,
+        "recovery": 308,
+        "removal": 102,
+        "late-adversarial": 117,
+        "strategic": 33,
+        "pitch-change": 1
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "exact-count": 63,
+        "minimum-sum": 46,
+        "maximum-sum": 33,
+        "exact-sum": 29,
+        "required-distribution": 27,
+        "all-different": 2
+      },
+      "maximumScoreTiers": {
+        "3000": 58,
+        "3025": 39,
+        "3050": 3
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 62,
+        "p95": 65,
+        "p99": 66,
+        "max": 66
+      },
+      "peakRssMb": 444
+    },
+    {
+      "size": 5,
+      "difficulty": "EXPERT",
+      "attempted": 100,
+      "generated": 100,
+      "generationFailures": [],
+      "generationMs": {
+        "n": 100,
+        "p50": 69.16,
+        "p95": 144.14,
+        "p99": 146.96,
+        "max": 153.05
+      },
+      "feasibilityChecks": 3884,
+      "sat": 3027,
+      "unsat": 857,
+      "unknown": 0,
+      "unknownReasons": {},
+      "retried": 0,
+      "feasibilityMs": {
+        "n": 3884,
+        "p50": 5.4,
+        "p95": 17.68,
+        "p99": 25.75,
+        "max": 55
+      },
+      "matchingBaselineMs": {
+        "n": 3884,
+        "p50": 3.93,
+        "p95": 10.94,
+        "p99": 14.07,
+        "max": 29.43
+      },
+      "verdicts": {
+        "sound-sat": 3027,
+        "unverified-unsat": 702,
+        "confirmed-unsat": 155
+      },
+      "phases": {
+        "initial": 100,
+        "harmful": 1256,
+        "strategic": 1441,
+        "recovery": 557,
+        "removal": 174,
+        "late-adversarial": 296,
+        "pitch-change": 60
+      },
+      "unsatByPhase": {
+        "harmful": 165,
+        "recovery": 387,
+        "removal": 127,
+        "late-adversarial": 126,
+        "pitch-change": 8,
+        "strategic": 44
+      },
+      "boardsReachingVictory": 100,
+      "lineFamilies": {
+        "exact-count": 80,
+        "required-distribution": 57,
+        "maximum-sum": 52,
+        "exact-sum": 51,
+        "minimum-sum": 55,
+        "all-different": 5
+      },
+      "maximumScoreTiers": {
+        "3000": 60,
+        "3025": 37,
+        "3050": 3
+      },
+      "difficultyRating": {
+        "n": 100,
+        "p50": 91,
+        "p95": 93,
+        "p99": 95,
+        "max": 95
+      },
+      "peakRssMb": 462
+    }
+  ]
+}

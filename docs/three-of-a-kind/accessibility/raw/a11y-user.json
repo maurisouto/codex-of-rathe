@@ -1,0 +1,62 @@
+{
+  "axe": [
+    {
+      "name": "setup (signed in)",
+      "url": "http://127.0.0.1:3000/three-of-a-kind",
+      "passes": 42,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 22
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "archive",
+      "url": "http://127.0.0.1:3000/three-of-a-kind/stats",
+      "passes": 41,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 84
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "leaderboard 3×3 Hard",
+      "url": "http://127.0.0.1:3000/three-of-a-kind/leaderboard?size=3&difficulty=HARD",
+      "passes": 45,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 18
+        }
+      ],
+      "violations": []
+    }
+  ],
+  "keyboard": {},
+  "reflow": [
+    {
+      "name": "archive 320px",
+      "vw": 320,
+      "sw": 320,
+      "bw": 320,
+      "clipped": 0
+    },
+    {
+      "name": "leaderboard 3×3 Hard 320px",
+      "vw": 320,
+      "sw": 320,
+      "bw": 320,
+      "clipped": 0
+    }
+  ],
+  "reducedMotion": {},
+  "errors": []
+}

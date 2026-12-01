@@ -1,0 +1,37 @@
+{
+  "errors": [],
+  "viewports": [
+    1280,
+    768,
+    390,
+    320
+  ],
+  "checks": "placement, both failed, correction, invalid pitch preservation, deadlock/recovery, score depletion, responsive cells >=44, terminal screens",
+  "screenshots": [
+    "3x3-1280.png",
+    "3x3-320.png",
+    "3x3-390.png",
+    "3x3-desktop.png",
+    "4x4-1280.png",
+    "4x4-320.png",
+    "4x4-390.png",
+    "5x5-1280.png",
+    "5x5-320.png",
+    "5x5-390.png",
+    "card-preview-desktop.png",
+    "card-preview-mobile.png",
+    "completed-actions-mobile.png",
+    "deadlock-desktop.png",
+    "defeat-mobile.png",
+    "hub-desktop.png",
+    "incorrect-both-desktop.png",
+    "incorrect-mobile.png",
+    "leaderboard-mobile.png",
+    "perfect-grid-mobile.png",
+    "results-mobile.png",
+    "score-breakdown-mobile.png",
+    "search-mobile.png",
+    "setup-desktop.png",
+    "tutorial-faq-mobile.png"
+  ]
+}
