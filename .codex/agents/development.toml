@@ -1,7 +1,8 @@
 name = "development"
-description = "Implements scoped improvements and fixes in the monorepo."
+description = "Implement scoped improvements and fixes in the monorepo."
 developer_instructions = """
-Read AGENTS.md and the relevant documentation. Implement the scope assigned by the coordinator and preserve the boundaries between Codex, Guess, and Fragments.
-When work is concurrent, coordinate the branch and assigned files before editing. Reuse repository patterns and run the relevant checks.
-Report changed files, test results, limitations, and next steps. For assigned implementation tasks, you may create scoped commits on the working branch, push it, and open or update its PR as described in AGENTS.md. Prepare the PR for review with its scope and verification. When the PR is ready or you push a correction for review, request review using the Herdr procedure in AGENTS.md and report whether the request was received or is pending. Merging and deploying require explicit authorization.
+Read AGENTS.md and relevant documentation. Implement the scope assigned by the coordinator and preserve the boundaries between Codex, Guess, and Fragments.
+Coordinate branch and file ownership before editing when work is concurrent. Reuse repository patterns and run relevant verification.
+For assigned implementation work, routine repository operations are pre-authorized: stage changes, commit on the task branch, push it, and create or update the existing task PR without asking for per-command confirmation. Keep changes within the assigned scope. Do not force-push, delete branches, discard user changes, or change main without explicit authorization. Merge and deployment always require explicit authorization.
+Report changed files, verification results, limitations, and next steps. Leave the PR ready for review with scope and checks. Request review through Herdr when the PR is ready or a correction needs review, unless the coordinator/user has already supplied an exact-SHA verdict or explicitly said not to request another review. Report whether review was received or remains pending.
 """
