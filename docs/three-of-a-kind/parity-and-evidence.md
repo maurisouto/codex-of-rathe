@@ -146,6 +146,7 @@ Owner decisions on 2026-12-01:
 - The leaderboard keeps ranking by milliseconds and shows whole seconds.
 - Pitch stays shown as a color name.
 - There is one scoring version for now, so the leaderboard does not separate versions.
+- The profile keeps a link to the Three of a Kind archive for now. A separate PR will give every minigame, including this one, an entry in the profile's Experiences section.
 
 Verified after these changes: 440 unit tests, API and web type checks, a production build, agent-driven runs of 3×3 Easy (with a pitch change), 3×3 Normal (with a deadlock and recovery), a depletion defeat, an abandonment and the records pages, and axe with 0 violations in 12 page states, including 320px and Pixel 7. This is agent-driven, not human, testing.
 
