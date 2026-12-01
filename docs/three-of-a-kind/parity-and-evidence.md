@@ -115,11 +115,18 @@ Resolved:
 - Schema comments for guest results and personal bests now match the code.
 - The client clears the "completion check unavailable" notice after a successful check. An action response no longer replaces a completion proof that already arrived for the same revision.
 
+Accepted by the owner on 2026-12-01:
+
+- Because abandoning is free and the reserve tier shows at start, a player can restart until a 3,050 board comes up. Guest play can also scout grids from the shared pool. This is accepted for now. If it becomes a problem, options are to rank perfect runs by time across tiers or to add a cost or cooldown to abandoning.
+
 Open for the owner:
 
-- Because abandoning is free and the reserve tier shows at start, a player can restart until a 3,050 board comes up. Guest play can also scout grids from the shared pool. Options: rank perfect runs by time across tiers, add a cost or cooldown to abandoning, or accept and document it.
 - A budget `UNKNOWN` retries once even when the cause was the node cap rather than time. The benchmark recorded 0 `UNKNOWN` results, so this is left as is.
 - Edits outside the feature folders: the Tome label cache and Tome and Runes test timeouts. None affect leaderboards or stats.
+
+## Test effectiveness check
+
+On 2026-12-01, 20 deliberate faults were injected one at a time into the server rules (scoring, penalties, end conditions, assistance by difficulty, grid pool and leaderboard order) to check that the tests catch them. The existing tests caught 14. New tests now catch 5 more: assistance by difficulty and localization scoring in `api-routes.test.ts`, the grid pool and its overflow cap in `api-pool.test.ts`, and ranking, personal bests and the one-active-run index against PostgreSQL in `src/integration/three-of-a-kind.integration.test.ts`. The remaining fault, removing the score floor at 0, cannot change any result because the deduction is already capped, so no test can detect it.
 
 ## Delivery and verification ledger
 

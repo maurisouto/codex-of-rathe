@@ -223,9 +223,27 @@ describe("Three of a Kind API", () => {
     const invalid = await (await action(placed, { action: "place", cell: 1, variantId: "wrong" })).json() as PublicRun;
     expect(invalid).toMatchObject({ feasibility: "UNSAT", assistance: { deadlockCells: [0] } });
     const corrected = await (await action(invalid, { action: "remove", cell: 0 })).json() as PublicRun;
+    expect(corrected).toMatchObject({ score: invalid.score - 100, corrections: 1, feedback: { kind: "removed", actualDeduction: 100 } });
     expect(corrected.feasibility).toBe("PENDING");
     expect(corrected.assistance?.deadlockCells).toBeUndefined();
     expect(JSON.stringify(corrected)).not.toMatch(/witness|domainIds|domain:/);
+  });
+
+  it("assigns assistance by difficulty", async () => {
+    const assistance = {} as Record<string, unknown>;
+    for (const [index, difficulty] of ["EASY", "NORMAL", "HARD", "EXPERT"].entries()) {
+      fake.grid.mockResolvedValueOnce({ id: `00000000-0000-4000-8000-00000000010${index}`, catalogHash: "saved-catalog", constraintVersion: 1, difficultyRating: 57, definition });
+      const response = await request("/runs", guest, { size: 3, difficulty });
+      const game = await response.json() as PublicRun;
+      assistance[difficulty] = (fake.runs.get(game.runId)?.snapshot as { assistance: unknown }).assistance;
+      expect((await action(game, { action: "abandon" })).status).toBe(200);
+    }
+    expect(assistance).toEqual({
+      EASY: { initialCounts: true, updatedCounts: true, criticalCells: true, deadlockLocalization: true },
+      NORMAL: { initialCounts: true, updatedCounts: true, criticalCells: false, deadlockLocalization: false },
+      HARD: { initialCounts: true, updatedCounts: false, criticalCells: false, deadlockLocalization: false },
+      EXPERT: { initialCounts: false, updatedCounts: false, criticalCells: false, deadlockLocalization: false },
+    });
   });
 
   it("retries a transient completion check and ignores a reply for an older revision", async () => {
