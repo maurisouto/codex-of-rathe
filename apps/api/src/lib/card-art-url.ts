@@ -29,3 +29,8 @@ export function resolveCatalogCardArtUrl(imageKey: string, printing: Printing): 
   }
   return resolveFabCardArtUrl(imageKey);
 }
+
+/** True for art served from TCGPlayer's CDN, which resolves far more reliably than the fabmaster fallback. */
+export function isTcgplayerArtUrl(url: string): boolean {
+  return url.startsWith("https://product-images.tcgplayer.com/");
+}

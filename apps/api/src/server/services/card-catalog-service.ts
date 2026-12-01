@@ -52,10 +52,14 @@ export function isCardCatalogReady(): boolean {
   return catalogReady;
 }
 
-function isTokenCard(card: Card): boolean {
+function isTokenCard(card: Card, printing: Printing): boolean {
   if (card.types?.includes(Type.Token)) return true;
+  // Judge the printing: a starter-deck printing with Token rarity must not hide the card's
+  // regular printings (e.g. Anothos, whose card-level legacy rarity is Token).
+  if (printing.rarity === Rarity.Token) return true;
+  // Heroes carry the legacy Token rarity at card level and stay outside the playable catalog.
   const legacy = (card as { rarity?: Rarity }).rarity;
-  return legacy === Rarity.Token;
+  return legacy === Rarity.Token && Boolean(card.types?.includes(Type.Hero));
 }
 
 function isMarvel(_card: Card, printing: Printing): boolean {
@@ -89,7 +93,7 @@ function resolveImageSource(card: Card, printing: Printing): string | null {
 }
 
 function shouldIncludePrinting(card: Card, printing: Printing): boolean {
-  if (isTokenCard(card)) return false;
+  if (isTokenCard(card, printing)) return false;
   if (isMarvel(card, printing)) return false;
   if (isPromo(card, printing)) return false;
   if (isExcludedFoiling(printing)) return false;
@@ -128,14 +132,14 @@ export function buildCatalogFromFaBCards(source: Card[]): {
     // If no, CF/GF printings are allowed (Legendary cards only exist as CF).
     const hasNonFoilPrinting = printings.some((p) => {
       if (isExcludedFoiling(p)) return false;
-      if (isTokenCard(fabCard)) return false;
+      if (isTokenCard(fabCard, p)) return false;
       if (isMarvel(fabCard, p)) return false;
       if (isPromo(fabCard, p)) return false;
       return resolveImageSource(fabCard, p) != null;
     });
 
     printings.forEach((printing, printingIndex) => {
-      if (isTokenCard(fabCard)) return;
+      if (isTokenCard(fabCard, printing)) return;
       if (isMarvel(fabCard, printing)) return;
       if (isPromo(fabCard, printing)) return;
       // Skip CF/GF only when a better printing is available for this card.

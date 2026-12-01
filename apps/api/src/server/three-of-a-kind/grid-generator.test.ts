@@ -203,7 +203,7 @@ describe("Three of a Kind real catalog generation", () => {
     expect(result.status).toBe("generated");
     if (result.status !== "generated") return;
     const { definition, difficulty, fingerprint, witness } = result.grid;
-    expect(fingerprint).toBe("d01953ba2dfe432637f47fccd47ad1526400dcee5bf60a3b7a5f18507dee01ab");
+    expect(fingerprint).toBe("a1ba6959ceb934f469f78ed0fbfe547b2bee110e33d37fb20a99061cac29a803");
     const input = { definition, difficulty, catalog, witness, budget: { timeoutMs: 5_000 } };
     const staleFacts = witness.map((card) => ({ ...card, nameKey: "stale" }));
     const preserved = analyzeGrid({ ...input, witness: staleFacts });
