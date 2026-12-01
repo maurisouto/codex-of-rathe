@@ -1,5 +1,7 @@
 # Collective rule design preview evidence
 
+> The screenshots linked below were moved to `three-of-a-kind-design-archive-2026-12-01.zip` on 2026-12-01; see [the design README](../README.md).
+
 Captured with Chromium 158 through Playwright CDP, device scale factor 1, reduced motion on. The local preview loaded the frozen prototype stylesheet, Inter and Cinzel from its built font files, and artwork from the verified design checkout. The staged pending and unavailable states demonstrate notification copy. The fixed deadlock and recovery states were checked against the production adapter and solver as described below.
 
 | Capture | Viewport | Smallest cell, CSS px | Document overflow |

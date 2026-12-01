@@ -1,5 +1,7 @@
 # Three of a Kind — approved and frozen design
 
+> **Archived on 2026-12-01.** To keep the repository small, the design-phase images (screenshots, platform references, logo sources), the Gate 1 and asset review pages, the development-only prototype at `/design/three-of-a-kind` with its fixtures, and the prototype-only card images and logo drafts were removed from the repository. They are kept, unchanged and at their original paths, in `three-of-a-kind-design-archive-2026-12-01.zip`, held by the owner. Links to those files in this folder, and the hashes in `freeze.json` and `release.json`, refer to that archive. The text documents remain the design record.
+
 **Every card has its place.**
 
 Start with **[HANDOFF.md](HANDOFF.md)**. It defines package authority, implementation boundaries and the owner walkthrough.

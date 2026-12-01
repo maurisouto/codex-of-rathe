@@ -1,5 +1,7 @@
 # Interactive design prototype — access
 
+> **Removed on 2026-12-01.** The prototype route and its fixtures are no longer in the repository. They are kept in `three-of-a-kind-design-archive-2026-12-01.zip`; see [README.md](README.md). The steps below describe the historical design review.
+
 Status: design candidate, not a production minigame or frozen design. Start with [HANDOFF.md](HANDOFF.md), then use [scenarios.md](scenarios.md). Actual candidate revision, compatibility, test evidence and push status are in validation.md/release.json.
 
 ## Normal fresh checkout

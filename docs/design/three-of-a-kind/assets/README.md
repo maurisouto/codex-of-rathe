@@ -1,5 +1,7 @@
 # Candidate brand asset manifest
 
+> On 2026-12-01 the source PNGs in this folder and the public `emblem-draft.png`, `logo-draft.png`, `emblem.webp`, `icon-24.png` and `icon-48.png` were moved to `three-of-a-kind-design-archive-2026-12-01.zip`, the only copy of the high-resolution logo sources; see [the design README](../README.md). The production app uses `hub-logo.webp`, `logo-header.webp` and `logo-horizontal.webp`.
+
 Status: optimized candidate family, pending final design freeze approval. The owner-approved Forest Crest reference is preserved. **AF-1** is the explicitly disclosed extraction-fidelity limitation below; no file is claimed to be an editable/pixel-exact master.
 
 ## Sources and provenance
