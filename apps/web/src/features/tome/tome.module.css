@@ -19,15 +19,6 @@ body:has(.tome) {
   box-shadow: inset 0 1px 0 #b5daff38, 0 3px 10px #08122280;
 }
 
-@media (hover: hover) {
-  .entryButton:hover {
-    border-color: #a6c8f5;
-    background: #244c77;
-    color: #f1f7ff;
-    box-shadow: inset 0 1px 0 #d6ecff59, 0 0 12px #99c9ff38;
-  }
-}
-
 .entryButton:focus-visible {
   outline-color: #e0f0ff;
 }
