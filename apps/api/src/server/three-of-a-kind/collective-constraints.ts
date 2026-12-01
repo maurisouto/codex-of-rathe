@@ -30,6 +30,7 @@ type DistributionRule = LineBase & {
   counts: { value: CountValue; count: number }[];
 };
 type DifferentRule = LineBase & { type: "all-different"; attribute: NumericAttribute };
+type EqualRule = LineBase & { type: "all-equal"; attribute: NumericAttribute };
 
 export type LineConstraint =
   | SumRule<"exact-sum">
@@ -37,12 +38,22 @@ export type LineConstraint =
   | SumRule<"maximum-sum">
   | CountRule
   | DistributionRule
-  | DifferentRule;
+  | DifferentRule
+  | EqualRule;
 export type LineConstraintType = LineConstraint["type"];
 export type LocalFeasibility = "feasible" | "impossible" | "unknown";
 type Rule<K extends LineConstraintType> = Extract<LineConstraint, { type: K }>;
 
+/**
+ * One registered LINE family. Generation, solving, validation, feedback and persistence all
+ * read this entry, so a new family is added here without changing those subsystems.
+ * See docs/three-of-a-kind/extending-collective-constraints.md.
+ */
 type Definition<T extends LineBase> = {
+  /** Experimental families are never derived for generated boards until validated (§14). */
+  availability: "production" | "experimental";
+  /** Introductory families may appear on Normal boards; the rest start at Hard. */
+  introductory: boolean;
   validate: (value: Record<string, unknown>, lineSize: number) => boolean;
   project: (rule: T, card: CardVariant) => number | undefined;
   label: (rule: T) => string;
@@ -151,6 +162,8 @@ function sumDefinition<K extends SumKind>(
   partial: Definition<SumRule<K>>["partial"],
 ): Definition<SumRule<K>> {
   return {
+    availability: "production",
+    introductory: true,
     validate: ({ attribute, target }) => isNumericAttribute(attribute) && isSafeInteger(target),
     project: ({ attribute }, card) => numericValue(card, attribute),
     label: ({ attribute, target }) => `Total ${attribute} ${sign} ${target}`,
@@ -240,6 +253,8 @@ export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definiti
       return bounds ? (bounds[0] <= target ? "feasible" : "impossible") : "unknown";
     }),
   "exact-count": {
+    availability: "production",
+    introductory: true,
     validate: ({ attribute, value, count }, size) => validCountValue(attribute, value) &&
       isSafeInteger(count) && count >= 0 && count <= size,
     project: ({ attribute, value }, card) => {
@@ -268,6 +283,8 @@ export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definiti
     }),
   },
   "required-distribution": {
+    availability: "production",
+    introductory: false,
     validate: ({ attribute, counts }, size) => {
       if (!Array.isArray(counts) || counts.length < 2 || counts.length > size) return false;
       const keys = new Set<CountValue>();
@@ -297,6 +314,8 @@ export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definiti
     }),
   },
   "all-different": {
+    availability: "production",
+    introductory: false,
     validate: ({ attribute }, size) => isNumericAttribute(attribute) && (attribute !== "pitch" || size <= 3),
     project: ({ attribute }, card) => numericValue(card, attribute),
     label: ({ attribute }) => `All ${attribute} values differ`,
@@ -308,6 +327,29 @@ export const collectiveConstraintRegistry: { [K in LineConstraintType]: Definiti
     fromWitness: (base, cards) => NUMERIC_ATTRIBUTES.flatMap((attribute) => {
       const values = witnessNumericValues(cards, attribute);
       return values && new Set(values).size === base.cells.length ? [{ ...base, type: "all-different", attribute }] : [];
+    }),
+  },
+  // Extension example (docs/three-of-a-kind/extending-collective-constraints.md). Experimental:
+  // a shared value is often equivalent to an individual condition, so it is not dealt to players.
+  "all-equal": {
+    availability: "experimental",
+    introductory: false,
+    validate: ({ attribute }) => isNumericAttribute(attribute),
+    project: ({ attribute }, card) => numericValue(card, attribute),
+    label: ({ attribute }) => `All ${attribute} values equal`,
+    describe: ({ attribute }) => `Every card in this line must have the same ${attribute} value.`,
+    complete: (_, values) => new Set(values).size <= 1,
+    // Exact for one line: some value must be available in every cell.
+    partial: (_, domains) => {
+      const [first = [], ...rest] = domains;
+      return first.some((value) => rest.every((options) => options.includes(value))) ? "feasible" : "impossible";
+    },
+    progress: (_, values) => values.length ? `${new Set(values).size === 1 ? "Matching" : "Different"} · ${[...new Set(values)].join(", ")}` : "No cards yet",
+    meetsSoFar: (_, values) => new Set(values).size === 1,
+    complexity: 1,
+    fromWitness: (base, cards) => NUMERIC_ATTRIBUTES.flatMap((attribute) => {
+      const values = witnessNumericValues(cards, attribute);
+      return values && new Set(values).size === 1 ? [{ ...base, type: "all-equal", attribute }] : [];
     }),
   },
 };
@@ -375,11 +417,24 @@ export function lineConstraintComplexity(rule: LineConstraint): number {
   return definition(rule.type).complexity;
 }
 
-export function deriveLineConstraints(cells: readonly number[], witness: readonly CardVariant[]): LineConstraint[] {
+export function isProductionLineConstraint(type: LineConstraintType): boolean {
+  return definition(type).availability === "production";
+}
+
+export function isIntroductoryLineConstraint(type: LineConstraintType): boolean {
+  return definition(type).introductory;
+}
+
+export function deriveLineConstraints(
+  cells: readonly number[],
+  witness: readonly CardVariant[],
+  options: { includeExperimental?: boolean } = {},
+): LineConstraint[] {
   const cards = cells.map((cell) => witness[cell]);
   if (cards.some((card) => !card)) return [];
   const base: LineBase = { scope: "LINE", version: 1, type: "", cells: [...cells] };
   return Object.values(collectiveConstraintRegistry)
+    .filter((entry) => options.includeExperimental || entry.availability === "production")
     .flatMap<LineConstraint>((entry) => entry.fromWitness(base, cards))
     .filter((rule) => isLineConstraint(rule) && evaluateLineConstraint(rule, witness));
 }

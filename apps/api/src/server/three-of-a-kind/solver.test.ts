@@ -251,6 +251,7 @@ function oracleLine(rule: LineConstraint, board: readonly CardVariant[]): boolea
     case "required-distribution": return rule.counts.every(({ value, count }) =>
       values.filter((actual) => actual === value).length === count);
     case "all-different": return values.every((value, index) => values.indexOf(value) === index);
+    case "all-equal": return values.every((value) => value === values[0]);
   }
 }
 

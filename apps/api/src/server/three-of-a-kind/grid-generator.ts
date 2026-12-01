@@ -12,6 +12,7 @@ import {
 import {
   deriveLineConstraints,
   evaluateLineConstraint,
+  isIntroductoryLineConstraint,
   isLineConstraint,
   lineConstraintComplexity,
   projectLineValue,
@@ -142,7 +143,7 @@ function lineKey(rule: LineConstraint): string {
     parameters = { ...base, counts };
   } else if (type === "exact-count") {
     parameters = { ...base, value: normalizeLineValue(rule.value), count: rule.count };
-  } else if (type !== "all-different") {
+  } else if (type !== "all-different" && type !== "all-equal") {
     parameters = { ...base, target: rule.target };
   }
   return JSON.stringify(orderedJson(parameters));
@@ -524,7 +525,7 @@ function chooseLineRules(
     Array.from({ length: size }, (_, offset) => index < size ? index * size + offset : offset * size + index - size));
   const candidateScopes = shuffle(scopes, random).map((cells) => {
     const proposals = deriveLineConstraints(cells, witness).filter(({ type }) =>
-      difficulty !== "NORMAL" || (type !== "required-distribution" && type !== "all-different"));
+      difficulty !== "NORMAL" || isIntroductoryLineConstraint(type));
     return shuffle(proposals, random);
   });
   const selected: LineConstraint[] = [];
@@ -675,7 +676,7 @@ function hasOnlyLineFields(rule: LineConstraint): boolean {
   if (rule.type === "required-distribution") {
     return hasOnlyKeys(rule, [...keys, "counts"]) && rule.counts.every((entry) => hasOnlyKeys(entry, ["value", "count"]));
   }
-  return hasOnlyKeys(rule, rule.type === "all-different" ? keys : [...keys, "target"]);
+  return hasOnlyKeys(rule, rule.type === "all-different" || rule.type === "all-equal" ? keys : [...keys, "target"]);
 }
 
 export function isGridDefinition(definition: unknown): definition is GridDefinition {
