@@ -39,7 +39,7 @@ function ActorPlay({ signedIn }: { signedIn: boolean }) {
 
   // Keep focus on the answer buttons between consecutive questions; move it to the new heading when the screen changes.
   useEffect(() => {
-    if (view !== lastView.current && view !== "intro") requestAnimationFrame(() => heading.current?.focus());
+    if (view !== lastView.current && view !== "intro") heading.current?.focus();
     lastView.current = view;
   }, [view]);
   useEffect(() => {
@@ -133,7 +133,7 @@ function ActorPlay({ signedIn }: { signedIn: boolean }) {
 
     {run?.status === "active" && run.next.kind === "question" && <>{hud}<section className={styles.panel} aria-labelledby="future-sight-question">
       <p className={styles.eyebrow}>Question {run.history.filter(entry => entry.kind === "question").length + 1}</p>
-      <h1 id="future-sight-question" ref={heading} tabIndex={-1} className={styles.question}>{run.next.question.text}</h1>
+      <h1 id="future-sight-question" ref={heading} tabIndex={-1} className={styles.question} data-question-id={run.next.question.questionId}>{run.next.question.text}</h1>
       <ul className={styles.answers} aria-label="Your answer">{FUTURE_SIGHT_ANSWERS.map(answer => <li key={answer}>
         <button type="button" className={styles.answer} data-answer={answer} aria-disabled={busy || Boolean(retry)} onClick={() => run.next.kind === "question" && act({ kind: "answer", questionId: run.next.question.questionId, answer })}>{ANSWER_LABELS[answer]}</button>
       </li>)}</ul>

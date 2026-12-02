@@ -42,6 +42,7 @@
 .guess{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;align-items:start}
 .art{position:relative;aspect-ratio:5/7;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#092f3f,#1f0f28)}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art[data-missing=false] .artFallback{display:none}
 .artFallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:.85rem;color:var(--mist)}
 .pitch{display:inline-flex;align-items:center;gap:8px;font-size:.95rem}.pitch::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--pitch);box-shadow:0 0 0 1px #0008}
 .notice{border:1px solid #2f6b7a;background:#092f3f;border-radius:10px;padding:12px 14px;font-size:.95rem}

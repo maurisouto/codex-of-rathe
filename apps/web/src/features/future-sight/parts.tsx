@@ -13,5 +13,6 @@ export function Pitch({ pitch }: { pitch: FutureSightCardIdentity["pitch"] }) {
 
 /** Card artwork with the shared missing-art fallback behind it. */
 export function CardArt({ card, alt = "" }: { card: FutureSightCard; alt?: string }) {
-  return <div className={styles.art}><span className={styles.artFallback}>Artwork unavailable</span>{card.imageUrl && <img src={card.imageUrl} alt={alt} onError={event => { event.currentTarget.hidden = true; }} />}</div>;
+  // The fallback shows only without a URL or after a failed load, never behind an image that is still loading.
+  return <div className={styles.art} data-missing={!card.imageUrl}><span className={styles.artFallback}>Artwork unavailable</span>{card.imageUrl && <img src={card.imageUrl} alt={alt} onError={event => { event.currentTarget.hidden = true; event.currentTarget.parentElement?.setAttribute("data-missing", "true"); }} />}</div>;
 }
