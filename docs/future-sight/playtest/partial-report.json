@@ -1,0 +1,1963 @@
+{
+  "complete": false,
+  "error": "mobile-own-before: contrast 1.74 < 4.5: ✦",
+  "report": [
+    "target: Act of Glory (Red) · truthful replay {\"replayQuestions\":11,\"replayFailedGuesses\":1,\"replayReachedLimit\":false}",
+    "mobile guest hub: overflow=0",
+    "mobile guest intro: overflow=0 archiveLink=false",
+    "mobile guest help: overflow=0",
+    "mobile guest leaderboard: overflow=0",
+    "mobile guest stats: overflow=0",
+    "mobile-guest: failed guess Act of Glory (Blue), overflow=0",
+    "mobile-guest: summary card=Act of Glory score=13 tableRows=15 \"Guest result. Sign in before your next reading to enter the leaderboard.\"",
+    "mobile guest: left reading status after new start = abandoned",
+    "mobile-guest-limit: summary card=Act of Glory score=0 tableRows=34 \"Guest result. Sign in before your next reading to enter the leaderboard.\"",
+    "mobile guest: pointer reading and native-keyboard final search verified"
+  ],
+  "accessibility": [
+    {
+      "label": "mobile-guest-intro",
+      "violations": [],
+      "gradientContrast": [
+        {
+          "target": "h1 > .future-sight-module__ISHisa__wordmark > .future-sight-module__ISHisa__future",
+          "text": "Future",
+          "required": 3,
+          "worst5Percent": 14.4
+        },
+        {
+          "target": "h1 > .future-sight-module__ISHisa__wordmark > .future-sight-module__ISHisa__sight",
+          "text": "Sight",
+          "required": 3,
+          "worst5Percent": 6.16
+        },
+        {
+          "target": ".future-sight-module__ISHisa__lead",
+          "text": "Think of a card. We'll read your mind.",
+          "required": 4.5,
+          "worst5Percent": 11.25
+        },
+        {
+          "target": "#future-sight-rule",
+          "text": "Before you begin",
+          "required": 3,
+          "worst5Percent": 14.52
+        },
+        {
+          "target": ".future-sight-module__ISHisa__panel > p",
+          "text": "Think of any Flesh and Blood card, including heroes, tokens, equipment and weapo",
+          "required": 4.5,
+          "worst5Percent": 13.93
+        },
+        {
+          "target": ".future-sight-module__ISHisa__actions > .future-sight-module__ISHisa__muted",
+          "text": "Guests can play but do not enter the leaderboard. Sign in before starting to sav",
+          "required": 4.5,
+          "worst5Percent": 12.68
+        },
+        {
+          "target": "#future-sight-how",
+          "text": "How to play",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "#how > h3",
+          "text": "Scoring",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "p:nth-child(4)",
+          "text": "The harder your card is to read, the more points you earn. After the reading, th",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "#how > .future-sight-module__ISHisa__muted",
+          "text": "The score never goes below zero and is rounded down to a whole number. Base step",
+          "required": 4.5,
+          "worst5Percent": 13.17
+        },
+        {
+          "target": "#future-sight-faq",
+          "text": "FAQ",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(2) > summary",
+          "text": "What counts as one card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(3) > summary",
+          "text": "Which cards can I think of?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(4) > summary",
+          "text": "What does Future Sight ask about?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(5) > summary",
+          "text": "What if printings of my card disagree?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(6) > summary",
+          "text": "What happens when a guess is wrong?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(7) > summary",
+          "text": "What happens at the step limit?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(8) > summary",
+          "text": "Who enters the leaderboard?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(9) > summary",
+          "text": "What if I leave a reading?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        }
+      ]
+    },
+    {
+      "label": "mobile-guest-help",
+      "violations": [],
+      "gradientContrast": [
+        {
+          "target": ".future-sight-module__ISHisa__eyebrow",
+          "text": "Guide",
+          "required": 4.5,
+          "worst5Percent": 11.98
+        },
+        {
+          "target": "h1 > .future-sight-module__ISHisa__wordmark > .future-sight-module__ISHisa__future",
+          "text": "Future",
+          "required": 3,
+          "worst5Percent": 15.06
+        },
+        {
+          "target": "h1 > .future-sight-module__ISHisa__wordmark > .future-sight-module__ISHisa__sight",
+          "text": "Sight",
+          "required": 3,
+          "worst5Percent": 6.56
+        },
+        {
+          "target": ".future-sight-module__ISHisa__lead",
+          "text": "Think of a card. We'll read your mind.",
+          "required": 4.5,
+          "worst5Percent": 11.5
+        },
+        {
+          "target": "#future-sight-how",
+          "text": "How to play",
+          "required": 3,
+          "worst5Percent": 14.92
+        },
+        {
+          "target": "#how > h3",
+          "text": "Scoring",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "p:nth-child(4)",
+          "text": "The harder your card is to read, the more points you earn. After the reading, th",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__muted",
+          "text": "The score never goes below zero and is rounded down to a whole number. Base step",
+          "required": 4.5,
+          "worst5Percent": 13.17
+        },
+        {
+          "target": "#future-sight-faq",
+          "text": "FAQ",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(2) > summary",
+          "text": "What counts as one card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(3) > summary",
+          "text": "Which cards can I think of?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(4) > summary",
+          "text": "What does Future Sight ask about?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(5) > summary",
+          "text": "What if printings of my card disagree?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(6) > summary",
+          "text": "What happens when a guess is wrong?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(7) > summary",
+          "text": "What happens at the step limit?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(8) > summary",
+          "text": "Who enters the leaderboard?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "details:nth-child(9) > summary",
+          "text": "What if I leave a reading?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        }
+      ]
+    },
+    {
+      "label": "mobile-guest-leaderboard",
+      "violations": [],
+      "gradientContrast": [
+        {
+          "target": ".future-sight-module__ISHisa__eyebrow",
+          "text": "Future Sight",
+          "required": 4.5,
+          "worst5Percent": 11.89
+        },
+        {
+          "target": "h1",
+          "text": "Leaderboard",
+          "required": 3,
+          "worst5Percent": 15.03
+        },
+        {
+          "target": ".future-sight-module__ISHisa__lead",
+          "text": "Best score per player. Fewer deductions break a tie, then the earlier reading.",
+          "required": 4.5,
+          "worst5Percent": 11.48
+        },
+        {
+          "target": ".future-sight-module__ISHisa__muted",
+          "text": "No readings recorded yet. Be the first.",
+          "required": 4.5,
+          "worst5Percent": 11.36
+        }
+      ]
+    },
+    {
+      "label": "mobile-guest-stats",
+      "violations": [],
+      "gradientContrast": [
+        {
+          "target": ".future-sight-module__ISHisa__eyebrow",
+          "text": "Future Sight",
+          "required": 4.5,
+          "worst5Percent": 11.89
+        },
+        {
+          "target": "h1",
+          "text": "Your archive",
+          "required": 3,
+          "worst5Percent": 15.03
+        },
+        {
+          "target": ".future-sight-module__ISHisa__lead",
+          "text": "Your readings and personal records, separate from other Codex experiences.",
+          "required": 4.5,
+          "worst5Percent": 11.48
+        },
+        {
+          "target": ".future-sight-module__ISHisa__secondary",
+          "text": "View leaderboard",
+          "required": 4.5,
+          "worst5Percent": 14.74
+        },
+        {
+          "target": "a[href$=\"profile\"]",
+          "text": "View Codex profile",
+          "required": 4.5,
+          "worst5Percent": 11.67
+        }
+      ]
+    },
+    {
+      "label": "mobile-guest-question",
+      "violations": [],
+      "gradientContrast": [
+        {
+          "target": ".future-sight-module__ISHisa__progress > p",
+          "text": "Step 1 of 30",
+          "required": 4.5,
+          "worst5Percent": 15.07
+        },
+        {
+          "target": ".future-sight-module__ISHisa__hud > .future-sight-module__ISHisa__secondary",
+          "text": "How to play",
+          "required": 4.5,
+          "worst5Percent": 15.16
+        },
+        {
+          "target": ".future-sight-module__ISHisa__eyebrow",
+          "text": "Question 1",
+          "required": 4.5,
+          "worst5Percent": 11.85
+        },
+        {
+          "target": "#future-sight-question",
+          "text": "Is it a Common card?",
+          "required": 3,
+          "worst5Percent": 14.31
+        },
+        {
+          "target": ".future-sight-module__ISHisa__muted",
+          "text": "Use Probably when you are less than about 75% sure. A wrong firm answer costs 3 ",
+          "required": 4.5,
+          "worst5Percent": 12.59
+        }
+      ]
+    },
+    {
+      "label": "mobile-guest-summary",
+      "violations": [],
+      "gradientContrast": [
+        {
+          "target": ".future-sight-module__ISHisa__eyebrow",
+          "text": "Your card was read · 13 steps",
+          "required": 4.5,
+          "worst5Percent": 11.85
+        },
+        {
+          "target": "#future-sight-summary",
+          "text": "Summary",
+          "required": 3,
+          "worst5Percent": 15.01
+        },
+        {
+          "target": "div:nth-child(2) > h2",
+          "text": "Act of Glory",
+          "required": 3,
+          "worst5Percent": 14.62
+        },
+        {
+          "target": ".future-sight-module__ISHisa__pitch",
+          "text": "Red",
+          "required": 4.5,
+          "worst5Percent": 14.51
+        },
+        {
+          "target": ".future-sight-module__ISHisa__muted",
+          "text": "A truthful reading needs 11 questions and 1 missed guess (counted twice). The sc",
+          "required": 4.5,
+          "worst5Percent": 13.17
+        },
+        {
+          "target": "h2:nth-child(4)",
+          "text": "Deductions",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__tableWrap:nth-child(5) > table > tbody > tr:nth-child(1) > td:nth-child(1)",
+          "text": "Firm answers that were wrong",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > .future-sight-module__ISHisa__numeric[data-label=\"Count\"]",
+          "text": "0",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > .future-sight-module__ISHisa__numeric[data-label=\"Each\"]",
+          "text": "−3",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > .future-sight-module__ISHisa__numeric[data-label=\"Total\"]",
+          "text": "0",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__tableWrap:nth-child(5) > table > tbody > tr:nth-child(2) > td:nth-child(1)",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > .future-sight-module__ISHisa__numeric[data-label=\"Count\"]",
+          "text": "0",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > .future-sight-module__ISHisa__numeric[data-label=\"Each\"]",
+          "text": "−1",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > .future-sight-module__ISHisa__numeric[data-label=\"Total\"]",
+          "text": "0",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__tableWrap:nth-child(5) > table > tbody > tr:nth-child(3) > td:nth-child(1)",
+          "text": "Probably, and right",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > .future-sight-module__ISHisa__numeric[data-label=\"Count\"]",
+          "text": "0",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > .future-sight-module__ISHisa__numeric[data-label=\"Each\"]",
+          "text": "−0.5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > .future-sight-module__ISHisa__numeric[data-label=\"Total\"]",
+          "text": "0",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__tableWrap:nth-child(5) > table > tbody > tr:nth-child(4) > td:nth-child(1)",
+          "text": "Probably, and wrong",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > .future-sight-module__ISHisa__numeric[data-label=\"Count\"]",
+          "text": "0",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > .future-sight-module__ISHisa__numeric[data-label=\"Each\"]",
+          "text": "−1.5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > .future-sight-module__ISHisa__numeric[data-label=\"Total\"]",
+          "text": "0",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "h2:nth-child(6)",
+          "text": "Questions",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "1",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > td[data-label=\"Question\"]",
+          "text": "Is it a Common card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > td[data-label=\"Your answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(2) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "2",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > td[data-label=\"Question\"]",
+          "text": "Does its type line include \"Attack\"?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(3) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "3",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > td[data-label=\"Question\"]",
+          "text": "Is it an Action?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(4) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "4",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > td[data-label=\"Question\"]",
+          "text": "Is its printed defense 1 or more?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > td[data-label=\"Your answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(5) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(5) > td[data-label=\"Question\"]",
+          "text": "Is its printed defense 3 or more?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(5) > td[data-label=\"Your answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(5) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(5) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(6) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "6",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(6) > td[data-label=\"Question\"]",
+          "text": "Is its printed cost 1 or more?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(6) > td[data-label=\"Your answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(6) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(6) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(7) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "7",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(7) > td[data-label=\"Question\"]",
+          "text": "Is its printed cost exactly 1?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(7) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(7) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(7) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(8) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "8",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(8) > td[data-label=\"Question\"]",
+          "text": "Is its printed cost exactly 2?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(8) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(8) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(8) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(9) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "9",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(9) > td[data-label=\"Question\"]",
+          "text": "Is it a Guardian card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(9) > td[data-label=\"Your answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(9) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(9) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(10) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "10",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(10) > td[data-label=\"Question\"]",
+          "text": "Does its type line include \"Aura\"?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(10) > td[data-label=\"Your answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(10) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(10) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(11) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "11",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(11) > td[data-label=\"Question\"]",
+          "text": "Is its printed cost exactly 3?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(11) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(11) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(11) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "h2:nth-child(8)",
+          "text": "Missed guesses",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "li > span",
+          "text": "Step 12",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "li > strong",
+          "text": "Act of Glory (Blue)",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__versions",
+          "text": "Completed 2 Dec 2026 · Engine v1 · Scoring v1 · Card data 3.6.239",
+          "required": 4.5,
+          "worst5Percent": 13.17
+        },
+        {
+          "target": ".future-sight-module__ISHisa__secondary[href$=\"leaderboard\"]",
+          "text": "View leaderboard",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__actions > a[href=\"/\"]",
+          "text": "Return to hub",
+          "required": 4.5,
+          "worst5Percent": 13.49
+        }
+      ]
+    },
+    {
+      "label": "mobile-guest-search",
+      "violations": [],
+      "gradientContrast": [
+        {
+          "target": ".future-sight-module__ISHisa__eyebrow",
+          "text": "Step limit reached · 30 of 30",
+          "required": 4.5,
+          "worst5Percent": 10.75
+        },
+        {
+          "target": "#future-sight-choose",
+          "text": "Which card were you thinking of?",
+          "required": 3,
+          "worst5Percent": 13.86
+        },
+        {
+          "target": "p:nth-child(3)",
+          "text": "Search for your card and choose it to see your summary. Every card is available,",
+          "required": 4.5,
+          "worst5Percent": 13.72
+        },
+        {
+          "target": "label",
+          "text": "Card name",
+          "required": 4.5,
+          "worst5Percent": 15.35
+        }
+      ]
+    },
+    {
+      "label": "mobile-guest-limit-summary",
+      "violations": [],
+      "gradientContrast": [
+        {
+          "target": ".future-sight-module__ISHisa__eyebrow",
+          "text": "Chosen at the step limit · 30 steps",
+          "required": 4.5,
+          "worst5Percent": 11.78
+        },
+        {
+          "target": "#future-sight-summary",
+          "text": "Summary",
+          "required": 3,
+          "worst5Percent": 14.9
+        },
+        {
+          "target": "div:nth-child(2) > h2",
+          "text": "Act of Glory",
+          "required": 3,
+          "worst5Percent": 14.51
+        },
+        {
+          "target": ".future-sight-module__ISHisa__pitch",
+          "text": "Red",
+          "required": 4.5,
+          "worst5Percent": 14.49
+        },
+        {
+          "target": "div:nth-child(2) > .future-sight-module__ISHisa__muted",
+          "text": "A truthful reading needs 11 questions and 1 missed guess (counted twice). The sc",
+          "required": 4.5,
+          "worst5Percent": 13.17
+        },
+        {
+          "target": "h2:nth-child(4)",
+          "text": "Deductions",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__tableWrap:nth-child(5) > table > tbody > tr:nth-child(1) > td:nth-child(1)",
+          "text": "Firm answers that were wrong",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > .future-sight-module__ISHisa__numeric[data-label=\"Count\"]",
+          "text": "1",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > .future-sight-module__ISHisa__numeric[data-label=\"Each\"]",
+          "text": "−3",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > .future-sight-module__ISHisa__numeric[data-label=\"Total\"]",
+          "text": "−3",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__tableWrap:nth-child(5) > table > tbody > tr:nth-child(2) > td:nth-child(1)",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > .future-sight-module__ISHisa__numeric[data-label=\"Count\"]",
+          "text": "12",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > .future-sight-module__ISHisa__numeric[data-label=\"Each\"]",
+          "text": "−1",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > .future-sight-module__ISHisa__numeric[data-label=\"Total\"]",
+          "text": "−12",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__tableWrap:nth-child(5) > table > tbody > tr:nth-child(3) > td:nth-child(1)",
+          "text": "Probably, and right",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > .future-sight-module__ISHisa__numeric[data-label=\"Count\"]",
+          "text": "5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > .future-sight-module__ISHisa__numeric[data-label=\"Each\"]",
+          "text": "−0.5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > .future-sight-module__ISHisa__numeric[data-label=\"Total\"]",
+          "text": "−2.5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__tableWrap:nth-child(5) > table > tbody > tr:nth-child(4) > td:nth-child(1)",
+          "text": "Probably, and wrong",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > .future-sight-module__ISHisa__numeric[data-label=\"Count\"]",
+          "text": "7",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > .future-sight-module__ISHisa__numeric[data-label=\"Each\"]",
+          "text": "−1.5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > .future-sight-module__ISHisa__numeric[data-label=\"Total\"]",
+          "text": "−10.5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "h2:nth-child(6)",
+          "text": "Questions",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "1",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > td[data-label=\"Question\"]",
+          "text": "Is it a Common card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(1) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(2) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "2",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > td[data-label=\"Question\"]",
+          "text": "Is its printed cost 1 or more?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > td[data-label=\"Your answer\"]",
+          "text": "Probably no",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(2) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"incorrect\"]",
+          "text": "Incorrect · −1.5",
+          "required": 4.5,
+          "worst5Percent": 11.86
+        },
+        {
+          "target": "tr:nth-child(3) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "3",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > td[data-label=\"Question\"]",
+          "text": "Is its printed cost exactly 0?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > td[data-label=\"Your answer\"]",
+          "text": "Probably yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(3) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"incorrect\"]",
+          "text": "Incorrect · −1.5",
+          "required": 4.5,
+          "worst5Percent": 11.86
+        },
+        {
+          "target": "tr:nth-child(4) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "4",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > td[data-label=\"Question\"]",
+          "text": "Is its printed defense 3 or more?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(4) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(5) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "5",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(5) > td[data-label=\"Question\"]",
+          "text": "Is its printed defense exactly 3?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(5) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(5) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(5) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"incorrect\"]",
+          "text": "Incorrect · −3",
+          "required": 4.5,
+          "worst5Percent": 11.86
+        },
+        {
+          "target": "tr:nth-child(6) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "6",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(6) > td[data-label=\"Question\"]",
+          "text": "Is its printed defense exactly 2?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(6) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(6) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(6) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(7) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "7",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(7) > td[data-label=\"Question\"]",
+          "text": "Is it an Action?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(7) > td[data-label=\"Your answer\"]",
+          "text": "Probably no",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(7) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(7) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct · −0.5",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(8) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "8",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(8) > td[data-label=\"Question\"]",
+          "text": "Is its printed defense 1 or more?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(8) > td[data-label=\"Your answer\"]",
+          "text": "Probably yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(8) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(8) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct · −0.5",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(9) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "9",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(9) > td[data-label=\"Question\"]",
+          "text": "Is its printed defense 2 or more?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(9) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(9) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(9) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(10) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "10",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(10) > td[data-label=\"Question\"]",
+          "text": "Does it have the Go again keyword?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(10) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(10) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(10) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(11) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "11",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(11) > td[data-label=\"Question\"]",
+          "text": "Is it a Rare card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(11) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(11) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(11) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(12) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "12",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(12) > td[data-label=\"Question\"]",
+          "text": "Is it an Equipment?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(12) > td[data-label=\"Your answer\"]",
+          "text": "Probably no",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(12) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(12) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct · −0.5",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(13) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "13",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(13) > td[data-label=\"Question\"]",
+          "text": "Does it pitch for 3 (blue)?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(13) > td[data-label=\"Your answer\"]",
+          "text": "Probably yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(13) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(13) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"incorrect\"]",
+          "text": "Incorrect · −1.5",
+          "required": 4.5,
+          "worst5Percent": 11.86
+        },
+        {
+          "target": "tr:nth-child(14) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "14",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(14) > td[data-label=\"Question\"]",
+          "text": "Is it an Instant?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(14) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(14) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(14) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(15) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "15",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(15) > td[data-label=\"Question\"]",
+          "text": "Is it a card with no class (not even Generic)?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(15) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(15) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(15) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(16) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "16",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(16) > td[data-label=\"Question\"]",
+          "text": "Is it a Generic card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(16) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(16) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(16) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(17) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "17",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(17) > td[data-label=\"Question\"]",
+          "text": "Does its text give a +N power ({p}) bonus?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(17) > td[data-label=\"Your answer\"]",
+          "text": "Probably no",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(17) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(17) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"incorrect\"]",
+          "text": "Incorrect · −1.5",
+          "required": 4.5,
+          "worst5Percent": 11.86
+        },
+        {
+          "target": "tr:nth-child(18) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "18",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(18) > td[data-label=\"Question\"]",
+          "text": "Is it a Defense Reaction?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(18) > td[data-label=\"Your answer\"]",
+          "text": "Probably yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(18) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(18) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"incorrect\"]",
+          "text": "Incorrect · −1.5",
+          "required": 4.5,
+          "worst5Percent": 11.86
+        },
+        {
+          "target": "tr:nth-child(19) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "19",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(19) > td[data-label=\"Question\"]",
+          "text": "Is it a Majestic card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(19) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(19) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(19) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(20) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "20",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(20) > td[data-label=\"Question\"]",
+          "text": "Does its text give a +N defense ({d}) bonus?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(20) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(20) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(20) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(21) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "21",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(21) > td[data-label=\"Question\"]",
+          "text": "Does its text create a token?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(21) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(21) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(21) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(22) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "22",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(22) > td[data-label=\"Question\"]",
+          "text": "Does it pitch for 1 (red)?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(22) > td[data-label=\"Your answer\"]",
+          "text": "Probably no",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(22) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(22) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"incorrect\"]",
+          "text": "Incorrect · −1.5",
+          "required": 4.5,
+          "worst5Percent": 11.86
+        },
+        {
+          "target": "tr:nth-child(23) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "23",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(23) > td[data-label=\"Question\"]",
+          "text": "Does it pitch for 2 (yellow)?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(23) > td[data-label=\"Your answer\"]",
+          "text": "Probably yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(23) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(23) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"incorrect\"]",
+          "text": "Incorrect · −1.5",
+          "required": 4.5,
+          "worst5Percent": 11.86
+        },
+        {
+          "target": "tr:nth-child(24) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "24",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(24) > td[data-label=\"Question\"]",
+          "text": "Does its text say \"When this defends\"?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(24) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(24) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(24) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(25) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "25",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(25) > td[data-label=\"Question\"]",
+          "text": "Does its text mention banishing?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(25) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(25) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(25) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(26) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "26",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(26) > td[data-label=\"Question\"]",
+          "text": "Is it a Guardian card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(26) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(26) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(26) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(27) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "27",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(27) > td[data-label=\"Question\"]",
+          "text": "Is it a Ranger card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(27) > td[data-label=\"Your answer\"]",
+          "text": "Probably no",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(27) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(27) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct · −0.5",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(28) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "28",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(28) > td[data-label=\"Question\"]",
+          "text": "Does its type line include \"Aura\"?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(28) > td[data-label=\"Your answer\"]",
+          "text": "Probably yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(28) > td[data-label=\"True answer\"]",
+          "text": "Yes",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(28) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct · −0.5",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "tr:nth-child(29) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "29",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(29) > td[data-label=\"Question\"]",
+          "text": "Does its text mention destroying something?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(29) > td[data-label=\"Your answer\"]",
+          "text": "I don't know",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(29) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(29) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"unknown\"]",
+          "text": "Unknown · −1",
+          "required": 4.5,
+          "worst5Percent": 14.24
+        },
+        {
+          "target": "tr:nth-child(30) > .future-sight-module__ISHisa__numeric[data-label=\"Step\"]",
+          "text": "30",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(30) > td[data-label=\"Question\"]",
+          "text": "Is it an Illusionist card?",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(30) > td[data-label=\"Your answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(30) > td[data-label=\"True answer\"]",
+          "text": "No",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "tr:nth-child(30) > td[data-label=\"Result\"] > .future-sight-module__ISHisa__tone[data-tone=\"correct\"]",
+          "text": "Correct",
+          "required": 4.5,
+          "worst5Percent": 14.07
+        },
+        {
+          "target": "h2:nth-child(8)",
+          "text": "Missed guesses",
+          "required": 3,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": "section > .future-sight-module__ISHisa__muted",
+          "text": "Future Sight did not miss a guess.",
+          "required": 4.5,
+          "worst5Percent": 13.17
+        },
+        {
+          "target": ".future-sight-module__ISHisa__versions",
+          "text": "Completed 2 Dec 2026 · Engine v1 · Scoring v1 · Card data 3.6.239",
+          "required": 4.5,
+          "worst5Percent": 13.17
+        },
+        {
+          "target": ".future-sight-module__ISHisa__secondary[href$=\"leaderboard\"]",
+          "text": "View leaderboard",
+          "required": 4.5,
+          "worst5Percent": 17.1
+        },
+        {
+          "target": ".future-sight-module__ISHisa__actions > a[href=\"/\"]",
+          "text": "Return to hub",
+          "required": 4.5,
+          "worst5Percent": 13.49
+        }
+      ]
+    }
+  ]
+}

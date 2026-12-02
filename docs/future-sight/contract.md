@@ -4,7 +4,7 @@ Import production shapes/constants from `@gac/shared` or `@gac/shared/future-sig
 Import mock data separately from `@gac/shared/future-sight/fixtures`; it is not an engine.
 All JSON fields use camelCase, times are UTC ISO-8601 strings, IDs are opaque strings, and
 nullable data uses explicit null. `pitch` is 1, 2, 3 or null; cardId resolves a logical
-name+pitch identity, not a printing. The stage 1 catalog defines its stable ID encoding.
+name+pitch identity, not a printing. The catalog uses the package cardIdentifier (for example snatch-red) as its stable ID.
 
 ## Versions and calibration
 
@@ -56,11 +56,11 @@ fetches/restores an active run; state reads exist for the current session's muta
 Versioned question IDs resolve the exact server predicate. Categories cover class, talent,
 type, pitch, cost, attack, defense, rarity, keyword and curated_effect only. Predicate registries,
 numeric special-value handling, deterministic tie-breaking and weight update functions are
-stage 1/2 internals, subject to the product rules and version discipline.
+implemented in the catalog/engine registry documented in catalog.md and engine.md, subject to version discipline.
 
-## Planned HTTP mapping
+## HTTP mapping
 
-These shapes are frozen; handlers are implemented in stage 3. Prefix: `/api/future-sight`.
+These frozen shapes are implemented by future-sight/routes.ts. Prefix: `/api/future-sight`.
 Identity uses the existing verified bearer or signed x-guest-id transport; never accept an owner
 ID from the body. All mutations validate ownership/state and reject unknown body fields.
 
@@ -73,12 +73,12 @@ ID from the body. All mutations validate ownership/state and reject unknown body
 | POST `/runs/:runId/card` | FutureSightChooseCardRequest | Complete FutureSightRun |
 | GET `/results/:runId` | Owner identity | FutureSightResult |
 | GET `/cards/search?q=…&cursor=…` | Text, optional opaque cursor | FutureSightSearchResponse |
-| GET `/leaderboard` | Version tuple, paging (stage 3 limits) | FutureSightLeaderboardResponse |
+| GET `/leaderboard` | Version tuple, paging | FutureSightLeaderboardResponse |
 | GET `/stats` | Signed-in owner, version tuple | FutureSightStatsResponse |
 | GET `/stats/:userId` | Public user, version tuple | FutureSightStatsResponse for profile card |
 
 Start has a requestId. Other mutations have requestId and expectedRevision plus only their
-specific answer, accepted flag or final cardId. IDs are UUIDs; revisions are non-negative
+specific answer, accepted flag or final cardId. Run, user and mutation request IDs are UUIDs; card/question IDs are versioned strings. Revisions are non-negative
 integers. Exact retries return the same transition and current wire schema; reusing a requestId
 with a different payload is a conflict. Check idempotency before stale-revision rejection.
 Start retries must not abandon/create another run. No mutation accepts score, steps, versions,
@@ -89,9 +89,9 @@ Server-issued guesses are accepted/rejected without resending their identity.
 Use 201 for a new run, 200 for reads/successful actions/exact retries, 400 for invalid input,
 401 for invalid identity, 404 for absent/inaccessible resources, 409 for state/revision/idempotency
 conflicts, and 503 for unavailable version/catalog/engine. Error body: FutureSightApiError.
-Invalid bearer must not fall back to guest. No server route or parser exists in stage 0; these
-TypeScript types do not replace runtime validation. Owner checks and result visibility are
-stage 3 implementation requirements. Guests have owner-bound results but no authenticated stats.
+Invalid bearer must not fall back to guest. Runtime parsers reject unknown fields, invalid
+actions, ownership/state mismatches and stale revisions; TypeScript types alone are not validation.
+Guests have owner-bound results but no authenticated stats. See api-persistence.md for defaults.
 
 ## Results and aggregate semantics
 
@@ -122,9 +122,11 @@ A card image URL is nullable for the existing missing-art fallback; normally res
 one reliable card image using TCGplayer then Fabmaster. The required alternate-artwork notice
 belongs beside every guess, independent of whether artwork loads. Search includes heroes and
 tokens and supports all eligible identities, including cards inconsistent with prior answers.
-Page sizes, query minimum, rank-page pagination parameters, storage layout, exact expiry policy
-and numeric field runtime bounds remain stage 3 details to confirm with the PO. No indefinite
-active-run restoration is implied.
+Search returns 25 cards per page (empty query returns none, maximum query length 256). The UI
+starts at two characters. Leaderboard limit defaults to 50 (1–100), offset defaults to zero.
+Runs use durable storage with no additional API expiry; this does not create a restore UI.
+Request revisions/offsets are bounded to signed 32-bit non-negative integers. Further defaults
+and version-selection behavior are documented in api-persistence.md.
 
 ## Fixtures and validation limits
 
@@ -136,8 +138,8 @@ exempt conflicting-printing question, a failed guess and 5.5 → 5 final roundin
 counts are mock values, not measured engine performance or catalog assertions. Consumers may
 clone fixtures for tests; never persist them or import them as a production catalog.
 
-Stage 0 tests check JSON roundtrips, contiguous transcript/step counts, fixture deductions and
-version/lockfile alignment. Web/API type checks verify the shared export is accepted; no UI,
-API handler, scoring engine, benchmark, migration or production deployment is delivered here.
-The full master-brief integration checklist is implemented across subsequent stages, with the
-PO's profile and per-game-stats corrections from the product document.
+Contract tests check JSON roundtrips, contiguous transcript/step counts, fixture deductions and
+version/lockfile alignment. Catalog/engine tests, real PostgreSQL integration and the production
+build/browser harness provide implementation evidence beyond mocks. See closeout.md for the
+master-brief integration checklist and exact verification results. No production deployment is
+authorized by those results.

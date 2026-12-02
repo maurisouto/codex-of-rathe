@@ -1,6 +1,6 @@
 # Future Sight API persistence
 
-The server mounts the [v1 routes](contract.md#planned-http-mapping) under
+The server mounts the [v1 routes](contract.md#http-mapping) under
 `/api/future-sight`. The existing API protection middleware applies to the
 router. Owner-only endpoints use the shared user and guest identity resolver.
 
