@@ -24,28 +24,35 @@ TCGplayer art like Three of a Kind's `preferReliableArt`. `cardId` is the packag
 
 ## Strict questions
 
-`buildFutureSightQuestions()` derives 273 questions from the versioned data in a fixed order
+`buildFutureSightQuestions()` derives 272 questions from the versioned data in a fixed order
 (categories first, curated effects last). Question IDs look like `class:wizard`, `cost:gte:3`.
 
 | Category | Questions | Source and rule |
 |---|---|---|
 | class | 19 | `classes`; `NotClassed` asked as "no class (not even Generic)" |
 | talent | 12 | `talents` |
-| type | 68 | `types` (14) and type-line `subtypes` (54, e.g. Attack, Aura, Head, Dagger) |
+| type | 67 | `types` (14) and type-line `subtypes` (53, e.g. Attack, Aura, Head, Dagger) |
 | pitch | 3 | `pitch` 1/2/3; no pitch → No |
 | cost, attack, defense | 21, 27, 17 | "exactly N" and "N or more" over printed values; attack is the package's `power` |
 | rarity | 7 | Basic, Common, Rare, Super Rare, Majestic, Legendary, Fabled |
 | keyword | 77 | `keywords` |
 | curated_effect | 22 | hand-curated list below |
 
+- **Printed type line.** Class, talent, type and subtype questions describe the printed
+  `typeText`. Package-only markers that no card prints are never asked: the `Non-Attack`
+  subtype (1,217 cards) is the only one. When a package field disagrees with the print, the fact
+  has truth `null` and never penalizes. This covers 46 card/question pairs: Elemental heroes'
+  derived Earth/Ice/Lightning talents, tokens tagged Generic, the Spider lairs' printed Action,
+  and type-line typos such as "Gaurdian".
 - **Absent and special numbers.** A missing attribute and X/XX/`*` values are not printed
   numbers, so every numeric question answers No for them, never 0.
 - **Rarity.** Promo, Marvel and Token printing rarities are printing treatments and are ignored.
   If the remaining printing rarities disagree (for example Common in one set, Rare in another),
   the asked rarity has truth `null` → `not_scored` / `conflicting_printings`. All other
   fields are stored once per card in the package, so they cannot conflict between printings.
-- `catalog-questions.test.ts` checks every strict question against the raw package card for all
-  4,560 identities with an independent oracle, and fails on any mismatch.
+- `catalog-questions.test.ts` checks every strict question for all 4,560 identities with an
+  independent oracle that tokenizes the printed type line (not the fields that build the
+  question) and reads the raw package card. It fails on any mismatch and pins the unscored pairs.
 
 ## Curated text effects
 

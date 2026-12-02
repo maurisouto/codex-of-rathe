@@ -13,11 +13,11 @@
     "identities": 4560
   },
   "questions": {
-    "total": 273,
+    "total": 272,
     "byCategory": {
       "class": 19,
       "talent": 12,
-      "type": 68,
+      "type": 67,
       "pitch": 3,
       "cost": 21,
       "attack": 27,
@@ -53,8 +53,8 @@
     {
       "cards": 4560,
       "errorRate": 0.05,
-      "guessed": 4339,
-      "guessedRate": 0.9515350877192983,
+      "guessed": 4325,
+      "guessedRate": 0.9484649122807017,
       "steps": {
         "median": 15,
         "p90": 26,
@@ -64,8 +64,8 @@
     {
       "cards": 4560,
       "errorRate": 0.1,
-      "guessed": 3528,
-      "guessedRate": 0.7736842105263158,
+      "guessed": 3507,
+      "guessedRate": 0.7690789473684211,
       "steps": {
         "median": 21,
         "p90": 30,

@@ -9,7 +9,7 @@ Results: [engine-benchmark.json](./engine-benchmark.json). Catalog and questions
 
 All functions are pure: state in, new state out. The same catalog, configuration and answers
 always produce the same sequence. `createFutureSightEngine()` precomputes a truth matrix of
-273 questions by 4,560 identities. Each entry is Yes, No, or "printings disagree".
+272 questions by 4,560 identities. Each entry is Yes, No, or "printings disagree".
 
 | Parameter | Value | Meaning |
 |---|---|---|
@@ -72,12 +72,13 @@ answer independently, using a PRNG seeded per card.
 | Answers | Guessed ≤ 30 steps | Steps median / p90 / max | Threshold |
 |---|---|---|---|
 | Truthful | **100.0%** (4,560) | 13 / 15 / 21 | ≥ 80% |
-| 5% wrong | **95.2%** (4,339) | 15 / 26 / 30 | ≥ 70% |
-| 10% wrong | 77.4% (3,528) | 21 / 30 / 30 | reported only |
+| 5% wrong | **94.8%** (4,325) | 15 / 26 / 30 | ≥ 70% |
+| 10% wrong | 76.9% (3,507) | 21 / 30 / 30 | reported only |
 
 Truthful P: median 13, p90 16, max 22. No identity's replay reaches the 30-step limit.
-These match the stage 1 catalog benchmark: with firm answers the stage 1 heuristic and this
-engine make the same choices. The engine adds probable answers, transcript replay and scoring.
+Before the type-line fix (unprinted `Non-Attack` subtype removed, field/print disagreements
+unscored; see catalog.md), the 5% and 10% rows were 95.2% and 77.4%, identical to the stage 1
+heuristic, which makes the same choices on firm answers.
 
 ## Calibration assumptions (PO-approved 2026-12-02)
 
@@ -93,7 +94,7 @@ engine or scoring version). They are not closed decisions.
 
 ## Note for stage 3 (API)
 
-On the full catalog, choosing the first question costs about 5–10 ms (273 questions × 4,560 cards)
+On the full catalog, choosing the first question costs about 5–10 ms (272 questions × 4,560 cards)
 and a full truthful replay costs about 100 ms. That is acceptable per request, but avoid
 recomputing it in hot paths. `playRun`/`trueReplay` accept an optional action cache keyed by
 answer history; the benchmark uses it.

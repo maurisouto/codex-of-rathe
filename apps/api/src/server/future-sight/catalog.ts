@@ -12,6 +12,8 @@ export type FutureSightCatalogEntry = FutureSightCard & {
   talents: string[];
   types: string[];
   subtypes: string[];
+  /** Printed type line, e.g. "Generic Action - Attack"; the fields above are package-derived. */
+  typeText: string;
   /** Printed numbers only; X/* special values and absent attributes are both null. */
   cost: number | null;
   attack: number | null;
@@ -59,6 +61,7 @@ export function buildFutureSightCatalog(source: readonly Card[] = fabCards): Fut
     talents: strings(card.talents),
     types: strings(card.types),
     subtypes: strings(card.subtypes),
+    typeText: card.typeText ?? "",
     cost: printedNumber(card.cost),
     // The published FAB catalog calls attack power `power`.
     attack: printedNumber(card.power),

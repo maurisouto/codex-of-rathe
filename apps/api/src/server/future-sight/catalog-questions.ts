@@ -58,37 +58,70 @@ function numericQuestions(
 }
 
 /**
+ * Type-line facts are asked as printed. When the package field and the printed type line disagree
+ * (derived tags such as an Elemental hero's Ice talent, or typos in the data), the fact is unscored.
+ */
+function printedAgrees(inField: boolean, printed: boolean): FutureSightQuestionTruth {
+  return inField === printed ? yesNo(inField) : null;
+}
+
+const wordPatterns = new Map<string, RegExp>();
+
+/** Whole-word match that keeps hyphenated words intact, so "Hero" does not match "Demi-Hero". */
+function printedWord(text: string, value: string) {
+  let pattern = wordPatterns.get(value);
+  if (!pattern) {
+    const escaped = value.toLowerCase().replace(/[.*+?^${}()|[\]\\-]/g, "\\$&");
+    pattern = new RegExp(`(?:^|[^a-z-])${escaped}(?:$|[^a-z-])`, "i");
+    wordPatterns.set(value, pattern);
+  }
+  return pattern.test(text);
+}
+
+const typeLines = new WeakMap<FutureSightCatalogEntry, { main: string; subtypes: string[] }>();
+
+/** Splits "Class Type - Subtype (1H)" into the main part and its subtype words. */
+function typeLine(card: FutureSightCatalogEntry) {
+  let line = typeLines.get(card);
+  if (!line) {
+    const [main = "", subtypes = ""] = card.typeText.toLowerCase().split(/\s+-\s+/, 2);
+    line = { main, subtypes: subtypes.split(/[\s(),]+/).filter(Boolean) };
+    typeLines.set(card, line);
+  }
+  return line;
+}
+
+/**
  * Builds the strict question registry for a catalog. Values come from the versioned card data;
  * order is deterministic (categories first, then curated effects) and is part of the engine version.
  */
 export function buildFutureSightQuestions(catalog: readonly FutureSightCatalogEntry[]): FutureSightCatalogQuestion[] {
   const questions: FutureSightCatalogQuestion[] = [];
 
-  for (const value of distinct(catalog, (card) => card.classes)) {
-    questions.push({
+  const classes = distinct(catalog, (card) => card.classes).filter((value) => value !== "NotClassed");
+  const typeLineQuestions: FutureSightCatalogQuestion[] = [
+    ...distinct(catalog, (card) => card.classes).map((value): FutureSightCatalogQuestion => ({
       questionId: `class:${slug(value)}`, category: "class",
       text: value === "NotClassed" ? "Is it a card with no class (not even Generic)?" : `Is it ${article(value)} ${value} card?`,
-      truth: (card) => yesNo(card.classes.includes(value)),
-    });
-  }
-  for (const value of distinct(catalog, (card) => card.talents)) {
-    questions.push({
+      truth: (card) => printedAgrees(card.classes.includes(value), value === "NotClassed"
+        ? !classes.some((name) => printedWord(card.typeText, name))
+        : printedWord(card.typeText, value)),
+    })),
+    ...distinct(catalog, (card) => card.talents).map((value): FutureSightCatalogQuestion => ({
       questionId: `talent:${slug(value)}`, category: "talent", text: `Is it ${article(value)} ${value} card?`,
-      truth: (card) => yesNo(card.talents.includes(value)),
-    });
-  }
-  for (const value of distinct(catalog, (card) => card.types)) {
-    questions.push({
+      truth: (card) => printedAgrees(card.talents.includes(value), printedWord(card.typeText, value)),
+    })),
+    ...distinct(catalog, (card) => card.types).map((value): FutureSightCatalogQuestion => ({
       questionId: `type:${slug(value)}`, category: "type", text: `Is it ${article(value)} ${value}?`,
-      truth: (card) => yesNo(card.types.includes(value)),
-    });
-  }
-  for (const value of distinct(catalog, (card) => card.subtypes)) {
-    questions.push({
+      truth: (card) => printedAgrees(card.types.includes(value), printedWord(typeLine(card).main, value)),
+    })),
+    ...distinct(catalog, (card) => card.subtypes).map((value): FutureSightCatalogQuestion => ({
       questionId: `subtype:${slug(value)}`, category: "type", text: `Does its type line include "${value}"?`,
-      truth: (card) => yesNo(card.subtypes.includes(value)),
-    });
-  }
+      truth: (card) => printedAgrees(card.subtypes.includes(value), typeLine(card).subtypes.includes(value.toLowerCase())),
+    })),
+  ];
+  // Drops package-only markers such as the "Non-Attack" subtype, which is never printed.
+  questions.push(...typeLineQuestions.filter((question) => catalog.some((card) => question.truth(card) === "yes")));
   for (const value of [1, 2, 3] as const) {
     const color = { 1: "red", 2: "yellow", 3: "blue" }[value];
     questions.push({

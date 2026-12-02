@@ -14,7 +14,7 @@ const indexOf = (cardId: string) => engine.cardIndex.get(cardId)!;
 
 function card(cardId: string): FutureSightCatalogEntry {
   return {
-    cardId, name: cardId, pitch: null, imageUrl: null, classes: [], talents: [], types: [], subtypes: [],
+    cardId, name: cardId, pitch: null, imageUrl: null, classes: [], talents: [], types: [], subtypes: [], typeText: "",
     cost: null, attack: null, defense: null, printingRarities: [], keywords: [], functionalText: "", isCardBack: false,
   };
 }
