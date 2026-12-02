@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import type { FutureSightStatsResponse } from "@gac/shared/future-sight";
+import { fetchPublicFutureSightStats } from "@/features/future-sight/api";
+import { FutureSightProfileCard } from "./future-sight-profile-card";
 import type { PublicProfileResponse } from "@/lib/profile/types";
 import { Button } from "@/components/ui/button";
 import { EmptyStateWell } from "@/components/ui/empty-state";
@@ -110,6 +113,20 @@ export function ProfileView({
       .then((d) => setFragmentsData(d))
       .catch(() => setFragmentsData(null))
       .finally(() => setFragmentsLoaded(true));
+  }, [data.id, scope]);
+
+  const [futureSightProfile, setFutureSightProfile] = useState<{
+    userId: string;
+    stats: FutureSightStatsResponse | null;
+  } | null>(null);
+
+  useEffect(() => {
+    if (scope !== "global") return;
+    let active = true;
+    void fetchPublicFutureSightStats(data.id)
+      .then((stats) => { if (active) setFutureSightProfile({ userId: data.id, stats }); })
+      .catch(() => { if (active) setFutureSightProfile({ userId: data.id, stats: null }); });
+    return () => { active = false; };
   }, [data.id, scope]);
 
   /** Codex global profile: mini-games and their profile pages open in a new tab. */
@@ -478,6 +495,12 @@ export function ProfileView({
                 </>
               )}
             </Panel>
+            <FutureSightProfileCard
+              data={futureSightProfile?.userId === data.id ? futureSightProfile.stats : null}
+              loaded={futureSightProfile?.userId === data.id}
+              isOwnProfile={isOwnProfile}
+              isCodex={isCodex}
+            />
           </div>
         </section>
       ) : (

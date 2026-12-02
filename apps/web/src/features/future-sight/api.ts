@@ -18,6 +18,15 @@ export async function request<T>(path: string, body?: unknown, signal?: AbortSig
   return response.json() as Promise<T>;
 }
 
+export async function fetchPublicFutureSightStats(userId: string, signal?: AbortSignal): Promise<FutureSightStatsResponse> {
+  const response = await fetch(`/api/future-sight/stats/${encodeURIComponent(userId)}`, { cache: "no-store", signal });
+  if (!response.ok) {
+    const value = await response.json().catch(() => null) as { error?: string } | null;
+    throw new ApiError(value?.error ?? `Connection failed (${response.status}). Please try again.`, response.status);
+  }
+  return response.json() as Promise<FutureSightStatsResponse>;
+}
+
 const id = (value: string) => encodeURIComponent(value);
 export const networkApi = {
   start: (body: FutureSightStartRequest) => request<FutureSightRun>("/runs", body),

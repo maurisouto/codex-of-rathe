@@ -1,12 +1,31 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-vi.mock("@/lib/auth/game-api-headers", () => ({ buildGameApiRequestHeaders: async () => new Headers({ "x-guest-id": "actor-token" }) }));
+vi.mock("@/lib/auth/game-api-headers", () => ({ buildGameApiRequestHeaders: vi.fn(async () => new Headers({ "x-guest-id": "actor-token" })) }));
 import { futureSightFixtures } from "@gac/shared/future-sight/fixtures";
-import { ApiError, networkApi } from "./api";
+import { buildGameApiRequestHeaders } from "@/lib/auth/game-api-headers";
+import { ApiError, fetchPublicFutureSightStats, networkApi } from "./api";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
 
 describe("Future Sight API boundary", () => {
+  it("loads public profile stats without creating a guest session or attaching viewer identity", async () => {
+    const fetcher = vi.fn().mockResolvedValue(json(futureSightFixtures.stats));
+    vi.stubGlobal("fetch", fetcher);
+    const signal = new AbortController().signal;
+    await expect(fetchPublicFutureSightStats("reader/one", signal)).resolves.toEqual(futureSightFixtures.stats);
+    expect(fetcher).toHaveBeenCalledWith("/api/future-sight/stats/reader%2Fone", { cache: "no-store", signal });
+    expect(buildGameApiRequestHeaders).not.toHaveBeenCalled();
+  });
+  it.each([404, 503])("surfaces a public profile stats error (%s) instead of returning empty stats", async (status) => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ error: "Profile stats unavailable." }, status)));
+    const error = await fetchPublicFutureSightStats("reader").catch(e => e);
+    expect(error).toBeInstanceOf(ApiError);
+    expect([error.message, error.status]).toEqual(["Profile stats unavailable.", status]);
+  });
+  it("handles a non-JSON stats error response", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Unavailable", { status: 502 })));
+    await expect(fetchPublicFutureSightStats("reader")).rejects.toMatchObject({ status: 502, message: "Connection failed (502). Please try again." });
+  });
   it("sends contract mutations with actor identity and a stable request id on retry", async () => {
     const fetcher = vi.fn().mockImplementation(() => Promise.resolve(json(futureSightFixtures.question)));
     vi.stubGlobal("fetch", fetcher);
