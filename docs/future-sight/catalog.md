@@ -56,6 +56,9 @@ a data update that changes a count fails until a person reviews the new matches.
 
 ## Benchmark
 
+> Stage 2 replaced the heuristic below with the production engine; see [engine.md](./engine.md).
+> The script now writes `engine-benchmark.json`. The figures below are the stage 1 record.
+
 `npx tsx scripts/future-sight-benchmark.ts --out ../../docs/future-sight/catalog-benchmark.json`
 (from `apps/api`, about 50 s). One simulated run per identity, 30-step limit (questions + guesses).
 

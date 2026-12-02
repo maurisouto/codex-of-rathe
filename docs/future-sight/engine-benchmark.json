@@ -1,0 +1,76 @@
+{
+  "engineVersion": "1",
+  "cardDataVersion": "3.6.239",
+  "config": {
+    "maxSteps": 30,
+    "guessThreshold": 0.6,
+    "guessCandidates": 3,
+    "mismatchFactor": 0.1,
+    "effectFallbackBalance": 0.2,
+    "negligibleRatio": 0.000001
+  },
+  "catalog": {
+    "identities": 4560
+  },
+  "questions": {
+    "total": 273,
+    "byCategory": {
+      "class": 19,
+      "talent": 12,
+      "type": 68,
+      "pitch": 3,
+      "cost": 21,
+      "attack": 27,
+      "defense": 17,
+      "rarity": 7,
+      "keyword": 77,
+      "curated_effect": 22
+    }
+  },
+  "indistinguishable": {
+    "groups": 194,
+    "cards": 472,
+    "largestGroup": 6
+  },
+  "truthfulBaseSteps": {
+    "median": 13,
+    "p90": 16,
+    "max": 22,
+    "reachedLimit": 0
+  },
+  "results": [
+    {
+      "cards": 4560,
+      "errorRate": 0,
+      "guessed": 4560,
+      "guessedRate": 1,
+      "steps": {
+        "median": 13,
+        "p90": 15,
+        "max": 21
+      }
+    },
+    {
+      "cards": 4560,
+      "errorRate": 0.05,
+      "guessed": 4339,
+      "guessedRate": 0.9515350877192983,
+      "steps": {
+        "median": 15,
+        "p90": 26,
+        "max": 30
+      }
+    },
+    {
+      "cards": 4560,
+      "errorRate": 0.1,
+      "guessed": 3528,
+      "guessedRate": 0.7736842105263158,
+      "steps": {
+        "median": 21,
+        "p90": 30,
+        "max": 30
+      }
+    }
+  ]
+}
