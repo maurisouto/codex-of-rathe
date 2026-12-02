@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyStateWell } from "@/components/ui/empty-state";
 import { Panel } from "@/components/ui/panel";
 import type { ProfileExperienceSummaries } from "@/lib/profile/types";
+import { percent } from "@/features/future-sight/format";
 import { cn } from "@/lib/utils/cn";
 
 type LinkProps = { target: "_blank"; rel: "noopener noreferrer" } | null;
@@ -33,7 +34,7 @@ function chronicleScore(mode: "streak" | "timed" | "untimed", score: number): st
 }
 
 function cards(data: ProfileExperienceSummaries, last: (iso: string | null) => string): Card[] {
-  const { chronicle, tome, runes, threeOfAKind: three } = data;
+  const { chronicle, tome, runes, threeOfAKind: three, futureSight } = data;
   const ago = (iso: string | null) => <>Last played: <span className="font-medium text-[inherit]">{last(iso)}</span></>;
   return [
     {
@@ -83,6 +84,21 @@ function cards(data: ProfileExperienceSummaries, last: (iso: string | null) => s
       emptyOther: "This reader has no recorded Three of a Kind grids yet.",
       playHref: "/three-of-a-kind", playLabel: "Enter Three of a Kind",
       actions: [{ href: "/three-of-a-kind/stats", label: "Your archive", ownOnly: true }, { href: "/three-of-a-kind/leaderboard", label: "Leaderboard" }],
+    },
+    {
+      key: "future-sight", title: "Future Sight", subtitle: "Mini-game · cards that challenged the mind reader",
+      played: futureSight.gamesPlayed > 0,
+      lines: [
+        <>Readings played: <strong>{futureSight.gamesPlayed}</strong></>,
+        <>Best score: <strong>{futureSight.bestScore ?? "—"}</strong></>,
+        <>Correct answers: <strong>{percent(futureSight.correctAnswerRate)}</strong></>,
+        <>Distinct cards that challenged Future Sight: <strong>{futureSight.distinctCards}</strong></>,
+      ],
+      emptyTitle: "No Future Sight readings yet",
+      emptyOwn: "Finish your first reading while signed in to build your Future Sight archive.",
+      emptyOther: "This reader has no recorded Future Sight readings yet.",
+      playHref: "/future-sight", playLabel: "Play Future Sight",
+      actions: [{ href: "/future-sight/stats", label: "Your archive", ownOnly: true }, { href: "/future-sight/leaderboard", label: "Leaderboard" }],
     },
   ];
 }

@@ -170,6 +170,15 @@ describe("Future Sight HTTP and PostgreSQL", () => {
     expect(await (await request("/stats", headers)).json()).toMatchObject({
       summary: { gamesPlayed: 0, bestScore: null, distinctCards: 0, correctAnswerRate: null },
     });
+    const profileSummary = async (own: boolean) => {
+      const response = await app.request(`/api/profile/${own ? "me" : userId}`, { headers: own ? headers : {} });
+      expect(response.status).toBe(200);
+      const profile = await response.json() as { experiences: { futureSight: unknown } };
+      return profile.experiences.futureSight;
+    };
+    for (const own of [true, false]) {
+      expect(await profileSummary(own)).toEqual({ gamesPlayed: 0, bestScore: null, distinctCards: 0, correctAnswerRate: null });
+    }
     const result = await play(initial, headers, cardId, false);
     const best = await play(await start(headers), headers, cardId, true);
     const engine = getFutureSightEngine();
@@ -184,6 +193,11 @@ describe("Future Sight HTTP and PostgreSQL", () => {
     };
     expect(await (await request("/stats", headers)).json()).toMatchObject({ summary });
     expect(await (await request(`/stats/${userId}`)).json()).toMatchObject({ summary });
+    await prisma.futureSightStat.create({
+      data: { userId, versionKey: "historical-test-version", gamesPlayed: 99, correctAnswers: 99, assessedAnswers: 99, distinctCards: 99 },
+    });
+    for (const own of [true, false]) expect(await profileSummary(own)).toEqual(summary);
+
 
     const board: FutureSightLeaderboardResponse = await (await request("/leaderboard", headers)).json() as FutureSightLeaderboardResponse;
     expect(board.entries).toEqual([expect.objectContaining({ userId, runId: best.runId, rank: 1, score: best.score.score })]);

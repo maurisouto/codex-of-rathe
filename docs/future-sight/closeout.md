@@ -1,5 +1,9 @@
 # Future Sight — integration and closeout register
 
+Historical stage 6 evidence below predates the approved [unified profile integration](../profile-experiences.md).
+That follow-up replaces the separate Future Sight profile fetch/card with the shared
+Experiences aggregate and renderer; the dedicated game stats endpoints remain.
+
 Closeout baseline: `bd7574c90a456298b4c4d27844881d0b7741a8b8` on
 `feat/future-sight-profile`, worktree `/tmp/rathe-future-sight-profile` (2026-12-02).
 Stages 0–4 are in PR #30/#31; stage 5 was approved by the PO locally. Stage 6 changes

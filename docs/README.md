@@ -26,6 +26,7 @@ At the repository root, see **[README.md](../README.md)** for quick setup and **
 |------|-------|
 | [BLUEPRINT_PRO.md](./BLUEPRINT_PRO.md) | Guess product vision (§0.1 describes the current architecture) |
 | [Future Sight](./future-sight/README.md) | Product, v1 contract/scoring, calibration and integration evidence |
+| [Profile Experiences](./profile-experiences.md) | Unified minigame summaries, browser fixtures and verification |
 | [CARD_TEMPLATES.md](./CARD_TEMPLATES.md) | Reveal templates |
 | [ZONE_VALIDITY.md](./ZONE_VALIDITY.md) | Reveal zones |
 

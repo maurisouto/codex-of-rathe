@@ -1,3 +1,5 @@
+import type { FutureSightSummary } from "@gac/shared/future-sight";
+
 /** Mirrors `GET /api/profile/*` JSON (v1). */
 export type PublicProfileStats = {
   gamesPlayed: number;
@@ -35,6 +37,7 @@ export type ProfileExperienceSummaries = {
   tome: { runs: number; bestScore: number | null; lastPlayedAt: string | null };
   runes: { rounds: number; wins: number; bestClues: number | null; lastPlayedAt: string | null };
   threeOfAKind: { gamesPlayed: number; victories: number; perfectGrids: number; lastPlayedAt: string | null };
+  futureSight: FutureSightSummary;
 };
 
 export type PublicProfileResponse = {
