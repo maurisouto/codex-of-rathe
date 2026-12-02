@@ -6,7 +6,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./reveal": "./src/reveal/index.ts",
-    "./config/card-templates": "./src/config/cardTemplates.ts"
+    "./config/card-templates": "./src/config/cardTemplates.ts",
+    "./future-sight": "./src/future-sight/index.ts",
+    "./future-sight/fixtures": "./src/future-sight/fixtures.ts"
   },
   "types": "./src/index.ts"
 }
