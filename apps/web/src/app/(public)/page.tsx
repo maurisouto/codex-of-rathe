@@ -7,6 +7,9 @@ import hub from "@/components/hub/hub-tile.module.css";
 import { Panel } from "@/components/ui/panel";
 import chronicleCompact from "@/features/chronicle/assets/wayfinders-arc-compact.svg";
 import chronicleStyles from "@/features/chronicle/chronicle.module.css";
+import { cormorant } from "@/features/future-sight/fonts";
+import futureSightStyles from "@/features/future-sight/future-sight.module.css";
+import { Wordmark } from "@/features/future-sight/parts";
 import runesStyles from "@/features/runes/runes.module.css";
 import threeStyles from "@/features/three-of-a-kind/three-of-a-kind.module.css";
 import tomeStyles from "@/features/tome/tome.module.css";
@@ -256,6 +259,25 @@ export default function HubHomePage() {
             <p className="mt-3 text-sm leading-relaxed text-[#c2d3c7]">Every card has its place. Match each intersection and meet the rules of the whole line.</p>
             <Button asChild size="lg" variant="outline" data-hub-cta className="mt-6 w-full border-[#829a87] text-[#f4ead8] hover:bg-transparent hover:text-[#f4ead8] sm:w-auto">
               <Link href="/three-of-a-kind" target="_blank" rel="noopener noreferrer">Enter Three of a Kind</Link>
+            </Button>
+          </Panel>
+          <Panel
+            variant="subtle"
+            className={cn(
+              hub.tile,
+              futureSightStyles.hubTile,
+              cormorant.variable,
+              "relative overflow-hidden border border-[#f47296]/45 p-6 shadow-[0_0_28px_rgba(244,114,150,0.12)] sm:p-8",
+            )}
+            style={{ ["--hub-rgb" as string]: "244 114 150", ["--hub-logo-rgb" as string]: "26 229 241" }}
+          >
+            <div className="flex justify-center" data-hub-logo>
+              <Image src="/design/future-sight/mark-compact.webp" width={125} height={112} alt="" className="h-12 w-auto max-w-full object-contain sm:h-14" />
+            </div>
+            <h3 className="mt-3"><Wordmark /></h3>
+            <p className="mt-3 text-sm leading-relaxed text-[#dccbd6]">Think of a card. We&apos;ll read your mind. Answer honestly and see how long your card stays hidden.</p>
+            <Button asChild size="lg" variant="outline" data-hub-cta className={cn(futureSightStyles.hubCta, "mt-6 w-full sm:w-auto")}>
+              <Link href="/future-sight" target="_blank" rel="noopener noreferrer">Enter Future Sight</Link>
             </Button>
           </Panel>
         </div>

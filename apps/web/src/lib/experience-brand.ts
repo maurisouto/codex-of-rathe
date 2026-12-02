@@ -15,6 +15,7 @@ export function getBrandFromPathname(pathname: string | null | undefined): Brand
   const path = pathname.split("?")[0]?.replace(/\/+$/, "") ?? "";
   const normalized = path === "" ? "/" : path;
 
+  if (isFutureSightPath(normalized)) return "codex";
   if (normalized === "/three-of-a-kind" || normalized.startsWith("/three-of-a-kind/") || normalized === "/" || normalized === "/tome" || normalized === "/tome/leaderboard" || normalized === "/chronicle" || normalized === "/chronicle/leaderboard" || normalized === "/runes" || normalized === "/runes/leaderboard" || normalized === "/runes/stats" || normalized === "/profile") {
     return "codex";
   }
@@ -44,6 +45,14 @@ export function getBrandFromPathname(pathname: string | null | undefined): Brand
   }
 
   return normalized === "/disclaimer" ? "codex" : "guess";
+}
+
+const FUTURE_SIGHT_ROUTES = ["/future-sight", "/future-sight/leaderboard", "/future-sight/stats", "/future-sight/help"];
+
+/** Future Sight routes, listed explicitly so unrelated `/future-sight*` paths keep their default brand. */
+export function isFutureSightPath(pathname: string | null | undefined): boolean {
+  const path = pathname?.split("?")[0]?.replace(/\/+$/, "") ?? "";
+  return FUTURE_SIGHT_ROUTES.includes(path) || /^\/future-sight\/results\/[^/]+$/.test(path);
 }
 
 export function getProfilePathForBrand(brand: Brand): string {
