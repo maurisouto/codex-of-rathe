@@ -2,14 +2,16 @@
 // Prerequisites (see the header of each helper):
 //   node scripts/future-sight/local-auth.mjs 54329          # signed-in sessions without Supabase
 //   API:  DATABASE_URL=<disposable db> SUPABASE_URL=http://localhost:54329 npx tsx apps/api/src/index.ts
-//   Web:  NEXT_PUBLIC_SUPABASE_URL=http://localhost:54329 NEXT_PUBLIC_SUPABASE_ANON_KEY=playtest npx next dev -p 3100
+//   Build with NEXT_PUBLIC_SUPABASE_URL=http://localhost:54329 NEXT_PUBLIC_SUPABASE_ANON_KEY=playtest
+//   and API_PROXY_TARGET pointing at the isolated API, then serve the production build on port 3100.
 //   Chrome --headless=new --remote-debugging-port=9333
 //   (cd apps/api && npx tsx --tsconfig tsconfig.json ../../scripts/future-sight/oracle.ts) > /tmp/future-sight-oracle.json
 // Then: node --experimental-websocket scripts/future-sight/browser-playtest.cjs
-// Use localhost, not 127.0.0.1: the Next 16 dev server blocks cross-origin dev resources.
+// Use localhost consistently for app/auth cookies. Stage 6 also checks global profiles and keyboard operation.
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
+const checkAccessibility = require("./accessibility.cjs");
 
 const endpoint = process.env.FUTURE_SIGHT_CDP_URL || "http://127.0.0.1:9333";
 const appUrl = process.env.FUTURE_SIGHT_APP_URL || "http://localhost:3100";
@@ -20,6 +22,9 @@ const PITCH = { 1: "Red", 2: "Yellow", 3: "Blue" };
 const targetPitch = PITCH[oracle.pitch] ?? "No pitch";
 const targetLabel = oracle.pitch ? `${oracle.name} (${targetPitch})` : oracle.name;
 const VIEWPORTS = [["mobile", 390, 844, true], ["desktop", 1280, 900, false]];
+const accessibility = [];
+let activeReport = [];
+const answerLabels = { yes: "Yes", no: "No", probably_yes: "Probably yes", probably_no: "Probably no", dont_know: "I don't know" };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 class CDP {
@@ -53,7 +58,7 @@ async function openPage(browser, name) {
   const { browserContextId } = await browser.send("Target.createBrowserContext");
   const { targetId } = await browser.send("Target.createTarget", { url: "about:blank", browserContextId });
   const { sessionId } = await browser.send("Target.attachToTarget", { targetId, flatten: true });
-  for (const domain of ["Page", "Runtime", "Network"]) await browser.send(`${domain}.enable`, {}, sessionId);
+  for (const domain of ["Page", "Runtime", "Network", "DOM", "CSS"]) await browser.send(`${domain}.enable`, {}, sessionId);
   await browser.send("Page.bringToFront", {}, sessionId);
   // Record run IDs the page creates so abandonment can be checked through the API.
   await browser.send("Page.addScriptToEvaluateOnNewDocument", { source: `const fsFetch = window.fetch;
@@ -74,7 +79,43 @@ async function openPage(browser, name) {
     throw new Error(`${name}: timed out waiting for ${label}. Page: ${await evaluate("document.querySelector('main')?.innerText.slice(0, 600)").catch(() => "?")}`);
   };
   const page = {
-    name, evaluate, waitFor, sessionId,
+    name, evaluate, waitFor, sessionId, keyboard: false,
+    auditHub: async () => {
+      await browser.send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "prefers-reduced-motion", value: "no-preference" }] }, sessionId);
+      await evaluate("document.querySelector('[data-hub-cta][href=\"/future-sight\"]').closest('[class*=hubTile]').setAttribute('data-future-sight-hub-audit','')");
+      const style = () => evaluate("(()=>{const e=document.querySelector('[data-future-sight-hub-audit]'),s=getComputedStyle(e);return {shadow:s.boxShadow,glow:getComputedStyle(e.querySelector('[data-hub-logo]')).filter,transition:s.transitionDuration,accent:s.getPropertyValue('--hub-rgb').trim(),logo:s.getPropertyValue('--hub-logo-rgb').trim()}})()");
+      const before = await style();
+      const { root } = await browser.send("DOM.getDocument", {}, sessionId);
+      const { nodeId } = await browser.send("DOM.querySelector", { nodeId: root.nodeId, selector: "[data-future-sight-hub-audit]" }, sessionId);
+      await browser.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["hover"] }, sessionId);
+      await sleep(350);
+      const after = await style();
+      assert.equal(after.accent, "244 114 150"); assert.equal(after.logo, "26 229 241");
+      assert.notEqual(after.shadow, before.shadow); assert.notEqual(after.glow, before.glow);
+      await browser.send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "prefers-reduced-motion", value: "reduce" }] }, sessionId);
+      assert.equal((await style()).transition, "0s");
+      await browser.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] }, sessionId);
+      await browser.send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "prefers-reduced-motion", value: "no-preference" }] }, sessionId);
+    },
+    capture: (clip) => browser.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip }, sessionId),
+    insertText: (text) => browser.send("Input.insertText", { text }, sessionId),
+    key: async (key) => {
+      const code = { Tab: 9, Enter: 13, Escape: 27 }[key];
+      if (key === "Enter") {
+        const focus = await evaluate("(()=>{const s=getComputedStyle(document.activeElement);return {color:s.outlineColor,width:parseFloat(s.outlineWidth),style:s.outlineStyle}})()");
+        assert.ok(focus.width >= 2 && focus.style !== "none", `${name}: visible keyboard focus ${JSON.stringify(focus)}`);
+        assert.equal(focus.color, "rgb(26, 229, 241)", `${name}: Mind Cyan keyboard focus`);
+      }
+      await browser.send("Input.dispatchKeyEvent", { type: "keyDown", key, code: key, windowsVirtualKeyCode: code, ...(key === "Enter" ? { text: "\r", unmodifiedText: "\r" } : {}) }, sessionId);
+      await browser.send("Input.dispatchKeyEvent", { type: "keyUp", key, code: key, windowsVirtualKeyCode: code }, sessionId);
+    },
+    focusByTab: async (selector) => {
+      for (let i = 0; i < 60; i++) {
+        if (await evaluate(`document.activeElement?.matches(${JSON.stringify(selector)})`)) return;
+        await page.key("Tab");
+      }
+      throw new Error(`${name}: keyboard could not reach ${selector}`);
+    },
     close: () => browser.send("Target.disposeBrowserContext", { browserContextId }),
     viewport: (width, height, mobile) => browser.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile }, sessionId),
     goto: async (url) => {
@@ -89,6 +130,15 @@ async function openPage(browser, name) {
     overflow: () => evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"),
     click: async (text) => {
       await waitFor(`[...document.querySelectorAll('button,a')].some(e => e.textContent.trim() === ${JSON.stringify(text)} && e.getAttribute('aria-disabled') !== 'true')`, `control ${text}`);
+      if (page.keyboard) {
+        for (let i = 0; i < 60; i++) {
+          if (await evaluate(`document.activeElement?.textContent.trim() === ${JSON.stringify(text)}`)) {
+            await page.key("Enter"); return;
+          }
+          await page.key("Tab");
+        }
+        throw new Error(`${name}: keyboard could not reach ${text}`);
+      }
       await evaluate(`[...document.querySelectorAll('button,a')].find(e => e.textContent.trim() === ${JSON.stringify(text)}).click()`);
     },
     // A completed transition always changes the progress label, the heading or the screen.
@@ -120,8 +170,8 @@ async function playTruthfully(page, label, report) {
     if (screen.kind === "question") {
       const answer = oracle.answers[screen.id];
       assert.ok(answer, `${label}: oracle has no answer for ${screen.id}`);
-      if (!shotQuestion) { await page.shot(`${label}-question`); shotQuestion = true; }
-      await act(page, () => page.evaluate(`document.querySelector('[data-answer=${answer}]').click()`));
+      if (!shotQuestion) { await page.shot(`${label}-question`); accessibility.push(await checkAccessibility(page, `${label}-question`)); shotQuestion = true; }
+      await act(page, () => page.click(answerLabels[answer]));
     } else if (screen.kind === "guess") {
       await page.waitFor("[...document.querySelectorAll('#future-sight-guess ~ * img, [class*=guess] img')].every(img => img.complete)", "guess artwork", 15_000).catch(() => {});
       const isTarget = screen.name === oracle.name && screen.pitch === targetPitch;
@@ -148,6 +198,51 @@ async function checkSummary(page, label, report, recorded) {
   assert.equal(await page.overflow(), 0, `${label}: summary overflow`);
   report.push(`${label}: summary card=${summary.card} score=${summary.score} tableRows=${summary.rows} "${summary.strip}"`);
   await page.shot(`${label}-summary`, true);
+  accessibility.push(await checkAccessibility(page, `${label}-summary`));
+}
+
+async function checkProfile(page, label, own, played, report) {
+  await page.waitFor("!document.querySelector('main')?.innerText.includes('Loading Future Sight stats') && document.querySelector('main')?.textContent.includes('Experiences')", "profile experience data");
+  const card = await page.evaluate(`(() => {
+    const title = [...document.querySelectorAll('main p')].find(e => e.textContent.trim() === 'Future Sight');
+    const panel = title?.parentElement.parentElement;
+    return { text: panel?.innerText ?? '', links: [...(panel?.querySelectorAll('a') ?? [])].map(a=>({href:a.getAttribute('href'),text:a.textContent})) };
+  })()`);
+  assert.match(card.text, /Future Sight/);
+  assert.doesNotMatch(card.text, /stats are unavailable/);
+  if (played) assert.match(card.text, /Readings played:/);
+  else assert.match(card.text, /No Future Sight readings yet/);
+  assert.ok(card.links.some(a => a.href === '/future-sight/leaderboard'));
+  assert.ok(card.links.some(a => a.href === '/future-sight'));
+  assert.equal(card.links.some(a => a.href === '/future-sight/stats'), own);
+  assert.equal(await page.overflow(), 0, `${label}: profile overflow`);
+  await page.evaluate("[...document.querySelectorAll('main p')].find(e=>e.textContent.trim()==='Future Sight').parentElement.parentElement.setAttribute('data-future-sight-audit','')");
+  accessibility.push(await checkAccessibility(page, label, "[data-future-sight-audit]"));
+  await page.shot(label, true);
+  report.push(`${label}: ${card.text.replace(/\s+/g,' ')}; archive=${own}`);
+}
+
+async function playToLimit(page, label, report, recorded) {
+  const unsure = ["dont_know", "probably_no", "probably_yes", "dont_know", "no"];
+  for (let step = 0; step < 40; step++) {
+    const screen = await current(page);
+    if (screen.kind === "choose") break;
+    if (screen.kind === "guess") await act(page, () => page.click("No, keep reading"));
+    else await act(page, () => page.click(answerLabels[unsure[step % unsure.length]]));
+  }
+  assert.equal((await current(page)).kind, "choose", `${label}: step limit`);
+  assert.match(await page.evaluate("document.body.innerText"), /30 of 30/i);
+  await page.focusByTab("#future-sight-search");
+  await page.insertText(oracle.name);
+  const selector = `[aria-label=${JSON.stringify(`Choose ${targetLabel}`)}]`;
+  await page.waitFor(`Boolean(document.querySelector(${JSON.stringify(selector)}))`, "search result");
+  assert.equal(await page.overflow(), 0, `${label}: choose overflow`);
+  await page.shot(`${label}-step-limit-search`);
+  accessibility.push(await checkAccessibility(page, `${label}-search`));
+  await page.focusByTab(selector);
+  await act(page, () => page.key("Enter"));
+  await checkSummary(page, `${label}-limit`, report, recorded);
+  assert.match(await page.evaluate("document.body.innerText"), /Chosen at the step limit/i);
 }
 
 async function main() {
@@ -155,7 +250,7 @@ async function main() {
   const version = await (await fetch(`${endpoint}/json/version`)).json();
   const browser = new CDP(version.webSocketDebuggerUrl);
   await browser.ready();
-  const report = [`target: ${targetLabel} · truthful replay ${JSON.stringify(oracle.replay)}`];
+  const report = activeReport = [`target: ${targetLabel} · truthful replay ${JSON.stringify(oracle.replay)}`];
 
   for (const [viewport, width, height, mobile] of VIEWPORTS) {
     // Guest: static surfaces, honest guessed reading with a missed guess, abandonment, step-limit selection.
@@ -166,9 +261,12 @@ async function main() {
       assert.equal(await guest.overflow(), 0, `${viewport} ${name}: horizontal overflow`);
       report.push(`${viewport} guest ${name}: overflow=0${url === "/future-sight" ? ` archiveLink=${await guest.evaluate("[...document.querySelectorAll('header a')].some(a => a.textContent === 'Your archive')")}` : ""}`);
       await guest.shot(`${viewport}-guest-${name}`, name !== "intro");
+      if (name === "hub" && !mobile) { await guest.auditHub(); report.push("desktop hub: shared hover glow/shadow, configured colors and reduced motion verified"); }
+      if (name !== "hub") accessibility.push(await checkAccessibility(guest, `${viewport}-guest-${name}`));
     }
 
     await guest.goto("/future-sight");
+    guest.keyboard = !mobile;
     await act(guest, () => guest.click("Start reading"));
     const rejected = await playTruthfully(guest, `${viewport}-guest`, report);
     assert.ok(rejected >= 1, `${viewport}: expected a failed guess`);
@@ -192,48 +290,62 @@ async function main() {
     assert.equal(abandoned, "abandoned", `${viewport}: left reading should be abandoned`);
     report.push(`${viewport} guest: left reading status after new start = ${abandoned}`);
 
-    // Step limit: unsure answers and rejected guesses until the search, then choose the oracle card.
-    const unsure = ["dont_know", "probably_no", "probably_yes", "dont_know", "no"];
-    for (let step = 0; step < 40; step++) {
-      const screen = await current(guest);
-      if (screen.kind === "choose") break;
-      if (screen.kind === "guess") await act(guest, () => guest.click("No, keep reading"));
-      else await act(guest, () => guest.evaluate(`document.querySelector('[data-answer=${unsure[step % unsure.length]}]').click()`));
-    }
-    assert.equal((await current(guest)).kind, "choose", `${viewport}: step limit`);
-    assert.match(await guest.evaluate("document.body.innerText"), /30 of 30/i);
-    await guest.evaluate(`(() => { const input = document.querySelector('#future-sight-search'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, ${JSON.stringify(oracle.name)}); input.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-    await guest.waitFor(`Boolean(document.querySelector('[aria-label=${JSON.stringify(`Choose ${targetLabel}`)}]'))`, "search result");
-    await guest.waitFor("[...document.querySelectorAll('[class*=result] img')].every(img => img.complete)", "search artwork", 15_000).catch(() => {});
-    assert.equal(await guest.overflow(), 0, `${viewport}: choose overflow`);
-    await guest.shot(`${viewport}-guest-step-limit-search`);
-    await act(guest, () => guest.evaluate(`document.querySelector('[aria-label=${JSON.stringify(`Choose ${targetLabel}`)}]').click()`));
-    await checkSummary(guest, `${viewport}-guest-limit`, report, false);
-    assert.match(await guest.evaluate("document.body.innerText"), /Chosen at the step limit/i);
+    await playToLimit(guest, `${viewport}-guest`, report, false);
+    report.push(`${viewport} guest: ${guest.keyboard ? "full reading and search by native Tab/Enter, Mind Cyan focus verified" : "pointer reading and native-keyboard final search verified"}`);
     await guest.close();
 
     // Signed in: a verified session cookie, honest reading, recorded result, leaderboard and archive.
     const signed = await openPage(browser, `${viewport}-signed`);
     await signed.viewport(width, height, mobile);
     const session = await (await fetch(`${authUrl}/playtest/session`)).json();
+    // Provision serially before the browser's parallel account/profile requests.
+    const provision = await fetch(`${appUrl}/api/profile/me`, { headers: { authorization: `Bearer ${session.access_token}` } });
+    assert.equal(provision.status, 200, `${viewport}: signed test user preflight`);
     const cookie = `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`;
     await browser.send("Network.setCookie", { name: "sb-localhost-auth-token", value: cookie, url: appUrl, path: "/" }, signed.sessionId);
+    const initialStats = await fetch(`${appUrl}/api/future-sight/stats/${session.user.id}`).then(r => r.json());
+    const initiallyPlayed = initialStats.summary.gamesPlayed > 0;
+    await signed.goto("/profile");
+    await checkProfile(signed, `${viewport}-own-before`, true, initiallyPlayed, report);
+    if (mobile && !initiallyPlayed) {
+      const emptyPublic = await openPage(browser, "public-empty");
+      await emptyPublic.viewport(width, height, mobile);
+      await emptyPublic.goto(`/u/${session.user.id}`);
+      await checkProfile(emptyPublic, "mobile-public-empty", false, false, report);
+      await emptyPublic.close();
+      await browser.send("Page.bringToFront", {}, signed.sessionId);
+    }
     await signed.goto("/future-sight");
     assert.ok(await signed.evaluate("[...document.querySelectorAll('header a')].some(a => a.textContent === 'Your archive')"), `${viewport}: Your archive with session`);
     await act(signed, () => signed.click("Start reading"));
     await playTruthfully(signed, `${viewport}-signed`, report);
     await checkSummary(signed, `${viewport}-signed`, report, true);
+    await act(signed, () => signed.click("New reading"));
+    await playToLimit(signed, `${viewport}-signed`, report, true);
     for (const [name, url] of [["leaderboard", "/future-sight/leaderboard"], ["archive", "/future-sight/stats"]]) {
       await signed.goto(url);
       await signed.waitFor("!document.body.innerText.includes('Loading records')", `${name} data`);
       assert.equal(await signed.overflow(), 0, `${viewport} signed ${name}: overflow`);
       report.push(`${viewport} signed ${name}: ${(await signed.evaluate("document.querySelector('main [class*=tableWrap], main [class*=statsGrid]')?.innerText ?? ''")).replace(/\s+/g, " ").slice(0, 160)} | ${await signed.evaluate("document.querySelector('main [class*=strip]')?.innerText ?? ''")}`);
       await signed.shot(`${viewport}-signed-${name}`, true);
+      accessibility.push(await checkAccessibility(signed, `${viewport}-signed-${name}`));
     }
+    await signed.goto("/profile");
+    await checkProfile(signed, `${viewport}-own-played`, true, true, report);
+    const publicProfile = await openPage(browser, `${viewport}-public-profile`);
+    await publicProfile.viewport(width, height, mobile);
+    await publicProfile.goto(`/u/${session.user.id}`);
+    await checkProfile(publicProfile, `${viewport}-public-played`, false, true, report);
+    await publicProfile.close();
     await signed.close();
   }
+  fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify({ complete: true, target: targetLabel, report, accessibility }, null, 2) + "\n");
   console.log(report.join("\n"));
   process.exit(0);
 }
 
-main().catch((error) => { console.error(error); process.exit(1); });
+main().catch((error) => {
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, "partial-report.json"), JSON.stringify({ complete: false, error: error.message, report: activeReport, accessibility }, null, 2) + "\n");
+  console.error(error); process.exit(1);
+});

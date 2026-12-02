@@ -61,6 +61,40 @@ If catalog load fails at boot, gameplay routes should not be considered healthy.
 | `/competitive` | `competitive-routes.ts` | Competitive races |
 | `/catalog` | `catalog-routes.ts` | Sets, search, random card |
 | `/fragments` | `fragments-routes.ts` | Fragments completions, profiles, leaderboards |
+| `/future-sight` | `future-sight/routes.ts` | Future Sight runs, answers, guesses, results, search, standings and stats |
+
+## Future Sight (Codex minigame)
+
+[Product and contract](./future-sight/README.md) · [Calibration](./future-sight/calibration.md) ·
+[Integration and verification](./future-sight/closeout.md).
+
+Web routes are `/future-sight`, `/future-sight/help`, `/future-sight/leaderboard`,
+`/future-sight/stats` and `/future-sight/results/[runId]`. They use the Codex brand/background,
+Future Sight header and dedicated feature module. The hub uses the shared tile hover hooks.
+The global profile's Experiences section fetches `/api/future-sight/stats/:userId` separately,
+using `components/profile/future-sight-profile-card.tsx`; no global stats aggregator is added.
+Your archive points to `/future-sight/stats` only in the owner's profile.
+
+The game asks objective questions about a card held in the player's mind. Its independent
+catalog reads every `@flesh-and-blood/cards` identity (name + pitch), including heroes and tokens;
+it does not use the filtered gameplay pool described above. `card-art-url` resolves artwork.
+The server owns transitions, truthful replay and scoring. Immutable compressed engine/catalog
+snapshots and results are segmented by contract, engine, scoring and card-data versions.
+
+| Prisma model | PostgreSQL table | Purpose |
+|---|---|---|
+| FutureSightSnapshot | `future_sight_snapshots` | Frozen versioned engine, features and truth matrix |
+| FutureSightRun | `future_sight_runs` | Owner, transcript, revision, active/complete/abandoned state |
+| FutureSightCommand | `future_sight_commands` | Request payload and idempotent response per run |
+| FutureSightResult | `future_sight_results` | Immutable corrected summary for a completed run |
+| FutureSightStat | `future_sight_stats` | Version-scoped authenticated counters |
+| FutureSightBest | `future_sight_bests` | Best integer score, penalties and completion time per user/version |
+
+Migration `20261202120000_future_sight` adds these tables and the partial unique index
+`future_sight_runs_one_active_per_owner`. Starting a new run abandons the previous active run;
+the UI does not restore unfinished runs on entry. Guests retain owner-bound results but do
+not enter authenticated stats or standings. API mounting is in `http-app.ts`; the existing
+`index.ts`/`node-server.ts` lifecycle serves it without another listener or service.
 
 ## Auth model
 
@@ -122,6 +156,7 @@ cd apps/api && npx tsc --noEmit
 |-----|---------|
 | [HANDOFF.md](./HANDOFF.md) | Repository handoff and onboarding |
 | [FRAGMENTS.md](./FRAGMENTS.md) | Fragments feature map |
+| [Future Sight](./future-sight/README.md) | Product, API contract, calibration and final evidence |
 | [BLUEPRINT_PRO.md](./BLUEPRINT_PRO.md) | Product vision (§0.1 = current catalog model) |
 | [deploy.md](./deploy.md) | Vercel + Render |
 | [generated-files.md](./generated-files.md) | What not to commit |
