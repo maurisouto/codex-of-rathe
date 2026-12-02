@@ -78,3 +78,22 @@ answer independently, using a PRNG seeded per card.
 Truthful P: median 13, p90 16, max 22. No identity's replay reaches the 30-step limit.
 These match the stage 1 catalog benchmark: with firm answers the stage 1 heuristic and this
 engine make the same choices. The engine adds probable answers, transcript replay and scoring.
+
+## Calibration assumptions (PO-approved 2026-12-02)
+
+These are approved as calibration assumptions, adjustable in stage 6 with evidence (with a new
+engine or scoring version). They are not closed decisions.
+
+1. "Probably" applies half of a firm answer's effect: × √0.1 versus × 0.1.
+2. Candidates for the "≤ 3" rule are cards whose weight is above 0.1 × the leader's.
+3. The engine guesses when no remaining question can tell the candidates apart.
+4. Cards below 1e-6 of the leader are skipped when scoring questions (speed only), never eliminated.
+5. A card chosen at the step limit that contradicts the answers is scored normally with its
+   correction table.
+
+## Note for stage 3 (API)
+
+On the full catalog, choosing the first question costs about 5–10 ms (273 questions × 4,560 cards)
+and a full truthful replay costs about 100 ms. That is acceptable per request, but avoid
+recomputing it in hot paths. `playRun`/`trueReplay` accept an optional action cache keyed by
+answer history; the benchmark uses it.
