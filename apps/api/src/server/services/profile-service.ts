@@ -1,5 +1,6 @@
 import { GameMode, GameStatus, Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { getExperienceSummaries, type ExperienceSummaries } from "./experience-summaries";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -48,6 +49,7 @@ export type PublicProfileResponse = {
   stats: PublicProfileStats;
   recentGames: ProfileRecentGame[];
   recentChallengesHosted: ProfileRecentChallengeHosted[];
+  experiences: ExperienceSummaries;
 };
 
 function emptyStats(): PublicProfileStats {
@@ -116,7 +118,7 @@ export async function getPublicProfileByUserId(
     return null;
   }
 
-  const [recentGameRows, hostedChallenges] = await Promise.all([
+  const [recentGameRows, hostedChallenges, experiences] = await Promise.all([
     prisma.game.findMany({
       where: {
         status: { in: terminalGameStatuses },
@@ -142,6 +144,7 @@ export async function getPublicProfileByUserId(
         createdAt: true,
       },
     }),
+    getExperienceSummaries(userId),
   ]);
 
   const recentGames: ProfileRecentGame[] = recentGameRows.map((g) => {
@@ -178,5 +181,6 @@ export async function getPublicProfileByUserId(
     stats: statsFromRow(user.userStats),
     recentGames,
     recentChallengesHosted,
+    experiences,
   };
 }

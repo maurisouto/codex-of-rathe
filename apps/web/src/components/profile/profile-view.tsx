@@ -6,6 +6,7 @@ import type { FutureSightStatsResponse } from "@gac/shared/future-sight";
 import { fetchPublicFutureSightStats } from "@/features/future-sight/api";
 import { FutureSightProfileCard } from "./future-sight-profile-card";
 import type { PublicProfileResponse } from "@/lib/profile/types";
+import { ExperienceSummaryCards } from "@/components/profile/experience-cards";
 import { Button } from "@/components/ui/button";
 import { EmptyStateWell } from "@/components/ui/empty-state";
 import { Panel } from "@/components/ui/panel";
@@ -495,6 +496,15 @@ export function ProfileView({
                 </>
               )}
             </Panel>
+            {data.experiences ? (
+              <ExperienceSummaryCards
+                summaries={data.experiences}
+                isOwnProfile={isOwnProfile}
+                isCodex={isCodex}
+                linkProps={codexExperienceLinkProps}
+                formatLastPlayed={formatRelativeLastPlayed}
+              />
+            ) : null}
             <FutureSightProfileCard
               data={futureSightProfile?.userId === data.id ? futureSightProfile.stats : null}
               loaded={futureSightProfile?.userId === data.id}
