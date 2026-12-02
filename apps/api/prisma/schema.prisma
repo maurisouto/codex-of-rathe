@@ -105,6 +105,11 @@ model User {
   threeOfAKindStats         ThreeOfAKindStat?
   threeOfAKindBests         ThreeOfAKindBest[]
 
+  futureSightRuns    FutureSightRun[]
+  futureSightResults FutureSightResult[]
+  futureSightStats   FutureSightStat[]
+  futureSightBests   FutureSightBest[]
+
   @@map("users")
 }
 
@@ -645,4 +650,91 @@ model ThreeOfAKindBest {
   @@index([boardSize, difficulty, score, elapsedMs], map: "tok_bests_rank_idx")
   @@index([runId], map: "tok_bests_run_idx")
   @@map("three_of_a_kind_bests")
+}
+
+model FutureSightSnapshot {
+  versionKey String @id @map("version_key")
+  engine    Bytes
+  runs      FutureSightRun[]
+
+  @@map("future_sight_snapshots")
+}
+
+model FutureSightRun {
+  id             String   @id @default(uuid()) @db.Uuid
+  ownerKey       String   @map("owner_key")
+  userId         String?  @map("user_id") @db.Uuid
+  startRequestId String   @map("start_request_id") @db.Uuid
+  versionKey     String   @map("version_key")
+  status         String
+  history        Json
+  revision       Int      @default(0)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user     User?               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  snapshot FutureSightSnapshot @relation(fields: [versionKey], references: [versionKey])
+  result   FutureSightResult?
+  commands FutureSightCommand[]
+
+  @@unique([ownerKey, startRequestId])
+  @@index([userId])
+  // SQL migration enforces one active run per owner with a partial unique index.
+  @@map("future_sight_runs")
+}
+
+model FutureSightCommand {
+  runId     String @map("run_id") @db.Uuid
+  requestId String @map("request_id") @db.Uuid
+  payload   String
+  response  Json
+
+  run FutureSightRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, requestId])
+  @@map("future_sight_commands")
+}
+
+model FutureSightResult {
+  runId       String   @id @map("run_id") @db.Uuid
+  userId      String?  @map("user_id") @db.Uuid
+  versionKey  String   @map("version_key")
+  cardId      String   @map("card_id")
+  summary     Json
+
+  run  FutureSightRun   @relation(fields: [runId], references: [id], onDelete: Cascade)
+  user User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  best FutureSightBest?
+
+  @@index([userId, versionKey, cardId])
+  @@map("future_sight_results")
+}
+
+model FutureSightStat {
+  userId          String @map("user_id") @db.Uuid
+  versionKey      String @map("version_key")
+  gamesPlayed     Int    @map("games_played")
+  correctAnswers  Int    @map("correct_answers")
+  assessedAnswers Int    @map("assessed_answers")
+  distinctCards   Int    @map("distinct_cards")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, versionKey])
+  @@map("future_sight_stats")
+}
+
+model FutureSightBest {
+  userId       String   @map("user_id") @db.Uuid
+  versionKey   String   @map("version_key")
+  runId        String   @unique @map("run_id") @db.Uuid
+  score        Int
+  totalPenalty Float    @map("total_penalty")
+  completedAt  DateTime @map("completed_at") @db.Timestamptz(6)
+
+  user   User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  result FutureSightResult @relation(fields: [runId], references: [runId], onDelete: Cascade)
+
+  @@id([userId, versionKey])
+  @@index([versionKey, score(sort: Desc), totalPenalty, completedAt, userId])
+  @@map("future_sight_bests")
 }
