@@ -158,3 +158,87 @@ proofs; no anti-cheat or production trust boundary is implemented.
 Production scope, if the research later passes, should begin with this curated subset, an
 explicitly approved format/legality policy and offline certified content. Authentication,
 persistence, production integration and polished UX are separate future work, not this spike.
+
+## Separately authorized optional Kano experiment — Level C
+
+**Optional extension, not a condition of the core project's GO recommendation.** This work
+starts from corrected twelve-puzzle baseline `0b4088ec4a74189abd48cf706f72e642e205f281`.
+The twelve original Ira/Dash inputs, maxima, state/leaf counts and saved action traces remain
+unchanged. Their implementation fingerprints are regenerated because the implementation and
+registry now also contain the opt-in Kano profile. No production code or existing puzzle was
+redesigned. The extended registry/engine has not been independently reviewed in this turn;
+PO playtesting and any review remain separate.
+
+### Concrete scope and architecture impact
+
+Three optional puzzles were achieved with four exact-text Wizard families: Zap, Scalding Rain,
+Voltic Bolt and Aether Flare (all three pitch variants). Their costs and text come directly
+from pinned `functionalText`. Kano, Dracai of Aether uses its complete optional top-card ability;
+no equipment, other hero, actual instant card or general Wizard simulator was added.
+Targeted catalog totals are now 25 names, 61 identities, 409 printings and 41 supported card
+identities; those are subset denominators, not whole-catalog coverage. Old entries are retained.
+
+- Added `kano-engine.mjs` with explicit card/ability layers, top-first resolution, priority
+  choices, three-resource activation, optional look/banish and per-instance instant permission.
+  `engine.mjs` dispatches only the opt-in Kano profile to this timing path; Ira/Dash keep their
+  original atomic transactions. The existing payment enumeration and authoritative engine
+  entry points are reused; there is no puzzle-specific resolver.
+- Added a separate arcane damage pool and a shared `totalDamage` function for objectives,
+  search/certificate replay and UI. Spell damage never produces an attack hit.
+- Added Aether Flare's next-card replacement. Bonuses attach when a qualifying card is
+  announced; resolving Flare later cannot alter an older pending spell. Actual amplified
+  damage determines the next bonus. Pending bonuses can stack additively.
+- Versioned the experimental profile separately (schema 2 / engine and registry 0.2.0), keeping
+  schema-1 legacy input tuples accepted unchanged. Updated schema, registry, certificate
+  validation, static file serving and the prototype's action/stack/permission/damage display.
+- Extended the solver's finite depth argument to 4N+1 for this allowlist. There is still no
+  deduplication or heuristic pruning. Search cutoffs remain UNKNOWN-INCOMPLETE, never optimal.
+
+The two targeted official-rule searches confirmed the specific instant/AP and layer/announcement
+boundaries; source references and classifications are in the new Kano section of RULES.md.
+All accepted hero/card abilities are ACTIVE. The abstract opposing damage destination and
+absence of intervening opposing choices are ASSUMED. Opposing Arcane Barrier/prevention is
+NEUTRALIZED by the profile. Aether Wildfire, physical combat/generic utility within the Kano
+profile, opposing turns, equipment, draw/search/retrieval, other Wizard text and uncontrolled
+randomness are UNSUPPORTED. Unknown text cannot enter even as pitch/deck material.
+
+### Solver-generated results and lessons
+
+| Optional puzzle | Objective | Maximum | States / leaves | Lesson and hand-derived witness |
+| --- | --- | ---: | --- | --- |
+| kano-13-beyond-one-action | MAXIMUM_DAMAGE | 8 | 2,759 / 846 | Spend the normal action on red Zap, then activate Kano with two blue pitches for red/yellow Zaps: 3+3+2 |
+| kano-14-flare-cascade | MAXIMUM_DAMAGE | 18 | 47,021 / 14,088 | First Flare 3, amplified second Flare 6, then amplified Zap 9; resolve each amplifier before the next announcement |
+| kano-15-bank-the-permission | MAXIMUM_DAMAGE | 14 | 29,303 / 9,322 | Bank blue Flare permission, resolve red Flare first, then blue Flare, then normal Zap: 3+4+7. Banish order need not be play order |
+
+Full authoritative maxima, traces, limits, hashes and two-search deterministic checks are in
+`evidence/certificates.json`; no maximum is accepted from the above arithmetic alone. The
+common-card Jaccard signal flags 14/15 at **5/6** overlap. They exercise different decisions
+(equal-amplifier chaining versus reordering unequal amplifiers), but the overlap is deliberately
+reported for human quality review rather than hidden or treated as automatic approval.
+Difficulty is provisional. No further puzzles are added: the research cap is fifteen.
+
+### Verification and measured cost
+
+- **39/39 Node tests**, including the complete corrected core suite, Mission C authoring tests
+  and ten optional tests. Cover AP0 responses, non-instant hand restrictions, LIFO resolution,
+  look-at-resolution, decline/empty/non-qualifying top, resource payments, consumed permissions,
+  announcement-time amplification, additive pending buffs, summed damage objectives,
+  unsupported content/version rejection and unchanged twelve-puzzle fingerprints/traces.
+- `cli.mjs check`: **15/15 VERIFIED**, including all **12/12** earlier results unchanged:
+  9,14,11,14,9,22,13,13,16,16,17,13. Reference traces replay and fresh exhaustive metrics match.
+- Prototype at loopback port 4185; Chrome **30/30** cases across all fifteen puzzles at
+  390/1280px, selecting real actions, completing, replaying and restarting without overflow.
+- Saved optional benchmark (`evidence/kano-benchmark.json`): 79,083 optional states total,
+  individual search times **179.924 / 2,634.575 / 1,673.863 ms** on the recorded Node/Darwin
+  environment. Reference replay is 0.0519–0.1046 ms/action. Timing includes machine variation;
+  certification runs each exhaustive search twice. Gameplay itself performs no search.
+
+The larger search tree is a real cost of explicit timing/payment permutations: the most complex
+optional case is far larger than any core case, while still below the existing 100,000-state /
+10-second limits in this run. The branch adds a small isolated timing module rather than a
+full priority/combat rewrite, but it is materially more complex than the two-core-hero engine.
+Do not expand into Wizard deck search, draw/recursion, opposing-turn replacements or equipment
+without another concrete scoped Level C decision; those invalidate the present termination/
+timing assumptions. Optional prototype feasibility is positive within this narrow scope;
+production inclusion is deferred to the PO and independent validation. The core project's
+recommendation remains based on its own twelve-puzzle evidence, independently of this extension.

@@ -1,0 +1,260 @@
+{
+  "baseline": "0b4088ec4a74189abd48cf706f72e642e205f281",
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "states": 30,
+      "leaves": 15,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "6eb1ef465b0f1a7780986c90b1bb5e9e609b3a1366298817ca877d9dd5337d0f",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 64,
+      "leaves": 32,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "07909d614654e1d525ceaeea6dd9eb6bce9fc8542e093cef81369de426c7d0ce",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "states": 70,
+      "leaves": 35,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "892abc7e62d05218aa826faf188192c6b92e00651ba9bce20fc391c66619a139",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 102,
+      "leaves": 51,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "20ea1035f4ba4bbcfff07afb935aa2affd98ed78f819d245599bcdcfb92066c5",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "states": 86,
+      "leaves": 43,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "25c73e327937bded899c3655b1d31ed235ec60aaa842ccc1fde02e83f5407f14",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "states": 266,
+      "leaves": 133,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "afcab711caa6fe85e9978ccc62a7d154a30db82eaaae1e9230ade66a5617fd67",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 114,
+      "leaves": 57,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "004c4da5af43580714343ae6ce6cbbc0f29329c7a5ebf647b2297aa4b150e59e",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 80,
+      "leaves": 40,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "9471babc58eac86a30d7cf1b4a9c94cfe24692d9dc167ca659a61665cc2eaff9",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 412,
+      "leaves": 206,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "6c82bb7dcf6bd3f163782be4d7b7de7d8138f31f84979144d0f25310ac3d66f2",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 442,
+      "leaves": 221,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "60ec37ed5ec2b760346617eef7016be8c81e34d9613029ff15d8a347f2256083",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "states": 514,
+      "leaves": 257,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "b8e0b7c39c1e15e2cb11c54cf95c5d8374e3540ab2685f509451d663383446e1",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 896,
+      "leaves": 448,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "61d51b0cb9a19a95ddca6537f0756c4d1e5e27b3b7d0ad51db1fb5be0f767ff7",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "kano-13-beyond-one-action",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "states": 2759,
+      "leaves": 846,
+      "versions": {
+        "schema": "2",
+        "rules": "pt-offense-kano-0.2",
+        "engine": "0.2.0",
+        "registry": "0.2.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "004da53432de627f49122cf0339a7865bedb90bf0c55ffcfe765614f4cd6c5f8",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "kano-14-flare-cascade",
+      "status": "VERIFIED",
+      "maximum": 18,
+      "states": 47021,
+      "leaves": 14088,
+      "versions": {
+        "schema": "2",
+        "rules": "pt-offense-kano-0.2",
+        "engine": "0.2.0",
+        "registry": "0.2.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "d2b30bb0db98e7b45786f22250dc433e7cce2ba11b9c1d2a76584f336d6ffcaa",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    },
+    {
+      "id": "kano-15-bank-the-permission",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 29303,
+      "leaves": 9322,
+      "versions": {
+        "schema": "2",
+        "rules": "pt-offense-kano-0.2",
+        "engine": "0.2.0",
+        "registry": "0.2.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "inputHash": "cde4bcf4c3a99b05761b629ac9c2123735ba62bafb34781d77cd49014ef6291b",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b"
+    }
+  ]
+}

@@ -12,11 +12,11 @@ From the repository root:
 ```sh
 node research/perfect-turn/catalog-build.mjs
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node --test research/perfect-turn/engine.test.mjs research/perfect-turn/mission-c/authoring.test.mjs
+node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs
 node research/perfect-turn/serve.mjs
 ```
 
-Open **http://127.0.0.1:4179**. `PORT` changes the loopback-only port. Select any of the twelve
+Open **http://127.0.0.1:4179**. `PORT` changes the loopback-only port. Select any of the fifteen
 puzzles, inspect cards/ordered deck and choose play/payment buttons. Finish to evaluate the
 objective and reveal a reference trace; Restart restores the initial state. Card art is remote
 TCGplayer imagery selected from catalog printing metadata; readable text remains if it fails.
@@ -64,8 +64,14 @@ to `/tmp/perfect-turn-prototype.png`. It opens and disposes only its own browser
 ## Ownership and delivery
 
 Assigned worktree `/tmp/rathe-perfect-turn`, branch `research/perfect-turn-feasibility`, base
-`6dc8c59a105b80ef12f67ca31bfb9d35317581f5`. One implementation session; no validation agent was
-invoked. No push, PR, merge or deploy. Mission C independently authored four Level A puzzles, now integrated with the original
+`6dc8c59a105b80ef12f67ca31bfb9d35317581f5`. Implementation did not invoke a reviewer; the PO coordinated Mission C separately. No push, PR, merge or deploy. Mission C independently authored four Level A puzzles, now integrated with the original
 eight. Its historical findings and independent checks are preserved under `mission-c/`;
 [CORRECTIONS.md](./CORRECTIONS.md) records the fixes and final twelve-puzzle verification.
-Owner playtesting, acceptance of the correction and final project recommendation remain with the PO.
+The separately authorized optional Kano experiment adds three cases; its rules/timing scope and
+measured cost are reported separately in REPORT.md. Owner playtesting, independent review of
+the extension and final project recommendation remain with the PO.
+
+Optional Kano profile: `kano-engine.mjs` adds explicit stack/permission resolution only for
+schema-2 Kano inputs; legacy schema-1 inputs are unchanged. Use `PORT=4185` for an isolated
+local prototype instance. The normal browser smoke covers all fifteen cases; the optional
+experiment does not determine the core project GO recommendation.

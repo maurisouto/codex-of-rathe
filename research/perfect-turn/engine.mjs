@@ -1,11 +1,12 @@
-import { CARDS, HEROES, VERSIONS, requiredMechanics } from './registry.mjs';
+import { kanoActions, stepKano } from './kano-engine.mjs';
+import { CARDS, HEROES, versionsFor, isKano, requiredMechanics } from './registry.mjs';
 export const stable = value => JSON.stringify(value, (_,v)=>v && typeof v==='object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))) : v);
 const exactKeys = (o,keys) => o && typeof o==='object' && !Array.isArray(o) && Object.keys(o).sort().join('|')===keys.slice().sort().join('|');
 export function validate(p) {
   const errors=[];
   if(!exactKeys(p,['id','version','versions','hero','setup','cards','initial','objective','requiredMechanics','quality'])) return ['Invalid puzzle object/schema fields.'];
   if(typeof p.id!=='string' || !/^[a-z0-9-]+$/.test(p.id) || !Number.isInteger(p.version) || p.version<1) errors.push('Invalid identity/version.');
-  if(stable(p.versions)!==stable(VERSIONS)) errors.push('Certification version mismatch; revalidation required.');
+  if(stable(p.versions)!==stable(versionsFor(p.hero))) errors.push('Certification version mismatch; revalidation required.');
   const hero=typeof p.hero==='string' && Object.hasOwn(HEROES,p.hero) ? HEROES[p.hero] : undefined;
   const heroCard=typeof p.hero==='string' && Object.hasOwn(CARDS,p.hero) ? CARDS[p.hero] : undefined;
   if(!hero || heroCard?.text!==hero.text || !heroCard?.legalFormats?.includes('Open')) return [...errors,'Unsupported/changed hero or legality.'];
@@ -24,6 +25,7 @@ export function validate(p) {
     const c=CARDS[id];
     if(!c || c.status!=='SUPPORTED' || c.abilities.some(a=>a.classification==='UNSUPPORTED')) {errors.push(`Unsupported card: ${id}`);continue;}
     if(!c.legalFormats.includes('Open') || !c.legalHeroes.includes(hero?.family) || c.talents.length || !c.classes.every(x=>x==='Generic'||x===hero?.class)) errors.push(`Hero/class/talent/format mismatch: ${id}`);
+    if(isKano(p) && !c.effects.arcane) errors.push(`Kano profile supports only registered arcane spells: ${id}`);
     counts[id]=(counts[id]??0)+1;
     if(counts[id]>2) errors.push(`Conservative partial-deck copy cap exceeded: ${id}`);
   }
@@ -34,7 +36,7 @@ export function validate(p) {
 }
 export function load(p) {
   const errors=validate(p); if(errors.length) throw new Error(errors.join('\n'));
-  return {hero:p.hero,cards:structuredClone(p.cards),hand:[...p.initial.hand],deck:[...p.initial.deck],arsenal:[...p.initial.arsenal],pitch:[],chain:[],graveyard:[],banish:[],resources:0,actionPoints:1,attacks:0,boosts:0,buffs:[],nextActionPoints:0,physical:0,history:[],terminal:false};
+  return {hero:p.hero,cards:structuredClone(p.cards),hand:[...p.initial.hand],deck:[...p.initial.deck],arsenal:[...p.initial.arsenal],pitch:[],chain:[],graveyard:[],banish:[],resources:0,actionPoints:1,attacks:0,boosts:0,buffs:[],nextActionPoints:0,physical:0,history:[],terminal:false,...(isKano(p)?{arcane:0,stack:[],instantPermissions:[],arcaneBuffs:[]}: {})};
 }
 const card=(s,uid)=>CARDS[s.cards[uid]];
 // Pitching is not a free-standing action: no speculative resource generation.
@@ -48,6 +50,7 @@ function payments(s,cost,excluded) {
   return paths;
 }
 export function legalActions(s) {
+  if(isKano(s)) return kanoActions(s,payments);
   if(s.terminal) return [];
   const actions=[{kind:'finish'}];
   if(s.actionPoints<1) return actions;
@@ -66,6 +69,7 @@ const remove=(s,zone,uid)=>{s[zone].splice(s[zone].indexOf(uid),1);};
 const draw=s=>{if(s.deck.length)s.hand.push(s.deck.shift());};
 export function step(state,action) {
   if(!legalActions(state).some(a=>stable(a)===stable(action))) throw new Error('Illegal action.');
+  if(isKano(state)) return stepKano(state,action);
   const s=structuredClone(state), events=[];
   const emit=(type,data={})=>events.push({type,...data});
   if(action.kind==='finish') {
@@ -106,7 +110,8 @@ export function step(state,action) {
   s.history.push({action:structuredClone(action),events});return s;
 }
 export function replay(p,actions) {return actions.reduce(step,load(p));}
+export const totalDamage = s => s.physical+(s.arcane??0);
 export function outcome(p,s,maximum) {
   if(!s.terminal)return {complete:false,success:false};
-  return {complete:true,damage:s.physical,success:p.objective.type==='MINIMUM_DAMAGE'?s.physical>=p.objective.threshold:s.physical===maximum};
+  return {complete:true,damage:totalDamage(s),success:p.objective.type==='MINIMUM_DAMAGE'?totalDamage(s)>=p.objective.threshold:totalDamage(s)===maximum};
 }

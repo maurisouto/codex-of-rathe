@@ -1,0 +1,55 @@
+{
+  "id": "kano-13-beyond-one-action",
+  "version": 1,
+  "versions": {
+    "schema": "2",
+    "rules": "pt-offense-kano-0.2",
+    "engine": "0.2.0",
+    "registry": "0.2.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "kano-dracai-of-aether",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "zap-red",
+    "c2": "voltic-bolt-blue",
+    "c3": "scalding-rain-blue",
+    "c4": "zap-red",
+    "c5": "zap-yellow"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "deck": [
+      "c4",
+      "c5"
+    ],
+    "arsenal": [],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "arcane",
+    "kano-instant",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "One action point, three spells",
+    "difficulty": "intermediate",
+    "explanation": "Keep the red Zap for the normal action. Two blue pitches fund Kano activations after AP reaches zero.",
+    "risk": "Losing tempo or pitching a key attack lowers damage.",
+    "approval": "PENDING_PO"
+  }
+}

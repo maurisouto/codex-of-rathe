@@ -98,5 +98,69 @@ Mission A did not settle every modal-declaration versus cost-payment timing deta
 static Enlightened Strike choices commute with payment legality here: mode/cost are declared
 atomically, the bottom card must exist and no choice depends on a cost outcome. No generalized
 timing claim is made. Draconic/multi-chain counting, own attack reactions and all instant-speed
-responses remain unsupported Level C work. Kano/arcane, real opponent state, randomness, defense,
-survival, exact-damage and next-turn goals are outside this experiment.
+responses remain unsupported Level C work. Kano/arcane are outside the legacy profile (the optional extension below is separately scoped).
+Real opponent state, randomness, defense, survival, exact-damage and next-turn goals remain
+outside the experiment.
+
+## Optional Kano profile — pt-offense-kano-0.2 (schema 2)
+
+This separately versioned Level C experiment is not a replacement for the Ira/Dash profile.
+Legacy input version tuples remain accepted unchanged. Kano inputs use `versionsFor(hero)`:
+`schema:2`, `rules:pt-offense-kano-0.2`, `engine:0.2.0`, `registry:0.2.0`. Certificates bind each
+input's tuple and the complete new implementation hash. All twelve legacy inputs remain byte-
+identical; they are recertified against the new implementation without migrating their inputs.
+
+The shared `setup.dashItem:'declined'` field is retained as the no-starting-item placeholder;
+it does not grant Kano a Dash ability.
+
+Only Kano, Dracai of Aether and the registered variants of Zap, Scalding Rain, Voltic Bolt and
+Aether Flare are enabled here. This is the player's own action phase, AP1/RP0, the same known
+ordered remaining deck/hand/arsenal projection and no equipment. The package lists Kano in
+Open/Living Legend; no sanctioned-CC legality is claimed. Physical combat, generic utility
+cards, actual instant cards, reactions, prevention, opponent turns, and other Wizard text are
+UNSUPPORTED **in this optional profile**, even if another hero can use some of those cards.
+No ability from an accepted card is disabled: all four spell families have their complete
+`functionalText` mapped to the implemented effects. Only this narrow pool can certify.
+
+### Timing and targeting evidence
+
+Two focused search queries and the two official CR pages below supplemented Mission A, not a
+new general rules investigation. CR 8.1.1d and 8.1.6a distinguish instant play permission from
+card type and AP cost: a permitted action retains its type and printed resource payment, but
+needs no AP and can be played while a layer is pending. CR 5.1.2a attaches next-card effects
+when the card is announced. CR 5.2 and 5.3 establish activated layers and top-first resolution.
+
+- [Official type keywords, CR 8.1](https://rules.fabtcg.com/en/cr/08-keywords/)
+- [Official layers, announcement and resolution, CR 5.1–5.3](https://rules.fabtcg.com/en/cr/05-layers-cards-abilities/)
+
+With no opposing responses, the prototype's Resolve button represents passing priority to
+resolve one top layer. The player may instead activate Kano or play an already-permitted
+banished spell in response. Normal actions from hand/arsenal require AP and an empty stack.
+The model does not auto-resolve pending spells or retroactively apply a newly resolved buff to
+an older announced spell. No intermediate decision is permitted *inside* a layer's resolution.
+
+### Classification and execution
+
+| Ability/profile element | Classification | Semantics |
+| --- | --- | --- |
+| Kano instant activated ability | ACTIVE | Pay 3 RP, adding an ability layer without spending AP; no once-per-turn limit |
+| Look and optional banish | ACTIVE | On resolution inspect the then-current top, not the top at activation. Declining/empty/invalid top grants no permission; paid costs remain spent |
+| Play banished card as instant this turn | ACTIVE | Track permission by physical instance. Playing removes it from banish and consumes permission; printed RP cost still applies, AP does not |
+| Zap / Scalding Rain / Voltic Bolt | ACTIVE | Exactly one arcane damage event per resolving spell; no hit or Snatch-style trigger |
+| Aether Flare | ACTIVE | Deal its printed amount plus previously attached bonuses, then create a next-card bonus equal to the actual damage dealt. Capture/consume bonuses on the next qualifying card's announcement; multiple pending bonuses add |
+| Damage destination and known deck | ASSUMED | Every spell targets the same abstract opposing-hero destination; no hidden/random information or separate life state. No self-target optimization |
+| Opposing Arcane Barrier / prevention | NEUTRALIZED | No opposing defensive choice/equipment or prevention is present; no prevention payment is simulated. None of the selected spells checks whether prevention occurred |
+| Aether Wildfire, unregistered Wizard text | UNSUPPORTED | Opposing-turn/turn-wide effects are not this own-turn, next-card subset. Unknown effects fail closed even on pitch/fuel cards |
+
+Arcane damage is stored separately from physical damage; both objectives and certificate
+replays compare their **sum**. Arcane damage never implies an attack hit. The player can finish
+only with an empty stack; unused permissions/bonuses cannot be carried into another puzzle.
+A reset/replay creates fresh state. The ending remains a terminal evaluation boundary, not a
+simulated next turn or a full end phase.
+
+The optional solver depth bound is **4N+1**: at most N spells are played, and at most N Kano
+activations can be funded because every hand pitch is permanent, yields <=3 RP, and each
+activation consumes 3 RP from an initial zero. Each announcement adds exactly one layer that
+can resolve at most once. Thus at most 2N announcements + 2N resolutions + Finish occur.
+This proof is specific to the allowlist: no resource-generation, draw, retrieval, duplication
+or free-activation loop is supported. Legacy search bounds and semantics remain N+1.

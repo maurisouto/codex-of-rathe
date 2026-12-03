@@ -1,4 +1,4 @@
-import { VERSIONS, requiredMechanics } from './registry.mjs';
+import { versionsFor, requiredMechanics } from './registry.mjs';
 import missionC09 from './puzzles/ira-09-empty-library-refund.json' with { type: 'json' };
 import missionC10 from './puzzles/ira-10-buff-beyond-the-toll.json' with { type: 'json' };
 import missionC11 from './puzzles/dash-11-clear-the-draw.json' with { type: 'json' };
@@ -8,7 +8,7 @@ export function puzzle(id,hero,hand,deck,arsenal,theme,explanation,{threshold=nu
   const cards={};let i=0;
   const instances=ids=>ids.map(card=>{const uid=`c${++i}`;cards[uid]=card;return uid;});
   const initial={hand:instances(hand),deck:instances(deck),arsenal:instances(arsenal),resources:0,actionPoints:1};
-  const p={id,version:1,versions:VERSIONS,hero,setup:{dashItem:'declined'},cards,initial,objective:{type:threshold===null?'MAXIMUM_DAMAGE':'MINIMUM_DAMAGE',threshold},requiredMechanics:[],quality:{theme,difficulty,explanation,risk,approval:'PENDING_PO'}};
+  const p={id,version:1,versions:versionsFor(hero),hero,setup:{dashItem:'declined'},cards,initial,objective:{type:threshold===null?'MAXIMUM_DAMAGE':'MINIMUM_DAMAGE',threshold},requiredMechanics:[],quality:{theme,difficulty,explanation,risk,approval:'PENDING_PO'}};
   p.requiredMechanics=requiredMechanics(p);return p;
 }
 const ira='ira-crimson-haze',dash='dash-inventor-extraordinaire';
@@ -30,4 +30,10 @@ export const PUZZLES = [
   puzzle('dash-08-neutralized-pressure',dash,[red('nimblism'),red('zero-to-sixty'),red('command-and-conquer'),blue('throttle')],[blue('zero-to-sixty')],[],
     'Threshold and neutralized text','Use existing offensive effects to meet the threshold. Opponent defense and arsenal text cannot modify the player state.',{threshold:10}),
   missionC09, missionC10, missionC11, missionC12,
+  puzzle('kano-13-beyond-one-action','kano-dracai-of-aether',['zap-red','voltic-bolt-blue','scalding-rain-blue'],['zap-red','zap-yellow'],[],
+    'One action point, three spells','Keep the red Zap for the normal action. Two blue pitches fund Kano activations after AP reaches zero.'),
+  puzzle('kano-14-flare-cascade','kano-dracai-of-aether',['aether-flare-red','zap-blue','scalding-rain-blue','voltic-bolt-blue'],['aether-flare-red','zap-red'],[],
+    'Amplification attaches to the next played card','Resolve the first Flare before announcing the second, then resolve that Flare before announcing Zap.',{difficulty:'advanced'}),
+  puzzle('kano-15-bank-the-permission','kano-dracai-of-aether',['zap-red','zap-blue','scalding-rain-blue','voltic-bolt-blue'],['aether-flare-blue','aether-flare-red'],[],
+    'Banish order is not play order','Bank the first permission. Play and resolve red Flare before blue Flare, then spend the saved AP on Zap.',{difficulty:'advanced'}),
 ];

@@ -2,7 +2,7 @@
   {
     "id": "ira-01-finish-last",
     "inputHash": "6eb1ef465b0f1a7780986c90b1bb5e9e609b3a1366298817ca877d9dd5337d0f",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -118,7 +118,7 @@
       8,
       9
     ],
-    "elapsedMs": 14.589,
+    "elapsedMs": 14.849,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -140,7 +140,7 @@
   {
     "id": "ira-02-blue-budget",
     "inputHash": "07909d614654e1d525ceaeea6dd9eb6bce9fc8542e093cef81369de426c7d0ce",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -232,7 +232,7 @@
       10,
       14
     ],
-    "elapsedMs": 5.173,
+    "elapsedMs": 4.321,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -254,7 +254,7 @@
   {
     "id": "ira-03-borrowed-tempo",
     "inputHash": "892abc7e62d05218aa826faf188192c6b92e00651ba9bce20fc391c66619a139",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -420,7 +420,7 @@
       10,
       11
     ],
-    "elapsedMs": 3.994,
+    "elapsedMs": 4.566,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -442,7 +442,7 @@
   {
     "id": "ira-04-strike-fork",
     "inputHash": "20ea1035f4ba4bbcfff07afb935aa2affd98ed78f819d245599bcdcfb92066c5",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -533,7 +533,7 @@
       12,
       14
     ],
-    "elapsedMs": 5.255,
+    "elapsedMs": 4.748,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -555,7 +555,7 @@
   {
     "id": "dash-05-mixed-fuel",
     "inputHash": "25c73e327937bded899c3655b1d31ed235ec60aaa842ccc1fde02e83f5407f14",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -650,7 +650,7 @@
       8,
       9
     ],
-    "elapsedMs": 5.548,
+    "elapsedMs": 5.108,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -672,7 +672,7 @@
   {
     "id": "dash-06-velocity-gate",
     "inputHash": "afcab711caa6fe85e9978ccc62a7d154a30db82eaaae1e9230ade66a5617fd67",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -820,7 +820,7 @@
       12,
       22
     ],
-    "elapsedMs": 16.666,
+    "elapsedMs": 13.889,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -842,7 +842,7 @@
   {
     "id": "dash-07-draw-or-burn",
     "inputHash": "004c4da5af43580714343ae6ce6cbbc0f29329c7a5ebf647b2297aa4b150e59e",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -948,7 +948,7 @@
       12,
       13
     ],
-    "elapsedMs": 6.006,
+    "elapsedMs": 5.345,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -970,7 +970,7 @@
   {
     "id": "dash-08-neutralized-pressure",
     "inputHash": "9471babc58eac86a30d7cf1b4a9c94cfe24692d9dc167ca659a61665cc2eaff9",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -1029,7 +1029,7 @@
       10,
       13
     ],
-    "elapsedMs": 4.319,
+    "elapsedMs": 3.948,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -1051,7 +1051,7 @@
   {
     "id": "ira-09-empty-library-refund",
     "inputHash": "6c82bb7dcf6bd3f163782be4d7b7de7d8138f31f84979144d0f25310ac3d66f2",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -1222,7 +1222,7 @@
       15,
       16
     ],
-    "elapsedMs": 22.009,
+    "elapsedMs": 18.751,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -1244,7 +1244,7 @@
   {
     "id": "ira-10-buff-beyond-the-toll",
     "inputHash": "60ec37ed5ec2b760346617eef7016be8c81e34d9613029ff15d8a347f2256083",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -1419,7 +1419,7 @@
       13,
       16
     ],
-    "elapsedMs": 22.434,
+    "elapsedMs": 20.758,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -1441,7 +1441,7 @@
   {
     "id": "dash-11-clear-the-draw",
     "inputHash": "b8e0b7c39c1e15e2cb11c54cf95c5d8374e3540ab2685f509451d663383446e1",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -1613,7 +1613,7 @@
       15,
       17
     ],
-    "elapsedMs": 27.888,
+    "elapsedMs": 31.195,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -1635,7 +1635,7 @@
   {
     "id": "ira-12-draw-fuel-late",
     "inputHash": "61d51b0cb9a19a95ddca6537f0756c4d1e5e27b3b7d0ad51db1fb5be0f767ff7",
-    "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
     "versions": {
       "schema": "1",
       "rules": "pt-offense-0.1",
@@ -1833,7 +1833,7 @@
       12,
       13
     ],
-    "elapsedMs": 47.677,
+    "elapsedMs": 48.57,
     "limits": {
       "maxStates": 100000,
       "maxMs": 10000,
@@ -1849,6 +1849,730 @@
       "risk": "Attacking with every free drawn card leaves no hand card to pay for the final Leg Tap.",
       "approval": "PENDING_PO",
       "distinctTerminalScores": 12,
+      "bestSuboptimalDamage": 12
+    }
+  },
+  {
+    "id": "kano-13-beyond-one-action",
+    "inputHash": "004da53432de627f49122cf0339a7865bedb90bf0c55ffcfe765614f4cd6c5f8",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+    "versions": {
+      "schema": "2",
+      "rules": "pt-offense-kano-0.2",
+      "engine": "0.2.0",
+      "registry": "0.2.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-1"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 8,
+    "bestFound": 8,
+    "solutions": [
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 258,
+    "states": 2759,
+    "leaves": 846,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8
+    ],
+    "elapsedMs": 142.395,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 21
+    },
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "One action point, three spells",
+      "difficulty": "intermediate",
+      "explanation": "Keep the red Zap for the normal action. Two blue pitches fund Kano activations after AP reaches zero.",
+      "risk": "Losing tempo or pitching a key attack lowers damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 6,
+      "bestSuboptimalDamage": 6
+    }
+  },
+  {
+    "id": "kano-14-flare-cascade",
+    "inputHash": "d2b30bb0db98e7b45786f22250dc433e7cce2ba11b9c1d2a76584f336d6ffcaa",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+    "versions": {
+      "schema": "2",
+      "rules": "pt-offense-kano-0.2",
+      "engine": "0.2.0",
+      "registry": "0.2.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-1"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 18,
+    "bestFound": 18,
+    "solutions": [
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c4"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [
+            "c4"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [
+            "c4"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 162,
+    "states": 47021,
+    "leaves": 14088,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      18
+    ],
+    "elapsedMs": 2706.864,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 25
+    },
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Amplification attaches to the next played card",
+      "difficulty": "advanced",
+      "explanation": "Resolve the first Flare before announcing the second, then resolve that Flare before announcing Zap.",
+      "risk": "Losing tempo or pitching a key attack lowers damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 14,
+      "bestSuboptimalDamage": 15
+    }
+  },
+  {
+    "id": "kano-15-bank-the-permission",
+    "inputHash": "cde4bcf4c3a99b05761b629ac9c2123735ba62bafb34781d77cd49014ef6291b",
+    "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+    "versions": {
+      "schema": "2",
+      "rules": "pt-offense-kano-0.2",
+      "engine": "0.2.0",
+      "registry": "0.2.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-1"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 14,
+    "bestFound": 14,
+    "solutions": [
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c4"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c3"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c4"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 12,
+    "states": 29303,
+    "leaves": 9322,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14
+    ],
+    "elapsedMs": 1719.129,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 25
+    },
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Banish order is not play order",
+      "difficulty": "advanced",
+      "explanation": "Bank the first permission. Play and resolve red Flare before blue Flare, then spend the saved AP on Zap.",
+      "risk": "Losing tempo or pitching a key attack lowers damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 14,
       "bestSuboptimalDamage": 12
     }
   }

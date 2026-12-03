@@ -1,0 +1,47 @@
+✔ hand-derived two attacks: 3 then (4+Ira1) = 8; reverse order stops at 4 (19.138033ms)
+✔ AP and RP are independent; blue pitch leaves change and removes the pitched card (0.6846ms)
+✔ reject free pitch, insufficient resources, duplicate payment and overpitch (1.653435ms)
+✔ arsenal is playable but cannot pay resource or additional hand costs (0.624241ms)
+✔ pitch ordering enumerated only until funded (0.441485ms)
+✔ Snatch draws on hit; draw does not restore an AP by itself (0.466003ms)
+✔ zero power does not hit or fire on-hit draw (synthetic primitive boundary) (0.410871ms)
+✔ Lead the Charge triggers on the next action including a non-attack (0.553142ms)
+✔ ES bottom is paid before attack-draw; bottom can be drawn from empty deck (1.962388ms)
+✔ ES supports exactly three modes; power and go again do not combine (1.161343ms)
+✔ Nimblism persists past ineligible attacks, stacks and consumes once (1.321927ms)
+✔ Boost counts failed Generic fuel, grants go again only for Mechanologist (0.877511ms)
+✔ Maximum Velocity gate and arsenal support resolve three boosts before payoff (26.190933ms)
+✔ neutralized effects are explicit events and have no offensive side effects (0.490011ms)
+✔ combat cards stay on chain until non-attack or finish; graveyard transitions conserve instances (0.626152ms)
+✔ schema rejects unknown, incompatible, unresolved or inconsistent data in every zone (1.494077ms)
+✔ solver differentiates invalid, unreachable and truncated from complete verification (2.201954ms)
+✔ minimum accepts any qualifying sequence, not only a saved optimum (0.435719ms)
+✔ development minimum puzzle accepts a legal non-optimal ten-damage route (0.417527ms)
+✔ every collection certificate replays deterministically and matches fresh exhaustive searches (12866.157152ms)
+✔ development maxima stay fixed independently of collection size and ordering (44.312492ms)
+✔ numeric IDs fail schema validation and cannot receive a certificate (0.520336ms)
+✔ inherited hero keys return INVALID instead of throwing (0.444164ms)
+✔ behavior or puzzle changes invalidate certificates; copied claims cannot certify (9.78268ms)
+✔ Kano is instant: responds to a pending action at AP0, LIFO resolution, arcane is not a hit (24.897649ms)
+✔ Kano looks on resolution, may decline and grants no permission for an empty deck (1.366484ms)
+✔ non-attack check is enforced at ability resolution (synthetic unsupported-combat boundary) (0.495323ms)
+✔ instant permission does not waive printed RP cost or allow hand cards at instant speed (1.365075ms)
+✔ Aether Flare attaches only to a card announced after the amplifier resolves (3.337765ms)
+✔ banked permissions can reverse deck order; casting too soon does not retroactively gain a buff (1.135211ms)
+✔ separate damage pools sum for both objectives, not physical-only comparison (0.402776ms)
+✔ Kano profile rejects unsupported spells, combat cards and mismatched versions (0.962544ms)
+✔ all twelve previous puzzle inputs, maxima and action traces remain unchanged (53.225204ms)
+✔ optional maxima match independent hand sums and all reference replays terminate (9.344902ms)
+✔ ira-09-empty-library-refund: distinct decision has an attainable payoff and a losing alternative (23.692556ms)
+✔ ira-10-buff-beyond-the-toll: distinct decision has an attainable payoff and a losing alternative (8.926195ms)
+✔ dash-11-clear-the-draw: distinct decision has an attainable payoff and a losing alternative (6.855563ms)
+✔ ira-12-draw-fuel-late: distinct decision has an attainable payoff and a losing alternative (5.318571ms)
+✔ the original eight input hashes and maxima remain unchanged (59.296561ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13154.447427

@@ -1,5 +1,10 @@
 # Authoring and certification guide
 
+The optional Kano schema-2 profile is a separate authorized experiment: see RULES.md.
+Its three cases bring this collection to the research cap of fifteen; do not add more without
+a new owner decision. Use `versionsFor(hero)` rather than assigning legacy `VERSIONS` to Kano.
+The optional stack and arcane pool require their own extension tests and complete recertification.
+
 Start with [RULES.md](./RULES.md), `registry.mjs`, `catalog-data.mjs` and
 `puzzle.schema.json`. Do not repeat Mission A research for already supported behavior.
 
