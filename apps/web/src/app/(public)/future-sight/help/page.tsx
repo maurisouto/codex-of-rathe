@@ -10,6 +10,7 @@ export default function HelpPage() {
     <p className={styles.eyebrow}>Guide</p>
     <h1><Wordmark /></h1>
     <p className={styles.lead}>Think of a card. We&apos;ll read your mind.</p>
+    <p className={styles.lead}>Every card leaves a trace in the mind that holds it. Future Sight follows that trace, one question at a time, until the card stands revealed.</p>
     <Help />
     <div className={styles.actions}><Link href="/future-sight" className={styles.primary}>Play Future Sight</Link></div>
   </div></div>;
