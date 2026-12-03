@@ -94,9 +94,10 @@ versions in one ranking. Guests can finish and see the same summary, with an inv
 sign in; they are not recorded in authenticated rankings or profile aggregates.
 
 The Codex profile Experiences card shows readings played, best score, correct-answer percentage
-and distinct card identities that challenged the system. It independently fetches public stats
-for the displayed user. The owner sees Your archive; both own/public cards link to play and the
-leaderboard. Empty, loading, unavailable and populated states are distinct. The aggregate
+and distinct card identities that challenged the system. The profile API includes these in
+`experiences.futureSight`, read directly from current-version counters and bests. The shared
+Experiences cards render empty or populated data without a separate Future Sight request.
+Only the owner sees Play and Your archive; all profiles link to the leaderboard. The aggregate
 definitions remain the documented, versioned v1 assumptions in the contract.
 
 ## Visual and integration decisions
@@ -116,12 +117,13 @@ background unless design evidence requires another. Reuse hub logo/CTA hooks, di
 fonts and account conventions. The closeout register links the actual keyboard, contrast,
 reduced-motion and 390px/1280px checks instead of treating these requirements as evidence.
 
-The PO's main audit takes precedence over older guessed paths:
+The original PO audit was superseded for profile integration by the approved PR #29
+unification task; the other integration decisions remain:
 
-- Experiences lives in `apps/web/src/components/profile/profile-view.tsx`; the existing
-  `fetchPublicFragmentsProfile` pattern is the precedent. Do not create `experience-cards.tsx`.
-- Stats come from each game's endpoint; there is no `experience-summaries.ts` aggregator.
-  Future Sight must not invent a new global aggregator in this stage.
+- Experiences lives in `apps/web/src/components/profile/profile-view.tsx` and uses
+  `experience-cards.tsx` for the five summarized games. Fragments keeps its existing fetch.
+- `experience-summaries.ts` supplies profile highlights; dedicated Future Sight stats endpoints
+  still serve Your archive and public per-game stats. See [profile integration](../profile-experiences.md).
 - The API is Hono under `/api/future-sight`; migrations belong only in `apps/api/prisma`.
   Persistence includes a partial unique active-owner index and an additive migration; see [api-persistence.md](./api-persistence.md).
 - The implementation reads the package directly because `buildCatalogFromFaBCards` filters

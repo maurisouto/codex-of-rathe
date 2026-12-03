@@ -71,8 +71,10 @@ If catalog load fails at boot, gameplay routes should not be considered healthy.
 Web routes are `/future-sight`, `/future-sight/help`, `/future-sight/leaderboard`,
 `/future-sight/stats` and `/future-sight/results/[runId]`. They use the Codex brand/background,
 Future Sight header and dedicated feature module. The hub uses the shared tile hover hooks.
-The global profile's Experiences section fetches `/api/future-sight/stats/:userId` separately,
-using `components/profile/future-sight-profile-card.tsx`; no global stats aggregator is added.
+The global profile receives Future Sight alongside Chronicle, Tome, Runes and Three of a Kind
+in `experiences`, populated by `services/experience-summaries.ts` and rendered through
+`components/profile/experience-cards.tsx`. Future Sight counters and bests use the current
+version tuple. Fragments retains its separate client fetch.
 Your archive points to `/future-sight/stats` only in the owner's profile.
 
 The game asks objective questions about a card held in the player's mind. Its independent
