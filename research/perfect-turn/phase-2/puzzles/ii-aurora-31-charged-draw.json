@@ -1,0 +1,73 @@
+{
+  "id": "ii-aurora-31-charged-draw",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "aurora-shooting-star",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "heavens-claws-red",
+    "c2": "lightning-surge-red",
+    "c3": "wounding-blow-blue",
+    "c4": "lead-the-charge-red",
+    "c5": "wounding-blow-red",
+    "c6": "electrify-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [
+      "c6"
+    ],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "star-fall",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "arsenal-draw",
+    "arsenal-go-again",
+    "attack",
+    "aurora-token",
+    "go-again",
+    "next-action-point",
+    "next-hit",
+    "pitch-payment",
+    "tokens",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Arsenal draw changes the hand budget",
+    "explanation": "Electrify draws only from arsenal; compare delayed AP with the paid token while preserving a finisher.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

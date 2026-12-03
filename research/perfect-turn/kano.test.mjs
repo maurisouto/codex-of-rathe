@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { puzzle, PUZZLES } from './puzzles.mjs';
+import { puzzle, LEGACY_PUZZLES as PUZZLES } from './puzzles.mjs';
 import { load, step, legalActions, replay, totalDamage, outcome, validate, stable } from './engine.mjs';
 import { solve } from './solver.mjs';
 const make=(hand,deck=[],arsenal=[])=>puzzle('kano-unit','kano-dracai-of-aether',hand,deck,arsenal,'Focused timing','Hand-derived, bounded reference.');

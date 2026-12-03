@@ -1,0 +1,70 @@
+{
+  "id": "ii-dash-20-load-boost-fire",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "dash-inventor-extraordinaire",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "zero-to-sixty-red",
+    "c2": "zipper-hit-red",
+    "c3": "throttle-blue",
+    "c4": "lead-the-charge-red",
+    "c5": "zero-to-sixty-blue",
+    "c6": "zipper-hit-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6"
+    ],
+    "arsenal": [],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "teklo-plasma-pistol",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "boost",
+    "dash-setup",
+    "go-again",
+    "next-action-point",
+    "pitch-payment",
+    "steam",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Load, Boost, fire, reload",
+    "explanation": "Create AP with Lead the Charge and allocate a blue pitch across attack costs and repeated pistol loads.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

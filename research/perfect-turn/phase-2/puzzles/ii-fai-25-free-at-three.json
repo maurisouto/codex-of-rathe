@@ -1,0 +1,66 @@
+{
+  "id": "ii-fai-25-free-at-three",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "fai-rising-rebellion",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "ronin-renegade-red",
+    "c2": "ronin-renegade-yellow",
+    "c3": "lava-vein-loyalty-red",
+    "c4": "head-jab-blue",
+    "c5": "phoenix-flame-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [],
+    "graveyard": [
+      "c5"
+    ],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "searing-emberblade",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "draconic-chain",
+    "fai-retrieve",
+    "go-again",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Three links make retrieval free",
+    "explanation": "Do not spend resources early on the once-per-turn hero ability; the current chain determines its cost.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

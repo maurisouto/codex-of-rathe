@@ -1,0 +1,65 @@
+{
+  "id": "ii-aurora-30-pay-hero-or-card",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "aurora-shooting-star",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "electrify-red",
+    "c2": "heavens-claws-red",
+    "c3": "wounding-blow-blue",
+    "c4": "wounding-blow-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "star-fall",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "arsenal-draw",
+    "attack",
+    "aurora-token",
+    "go-again",
+    "next-hit",
+    "pitch-payment",
+    "tokens",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Hero activation competes for resources",
+    "explanation": "The hero is available, but paying for it can cost a stronger paid attack. Electrify never triggers on a weapon hit.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

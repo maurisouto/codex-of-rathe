@@ -164,3 +164,90 @@ activation consumes 3 RP from an initial zero. Each announcement adds exactly on
 can resolve at most once. Thus at most 2N announcements + 2N resolutions + Finish occur.
 This proof is specific to the allowlist: no resource-generation, draw, retrieval, duplication
 or free-activation loop is supported. Legacy search bounds and semantics remain N+1.
+
+## Phase II — pt-expanded-0.3, schema 3
+
+This profile extends the research; it does not migrate the fifteen Phase I fixtures. The
+`phase-1/` runtime, original JSON inputs and `evidence/certificates.json` remain byte-frozen at
+7874c339487ce7479366847589299ae925ff34dd. Their original implementation hashes still verify.
+Schema-3 inputs and certificates are separate under `phase-2/`. The public engine/solver entry
+points dispatch by profile; the physical expanded resolver is shared by five heroes, and Kano
+reuses its existing layer resolver with one extra Crucible layer. No puzzle ID affects rules.
+
+The PO confirmed (1) 24–30 equipped cases **plus** fifteen regression fixtures, and (2) Lightning
+consumption from hand **or arsenal**, never a weapon. The curated pairs are fixed for this
+collection: Ira/Edge of Autumn, Dash/Teklo Plasma Pistol, Fai/Searing Emberblade, Aurora/Star
+Fall, Briar/Rosetta Thorn, Kano/Crucible of Aetherweave. Both Runeblade weapons are actually
+compatible with both Runeblade heroes; rejecting a cross-pair is a curation policy, not a claim
+of hero-exclusive official legality. Partial Open compatibility now validates class, talents,
+hero/specialization metadata, weapon identity and exact reviewed full text. It still proves
+neither a complete deck nor a reachable historical game, and makes no sanctioned-format claim.
+
+### State, weapon and token rules
+
+Initial state explicitly includes AP1/RP0, hand <=4, arsenal <=1, the full ordered remaining
+deck, graveyard, equipped weapon `{id,steam,used}`, `heroUsed:false` and `tokens:[]`. Steam is
+0 or 1 only for Pistol; other weapons declare zero. All once-per-turn flags begin unspent.
+Fai declares exactly one real Phoenix Flame instance in graveyard, in addition to hand/deck;
+up to two copies across tracked zones remain the conservative cap. Runtime never spawns a
+missing Flame. Earth tokens cannot start in play: this projection begins after action-phase
+start triggers. Cards outside relevant prior-turn zones remain outside the partial projection.
+
+| Mechanic | Classification | Executable semantics |
+| --- | --- | --- |
+| Weapons / usage | ACTIVE | Equipped separately from hand; AP/resource costs, distinct attacks and non-attack abilities, named once-per-turn flags |
+| Edge | ACTIVE | Cost 1 RP + 1 AP, once, power 1 and Go Again. Ira counts the weapon as an attack; attack-action-only buffs do not affect it |
+| Pistol | ACTIVE | Loading costs 1 RP + AP and has Go Again. It adds a counter only if empty. Shooting costs AP + one counter, power 2, no intrinsic Go Again, no once-per-turn limit |
+| Pistol loaded no-op | ACTIVE | The literal "if no counters" is a resolution condition, not "activate only if". Loading while already loaded is legal, costs RP and leaves the count at one; the report's shorthand gate is not imposed as an activation restriction |
+| Current chain | ACTIVE | Ordered controlled links include weapon attacks and the just-added attack. Explicit closure, non-attack cards and Pistol loading close it; card instances on the chain move to graveyard. Turn counters do not reset |
+| Fai / Emberblade / Flame | ACTIVE | Hero is once-per-turn instant: pay max(0,3−current Draconic links), move a chosen real graveyard Flame to hand. Emberblade costs 2 RP, once, power 3, and counts itself for 2-link Go Again. Flame similarly counts its own link for +1 power and has unconditional Go Again |
+| Burn Away / Rupture | ACTIVE | Optional additional cost banishes an actual graveyard Flame for +2 power and Go Again. Lava Burst counts all chain links including itself for the fourth-link +3; closure removes those links |
+| Aurora / Star Fall | ACTIVE | Played-Lightning history gates both: Aurora once-per-turn instant costs 2 RP and creates Lightning; Star Fall costs 1 RP, once, and gets +1 power/Go Again after a Lightning card was played. Pitching does not count |
+| Lightning token | ACTIVE | Each instance triggers and is destroyed when an attack action card is played from hand or arsenal; duplicate grants still yield only one Go Again. Weapon attacks never trigger or consume it |
+| Briar card history | ACTIVE | Exactly the second played non-attack action card creates Lightning. An activated non-attack weapon ability is not a played card. Rosetta's attack trigger deals 2 arcane if both attack and non-attack cards have been played this turn |
+| Briar Earth creation | ACTIVE / ASSUMED scope | First damage from a controlled attack action card, including its arcane effect, creates Earth once. The once-per-turn scope follows the supplied errata evidence; the catalog's omission of literal "each turn" is explicitly flagged for Mission M |
+| Earth defense | NEUTRALIZED | Defensive bonus has no offensive effect, but token identity, existence and creation event remain visible. Its next-action-phase destruction lies outside this terminal turn |
+| Essence | ACTIVE | Construction permissions only; Aurora has Elemental/Lightning, Briar Earth/Elemental/Lightning. No runtime Essence bonus is invented |
+| Electrify / Surge / Crackle | ACTIVE | Electrify draws only from arsenal and queues extra damage for the next attack-action hit (not a weapon). Surge's intrinsic Go Again is arsenal-only. Crackle has its separate on-attack arcane effect |
+| Crucible | ACTIVE | Once-per-turn instant costs 1 RP, creates a layer and on resolution queues +1 for the next qualifying card announced, not a spell already pending. Composes with Flare's actual-damage bonus |
+| No opponent / physical windows | ASSUMED | One abstract opposing damage destination, unopposed positive hits, no defensive choices. Selected physical transactions have no relevant interrupting damage modifier; see timing boundary below |
+| Opponent defense / prevention | NEUTRALIZED | Existing Command and Conquer restrictions and absent opposing Arcane Barrier/prevention retain Phase I semantics |
+| Exclusions | UNSUPPORTED | Induction Chamber/reactions, generic equipment/items, Fusion, multi-turn effects, unregistered text, broader Draconic/Lightning pools and all unknown relevant abilities |
+
+All cards retain exact identity/pitch and full-text registry checks, even when used as pitch or
+fuel. New hero/weapon/token text drift fails compatibility validation rather than executing
+an old handler silently. Go Again restores AP only; it does not supply resources. `weapon.used`
+means the once-per-turn allowance is spent (Pistol is repeatable); `heroUsed` means the costed
+activated allowance, while Briar uses `earthMade` and played-type counts for automatic triggers.
+
+### Minimum timing boundary
+
+Fai and Aurora instants may be activated between resolved physical actions, including at AP0,
+and do not close the chain. Costs/choices for a physical play are committed atomically; its
+chain link, triggered damage/draw, token effects and Go Again resolve before the next decision.
+For the exact allowlist, retrieving Flame or creating Lightning during the pending physical
+transaction cannot modify that transaction's attack power, paid costs or already-fired play
+trigger. The same relevant future decisions are available before/after the transaction.
+An Embodiment created after a card was played never retroactively grants that card Go Again.
+An effect invalidating this commutation requires a new timing window and is unsupported here.
+Kano/Crucible retain actual pending layers and response choices, including announcement-time
+amplification; no such choice is collapsed. Independent validation of these boundaries is pending.
+
+### Termination and state equivalence
+
+The old "one play consumes one card" proof is insufficient for Pistol and Flame. For N initial
+real card instances in this allowlist: plays <=N+1 (only one Flame retrieval); pitch yield <=3N;
+paid loads <=3N; total available AP <=5N+4 (initial AP, one Go Again per card, delayed AP, loads
+and one applicable weapon Go Again); shots <=5N+4. Costed Kano activations <=N. Other relevant
+weapon/hero allowances are once; layers resolve at most once per announcement. Explicit free
+closures are bounded by the finite number of attacks. A conservative **20N+20** action bound
+covers these categories, including resolutions, closures and Finish. It is derived, not an
+arbitrary depth guessed from reference traces. Unknown resource generation/recursion is rejected.
+
+The expanded solver measures workloads and merges only exactly equal runtime states after
+removing append-only reporting `history`. Rules never read that log: all future-relevant card,
+zone, counter, played-history, chain, token, usage, AP/RP, damage, modifier, stack and permission
+fields remain in the key. It does not merge different damage totals or use heuristic pruning.
+An active-path repeat returns UNKNOWN-INCOMPLETE with `cycle-detected`; time/state/depth cutoffs
+also never establish a maximum. Optimal/terminal counts now count distinct states, not every
+permutation of action traces. Up to three deterministic representative traces are saved.

@@ -1,269 +1,263 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "perfect-turn-puzzle-v1-v2",
-  "title": "Perfect Turn legacy input and opt-in Kano schema 2",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "id",
-    "version",
-    "versions",
-    "hero",
-    "setup",
-    "cards",
-    "initial",
-    "objective",
-    "requiredMechanics",
-    "quality"
-  ],
-  "properties": {
-    "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9-]+$"
-    },
-    "version": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "versions": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "schema",
-        "rules",
-        "engine",
-        "registry",
-        "catalog",
-        "legality"
-      ],
-      "properties": {
-        "schema": {
-          "enum": [
-            "1",
-            "2"
-          ]
-        },
-        "rules": {
-          "enum": [
-            "pt-offense-0.1",
-            "pt-offense-kano-0.2"
-          ]
-        },
-        "engine": {
-          "enum": [
-            "0.1.0",
-            "0.2.0"
-          ]
-        },
-        "registry": {
-          "enum": [
-            "0.1.0",
-            "0.2.0"
-          ]
-        },
-        "catalog": {
-          "type": "string"
-        },
-        "legality": {
-          "const": "catalog-open-partial-1"
-        }
-      }
-    },
-    "hero": {
-      "enum": [
-        "ira-crimson-haze",
-        "dash-inventor-extraordinaire",
-        "kano-dracai-of-aether"
-      ]
-    },
-    "setup": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "dashItem"
-      ],
-      "properties": {
-        "dashItem": {
-          "const": "declined"
-        }
-      }
-    },
-    "cards": {
-      "type": "object",
-      "propertyNames": {
-        "pattern": "^[a-zA-Z0-9-]+$"
-      },
-      "additionalProperties": {
-        "type": "string"
-      }
-    },
-    "initial": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "hand",
-        "deck",
-        "arsenal",
-        "resources",
-        "actionPoints"
-      ],
-      "properties": {
-        "hand": {
-          "type": "array",
-          "maxItems": 4,
-          "uniqueItems": true,
-          "items": {
-            "type": "string"
-          }
-        },
-        "deck": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "string"
-          }
-        },
-        "arsenal": {
-          "type": "array",
-          "maxItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "type": "string"
-          }
-        },
-        "resources": {
-          "const": 0
-        },
-        "actionPoints": {
-          "const": 1
-        }
-      }
-    },
-    "objective": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "threshold"
-          ],
-          "properties": {
-            "type": {
-              "const": "MAXIMUM_DAMAGE"
-            },
-            "threshold": {
-              "type": "null"
-            }
-          }
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "threshold"
-          ],
-          "properties": {
-            "type": {
-              "const": "MINIMUM_DAMAGE"
-            },
-            "threshold": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        }
-      ]
-    },
-    "requiredMechanics": {
-      "type": "array",
-      "uniqueItems": true,
-      "items": {
-        "type": "string"
-      }
-    },
-    "quality": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "theme",
-        "difficulty",
-        "explanation",
-        "risk",
-        "approval"
-      ],
-      "properties": {
-        "theme": {
-          "type": "string",
-          "minLength": 1
-        },
-        "difficulty": {
-          "enum": [
-            "introductory",
-            "intermediate",
-            "advanced"
-          ]
-        },
-        "explanation": {
-          "type": "string",
-          "minLength": 1
-        },
-        "risk": {
-          "type": "string",
-          "minLength": 1
-        },
-        "approval": {
-          "const": "PENDING_PO"
-        }
-      }
-    }
-  },
-  "allOf": [
+  "$id": "perfect-turn-puzzle-profiles-1-2-3",
+  "oneOf": [
     {
-      "if": {
-        "properties": {
-          "hero": {
-            "const": "kano-dracai-of-aether"
+      "$ref": "./phase-1/puzzle.schema.json"
+    },
+    {
+      "title": "Phase II equipped-weapon puzzle, schema 3",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "versions",
+        "hero",
+        "setup",
+        "cards",
+        "initial",
+        "objective",
+        "requiredMechanics",
+        "quality"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "versions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "rules",
+            "engine",
+            "registry",
+            "catalog",
+            "legality"
+          ],
+          "properties": {
+            "schema": {
+              "const": "3"
+            },
+            "rules": {
+              "const": "pt-expanded-0.3"
+            },
+            "engine": {
+              "const": "0.3.0"
+            },
+            "registry": {
+              "const": "0.3.0"
+            },
+            "catalog": {
+              "const": "3.6.239"
+            },
+            "legality": {
+              "const": "catalog-open-partial-2"
+            }
           }
-        }
-      },
-      "then": {
-        "properties": {
-          "versions": {
-            "properties": {
-              "schema": {
-                "const": "2"
-              },
-              "rules": {
-                "const": "pt-offense-kano-0.2"
-              },
-              "engine": {
-                "const": "0.2.0"
-              },
-              "registry": {
-                "const": "0.2.0"
+        },
+        "hero": {
+          "enum": [
+            "ira-crimson-haze",
+            "dash-inventor-extraordinaire",
+            "kano-dracai-of-aether",
+            "fai-rising-rebellion",
+            "aurora-shooting-star",
+            "briar-warden-of-thorns"
+          ]
+        },
+        "setup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dashItem"
+          ],
+          "properties": {
+            "dashItem": {
+              "const": "declined"
+            }
+          }
+        },
+        "cards": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "initial": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hand",
+            "deck",
+            "arsenal",
+            "resources",
+            "actionPoints",
+            "graveyard",
+            "weapon",
+            "heroUsed",
+            "tokens"
+          ],
+          "properties": {
+            "hand": {
+              "type": "array",
+              "maxItems": 4,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "deck": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "arsenal": {
+              "type": "array",
+              "maxItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "resources": {
+              "const": 0
+            },
+            "actionPoints": {
+              "const": 1
+            },
+            "graveyard": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "heroUsed": {
+              "const": false
+            },
+            "tokens": {
+              "type": "array",
+              "maxItems": 0
+            },
+            "weapon": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "steam",
+                "used"
+              ],
+              "properties": {
+                "id": {
+                  "enum": [
+                    "edge-of-autumn",
+                    "teklo-plasma-pistol",
+                    "searing-emberblade",
+                    "star-fall",
+                    "rosetta-thorn",
+                    "crucible-of-aetherweave"
+                  ]
+                },
+                "steam": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "used": {
+                  "const": false
+                }
               }
             }
           }
-        }
-      },
-      "else": {
-        "properties": {
-          "versions": {
-            "properties": {
-              "schema": {
-                "const": "1"
-              },
-              "rules": {
-                "const": "pt-offense-0.1"
-              },
-              "engine": {
-                "const": "0.1.0"
-              },
-              "registry": {
-                "const": "0.1.0"
+        },
+        "objective": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "threshold"
+              ],
+              "properties": {
+                "type": {
+                  "const": "MAXIMUM_DAMAGE"
+                },
+                "threshold": {
+                  "type": "null"
+                }
               }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "threshold"
+              ],
+              "properties": {
+                "type": {
+                  "const": "MINIMUM_DAMAGE"
+                },
+                "threshold": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "requiredMechanics": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "theme",
+            "difficulty",
+            "explanation",
+            "risk",
+            "approval"
+          ],
+          "properties": {
+            "theme": {
+              "type": "string",
+              "minLength": 1
+            },
+            "difficulty": {
+              "enum": [
+                "introductory",
+                "intermediate",
+                "advanced"
+              ]
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "risk": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approval": {
+              "const": "PENDING_PO"
             }
           }
         }

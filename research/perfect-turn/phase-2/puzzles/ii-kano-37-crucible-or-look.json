@@ -1,0 +1,65 @@
+{
+  "id": "ii-kano-37-crucible-or-look",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "kano-dracai-of-aether",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "zap-red",
+    "c2": "voltic-bolt-blue",
+    "c3": "scalding-rain-blue",
+    "c4": "zap-red",
+    "c5": "zap-yellow"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "deck": [
+      "c4",
+      "c5"
+    ],
+    "arsenal": [],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "crucible-of-aetherweave",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "arcane",
+    "kano-instant",
+    "next-arcane",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Amplifier versus another activation",
+    "explanation": "Crucible costs a real resource. Compare its amplification with funding the second Kano activation.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

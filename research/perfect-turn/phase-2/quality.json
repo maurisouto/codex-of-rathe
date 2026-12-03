@@ -1,0 +1,1586 @@
+[
+  {
+    "id": "ii-ira-16-weapon-before-finisher",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Weapon before the last AP",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 13,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 14,
+    "suboptimalWitness": {
+      "damage": 10,
+      "loss": 3,
+      "actions": [
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c3"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-ira-17-leave-the-sword",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "An available weapon is not free damage",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 14,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 18,
+    "suboptimalWitness": {
+      "damage": 11,
+      "loss": 3,
+      "actions": [
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c3"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-ira-18-borrow-after-snatch",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Draw, then weave in the sword",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 13,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 12,
+    "suboptimalWitness": {
+      "damage": 10,
+      "loss": 3,
+      "actions": [
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-ira-19-heavy-option",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "A heavy finisher competes with the sword",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 14,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 21,
+    "suboptimalWitness": {
+      "damage": 9,
+      "loss": 5,
+      "actions": [
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c3"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-dash-20-load-boost-fire",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Load, Boost, fire, reload",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 13,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 31,
+    "suboptimalWitness": {
+      "damage": 11,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": true,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": true,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-dash-21-loaded-budget",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Initial steam changes the budget",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 14,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 29,
+    "suboptimalWitness": {
+      "damage": 12,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c4"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": true,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": true,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-dash-22-velocity-or-pistol",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Choose the last action",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 22,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 47,
+    "suboptimalWitness": {
+      "damage": 11,
+      "loss": 11,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": true,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c3"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": true,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-dash-23-bank-extra-actions",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Shots consume AP, loads consume resources",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 10,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 23,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 4,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": true,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-fai-24-retrieve-at-two",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Retrieve after building links",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 14,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 36,
+    "suboptimalWitness": {
+      "damage": 13,
+      "loss": 1,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-fai-25-free-at-three",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Three links make retrieval free",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 12,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 42,
+    "suboptimalWitness": {
+      "damage": 9,
+      "loss": 3,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "hero",
+          "card": "c5",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-fai-26-burn-or-retrieve",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "One graveyard Flame, two competing uses",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 15,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 38,
+    "suboptimalWitness": {
+      "damage": 14,
+      "loss": 1,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": "c5"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-fai-27-rupture-link",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "The retrieved Flame is a cheap chain link",
+    "provisionalDifficulty": "advanced",
+    "maximum": 14,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 42,
+    "suboptimalWitness": {
+      "damage": 8,
+      "loss": 6,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "hero",
+          "card": "c5",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-fai-28-flame-before-sword",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Zero damage can still make a link",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 11,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 36,
+    "suboptimalWitness": {
+      "damage": 10,
+      "loss": 1,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-aurora-29-arsenal-start",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Arsenal tempo opens the hero gate",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 16,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [
+      "embodiment-of-lightning"
+    ],
+    "attemptedDeviationWitnesses": 29,
+    "suboptimalWitness": {
+      "damage": 14,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "hero",
+          "pitch": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-aurora-30-pay-hero-or-card",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Hero activation competes for resources",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 10,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 18,
+    "suboptimalWitness": {
+      "damage": 9,
+      "loss": 1,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c2"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "hero",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-aurora-31-charged-draw",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Arsenal draw changes the hand budget",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 14,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 26,
+    "suboptimalWitness": {
+      "damage": 13,
+      "loss": 1,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c3"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "hero",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-aurora-32-one-token-two-finishers",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "One token cannot cover two cards",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 12,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [
+      "embodiment-of-lightning"
+    ],
+    "attemptedDeviationWitnesses": 32,
+    "suboptimalWitness": {
+      "damage": 11,
+      "loss": 1,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "hero",
+          "pitch": [
+            "c1",
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-briar-33-second-non-attack",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Play both non-attacks before the payoff",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 15,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [
+      "embodiment-of-lightning",
+      "embodiment-of-earth"
+    ],
+    "attemptedDeviationWitnesses": 18,
+    "suboptimalWitness": {
+      "damage": 13,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-briar-34-history-before-thorn",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Weapon damage depends on card history",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 13,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [
+      "embodiment-of-lightning",
+      "embodiment-of-earth"
+    ],
+    "attemptedDeviationWitnesses": 21,
+    "suboptimalWitness": {
+      "damage": 11,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-briar-35-earth-is-observable",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Mixed damage and one Earth creation",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 13,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [
+      "embodiment-of-earth",
+      "embodiment-of-lightning"
+    ],
+    "attemptedDeviationWitnesses": 19,
+    "suboptimalWitness": {
+      "damage": 11,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-briar-36-play-not-pitch",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Pitching a non-attack does not advance the trigger",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 15,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [
+      "embodiment-of-lightning",
+      "embodiment-of-earth"
+    ],
+    "attemptedDeviationWitnesses": 22,
+    "suboptimalWitness": {
+      "damage": 14,
+      "loss": 1,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c4"
+          ],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false,
+          "burn": null
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-kano-37-crucible-or-look",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Amplifier versus another activation",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 8,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 22,
+    "suboptimalWitness": {
+      "damage": 7,
+      "loss": 1,
+      "actions": [
+        {
+          "kind": "kano",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "weapon",
+          "ability": "amplify",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-kano-38-amplify-flare",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Amplify the amplifier",
+    "provisionalDifficulty": "advanced",
+    "maximum": 11,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 28,
+    "suboptimalWitness": {
+      "damage": 4,
+      "loss": 7,
+      "actions": [
+        {
+          "kind": "weapon",
+          "ability": "amplify",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "ii-kano-39-stack-before-amplify",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "A pending spell cannot gain a later next-card bonus",
+    "provisionalDifficulty": "advanced",
+    "maximum": 13,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 28,
+    "suboptimalWitness": {
+      "damage": 4,
+      "loss": 9,
+      "actions": [
+        {
+          "kind": "weapon",
+          "ability": "amplify",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "mode": null,
+          "bottom": null,
+          "boost": false
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "kano",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "banish": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  }
+]

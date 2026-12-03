@@ -1,41 +1,52 @@
-import catalog from './catalog-data.mjs';
-export { catalog };
-export const VERSIONS = Object.freeze({schema:'1', rules:'pt-offense-0.1', engine:'0.1.0', registry:'0.1.0', catalog:catalog.catalogVersion, legality:'catalog-open-partial-1'});
-export const KANO_VERSIONS = Object.freeze({...VERSIONS,schema:'2',rules:'pt-offense-kano-0.2',engine:'0.2.0',registry:'0.2.0'});
-export const isKano = p => p.hero==='kano-dracai-of-aether';
-export const versionsFor = hero => hero==='kano-dracai-of-aether' ? KANO_VERSIONS : VERSIONS;
-export const CARDS = Object.fromEntries(catalog.entries.map(c=>[c.id,c]));
-export const HEROES = {
-  'kano-dracai-of-aether': {family:'Kano',class:'Wizard',text:"**Instant** - {r}{r}{r}: Look at the top card of your deck. If it's a 'non-attack' action card, you may banish it. If you do, you may play it this turn as though it were an instant.",mechanic:'kano-instant',classification:'ACTIVE',semantics:'Pay three RP, resolve a look at the current top card, optionally banish a non-attack action and grant that instance instant play permission this turn.'},
-  'ira-crimson-haze': { family:'Ira', class:'Ninja', text:'Your second attack each turn gets +1{p}.', mechanic:'ira-second', classification:'ACTIVE', semantics:'Second attack of this turn gets +1 power, not the second action or second chain link.' },
-  'dash-inventor-extraordinaire': { family:'Dash', class:'Mechanologist', text:'You may start the game with a Mechanologist item with cost 2 or less in the arena.', mechanic:'dash-setup', classification:'ASSUMED', semantics:'Author explicitly declines the optional start-of-game item. Runtime item activation unsupported; the ability is not disabled.' },
+import * as legacy from './phase-1/registry.mjs';
+import expandedCatalog from './phase-2/catalog-data.mjs';
+export {catalog,VERSIONS,KANO_VERSIONS,isKano,versionsFor,BASE_MECHANICS} from './phase-1/registry.mjs';
+// Reuse old entry objects so legacy rule-boundary tests keep exercising the frozen engine.
+export const CARDS={...Object.fromEntries(expandedCatalog.entries.map(c=>[c.id,c])),...legacy.CARDS};
+export const HEROES={...legacy.HEROES,
+ 'fai-rising-rebellion':{family:'Fai',class:'Ninja',talents:['Draconic'],mechanic:'fai-retrieve',classification:'ACTIVE',text:CARDS['fai-rising-rebellion'].text,semantics:'Once per turn instant retrieves a real Phoenix Flame; RP cost max(0,3-current Draconic links).'},
+ 'aurora-shooting-star':{family:'Aurora',class:'Runeblade',talents:['Elemental','Lightning'],mechanic:'aurora-token',classification:'ACTIVE',text:CARDS['aurora-shooting-star'].text,semantics:'After a Lightning card is played, once-per-turn instant for 2 RP creates Lightning; Essence governs construction.'},
+ 'briar-warden-of-thorns':{family:'Briar',class:'Runeblade',talents:['Earth','Elemental','Lightning'],mechanic:'briar-tokens',classification:'ACTIVE',text:CARDS['briar-warden-of-thorns'].text,semantics:'First attack-action damage each turn creates Earth; second non-attack card creates Lightning; Essence governs construction. Once-per-turn Earth errata scope flagged for independent review.'},
 };
-export const MECHANICS = {
-  'arcane': ['ACTIVE', ['zones'], 'Single arcane damage event to the abstract opposing destination; separate from physical, no hit event.'],
-  'next-arcane': ['ACTIVE', ['arcane'], 'Aether Flare creates a next-card replacement after damage; capture and consume pending bonuses when a qualifying card is announced, not when it resolves.'],
-  'kano-instant': ['ACTIVE', ['pitch-payment','zones'], 'LIFO card/ability stack, three-RP instant activation, look on resolution, optional banish, per-instance permission; no AP for permitted plays.'],
-  'action-points': ['ACTIVE', [], 'Spend one AP per action; independent of resources.'],
-  'pitch-payment': ['ACTIVE', [], 'Pitch from hand only during cost payment, stop when cost is funded.'],
-  'attack': ['ASSUMED', ['action-points'], 'Resolve unopposed: damage=max(0,power); hit iff positive. No opponent decisions.'],
-  'zones': ['ACTIVE', [], 'Hand, ordered remaining deck, arsenal, pitch, combat chain, graveyard, banish.'],
-  'go-again': ['ACTIVE', ['action-points'], 'One AP on resolution; duplicate grants do not stack.'],
-  'on-hit-draw': ['ACTIVE', ['attack','zones'], 'Draw top remaining card only after a positive hit.'],
-  'attack-draw': ['ACTIVE', ['attack','zones'], 'Draw chosen mode on attack, before damage.'],
-  'bottom-cost': ['ACTIVE', ['zones'], 'Move another hand card to bottom as an additional cost.'],
-  'modal': ['ACTIVE', ['bottom-cost'], 'Declare one fixed mode together with payment; no intervening decisions.'],
-  'next-action-point': ['ACTIVE', ['action-points'], 'Lead the Charge grants one AP when the next action is played, including a non-attack action.'],
-  'next-power': ['ACTIVE', ['attack'], 'Nimblism buffs the next cost<=1 attack action; ineligible attacks do not consume it.'],
-  'boost': ['ACTIVE', ['zones','go-again'], 'Optional additional cost banishes top card; always increments turn boost count; only Mechanologist fuel grants go again.'],
-  'boost-gate': ['ACTIVE', ['boost'], 'Requires at least three boosts this turn before announcement.'],
-  'ira-second': ['ACTIVE', ['attack'], HEROES['ira-crimson-haze'].semantics],
-  'dash-setup': ['ASSUMED', [], HEROES['dash-inventor-extraordinaire'].semantics],
-  'opponent-defense-restriction': ['NEUTRALIZED', [], 'Command and Conquer prohibits defense reactions; none exist in this profile.'],
-  'opponent-arsenal': ['NEUTRALIZED', [], 'Command and Conquer destroys only opposing arsenal; cannot affect own resources/cards.'],
+export const EXPANDED_VERSIONS=Object.freeze({schema:'3',rules:'pt-expanded-0.3',engine:'0.3.0',registry:'0.3.0',catalog:legacy.VERSIONS.catalog,legality:'catalog-open-partial-2'});
+export const isExpanded=p=>p?.versions?.schema==='3';
+export const PAIRS={
+ 'ira-crimson-haze':'edge-of-autumn','dash-inventor-extraordinaire':'teklo-plasma-pistol',
+ 'fai-rising-rebellion':'searing-emberblade','aurora-shooting-star':'star-fall',
+ 'briar-warden-of-thorns':'rosetta-thorn','kano-dracai-of-aether':'crucible-of-aetherweave',
 };
-export const BASE_MECHANICS = ['action-points','pitch-payment','attack','zones'];
-export function requiredMechanics(p) {
-  const base = isKano(p) ? BASE_MECHANICS.filter(m=>m!=='attack') : BASE_MECHANICS;
-  const found = new Set([...base,HEROES[p.hero]?.mechanic]);
-  for(const id of Object.values(p.cards ?? {})) for(const m of CARDS[id]?.mechanics ?? []) found.add(m);
-  return [...found].filter(Boolean).sort();
+export const WEAPONS={
+ 'edge-of-autumn':{cost:1,power:1,once:true,attack:true,goAgain:true},
+ 'teklo-plasma-pistol':{cost:0,power:2,once:false,attack:true,steam:true},
+ 'searing-emberblade':{cost:2,power:3,once:true,attack:true,draconicGoAgain:true},
+ 'star-fall':{cost:1,power:1,once:true,attack:true,lightningBonus:true},
+ 'rosetta-thorn':{cost:1,power:2,once:true,attack:true,mixedArcane:2},
+ 'crucible-of-aetherweave':{cost:1,once:true,instant:true,amplifier:1},
+};
+export const MECHANICS={...legacy.MECHANICS,
+ rupture:['ACTIVE',['draconic-chain'],'Lava Burst gets +3 when played as chain link four or later, counting its own link.'],
+ weapons:['ACTIVE',[],'Separate equipped slot, ability costs and weapon attacks; no hand-card consumption.'],
+ steam:['ACTIVE',['weapons'],'Pistol load action costs 1 RP and has go again; adds one counter only if empty. Shots consume a counter and AP, without intrinsic go again.'],
+ 'draconic-chain':['ACTIVE',['weapons'],'Count current controlled Draconic links, including the just-added attack. Clear on chain closure, unlike turn counters.'],
+ 'fai-retrieve':['ACTIVE',['draconic-chain'],'Once-per-turn instant moves one actual Flame graveyard instance to hand; cost floors at zero.'],
+ 'graveyard-cost':['ACTIVE',['zones'],'Optional Burn Away cost banishes a graveyard Flame for +2 power and go again.'],
+ 'aurora-token':['ACTIVE',['tokens'],'Once-per-turn instant, Lightning-play gate and 2 RP; Essence is construction-only.'],
+ 'briar-tokens':['ACTIVE',['tokens'],'First attack-action damage creates Earth; exactly second non-attack card creates Lightning. Earth once-per-turn errata scope needs reviewer recheck.'],
+ tokens:['ACTIVE',[],'Real observable token instances; Lightning consumes on attack-action card play from hand/arsenal, never weapon activation.'],
+ 'earth-defense':['NEUTRALIZED',['tokens'],'Earth defensive bonus is irrelevant; creation/existence remains observable. Next-action-phase destruction is beyond this terminal turn.'],
+ 'arsenal-go-again':['ACTIVE',[],'Lightning Surge gains go again only from arsenal.'],
+ 'arsenal-draw':['ACTIVE',['zones'],'Electrify draws on resolution only if played from arsenal.'],
+ 'next-hit':['ACTIVE',['attack'],'Next attack action hit deals the stated additional physical damage, not power and never a weapon trigger.'],
+ 'attack-arcane':['ACTIVE',['arcane'],'Arcanic Crackle deals one arcane on attack as well as its physical attack damage.'],
+};
+export function requiredMechanics(p){
+ if(!isExpanded(p))return legacy.requiredMechanics(p);
+ const found=new Set(['action-points','pitch-payment','zones','weapons',HEROES[p.hero]?.mechanic]);
+ if(p.hero==='kano-dracai-of-aether'){found.add('kano-instant');found.add('next-arcane');}
+ else found.add('attack');
+ if(p.hero==='dash-inventor-extraordinaire')found.add('steam');
+ if(p.hero==='aurora-shooting-star'||p.hero==='briar-warden-of-thorns')found.add('tokens');
+ if(p.hero==='briar-warden-of-thorns')found.add('earth-defense');
+ for(const id of Object.values(p.cards??{}))for(const m of CARDS[id]?.mechanics??[])found.add(m);
+ return [...found].filter(Boolean).sort();
 }

@@ -1,3 +1,4 @@
+import {EXPANDED_PUZZLES} from './phase-2/puzzles.mjs';
 import { versionsFor, requiredMechanics } from './registry.mjs';
 import missionC09 from './puzzles/ira-09-empty-library-refund.json' with { type: 'json' };
 import missionC10 from './puzzles/ira-10-buff-beyond-the-toll.json' with { type: 'json' };
@@ -12,7 +13,7 @@ export function puzzle(id,hero,hand,deck,arsenal,theme,explanation,{threshold=nu
   p.requiredMechanics=requiredMechanics(p);return p;
 }
 const ira='ira-crimson-haze',dash='dash-inventor-extraordinaire';
-export const PUZZLES = [
+export const LEGACY_PUZZLES = [
   puzzle('ira-01-finish-last',ira,[red('head-jab'),blue('head-jab'),red('snatch'),red('wounding-blow')],[],[],
     'Preserve the action chain','Use both go-again attacks before a finisher. Ira counts attacks, not the cards remaining in hand.',{difficulty:'introductory'}),
   puzzle('ira-02-blue-budget',ira,[red('surging-strike'),red('leg-tap'),blue('head-jab'),red('wounding-blow')],[],[],
@@ -37,3 +38,5 @@ export const PUZZLES = [
   puzzle('kano-15-bank-the-permission','kano-dracai-of-aether',['zap-red','zap-blue','scalding-rain-blue','voltic-bolt-blue'],['aether-flare-blue','aether-flare-red'],[],
     'Banish order is not play order','Bank the first permission. Play and resolve red Flare before blue Flare, then spend the saved AP on Zap.',{difficulty:'advanced'}),
 ];
+
+export const PUZZLES=[...LEGACY_PUZZLES,...EXPANDED_PUZZLES];

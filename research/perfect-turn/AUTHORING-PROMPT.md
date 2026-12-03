@@ -45,3 +45,26 @@ consequences, quality assessment/difficulty assumptions, documentation ambiguiti
 assistance. State whether any registry/engine changes were needed. Stop at the requested count;
 for Mission C specifically create four distinct Level A puzzles against the recorded frozen
 implementation and preserve all eight development cases.
+
+## Phase II override for newly equipped content
+
+The original fifteen-case cap above was the Phase I budget. Current Phase II scope is 24–30
+**equipped** puzzles plus the preserved fifteen regression fixtures, as explicitly confirmed by
+the PO. There are currently 24 equipped definitions; four Mission M authoring cases would make
+28. Do not count the frozen fixtures toward this target or modify them.
+
+Read the Phase II sections of RULES.md, REPORT.md and AUTHORING.md, `phase-2/card-specs.mjs`,
+`phase-2/level-b-card.mjs`, `phase-2/puzzles.mjs`, and `phase-2/certificates.json`. Default Level A
+may now use Ira/Edge, Dash/Pistol, Fai/Emberblade, Aurora/Star Fall, Briar/Rosetta and the
+conditional Kano/Crucible profile. Use schema3/EXPANDED_VERSIONS, exact signature pair and all
+explicit initial fields. Every Fai case has exactly one registered Flame initially in graveyard.
+Keep token, instant, current-chain and turn-counter distinctions; never consume Lightning on a
+weapon. Earth creation is observable despite its neutralized defense. Briar's per-turn Earth
+scope and Kano/physical timing boundaries remain named independent-review targets.
+
+For Mission M create four cases across at least two new heroes/mechanics, changing only Level A
+content/wiring and generated expanded evidence. No engine/registry changes, old fixture edits,
+new generic equipment, Fusion, Induction Chamber or broader card pools. Use the current guide's
+four-file test command, read-only all-profile `cli check`, quality witness tool and prototype.
+Record attempts/rejections, concrete losing lines, originality concerns and ambiguities. Do not
+claim independent approval by passing the author's tests. No push, PR, merge or deploy.

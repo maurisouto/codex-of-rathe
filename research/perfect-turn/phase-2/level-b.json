@@ -1,0 +1,24 @@
+{
+  "newIdentity": "raging-onslaught-red",
+  "before": {
+    "status": "INVALID",
+    "errors": [
+      "Unsupported card: raging-onslaught-red"
+    ]
+  },
+  "frozenEngineHashes": {
+    "engine.mjs": "be8ec0faf66efa65926c5ed01785efd086ecc3861ed72867c8fc12126ae2de09",
+    "solver.mjs": "44ad5d1b26f37666d293931cbbdacb8b2c051dab9a426eadb09049731b341561",
+    "kano-engine.mjs": "242c60a0cf86efa2ced646734772cecf965dbfa18780311edf61b4627175a90f",
+    "phase-2/engine.mjs": "afc2ca9a788173f67cbc03cdd571f90e17e40fcb3e7347aebb8c75453168002e",
+    "phase-2/validation.mjs": "4ac1c208a1dec97e137734242a0b7e59cfba536782cf7842b04b620b3c427462",
+    "phase-2/primitives.mjs": "5ea76f4620a01675492e13c410408d77505d67ab3fb4848245e2c94552ef0d01"
+  },
+  "after": {
+    "status": "VERIFIED",
+    "maximum": 14,
+    "states": 299
+  },
+  "engineChanged": false,
+  "reason": "Exact catalog functionalText is blank; the existing printed cost/power attack primitive suffices."
+}

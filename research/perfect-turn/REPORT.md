@@ -1,5 +1,8 @@
 # Mission B report — experimental engineering
 
+Current work: [Phase II expanded mechanics](#phase-ii-expanded-mechanics). Earlier sections
+are historical evidence and retain their original scope/measurements.
+
 Historical Mission B baseline. See [Mission C](./mission-c/REPORT.md) and the
 [bounded correction register](./CORRECTIONS.md) for the integrated twelve-puzzle state.
 
@@ -242,3 +245,192 @@ without another concrete scoped Level C decision; those invalidate the present t
 timing assumptions. Optional prototype feasibility is positive within this narrow scope;
 production inclusion is deferred to the PO and independent validation. The core project's
 recommendation remains based on its own twelve-puzzle evidence, independently of this extension.
+
+## Phase II expanded mechanics
+
+Engineering delivery for Missions D–L, based on PR #34 head
+`7874c339487ce7479366847589299ae925ff34dd`, worktree `/tmp/rathe-perfect-turn-2`, branch
+`research/perfect-turn-expanded-mechanics`. One implementation session; no delegated agent,
+independent author or reviewer was invoked. The supplied D–H rules report and Phase I evidence
+were reused; no full-repo audit, full-catalog classification or repeated external investigation
+was performed. No reliable token accounting is available. No production changes/publication.
+
+### Scope and status
+
+**24 technically certified equipped puzzles plus 15 untouched regression fixtures.** The PO
+explicitly confirmed this counting policy and Lightning triggering from hand **and arsenal**,
+never a weapon. The indicative distribution is met with 4 Ira, 4 Dash, 5 Fai, 4 Aurora, 4 Briar
+and 3 Kano. The four independent Level A cases are deliberately not authored here: Mission M
+can take the equipped count from 24 to 28, below the 30 cap. Difficulty and quality remain
+PENDING_PO. No independent Phase II verdict or completed whole-phase acceptance is claimed.
+
+Baseline reproduction before edits: **39/39 tests and 15/15 original certificates**. The
+baseline's seven runtime/profile files were then copied byte-for-byte to `phase-1/`; preserved
+certificate hashes still bind that executable implementation. Old author inputs/certificate
+files are not rewritten or recertified. `certify` writes only expanded records and materialized
+schema-3 inputs; `check` freshly reproduces both profiles read-only. The public entry points
+dispatch by profile. Legacy tests now explicitly target `LEGACY_PUZZLES`; new collection tests
+are dynamic and check every expanded reference. This compatibility boundary is necessary to
+preserve immutable original fingerprints, rather than relabel old certificates as current.
+
+### Hero / weapon / evidence matrix
+
+| Hero | Curated weapon | Complete offensive coverage | Cases | Independent status / candidate recommendation |
+| --- | --- | --- | ---: | --- |
+| Ira | Edge of Autumn | Turn-wide second attack includes weapons; once-per-turn costed Go Again attack; card-only buffs skip weapon | 4 | Old core reviewed in Phase I; new weapon awaits M. Core expanded candidate |
+| Dash | Teklo Plasma Pistol | Explicit initial steam, independent repeatable load/shot actions, AP/resource tradeoffs and Boost. Optional setup item explicitly declined | 4 | New weapon awaits M. Core expanded candidate |
+| Fai | Searing Emberblade | Current Draconic links/self-counting, floored instant retrieval, real graveyard Flame, Rupture and competing Flame additional cost | 5 | Awaiting M. Core expanded candidate |
+| Aurora | Star Fall | Played-Lightning gate, costed once instant, Lightning token consumption and conditional weapon power/Go Again | 4 | Awaiting M. Shared Runeblade candidate |
+| Briar | Rosetta Thorn | Second non-attack trigger, first attack-action damage Earth creation, mixed-damage weapon gate | 4 | Awaiting M, specifically Earth errata scope. Shared Runeblade candidate |
+| Kano | Crucible of Aetherweave | Existing layers/permissions plus costed once-per-turn instant next-card +1; Flare composition | 3 | Existing optional extension had no recorded independent verdict; both it and Crucible await M. Conditional candidate |
+
+All six pairs match package hero/class/talent metadata. Rosetta and Star Fall are not exclusive;
+the split is deliberately curatorial. This remains partial Open-style compatibility, not a
+complete legal-deck or initial-state reachability proof. Source metadata is catalog 3.6.239,
+`functionalText`; the new named subset is 22 names, 36 identities, 206 printings, 33 supported
+entries. Those are Phase II subset counts, not whole-catalog percentages; weapons/heroes/tokens
+are included, and unimplemented Raging variants/Induction Chamber remain explicitly unsupported.
+
+### Mechanics value and architecture
+
+| Family | Heroes / weapons | Reuse and content value | Incremental cost / limit |
+| --- | --- | --- | --- |
+| Equipped activation, costs, usage | All six weapons; Edge establishes the primitive first | Existing AP/RP/pitch and attack calculation; weapon-before-finisher versus deliberately skipping a weapon | One slot and distinct weapon action; no generic equipment engine |
+| Steam / repeated abilities | Dash / Pistol | Load/Boost/fire sequencing and explicit starting-counter budgets | Counter 0/1, separate load and shot. Loaded load is a legal paid no-op; no reaction support |
+| Real chain / graveyard | Fai / Emberblade | Existing zones, attacks, costs; three discounted/free-retrieval cases and self-count/closing decisions | Ordered controlled links separate from turn attack counts; exactly one hero retrieval; no general recursion |
+| Additional cost / Rupture | Fai cards | Existing optional-cost/Go Again pattern; Flame can be retrieved, attack, return on closure and then pay Burn Away | Specific reviewed effects, not full Draconic pool or a rules DSL |
+| Played history / tokens | Aurora + Briar / Star Fall + Rosetta | Shared card-type/talent flags and one token family | Aurora adds a gate/2-RP once ability; Briar marginally adds exact-second count and first-damage flag, not a second engine |
+| Mixed damage / card-only effects | Briar and Aurora | Shared physical/arcane totals; next-hit, draw and arsenal semantics build tactical choices | Earth defense neutralized with observable creation; token never consumed by weapon |
+| Crucible / instant layer | Kano | Existing activation stack, payment, next-card amplification | One once flag and a +1 layer; no new general instant primitive |
+| Termination / exact-state merging | Expanded solver | Handles non-card-consuming actions and one real retrieval | Proven bound, full future-state key; no heuristic pruning. State counts differ in meaning from legacy trace counts |
+
+Support **both Aurora and Briar** at the engineering gate: their shared tokens/history machinery
+makes the marginal code small, while the costed activation versus automatic exact-second trigger
+creates different sequencing constraints. This is implementation feasibility, not production
+approval. The strongest low-complexity candidate remains core Ira/Dash/Fai; adding the two
+Runeblades is supported by shared-code evidence. Full-six inclusion additionally needs the
+separate Kano timing review and human quality approval. Do not select a roster just by catalog size.
+
+The expanded solver's complete state key retains zones, weapon/hero usage, token identities,
+current chain, played flags, resources/AP, damage, buffs and pending layers/permissions. Only
+append-only event history is omitted, because no rule reads it. It detects active-path cycles
+and returns UNKNOWN-INCOMPLETE on cycles or execution budgets; it never treats depth cutoff as
+optimality. RULES.md gives the derived 20N+20 bound including finite RP-funded reloads, AP-funded
+shots, once-only retrieval, resolutions and explicit free closures. The Phase I search path
+and its proof/metrics are preserved. Representative optima now count states, not all action orders.
+
+### Equipped certified library
+
+| ID | Hero / weapon | Objective | Difficulty (provisional) | Required mechanics / lesson | Maximum | Status |
+| --- | --- | --- | --- | --- | ---: | --- |
+| ii-ira-16-weapon-before-finisher | Ira / Edge | MAX | intermediate | Weapon before the last AP | 13 | VERIFIED |
+| ii-ira-17-leave-the-sword | Ira / Edge | MAX | intermediate | An available weapon is not free damage | 14 | VERIFIED |
+| ii-ira-18-borrow-after-snatch | Ira / Edge | MAX | intermediate | Draw, then weave in the sword | 13 | VERIFIED |
+| ii-ira-19-heavy-option | Ira / Edge | MAX | intermediate | A heavy finisher competes with the sword | 14 | VERIFIED |
+| ii-dash-20-load-boost-fire | Dash / Pistol | MAX | intermediate | Load, Boost, fire, reload | 13 | VERIFIED |
+| ii-dash-21-loaded-budget | Dash / Pistol | MAX | intermediate | Initial steam changes the budget | 14 | VERIFIED |
+| ii-dash-22-velocity-or-pistol | Dash / Pistol | MAX | intermediate | Choose the last action | 22 | VERIFIED |
+| ii-dash-23-bank-extra-actions | Dash / Pistol | MAX | intermediate | Shots consume AP, loads consume resources | 10 | VERIFIED |
+| ii-fai-24-retrieve-at-two | Fai / Emberblade | MAX | intermediate | Retrieve after building links | 14 | VERIFIED |
+| ii-fai-25-free-at-three | Fai / Emberblade | MAX | intermediate | Three links make retrieval free | 12 | VERIFIED |
+| ii-fai-26-burn-or-retrieve | Fai / Emberblade | MAX | intermediate | One graveyard Flame, two competing uses | 15 | VERIFIED |
+| ii-fai-27-rupture-link | Fai / Emberblade | MAX | advanced | The retrieved Flame is a cheap chain link | 14 | VERIFIED |
+| ii-fai-28-flame-before-sword | Fai / Emberblade | MAX | intermediate | Zero damage can still make a link | 11 | VERIFIED |
+| ii-aurora-29-arsenal-start | Aurora / Star Fall | MAX | intermediate | Arsenal tempo opens the hero gate | 16 | VERIFIED |
+| ii-aurora-30-pay-hero-or-card | Aurora / Star Fall | MAX | intermediate | Hero activation competes for resources | 10 | VERIFIED |
+| ii-aurora-31-charged-draw | Aurora / Star Fall | MAX | intermediate | Arsenal draw changes the hand budget | 14 | VERIFIED |
+| ii-aurora-32-one-token-two-finishers | Aurora / Star Fall | MAX | intermediate | One token cannot cover two cards | 12 | VERIFIED |
+| ii-briar-33-second-non-attack | Briar / Rosetta | MAX | intermediate | Play both non-attacks before the payoff | 15 | VERIFIED |
+| ii-briar-34-history-before-thorn | Briar / Rosetta | MAX | intermediate | Weapon damage depends on card history | 13 | VERIFIED |
+| ii-briar-35-earth-is-observable | Briar / Rosetta | MIN 12 | intermediate | Mixed damage and one Earth creation | 13 | VERIFIED |
+| ii-briar-36-play-not-pitch | Briar / Rosetta | MAX | intermediate | Pitching a non-attack does not advance the trigger | 15 | VERIFIED |
+| ii-kano-37-crucible-or-look | Kano / Crucible | MAX | intermediate | Amplifier versus another activation | 8 | VERIFIED |
+| ii-kano-38-amplify-flare | Kano / Crucible | MAX | advanced | Amplify the amplifier | 11 | VERIFIED |
+| ii-kano-39-stack-before-amplify | Kano / Crucible | MAX | advanced | A pending spell cannot gain a later next-card bonus | 13 | VERIFIED |
+
+The exact sorted mechanics IDs, complete states, limits/hashes and reproducible traces are in
+`phase-2/puzzles/*.json` and `phase-2/certificates.json`. The short lesson column is for scanning;
+it does not replace the per-input mechanics declarations.
+
+### Verification, benchmarks and authoring experiments
+
+- Full native suite: **65/65 tests** (39 preserved tests plus 26 expansion tests). The 26-case
+  subset was rerun after strengthening the live Level B file-hash assertion and passed again.
+- All-profile `cli.mjs check`: **39/39 VERIFIED** = 15 original + 24 equipped, with complete
+  searches and deterministic reference replay. Original maxima remain
+  **9,14,11,14,9,22,13,13,16,16,17,13,8,18,14**. Original certificate/input bytes and source
+  snapshots are compared directly with the baseline Git object, not merely with remembered numbers.
+- Browser: **78/78 cases**, all 39 at 390/1280px, legal reference actions, completion, replay,
+  restart, reset weapon/hero usage/tokens/chain and no overflow. The same existing prototype
+  now displays weapon costs/counters, hero usage, played history, current controlled links,
+  tokens, graveyard and split/total damage. Local address **http://127.0.0.1:4191**. Port 4190
+  was rejected by fetch/browser's reserved-port policy; the fresh instance was moved to 4191,
+  without touching other running instances.
+- Measured expanded workload: **57,514 unique states** and
+  **39,377 exact-state revisits**, individual solve times
+  **21.304–1553.068 ms**. This is a
+  small offline authoring workload, not runtime gameplay search. The 15 legacy tree workloads
+  explore 82,159 states; they are different puzzle inputs, so the
+  count comparison is not an apples-to-apples algorithm speedup claim.
+- Benchmark environment: Node v24.22.1, darwin
+  x64, OS 25.6.0; process RSS high-water
+  **219,256 KiB** includes runtime and all workloads, not isolated solver allocation.
+  Machine-specific timings are supporting evidence, not a production SLA.
+- Reused Mission C's engine-independent checker unchanged; it remains historical independent
+  evidence for its small Phase I cases, not an independent validation of the extension.
+
+Evidence: `phase-2/tests.txt`, `new-tests.txt`, `baseline-tests.txt`, `check-summary.json`,
+`browser.json`, `benchmark.json`, `quality.json`, `quality-signals.json`, `level-b.json` and
+`certificates.json`. Original reports/evidence remain under `mission-c/` and `evidence/`.
+
+**Level B result:** one new exact identity, Raging Onslaught red, changed from INVALID to
+VERIFIED (max14) using only a reviewed blank-text registry definition and content. Executable
+engine/validation/payment/solver files were hashed before and after and remain byte-identical;
+the live test rechecks those hashes. Existing printed cost/power execution required no new
+handler. Registry/input/source fingerprints force fresh expanded certificates. Other variants
+remain unsupported rather than being enabled by name alone. This is a bounded internal Level B
+experiment, not the separate independent Level A experiment.
+
+For each equipped puzzle, the bounded quality tool records a complete legal losing-line
+witness and its damage relative to the objective, plus reference weapon/hero activation and
+observable token events. These are whole-line witnesses, **not** proofs that their first
+mistake alone forces a loss. Best-state counts and overlap signals do not certify quality.
+Four equipped-to-equipped card-overlap pairs are flagged: Dash20/21, Dash20/23, Dash21/23 and
+Aurora30/Briar36. They intentionally test load/AP budgets or differing hero triggers, but human
+review should reject any that feel repetitive. Equipped revisions sharing an old fixture's
+hand are separately flagged across the two collections. Briar35 is explicitly an educational
+mixed-damage/neutralized-Earth case, not evidence that a defensive token changes offense.
+
+### Limits, review targets and recommendation
+
+ACTIVE mechanics are costs, weapons, counters, current-chain semantics, real once-only Flame
+retrieval, explicit tokens, played histories, triggered mixed damage, and Crucible's reused
+instant replacement. ASSUMED boundaries are the public deterministic partial-state projection,
+unopposed target, commuting selected physical windows and the errata-backed per-turn Earth
+scope. Earth defense and absent opposing restrictions/prevention are NEUTRALIZED with observable
+events. Generic equipment, Induction Chamber/reactions, Fusion, multi-turn effects, unknown
+abilities and broader pools remain UNSUPPORTED. Full-layer combat, legal-deck construction and
+reachable prior-game history are not claimed. Exact profile details are in RULES.md.
+
+The important independent targets are: Fai floor/self-count/closure and reuse of a real Flame;
+Lightning hand/arsenal versus weapon triggers; the difference between card plays and weapon
+abilities; Briar's omitted literal "each turn" and first arcane damage from an attack action;
+Pistol loaded-no-op legality and AP budget; physical-window commutation; exact-state equivalence
+and finite-bound proof; and the existing Kano timing plus Crucible. No reviewer verdict is
+manufactured from the implementation's tests.
+
+Broader research outcome at this engineering handoff: **FURTHER TARGETED RESEARCH REQUIRED**.
+Missions D–L are implemented; Mission M, its four fresh Level A inputs across at least two new
+families, independent review and owner playtesting are intentionally pending with the PO.
+After those, a Core Expanded MVP is the lowest-risk roster; Runeblade Expanded MVP adds both
+heroes with small shared-code cost; Full Expanded MVP additionally requires Kano's independent
+confirmation and quality decision. Do not label any as production-approved at this point.
+Growing toward 50 content cases using Level A appears plausible but is an estimate: independent
+authoring must demonstrate it, and the finite supported registry bounds future diversity.
+
+The next production steps, if the PO later chooses GO, are an explicit format/legality policy,
+approved curated content and isolated runtime integration. Authentication, persistence, public
+routes, leaderboards, generic equipment and broader simulations remain separate future scope.
+No push, PR creation, merge, deploy or review request was performed in this task. The PO records
+the delivered local SHA, freezes this source and coordinates Mission M; no independent cases
+were silently counted toward the delivered 24.

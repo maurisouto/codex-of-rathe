@@ -1,0 +1,69 @@
+{
+  "id": "ii-briar-34-history-before-thorn",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "briar-warden-of-thorns",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "lead-the-charge-red",
+    "c3": "heavens-claws-red",
+    "c4": "wounding-blow-blue",
+    "c5": "arcanic-crackle-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [
+      "c5"
+    ],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "rosetta-thorn",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "attack-arcane",
+    "briar-tokens",
+    "earth-defense",
+    "go-again",
+    "next-action-point",
+    "pitch-payment",
+    "tokens",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Weapon damage depends on card history",
+    "explanation": "Bank AP, but do not attack with Rosetta before an attack action has been played if its arcane trigger matters.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

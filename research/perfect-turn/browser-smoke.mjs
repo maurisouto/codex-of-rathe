@@ -35,10 +35,11 @@ try {
    assert.equal(await evaluate("document.getElementById('result').textContent"),result);
    await evaluate("document.getElementById('restart').click()");
    assert.equal(await evaluate("document.getElementById('history').children.length"),0);
+   if(p.versions.schema==='3'){assert.ok(await evaluate(`document.getElementById('brief').textContent.includes(${JSON.stringify(`Steam ${p.initial.weapon.steam} · Once-per-turn weapon spent false · Hero activation spent false`)})`));assert.ok(await evaluate("document.getElementById('zones').textContent.includes('Current combat chain: 0 links')"));assert.ok(await evaluate("document.getElementById('zones').textContent.includes('Tokens (0)')"));}
    results.push({id:p.id,width,damage:cert.maximum,passed:true});
   }
  }
  const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true},sessionId);
- writeFileSync('/tmp/perfect-turn-prototype.png',Buffer.from(data,'base64'));
+ writeFileSync(process.env.PERFECT_TURN_SCREENSHOT??'/tmp/perfect-turn-prototype.png',Buffer.from(data,'base64'));
  console.log(JSON.stringify({browser:version.Browser,cases:results.length,results},null,2));
 }finally{await send('Target.disposeBrowserContext',{browserContextId});socket.close();}

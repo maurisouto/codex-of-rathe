@@ -1,0 +1,70 @@
+{
+  "id": "ii-briar-35-earth-is-observable",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "briar-warden-of-thorns",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "arcanic-crackle-blue",
+    "c3": "nimblism-red",
+    "c4": "wounding-blow-blue",
+    "c5": "arcanic-crackle-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [
+      "c5"
+    ],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "rosetta-thorn",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MINIMUM_DAMAGE",
+    "threshold": 12
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "attack-arcane",
+    "briar-tokens",
+    "earth-defense",
+    "go-again",
+    "next-action-point",
+    "next-power",
+    "pitch-payment",
+    "tokens",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Mixed damage and one Earth creation",
+    "explanation": "Attack-action damage creates Earth exactly once even with multiple damage events; its defensive text adds no offensive damage.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}
