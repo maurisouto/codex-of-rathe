@@ -1,4 +1,8 @@
 import {EXPANDED_VERSIONS,PAIRS,requiredMechanics} from '../registry.mjs';
+import missionM40 from './puzzles/ii-fai-40-draw-the-rupture.json' with { type: 'json' };
+import missionM41 from './puzzles/ii-aurora-41-bank-or-embody.json' with { type: 'json' };
+import missionM42 from './puzzles/ii-briar-42-third-spell-budget.json' with { type: 'json' };
+import missionM43 from './puzzles/ii-fai-43-rupture-before-burning.json' with { type: 'json' };
 export function puzzle(id,hero,hand,deck=[],arsenal=[],{graveyard=[],steam=0,theme='Weapon and hero sequencing',explanation='Compare legal tempo, pitch and weapon alternatives.',risk='Spending resources or the last AP too early loses a later action.',difficulty='intermediate',threshold=null}={}){
  const cards={};let n=0;const instances=ids=>ids.map(id=>{const uid=`c${++n}`;cards[uid]=id;return uid;});
  const p={id,version:1,versions:EXPANDED_VERSIONS,hero,setup:{dashItem:'declined'},cards,initial:{hand:instances(hand),deck:instances(deck),arsenal:instances(arsenal),graveyard:instances(graveyard),resources:0,actionPoints:1,weapon:{id:PAIRS[hero],steam,used:false},heroUsed:false,tokens:[]},objective:{type:threshold===null?'MAXIMUM_DAMAGE':'MINIMUM_DAMAGE',threshold},requiredMechanics:[],quality:{theme,explanation,risk,difficulty,approval:'PENDING_PO'}};
@@ -32,4 +36,5 @@ export const EXPANDED_PUZZLES=[
  puzzle('ii-kano-37-crucible-or-look',kano,[r('zap'),b('voltic-bolt'),b('scalding-rain')],[r('zap'),y('zap')],[],{theme:'Amplifier versus another activation',explanation:'Crucible costs a real resource. Compare its amplification with funding the second Kano activation.'}),
  puzzle('ii-kano-38-amplify-flare',kano,[r('aether-flare'),b('voltic-bolt'),b('scalding-rain'),b('zap')],[r('zap')],[],{theme:'Amplify the amplifier',explanation:'Resolve Crucible before announcing Flare, so the larger actual damage also grows the next-card bonus.',difficulty:'advanced'}),
  puzzle('ii-kano-39-stack-before-amplify',kano,[r('zap'),b('scalding-rain'),b('voltic-bolt'),b('aether-flare')],[r('aether-flare'),y('zap')],[],{theme:'A pending spell cannot gain a later next-card bonus',explanation:'Use Crucible for a newly announced Flare rather than expecting it to affect an older pending Zap.',difficulty:'advanced'}),
+ missionM40, missionM41, missionM42, missionM43,
 ];

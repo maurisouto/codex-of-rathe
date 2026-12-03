@@ -1,0 +1,1164 @@
+{
+  "baseline": {
+    "puzzles": 39,
+    "verified": 39,
+    "tracesReplayed": 103,
+    "results": [
+      {
+        "id": "ira-01-finish-last",
+        "status": "VERIFIED",
+        "maximum": 9,
+        "states": 30,
+        "elapsedMs": 15.702,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 5
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "6eb1ef465b0f1a7780986c90b1bb5e9e609b3a1366298817ca877d9dd5337d0f"
+      },
+      {
+        "id": "ira-02-blue-budget",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 64,
+        "elapsedMs": 5.298,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 5
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "07909d614654e1d525ceaeea6dd9eb6bce9fc8542e093cef81369de426c7d0ce"
+      },
+      {
+        "id": "ira-03-borrowed-tempo",
+        "status": "VERIFIED",
+        "maximum": 11,
+        "states": 70,
+        "elapsedMs": 3.883,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 6
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "892abc7e62d05218aa826faf188192c6b92e00651ba9bce20fc391c66619a139"
+      },
+      {
+        "id": "ira-04-strike-fork",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 102,
+        "elapsedMs": 6.512,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 6
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "20ea1035f4ba4bbcfff07afb935aa2affd98ed78f819d245599bcdcfb92066c5"
+      },
+      {
+        "id": "dash-05-mixed-fuel",
+        "status": "VERIFIED",
+        "maximum": 9,
+        "states": 86,
+        "elapsedMs": 8.828,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 7
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "25c73e327937bded899c3655b1d31ed235ec60aaa842ccc1fde02e83f5407f14"
+      },
+      {
+        "id": "dash-06-velocity-gate",
+        "status": "VERIFIED",
+        "maximum": 22,
+        "states": 266,
+        "elapsedMs": 19.464,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 9
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "afcab711caa6fe85e9978ccc62a7d154a30db82eaaae1e9230ade66a5617fd67"
+      },
+      {
+        "id": "dash-07-draw-or-burn",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 114,
+        "elapsedMs": 7.803,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 7
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "004c4da5af43580714343ae6ce6cbbc0f29329c7a5ebf647b2297aa4b150e59e"
+      },
+      {
+        "id": "dash-08-neutralized-pressure",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 80,
+        "elapsedMs": 4.657,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 6
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "9471babc58eac86a30d7cf1b4a9c94cfe24692d9dc167ca659a61665cc2eaff9"
+      },
+      {
+        "id": "ira-09-empty-library-refund",
+        "status": "VERIFIED",
+        "maximum": 16,
+        "states": 412,
+        "elapsedMs": 26.799,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 6
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "6c82bb7dcf6bd3f163782be4d7b7de7d8138f31f84979144d0f25310ac3d66f2"
+      },
+      {
+        "id": "ira-10-buff-beyond-the-toll",
+        "status": "VERIFIED",
+        "maximum": 16,
+        "states": 442,
+        "elapsedMs": 23.453,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 7
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "60ec37ed5ec2b760346617eef7016be8c81e34d9613029ff15d8a347f2256083"
+      },
+      {
+        "id": "dash-11-clear-the-draw",
+        "status": "VERIFIED",
+        "maximum": 17,
+        "states": 514,
+        "elapsedMs": 31.886,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 10
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "b8e0b7c39c1e15e2cb11c54cf95c5d8374e3540ab2685f509451d663383446e1"
+      },
+      {
+        "id": "ira-12-draw-fuel-late",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 896,
+        "elapsedMs": 51.382,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 8
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "61d51b0cb9a19a95ddca6537f0756c4d1e5e27b3b7d0ad51db1fb5be0f767ff7"
+      },
+      {
+        "id": "kano-13-beyond-one-action",
+        "status": "VERIFIED",
+        "maximum": 8,
+        "states": 2759,
+        "elapsedMs": 150.638,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 21
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "004da53432de627f49122cf0339a7865bedb90bf0c55ffcfe765614f4cd6c5f8"
+      },
+      {
+        "id": "kano-14-flare-cascade",
+        "status": "VERIFIED",
+        "maximum": 18,
+        "states": 47021,
+        "elapsedMs": 2867.562,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 25
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "d2b30bb0db98e7b45786f22250dc433e7cce2ba11b9c1d2a76584f336d6ffcaa"
+      },
+      {
+        "id": "kano-15-bank-the-permission",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 29303,
+        "elapsedMs": 1665.848,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 25
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "cde4bcf4c3a99b05761b629ac9c2123735ba62bafb34781d77cd49014ef6291b"
+      },
+      {
+        "id": "ii-ira-16-weapon-before-finisher",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 432,
+        "elapsedMs": 85.168,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 100
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "a12390c408806392659013f80ae67fbd82e96dec7c8c9a2e496444a449e095eb"
+      },
+      {
+        "id": "ii-ira-17-leave-the-sword",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 344,
+        "elapsedMs": 57.602,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 100
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "4fe70d5eeab44a71cef1c26f6c637f701f9cf7a6eb8d4a9199499d4c407d3d1b"
+      },
+      {
+        "id": "ii-ira-18-borrow-after-snatch",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 251,
+        "elapsedMs": 48.62,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "b6e3ab6ca5cd0295f191e72572424a4fdcebab24a96b53b37e5d28bf6d4cf4fe"
+      },
+      {
+        "id": "ii-ira-19-heavy-option",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 299,
+        "elapsedMs": 53.995,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 100
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "184030654415ca7d481ae35bfd87489a4c8466fbcf1b963c5841c7876a5a2f10"
+      },
+      {
+        "id": "ii-dash-20-load-boost-fire",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 2033,
+        "elapsedMs": 320.703,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "0158459bb91e079377cf40d3e70d373a38c25d7979544ed0c750118312407502"
+      },
+      {
+        "id": "ii-dash-21-loaded-budget",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 2024,
+        "elapsedMs": 297.914,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "bf93dd049025058be2011c4e6965db3857bd83054558b38f3b29d544e7ea0aa9"
+      },
+      {
+        "id": "ii-dash-22-velocity-or-pistol",
+        "status": "VERIFIED",
+        "maximum": 22,
+        "states": 4979,
+        "elapsedMs": 1083.424,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 180
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "f89fb9f607fcd2de54d46824708decda17687fc808689b089f15d4125f4bc193"
+      },
+      {
+        "id": "ii-dash-23-bank-extra-actions",
+        "status": "VERIFIED",
+        "maximum": 10,
+        "states": 2705,
+        "elapsedMs": 421.092,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "7dba935821853b65520f8262a3035488f1966b32e91a585ac0109b9ffff8abe6"
+      },
+      {
+        "id": "ii-fai-24-retrieve-at-two",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 2056,
+        "elapsedMs": 274.01,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "5e52fa268ae801be08616e115e0a722f90d75dcaef4f084429d4dca9efa11987"
+      },
+      {
+        "id": "ii-fai-25-free-at-three",
+        "status": "VERIFIED",
+        "maximum": 12,
+        "states": 5431,
+        "elapsedMs": 855.376,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "34c6ac7c7590975ed1c0e8905346d00a2f3a0246dd5dca71850733877167d3dd"
+      },
+      {
+        "id": "ii-fai-26-burn-or-retrieve",
+        "status": "VERIFIED",
+        "maximum": 15,
+        "states": 2024,
+        "elapsedMs": 278.31,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "3d57aa551bdce285381ef1bd99146d762b8ced4dfffac7a2e41a3fb286f5d0ca"
+      },
+      {
+        "id": "ii-fai-27-rupture-link",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 3808,
+        "elapsedMs": 542.507,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "4fb57187bdcc5b1448736981c30e26c4faaceca56f787b47b77c909ef31e6fe6"
+      },
+      {
+        "id": "ii-fai-28-flame-before-sword",
+        "status": "VERIFIED",
+        "maximum": 11,
+        "states": 2482,
+        "elapsedMs": 339.649,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "110511c4867c9e2bea59ac6ef7fdf221f40e6625bd2ebc6512989a35d15db8ef"
+      },
+      {
+        "id": "ii-aurora-29-arsenal-start",
+        "status": "VERIFIED",
+        "maximum": 16,
+        "states": 1078,
+        "elapsedMs": 194.162,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "b0aecdf8250eecad628cf5e51b1f90453f3f9efffcaaf5a2b3547b70606b81c2"
+      },
+      {
+        "id": "ii-aurora-30-pay-hero-or-card",
+        "status": "VERIFIED",
+        "maximum": 10,
+        "states": 179,
+        "elapsedMs": 22.323,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 100
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "63a85660bf2be4eb3b241f4761fd4f25b02178223771d56810359b3ccaceb79d"
+      },
+      {
+        "id": "ii-aurora-31-charged-draw",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 4040,
+        "elapsedMs": 695.158,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "52199d008302b27e38e5fc9a8e55a5d5c2f9d722f243723918ab3240aff2cccd"
+      },
+      {
+        "id": "ii-aurora-32-one-token-two-finishers",
+        "status": "VERIFIED",
+        "maximum": 12,
+        "states": 1098,
+        "elapsedMs": 186.354,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "fdbf06c62b1677cf8409d25e81d64c30fae16e200da4629833a2fa2c25f2f2d6"
+      },
+      {
+        "id": "ii-briar-33-second-non-attack",
+        "status": "VERIFIED",
+        "maximum": 15,
+        "states": 465,
+        "elapsedMs": 75.529,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "263c9c8a1ada012379ca459d214f9a67819c3ae629e8b4d8f26caa0640ee4a9d"
+      },
+      {
+        "id": "ii-briar-34-history-before-thorn",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 521,
+        "elapsedMs": 76.396,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "37ef5b4f9352e05eb3a643a482fd80fd6489f17f64f6021c70a8690c90849c88"
+      },
+      {
+        "id": "ii-briar-35-earth-is-observable",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 465,
+        "elapsedMs": 77.065,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "97c2b9fd9f5d666e6651043d0b598dcda0309f3dfecc257ab82967e2f8da2a76"
+      },
+      {
+        "id": "ii-briar-36-play-not-pitch",
+        "status": "VERIFIED",
+        "maximum": 15,
+        "states": 194,
+        "elapsedMs": 23.333,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "4281053f770e7a2289f14663fd0d72e1c22d471d53a4541e78fee6ac1a716c25"
+      },
+      {
+        "id": "ii-kano-37-crucible-or-look",
+        "status": "VERIFIED",
+        "maximum": 8,
+        "states": 1230,
+        "elapsedMs": 140.48,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "76481bcc6a83e5fa6bb5dd6a4c9623120dfe0b12705bb10cf3af517bab407ae3"
+      },
+      {
+        "id": "ii-kano-38-amplify-flare",
+        "status": "VERIFIED",
+        "maximum": 11,
+        "states": 7107,
+        "elapsedMs": 956.457,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "fb842c2cc08d8ebbe422955ec4a2e47808f591504db9948725ab42bfd8772ad9"
+      },
+      {
+        "id": "ii-kano-39-stack-before-amplify",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 12269,
+        "elapsedMs": 1609.17,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "3e8e657abd8818459635dec5b7a591d322e904878be92948e1b723d523a03ef8"
+      }
+    ]
+  },
+  "extended": {
+    "puzzles": 43,
+    "verified": 43,
+    "tracesReplayed": 113,
+    "results": [
+      {
+        "id": "ira-01-finish-last",
+        "status": "VERIFIED",
+        "maximum": 9,
+        "states": 30,
+        "elapsedMs": 17.313,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 5
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "6eb1ef465b0f1a7780986c90b1bb5e9e609b3a1366298817ca877d9dd5337d0f"
+      },
+      {
+        "id": "ira-02-blue-budget",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 64,
+        "elapsedMs": 3.874,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 5
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "07909d614654e1d525ceaeea6dd9eb6bce9fc8542e093cef81369de426c7d0ce"
+      },
+      {
+        "id": "ira-03-borrowed-tempo",
+        "status": "VERIFIED",
+        "maximum": 11,
+        "states": 70,
+        "elapsedMs": 4.497,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 6
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "892abc7e62d05218aa826faf188192c6b92e00651ba9bce20fc391c66619a139"
+      },
+      {
+        "id": "ira-04-strike-fork",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 102,
+        "elapsedMs": 5.079,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 6
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "20ea1035f4ba4bbcfff07afb935aa2affd98ed78f819d245599bcdcfb92066c5"
+      },
+      {
+        "id": "dash-05-mixed-fuel",
+        "status": "VERIFIED",
+        "maximum": 9,
+        "states": 86,
+        "elapsedMs": 6.748,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 7
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "25c73e327937bded899c3655b1d31ed235ec60aaa842ccc1fde02e83f5407f14"
+      },
+      {
+        "id": "dash-06-velocity-gate",
+        "status": "VERIFIED",
+        "maximum": 22,
+        "states": 266,
+        "elapsedMs": 18.077,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 9
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "afcab711caa6fe85e9978ccc62a7d154a30db82eaaae1e9230ade66a5617fd67"
+      },
+      {
+        "id": "dash-07-draw-or-burn",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 114,
+        "elapsedMs": 5.778,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 7
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "004c4da5af43580714343ae6ce6cbbc0f29329c7a5ebf647b2297aa4b150e59e"
+      },
+      {
+        "id": "dash-08-neutralized-pressure",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 80,
+        "elapsedMs": 5.607,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 6
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "9471babc58eac86a30d7cf1b4a9c94cfe24692d9dc167ca659a61665cc2eaff9"
+      },
+      {
+        "id": "ira-09-empty-library-refund",
+        "status": "VERIFIED",
+        "maximum": 16,
+        "states": 412,
+        "elapsedMs": 21.336,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 6
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "6c82bb7dcf6bd3f163782be4d7b7de7d8138f31f84979144d0f25310ac3d66f2"
+      },
+      {
+        "id": "ira-10-buff-beyond-the-toll",
+        "status": "VERIFIED",
+        "maximum": 16,
+        "states": 442,
+        "elapsedMs": 26.88,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 7
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "60ec37ed5ec2b760346617eef7016be8c81e34d9613029ff15d8a347f2256083"
+      },
+      {
+        "id": "dash-11-clear-the-draw",
+        "status": "VERIFIED",
+        "maximum": 17,
+        "states": 514,
+        "elapsedMs": 33.659,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 10
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "b8e0b7c39c1e15e2cb11c54cf95c5d8374e3540ab2685f509451d663383446e1"
+      },
+      {
+        "id": "ira-12-draw-fuel-late",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 896,
+        "elapsedMs": 54.565,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 8
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "61d51b0cb9a19a95ddca6537f0756c4d1e5e27b3b7d0ad51db1fb5be0f767ff7"
+      },
+      {
+        "id": "kano-13-beyond-one-action",
+        "status": "VERIFIED",
+        "maximum": 8,
+        "states": 2759,
+        "elapsedMs": 161.926,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 21
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "004da53432de627f49122cf0339a7865bedb90bf0c55ffcfe765614f4cd6c5f8"
+      },
+      {
+        "id": "kano-14-flare-cascade",
+        "status": "VERIFIED",
+        "maximum": 18,
+        "states": 47021,
+        "elapsedMs": 2767.126,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 25
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "d2b30bb0db98e7b45786f22250dc433e7cce2ba11b9c1d2a76584f336d6ffcaa"
+      },
+      {
+        "id": "kano-15-bank-the-permission",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 29303,
+        "elapsedMs": 1532.508,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 25
+        },
+        "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+        "inputHash": "cde4bcf4c3a99b05761b629ac9c2123735ba62bafb34781d77cd49014ef6291b"
+      },
+      {
+        "id": "ii-ira-16-weapon-before-finisher",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 432,
+        "elapsedMs": 80.24,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 100
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "a12390c408806392659013f80ae67fbd82e96dec7c8c9a2e496444a449e095eb"
+      },
+      {
+        "id": "ii-ira-17-leave-the-sword",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 344,
+        "elapsedMs": 55.413,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 100
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "4fe70d5eeab44a71cef1c26f6c637f701f9cf7a6eb8d4a9199499d4c407d3d1b"
+      },
+      {
+        "id": "ii-ira-18-borrow-after-snatch",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 251,
+        "elapsedMs": 43.926,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "b6e3ab6ca5cd0295f191e72572424a4fdcebab24a96b53b37e5d28bf6d4cf4fe"
+      },
+      {
+        "id": "ii-ira-19-heavy-option",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 299,
+        "elapsedMs": 47.911,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 100
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "184030654415ca7d481ae35bfd87489a4c8466fbcf1b963c5841c7876a5a2f10"
+      },
+      {
+        "id": "ii-dash-20-load-boost-fire",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 2033,
+        "elapsedMs": 292.046,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "0158459bb91e079377cf40d3e70d373a38c25d7979544ed0c750118312407502"
+      },
+      {
+        "id": "ii-dash-21-loaded-budget",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 2024,
+        "elapsedMs": 293.184,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "bf93dd049025058be2011c4e6965db3857bd83054558b38f3b29d544e7ea0aa9"
+      },
+      {
+        "id": "ii-dash-22-velocity-or-pistol",
+        "status": "VERIFIED",
+        "maximum": 22,
+        "states": 4979,
+        "elapsedMs": 922.084,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 180
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "f89fb9f607fcd2de54d46824708decda17687fc808689b089f15d4125f4bc193"
+      },
+      {
+        "id": "ii-dash-23-bank-extra-actions",
+        "status": "VERIFIED",
+        "maximum": 10,
+        "states": 2705,
+        "elapsedMs": 382.921,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "7dba935821853b65520f8262a3035488f1966b32e91a585ac0109b9ffff8abe6"
+      },
+      {
+        "id": "ii-fai-24-retrieve-at-two",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 2056,
+        "elapsedMs": 267.365,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "5e52fa268ae801be08616e115e0a722f90d75dcaef4f084429d4dca9efa11987"
+      },
+      {
+        "id": "ii-fai-25-free-at-three",
+        "status": "VERIFIED",
+        "maximum": 12,
+        "states": 5431,
+        "elapsedMs": 830.13,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "34c6ac7c7590975ed1c0e8905346d00a2f3a0246dd5dca71850733877167d3dd"
+      },
+      {
+        "id": "ii-fai-26-burn-or-retrieve",
+        "status": "VERIFIED",
+        "maximum": 15,
+        "states": 2024,
+        "elapsedMs": 261.664,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "3d57aa551bdce285381ef1bd99146d762b8ced4dfffac7a2e41a3fb286f5d0ca"
+      },
+      {
+        "id": "ii-fai-27-rupture-link",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 3808,
+        "elapsedMs": 525.509,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "4fb57187bdcc5b1448736981c30e26c4faaceca56f787b47b77c909ef31e6fe6"
+      },
+      {
+        "id": "ii-fai-28-flame-before-sword",
+        "status": "VERIFIED",
+        "maximum": 11,
+        "states": 2482,
+        "elapsedMs": 327.423,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "110511c4867c9e2bea59ac6ef7fdf221f40e6625bd2ebc6512989a35d15db8ef"
+      },
+      {
+        "id": "ii-aurora-29-arsenal-start",
+        "status": "VERIFIED",
+        "maximum": 16,
+        "states": 1078,
+        "elapsedMs": 196.075,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "b0aecdf8250eecad628cf5e51b1f90453f3f9efffcaaf5a2b3547b70606b81c2"
+      },
+      {
+        "id": "ii-aurora-30-pay-hero-or-card",
+        "status": "VERIFIED",
+        "maximum": 10,
+        "states": 179,
+        "elapsedMs": 21.277,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 100
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "63a85660bf2be4eb3b241f4761fd4f25b02178223771d56810359b3ccaceb79d"
+      },
+      {
+        "id": "ii-aurora-31-charged-draw",
+        "status": "VERIFIED",
+        "maximum": 14,
+        "states": 4040,
+        "elapsedMs": 689.056,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "52199d008302b27e38e5fc9a8e55a5d5c2f9d722f243723918ab3240aff2cccd"
+      },
+      {
+        "id": "ii-aurora-32-one-token-two-finishers",
+        "status": "VERIFIED",
+        "maximum": 12,
+        "states": 1098,
+        "elapsedMs": 187.016,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "fdbf06c62b1677cf8409d25e81d64c30fae16e200da4629833a2fa2c25f2f2d6"
+      },
+      {
+        "id": "ii-briar-33-second-non-attack",
+        "status": "VERIFIED",
+        "maximum": 15,
+        "states": 465,
+        "elapsedMs": 71.328,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "263c9c8a1ada012379ca459d214f9a67819c3ae629e8b4d8f26caa0640ee4a9d"
+      },
+      {
+        "id": "ii-briar-34-history-before-thorn",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 521,
+        "elapsedMs": 78.284,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "37ef5b4f9352e05eb3a643a482fd80fd6489f17f64f6021c70a8690c90849c88"
+      },
+      {
+        "id": "ii-briar-35-earth-is-observable",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 465,
+        "elapsedMs": 75.288,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "97c2b9fd9f5d666e6651043d0b598dcda0309f3dfecc257ab82967e2f8da2a76"
+      },
+      {
+        "id": "ii-briar-36-play-not-pitch",
+        "status": "VERIFIED",
+        "maximum": 15,
+        "states": 194,
+        "elapsedMs": 21.357,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "4281053f770e7a2289f14663fd0d72e1c22d471d53a4541e78fee6ac1a716c25"
+      },
+      {
+        "id": "ii-kano-37-crucible-or-look",
+        "status": "VERIFIED",
+        "maximum": 8,
+        "states": 1230,
+        "elapsedMs": 138.235,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "76481bcc6a83e5fa6bb5dd6a4c9623120dfe0b12705bb10cf3af517bab407ae3"
+      },
+      {
+        "id": "ii-kano-38-amplify-flare",
+        "status": "VERIFIED",
+        "maximum": 11,
+        "states": 7107,
+        "elapsedMs": 918.398,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 120
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "fb842c2cc08d8ebbe422955ec4a2e47808f591504db9948725ab42bfd8772ad9"
+      },
+      {
+        "id": "ii-kano-39-stack-before-amplify",
+        "status": "VERIFIED",
+        "maximum": 13,
+        "states": 12269,
+        "elapsedMs": 1554.601,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "3e8e657abd8818459635dec5b7a591d322e904878be92948e1b723d523a03ef8"
+      },
+      {
+        "id": "ii-fai-40-draw-the-rupture",
+        "status": "VERIFIED",
+        "maximum": 19,
+        "states": 12634,
+        "elapsedMs": 2039.264,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 160
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "81ec7f02f6be7537f2c8a1f5d1cef8370dd757a2ef65df1255e90f12455812f5"
+      },
+      {
+        "id": "ii-aurora-41-bank-or-embody",
+        "status": "VERIFIED",
+        "maximum": 16,
+        "states": 3105,
+        "elapsedMs": 593.004,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "b43fff24c592f37ba55ff8f1a07ac87eb49478e7f665a58b8a085d49f928a30a"
+      },
+      {
+        "id": "ii-briar-42-third-spell-budget",
+        "status": "VERIFIED",
+        "maximum": 19,
+        "states": 1985,
+        "elapsedMs": 333.06,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "d66bf9bf61fe6b10b8e8bb9a8da9247e2de88e271930f20fba3eb770227647be"
+      },
+      {
+        "id": "ii-fai-43-rupture-before-burning",
+        "status": "VERIFIED",
+        "maximum": 16,
+        "states": 11073,
+        "elapsedMs": 1960.208,
+        "limits": {
+          "maxStates": 100000,
+          "maxMs": 10000,
+          "maxDepth": 140
+        },
+        "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+        "inputHash": "25ad02ce3154bac09830193ad6e7da1bf1a4991a3d5ffd2a54256830444b8222"
+      }
+    ]
+  }
+}

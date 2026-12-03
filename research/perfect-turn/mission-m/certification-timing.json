@@ -1,0 +1,9 @@
+{
+  "id": "ii-fai-40-draw-the-rupture",
+  "status": "VERIFIED",
+  "states": 12634,
+  "maximum": 19,
+  "certificationMs": 4339.486,
+  "method": "One representative full certification: two complete solves, reference replay and fingerprints",
+  "node": "v24.22.1"
+}

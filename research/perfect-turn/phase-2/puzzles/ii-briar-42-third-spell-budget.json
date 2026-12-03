@@ -1,0 +1,75 @@
+{
+  "id": "ii-briar-42-third-spell-budget",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "briar-warden-of-thorns",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "snatch-red",
+    "c2": "nimblism-red",
+    "c3": "lead-the-charge-red",
+    "c4": "wounding-blow-blue",
+    "c5": "heavens-claws-red",
+    "c6": "electrify-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [
+      "c6"
+    ],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "rosetta-thorn",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "arsenal-draw",
+    "attack",
+    "briar-tokens",
+    "earth-defense",
+    "go-again",
+    "next-action-point",
+    "next-hit",
+    "next-power",
+    "on-hit-draw",
+    "pitch-payment",
+    "tokens",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Two draw timings, one Lightning token",
+    "explanation": "Either Electrify or Snatch can draw the known attack. Exactly the second non-attack creates Lightning; a third never creates a second token. Reserve the blue pitch for Electrify, the drawn attack and Rosetta.",
+    "risk": "Spending the token before the non-attack setup or pitching an effect instead of the blue card lowers the complete turn.",
+    "difficulty": "advanced",
+    "approval": "PENDING_PO"
+  }
+}

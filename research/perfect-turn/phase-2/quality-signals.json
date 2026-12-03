@@ -71,6 +71,12 @@
       "b": "ii-briar-36-play-not-pitch",
       "cardIdentityJaccard": 0.8,
       "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "ii-aurora-41-bank-or-embody",
+      "b": "ii-briar-42-third-spell-budget",
+      "cardIdentityJaccard": 0.7142857142857143,
+      "review": "Human quality review required; overlap is not proof of duplication."
     }
   ]
 }
