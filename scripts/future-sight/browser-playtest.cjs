@@ -213,7 +213,7 @@ async function checkProfile(page, label, own, played, report) {
   if (played) assert.match(card.text, /Readings played:/);
   else assert.match(card.text, /No Future Sight readings yet/);
   assert.ok(card.links.some(a => a.href === '/future-sight/leaderboard'));
-  assert.ok(card.links.some(a => a.href === '/future-sight'));
+  assert.equal(card.links.some(a => a.href === '/future-sight'), own);
   assert.equal(card.links.some(a => a.href === '/future-sight/stats'), own);
   assert.equal(await page.overflow(), 0, `${label}: profile overflow`);
   await page.evaluate("[...document.querySelectorAll('main p')].find(e=>e.textContent.trim()==='Future Sight').parentElement.parentElement.setAttribute('data-future-sight-audit','')");
