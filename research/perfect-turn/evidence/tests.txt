@@ -1,0 +1,29 @@
+✔ hand-derived two attacks: 3 then (4+Ira1) = 8; reverse order stops at 4 (14.679475ms)
+✔ AP and RP are independent; blue pitch leaves change and removes the pitched card (0.560845ms)
+✔ reject free pitch, insufficient resources, duplicate payment and overpitch (1.292866ms)
+✔ arsenal is playable but cannot pay resource or additional hand costs (0.512755ms)
+✔ pitch ordering enumerated only until funded (0.337987ms)
+✔ Snatch draws on hit; draw does not restore an AP by itself (0.452003ms)
+✔ zero power does not hit or fire on-hit draw (synthetic primitive boundary) (0.417987ms)
+✔ Lead the Charge triggers on the next action including a non-attack (0.474596ms)
+✔ ES bottom is paid before attack-draw; bottom can be drawn from empty deck (0.500875ms)
+✔ ES supports exactly three modes; power and go again do not combine (1.424598ms)
+✔ Nimblism persists past ineligible attacks, stacks and consumes once (0.947417ms)
+✔ Boost counts failed Generic fuel, grants go again only for Mechanologist (0.603355ms)
+✔ Maximum Velocity gate and arsenal support resolve three boosts before payoff (19.408309ms)
+✔ neutralized effects are explicit events and have no offensive side effects (0.311071ms)
+✔ combat cards stay on chain until non-attack or finish; graveyard transitions conserve instances (0.541984ms)
+✔ schema rejects unknown, incompatible, unresolved or inconsistent data in every zone (1.116421ms)
+✔ solver differentiates invalid, unreachable and truncated from complete verification (1.904432ms)
+✔ minimum accepts any qualifying sequence, not only a saved optimum (0.351085ms)
+✔ development minimum puzzle accepts a legal non-optimal ten-damage route (0.359739ms)
+✔ all eight certificates replay deterministically and match fresh exhaustive searches (159.739769ms)
+✔ behavior or puzzle changes invalidate certificates; copied claims cannot certify (9.692095ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.569037

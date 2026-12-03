@@ -1,0 +1,102 @@
+{
+  "browser": "Chrome/158.0.8127.107",
+  "cases": 16,
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "width": 390,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "width": 390,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "width": 390,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "width": 390,
+      "damage": 22,
+      "passed": true
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ira-01-finish-last",
+      "width": 1280,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "width": 1280,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "width": 1280,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "width": 1280,
+      "damage": 22,
+      "passed": true
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    }
+  ]
+}

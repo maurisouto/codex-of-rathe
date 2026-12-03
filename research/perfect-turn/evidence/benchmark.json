@@ -1,0 +1,92 @@
+{
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "darwin",
+    "arch": "x64",
+    "osRelease": "25.6.0"
+  },
+  "method": "One exhaustive solve per puzzle; 20 saved-trace replays each. No deduplication/pruning. Timing and memory are machine-specific; RSS is process high-water mark, not solver allocation.",
+  "maxRSSKiB": 46908,
+  "puzzles": [
+    {
+      "id": "ira-01-finish-last",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "states": 30,
+      "leaves": 15,
+      "solveMs": 14.04,
+      "optimalCount": 4,
+      "replayMsPerAction": 0.0648
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 64,
+      "leaves": 32,
+      "solveMs": 3.473,
+      "optimalCount": 2,
+      "replayMsPerAction": 0.0617
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "states": 70,
+      "leaves": 35,
+      "solveMs": 3.343,
+      "optimalCount": 4,
+      "replayMsPerAction": 0.0575
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 102,
+      "leaves": 51,
+      "solveMs": 5.177,
+      "optimalCount": 2,
+      "replayMsPerAction": 0.0743
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "states": 86,
+      "leaves": 43,
+      "solveMs": 5.098,
+      "optimalCount": 10,
+      "replayMsPerAction": 0.0558
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "states": 266,
+      "leaves": 133,
+      "solveMs": 15.18,
+      "optimalCount": 6,
+      "replayMsPerAction": 0.0606
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 114,
+      "leaves": 57,
+      "solveMs": 5.885,
+      "optimalCount": 2,
+      "replayMsPerAction": 0.0589
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 80,
+      "leaves": 40,
+      "solveMs": 4.254,
+      "optimalCount": 1,
+      "replayMsPerAction": 0.0492
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "dash-06-velocity-gate",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "dash-inventor-extraordinaire",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "zero-to-sixty-red",
+    "c2": "zipper-hit-red",
+    "c3": "maximum-velocity-red",
+    "c4": "throttle-blue",
+    "c5": "zero-to-sixty-blue",
+    "c6": "throttle-red",
+    "c7": "zipper-hit-blue",
+    "c8": "zero-to-sixty-yellow"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6",
+      "c7"
+    ],
+    "arsenal": [
+      "c8"
+    ],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "boost",
+    "boost-gate",
+    "dash-setup",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Three boosts unlock a payoff",
+    "difficulty": "advanced",
+    "explanation": "Preserve Maximum Velocity, fund its cost and complete three boosts before playing it.",
+    "risk": "Losing tempo or pitching a key attack lowers damage.",
+    "approval": "PENDING_PO"
+  }
+}

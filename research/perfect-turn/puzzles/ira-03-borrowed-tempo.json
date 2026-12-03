@@ -1,0 +1,58 @@
+{
+  "id": "ira-03-borrowed-tempo",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "ira-crimson-haze",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "snatch-red",
+    "c3": "head-jab-red",
+    "c4": "wounding-blow-blue",
+    "c5": "head-jab-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "go-again",
+    "ira-second",
+    "next-action-point",
+    "on-hit-draw",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Make an on-hit draw playable",
+    "difficulty": "intermediate",
+    "explanation": "Lead the Charge provides tempo after Snatch; its on-hit draw adds another attack rather than an unusable hand card.",
+    "risk": "Losing tempo or pitching a key attack lowers damage.",
+    "approval": "PENDING_PO"
+  }
+}

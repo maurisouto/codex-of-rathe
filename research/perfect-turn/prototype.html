@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perfect Turn — experimental research</title>
+<style>
+:root{color-scheme:dark;font:17px system-ui;background:#141820;color:#f4ead8}body{max-width:1150px;margin:0 auto;padding:20px}h1{margin-bottom:6px}button,select{font:inherit;padding:10px;border-radius:5px;background:#263343;color:inherit;border:1px solid #8b9bab;cursor:pointer}button:hover,button:focus-visible{background:#38516a;outline:2px solid #f1ce78}select{max-width:100%}section{padding:14px;margin:15px 0;border:1px solid #718097;border-radius:8px}#stats{font-weight:bold;position:sticky;top:0;background:#263343;z-index:1;padding:14px}#actions{display:flex;gap:9px;flex-wrap:wrap}#actions button{text-align:left}article{border:1px solid #506079;margin:8px 0;padding:10px;overflow:auto}article img{width:95px;float:right;margin-left:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px monospace}.warning{color:#ffdc83}summary{cursor:pointer;padding:7px}#result{font-weight:bold}small{display:block}.layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}@media(max-width:750px){.layout{display:block}body{padding:12px}}
+</style></head><body>
+<h1>Perfect Turn</h1><p class="warning">Local research prototype — not a tournament simulator or production game. Technical certification only; independent review and human quality approval pending.</p>
+<label>Puzzle <select id="puzzle"></select></label> <button id="restart">Restart puzzle</button>
+<section id="brief"></section><p id="stats" aria-live="polite"></p>
+<section><h2>Legal actions and payment choices</h2><p>Each play button declares the card, pitches and optional choices together. Pitch is available only while paying a resource cost.</p><div id="actions"></div><p id="result" aria-live="polite"></p></section>
+<div class="layout"><section><h2>Current zones (deck is top first)</h2><div id="zones"></div></section><section><h2>History</h2><div id="history"></div><div id="solution"></div></section></div>
+<script type="module" src="/prototype.mjs"></script></body></html>

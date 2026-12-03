@@ -1,0 +1,58 @@
+{
+  "id": "dash-05-mixed-fuel",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "dash-inventor-extraordinaire",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "zero-to-sixty-red",
+    "c2": "zipper-hit-red",
+    "c3": "throttle-blue",
+    "c4": "wounding-blow-red",
+    "c5": "zero-to-sixty-blue",
+    "c6": "wounding-blow-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6"
+    ],
+    "arsenal": [],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "boost",
+    "dash-setup",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Boost is not guaranteed go again",
+    "difficulty": "intermediate",
+    "explanation": "The second fuel card is Generic. Paying boost still counts but does not grant go again.",
+    "risk": "Losing tempo or pitching a key attack lowers damage.",
+    "approval": "PENDING_PO"
+  }
+}

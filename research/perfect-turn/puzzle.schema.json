@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perfect-turn-puzzle-v1",
+  "title": "Perfect Turn author input, schema 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "versions", "hero", "setup", "cards", "initial", "objective", "requiredMechanics", "quality"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9-]+$"},
+    "version": {"type":"integer","minimum":1},
+    "versions": {
+      "type":"object","additionalProperties":false,
+      "required":["schema","rules","engine","registry","catalog","legality"],
+      "properties": {"schema":{"const":"1"},"rules":{"const":"pt-offense-0.1"},"engine":{"const":"0.1.0"},"registry":{"const":"0.1.0"},"catalog":{"type":"string"},"legality":{"const":"catalog-open-partial-1"}}
+    },
+    "hero": {"enum":["ira-crimson-haze","dash-inventor-extraordinaire"]},
+    "setup": {"type":"object","additionalProperties":false,"required":["dashItem"],"properties":{"dashItem":{"const":"declined"}}},
+    "cards": {"type":"object","propertyNames":{"pattern":"^[a-zA-Z0-9-]+$"},"additionalProperties":{"type":"string"}},
+    "initial": {
+      "type":"object","additionalProperties":false,"required":["hand","deck","arsenal","resources","actionPoints"],
+      "properties": {
+        "hand":{"type":"array","maxItems":4,"uniqueItems":true,"items":{"type":"string"}},
+        "deck":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+        "arsenal":{"type":"array","maxItems":1,"uniqueItems":true,"items":{"type":"string"}},
+        "resources":{"const":0},"actionPoints":{"const":1}
+      }
+    },
+    "objective": {"oneOf":[
+      {"type":"object","additionalProperties":false,"required":["type","threshold"],"properties":{"type":{"const":"MAXIMUM_DAMAGE"},"threshold":{"type":"null"}}},
+      {"type":"object","additionalProperties":false,"required":["type","threshold"],"properties":{"type":{"const":"MINIMUM_DAMAGE"},"threshold":{"type":"integer","minimum":1}}}
+    ]},
+    "requiredMechanics":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+    "quality": {"type":"object","additionalProperties":false,"required":["theme","difficulty","explanation","risk","approval"],"properties":{"theme":{"type":"string","minLength":1},"difficulty":{"enum":["introductory","intermediate","advanced"]},"explanation":{"type":"string","minLength":1},"risk":{"type":"string","minLength":1},"approval":{"const":"PENDING_PO"}}}
+  }
+}
