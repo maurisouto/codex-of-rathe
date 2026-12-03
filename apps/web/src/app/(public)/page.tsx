@@ -271,11 +271,11 @@ export default function HubHomePage() {
             )}
             style={{ ["--hub-rgb" as string]: "244 114 150", ["--hub-logo-rgb" as string]: "26 229 241" }}
           >
-            <div className="flex justify-center" data-hub-logo>
-              <Image src="/design/future-sight/mark-compact.webp" width={125} height={112} alt="" className="h-12 w-auto max-w-full object-contain sm:h-14" />
-            </div>
-            <h3 className="mt-3"><Wordmark /></h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#dccbd6]">Think of a card. We&apos;ll read your mind. Answer honestly and see how long your card stays hidden.</p>
+            <h3 className={futureSightStyles.hubLockup}>
+              <Image src="/design/future-sight/mark-compact.webp" width={125} height={112} alt="" data-hub-logo className={futureSightStyles.hubMark} />
+              <Wordmark />
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-[#dccbd6]">Think of a card. We&apos;ll read your mind. Hold it in your thoughts, answer truthfully, and see how long your card can stay hidden.</p>
             <Button asChild size="lg" variant="outline" data-hub-cta className={cn(futureSightStyles.hubCta, "mt-6 w-full sm:w-auto")}>
               <Link href="/future-sight" target="_blank" rel="noopener noreferrer">Enter Future Sight</Link>
             </Button>

@@ -119,13 +119,13 @@ function ActorPlay({ signedIn }: { signedIn: boolean }) {
         <div><h1><Wordmark /></h1><p className={styles.lead}>Think of a card. We&apos;ll read your mind.</p></div>
       </div>
       <section className={styles.panel} aria-labelledby="future-sight-rule">
-        <h2 id="future-sight-rule">Before you begin</h2>
-        <p>Think of any Flesh and Blood card, including heroes, tokens, equipment and weapons. Don&apos;t type it anywhere.</p>
-        <div className={styles.rule}><p><strong>A card is its name and pitch.</strong> Other printings, sets, promos and artworks of the same card are the same card. A different pitch is a different card. Marvel is a printing rarity, not a separate card.</p></div>
+        <h2 id="future-sight-rule">Before the reading</h2>
+        <p>Hold any Flesh and Blood card in mind: a hero, an attack, a token, a weapon, a piece of equipment. Never speak it and never type it. Future Sight reads only what you answer.</p>
+        <div className={styles.rule}><p><strong>A card is its name and its pitch.</strong> Future Sight looks past the printing to the card itself: other sets, promos, foilings and artworks are the same card. Change the pitch and you change the card. Marvel is a printing rarity, not a separate card.</p></div>
         {errorBox}
         <div className={styles.actions}>
           <button type="button" className={styles.primary} aria-disabled={busy} onClick={() => !busy && void start()}>{busy ? "Starting…" : "Start reading"}</button>
-          <p className={styles.muted}>{signedIn ? "Your completed readings can enter the leaderboard." : "Guests can play but do not enter the leaderboard. Sign in before starting to save your score."}</p>
+          <p className={styles.muted}>{signedIn ? "Your completed readings can enter the leaderboard." : "Guests can play, but their readings do not enter the leaderboard. Sign in before you begin to keep your score."}</p>
         </div>
       </section>
       <Help />
@@ -137,7 +137,7 @@ function ActorPlay({ signedIn }: { signedIn: boolean }) {
       <ul className={styles.answers} aria-label="Your answer">{FUTURE_SIGHT_ANSWERS.map(answer => <li key={answer}>
         <button type="button" className={styles.answer} data-answer={answer} aria-disabled={busy || Boolean(retry)} onClick={() => run.next.kind === "question" && act({ kind: "answer", questionId: run.next.question.questionId, answer })}>{ANSWER_LABELS[answer]}</button>
       </li>)}</ul>
-      <p className={`${styles.muted} ${styles.answerHint}`}>Use Probably when you are less than about 75% sure. A wrong firm answer costs 3 points; I don&apos;t know costs 1.</p>
+      <p className={`${styles.muted} ${styles.answerHint}`}>Be certain, or say Probably. A firm answer that proves wrong costs 3 points; I don&apos;t know costs 1.</p>
       {errorBox}
     </section></>}
 
@@ -161,7 +161,7 @@ function ActorPlay({ signedIn }: { signedIn: boolean }) {
     {run?.status === "active" && run.next.kind === "choose_card" && <section className={styles.panel} aria-labelledby="future-sight-choose">
       <p className={styles.eyebrow}>Step limit reached · {run.stepCount} of {run.maxSteps}</p>
       <h1 id="future-sight-choose" ref={heading} tabIndex={-1}>Which card were you thinking of?</h1>
-      <p>Search for your card and choose it to see your summary. Every card is available, including heroes and tokens. Choosing adds no step.</p>
+      <p>The sight has run its course. Search for your card and reveal it to see your summary. Every card is available, heroes and tokens included, and choosing adds no step.</p>
       <ChooseCard disabled={busy || Boolean(retry)} onChoose={card => act({ kind: "choose", card })} />
       {errorBox}
     </section>}
@@ -178,7 +178,7 @@ function ActorPlay({ signedIn }: { signedIn: boolean }) {
 
     {run?.status === "abandoned" && <section className={styles.panel} aria-labelledby="future-sight-abandoned">
       <h1 id="future-sight-abandoned" ref={heading} tabIndex={-1}>Reading abandoned</h1>
-      <p>This reading has no score. Start a new reading whenever you are ready.</p>
+      <p>This reading has faded and has no score. Begin a new one whenever you are ready.</p>
       <div className={styles.actions}><button type="button" className={styles.primary} aria-disabled={busy} onClick={() => !busy && void start()}>New reading</button></div>
       {errorBox}
     </section>}
@@ -187,7 +187,7 @@ function ActorPlay({ signedIn }: { signedIn: boolean }) {
     <div className={styles.dialogHeader}><h2 id="future-sight-dialog-title">{modal === "leave" ? "Leave this reading?" : "How to play"}</h2><button type="button" className={styles.secondary} onClick={() => setModal(null)}>Close</button></div>
     <div className={styles.dialogBody}>
       {modal === "help" && <Help />}
-      {modal === "leave" && <><p>Unfinished readings are not restored. If you leave, this reading is abandoned when you start another and has no score.</p>
+      {modal === "leave" && <><p>Unfinished readings are not restored. If you leave, this reading fades when you begin another, and it has no score.</p>
         <div className={styles.actions}><button type="button" className={styles.primary} autoFocus onClick={() => setModal(null)}>Stay</button><button type="button" className={styles.secondary} onClick={() => { navigating.current = true; if (destination) window.location.assign(destination); }}>Leave reading</button></div></>}
     </div>
   </dialog></div>;

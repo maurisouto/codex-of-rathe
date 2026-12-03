@@ -5,7 +5,7 @@ import type { FutureSightCatalogQuestion, FutureSightQuestionTruth } from "./cat
 import {
   FUTURE_SIGHT_ENGINE_CONFIG, applyAnswer, chooseNextAction, createFutureSightEngine, getFutureSightEngine,
   initialEngineState, nextForHistory, playRun, presentCard, presentQuestion, rejectGuess, stateFromHistory,
-  trueAnswer, type FutureSightEngine,
+  trueAnswer, trueReplay, type FutureSightEngine,
 } from "./engine";
 import { seededRandom } from "./engine-benchmark";
 
@@ -141,5 +141,25 @@ describe("Future Sight engine", () => {
   it("rejects transcripts with unknown questions or cards", () => {
     const bad: FutureSightHistoryEntry = { kind: "question", step: 1, question: { questionId: "class:nope", category: "class", text: "?" }, answer: "yes" };
     expect(() => stateFromHistory(engine, [bad])).toThrow(/Unknown question/);
+  });
+});
+
+// The "Witness a reading" example in the web How to play guide quotes this true reading. If the engine or card data
+// moves the path, update the guide copy and assets (apps/web/src/features/future-sight/help.tsx) with this test.
+describe("Future Sight guide example", () => {
+  it("keeps the true reading of Future Sight (Red) quoted by How to play", () => {
+    const target = indexOf("future-sight-red");
+    const asked: [string, FutureSightAnswer][] = [];
+    const run = playRun(engine, target, (question) => {
+      const answer = trueAnswer(engine, target, question);
+      asked.push([presentQuestion(engine, question).text, answer]);
+      return answer;
+    });
+    expect(trueReplay(engine, "future-sight-red")).toEqual({ replayQuestions: 11, replayFailedGuesses: 0, replayReachedLimit: false });
+    expect(run).toMatchObject({ questions: 11, failedGuesses: 0, guessed: true });
+    expect(asked).toHaveLength(11);
+    expect(asked[0]).toEqual(["Is it a Common card?", "yes"]);
+    expect(asked[8]).toEqual(["Does it pitch for 3 (blue)?", "no"]);
+    expect(asked[10]).toEqual(["Does its text create a token?", "yes"]);
   });
 });

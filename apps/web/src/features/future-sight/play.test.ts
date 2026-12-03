@@ -24,10 +24,25 @@ describe("Future Sight play screen", () => {
   });
   it("explains card identity before the first reading", () => {
     const html = render(null);
-    expect(html).toContain("A card is its name and pitch.");
+    expect(html).toContain("Before the reading");
+    expect(html).toContain("A card is its name and its pitch.");
     expect(html).toContain("Marvel is a printing rarity");
     expect(html).toContain("Start reading");
-    expect(html).toContain("Guests can play but do not enter the leaderboard");
+    expect(html).toContain("Guests can play, but their readings do not enter the leaderboard.");
+    expect(html).not.toContain("data-answer=");
+  });
+  it("walks through the true reading of Future Sight (Red) without interactive controls", () => {
+    const html = render(null);
+    const example = html.slice(html.indexOf('id="future-sight-example"'), html.indexOf("Scoring: the worth of a hidden card"));
+    expect([...example.matchAll(/Question (\d+)</g)].map(m => m[1])).toEqual(["1", "9", "11"]);
+    expect(example).toContain("Is it a Common card?");
+    expect(example).toContain("Does it pitch for 3 (blue)?");
+    expect(example).toContain("Does its text create a token?");
+    expect([...example.matchAll(/data-chosen="true">([^<]+)/g)].map(m => m[1])).toEqual(["Yes · your answer", "No · your answer", "Yes · your answer", "Yes, that&#x27;s my card · your answer"]);
+    expect(example).toContain("<summary>Let Future Sight speak</summary>");
+    expect(example).toContain("Future Sight guesses · Step 12 of 30");
+    expect(example).toContain('alt="Artwork: Future Sight (Red)"');
+    expect(example).not.toMatch(/<button|<input/);
   });
   it("offers the five answers in order for a question", () => {
     const html = render(futureSightFixtures.question);
