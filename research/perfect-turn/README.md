@@ -1,8 +1,8 @@
 # Perfect Turn — Mission B experimental spike
 
 **Research only.** Nothing is imported by the production apps/packages. No production routes,
-accounts, database tables or existing minigames are changed. Mission C and PO quality approval
-are pending; technical certification is not independent approval or a launch recommendation.
+accounts, database tables or existing minigames are changed. Mission C evidence and its bounded correction are recorded in
+[CORRECTIONS.md](./CORRECTIONS.md); PO quality approval remains pending; technical certification is not independent approval or a launch recommendation.
 
 ## Run locally
 
@@ -12,11 +12,11 @@ From the repository root:
 ```sh
 node research/perfect-turn/catalog-build.mjs
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node --test research/perfect-turn/engine.test.mjs
+node --test research/perfect-turn/engine.test.mjs research/perfect-turn/mission-c/authoring.test.mjs
 node research/perfect-turn/serve.mjs
 ```
 
-Open **http://127.0.0.1:4179**. `PORT` changes the loopback-only port. Select any of the eight
+Open **http://127.0.0.1:4179**. `PORT` changes the loopback-only port. Select any of the twelve
 puzzles, inspect cards/ordered deck and choose play/payment buttons. Finish to evaluate the
 objective and reveal a reference trace; Restart restores the initial state. Card art is remote
 TCGplayer imagery selected from catalog printing metadata; readable text remains if it fails.
@@ -65,6 +65,7 @@ to `/tmp/perfect-turn-prototype.png`. It opens and disposes only its own browser
 
 Assigned worktree `/tmp/rathe-perfect-turn`, branch `research/perfect-turn-feasibility`, base
 `6dc8c59a105b80ef12f67ca31bfb9d35317581f5`. One implementation session; no validation agent was
-invoked. No push, PR, merge or deploy. The PO coordinates Mission C separately, including four
-independently authored Level A puzzles. The wider twelve-puzzle research remains incomplete
-until that mission and owner decisions are finished.
+invoked. No push, PR, merge or deploy. Mission C independently authored four Level A puzzles, now integrated with the original
+eight. Its historical findings and independent checks are preserved under `mission-c/`;
+[CORRECTIONS.md](./CORRECTIONS.md) records the fixes and final twelve-puzzle verification.
+Owner playtesting, acceptance of the correction and final project recommendation remain with the PO.

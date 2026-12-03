@@ -1,4 +1,8 @@
 import { VERSIONS, requiredMechanics } from './registry.mjs';
+import missionC09 from './puzzles/ira-09-empty-library-refund.json' with { type: 'json' };
+import missionC10 from './puzzles/ira-10-buff-beyond-the-toll.json' with { type: 'json' };
+import missionC11 from './puzzles/dash-11-clear-the-draw.json' with { type: 'json' };
+import missionC12 from './puzzles/ira-12-draw-fuel-late.json' with { type: 'json' };
 const red=n=>`${n}-red`,blue=n=>`${n}-blue`;
 export function puzzle(id,hero,hand,deck,arsenal,theme,explanation,{threshold=null,difficulty='intermediate',risk='Losing tempo or pitching a key attack lowers damage.'}={}) {
   const cards={};let i=0;
@@ -25,4 +29,5 @@ export const PUZZLES = [
     'Draw or banish the top card','Use on-hit draw to obtain a valuable attack instead of consuming it as boost fuel.',{difficulty:'advanced'}),
   puzzle('dash-08-neutralized-pressure',dash,[red('nimblism'),red('zero-to-sixty'),red('command-and-conquer'),blue('throttle')],[blue('zero-to-sixty')],[],
     'Threshold and neutralized text','Use existing offensive effects to meet the threshold. Opponent defense and arsenal text cannot modify the player state.',{threshold:10}),
+  missionC09, missionC10, missionC11, missionC12,
 ];

@@ -1,0 +1,20 @@
+{
+  "method": "Independent reference enumerator; no spike semantics imported",
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "maximum": 9,
+      "states": 15
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "maximum": 14,
+      "states": 32
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "maximum": 22,
+      "states": 133
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { load, step, legalActions, replay, outcome, validate, stable } from './e
 import { solve } from './solver.mjs';
 import { certify, checkCertificate } from './validator.mjs';
 import { PUZZLES, puzzle } from './puzzles.mjs';
+const byId=id=>{const p=PUZZLES.find(p=>p.id===id);assert.ok(p,`Missing regression fixture: ${id}`);return p;};
 const simple=(hand,deck=[],arsenal=[],hero='ira-crimson-haze')=>puzzle('unit-fixture',hero,hand,deck,arsenal,'Unit fixture','Small hand-derived reference case.');
 const play=(s,predicate)=>{const a=legalActions(s).find(a=>a.kind==='play'&&predicate(a,CARDS[s.cards[a.card]]));assert.ok(a,'Expected legal action');return step(s,a);};
 const finish=s=>step(s,{kind:'finish'});
@@ -76,7 +77,7 @@ test('Boost counts failed Generic fuel, grants go again only for Mechanologist',
  assert.ok(!legalActions(load(simple(['zero-to-sixty-red'],[],[],'dash-inventor-extraordinaire'))).some(a=>a.boost));
 });
 test('Maximum Velocity gate and arsenal support resolve three boosts before payoff',()=>{
- const p=PUZZLES[5];assert.ok(!legalActions(load(p)).some(a=>CARDS[p.cards[a.card]]?.effects.minimumBoosts));
+ const p=byId('dash-06-velocity-gate');assert.ok(!legalActions(load(p)).some(a=>CARDS[p.cards[a.card]]?.effects.minimumBoosts));
  const result=solve(p);const s=replay(p,result.solutions[0]);assert.equal(s.boosts,3);assert.equal(s.physical,22);assert.ok(s.history.some(h=>h.action.card===p.initial.arsenal[0]));
 });
 test('neutralized effects are explicit events and have no offensive side effects',()=>{
@@ -90,7 +91,7 @@ test('combat cards stay on chain until non-attack or finish; graveyard transitio
 });
 test('schema rejects unknown, incompatible, unresolved or inconsistent data in every zone',()=>{
  for(const change of [p=>p.versions.engine='future',p=>p.initial.resources=-1,p=>p.initial.hand.push('missing'),p=>p.initial.arsenal.push('c1'),p=>p.setup.dashItem='ignored',p=>p.objective.threshold=5,p=>p.extra=true,p=>p.requiredMechanics=[],p=>p.quality.approval='APPROVED']){
-  const p=structuredClone(PUZZLES[0]);change(p);assert.ok(validate(p).length);
+  const p=structuredClone(byId('ira-01-finish-last'));change(p);assert.ok(validate(p).length);
  }
  for(const id of ['scar-for-a-scar-red','pummel-red','demolition-crew-red','overblast-red','unknown-card','zero-to-sixty-red']) {
   const p=simple([id]);assert.ok(validate(p).length,id);assert.equal(solve(p).status,'INVALID');
@@ -98,30 +99,50 @@ test('schema rejects unknown, incompatible, unresolved or inconsistent data in e
  assert.ok(validate(simple([red,red,red])).length);assert.ok(validate(null).length);
 });
 test('solver differentiates invalid, unreachable and truncated from complete verification',()=>{
- const p=structuredClone(PUZZLES[0]);p.objective={type:'MINIMUM_DAMAGE',threshold:100};
+ const p=structuredClone(byId('ira-01-finish-last'));p.objective={type:'MINIMUM_DAMAGE',threshold:100};
  assert.equal(solve(p).status,'UNSOLVABLE');assert.equal(solve(null).status,'INVALID');
  for(const limits of [{maxStates:1},{maxMs:0},{maxDepth:0}]) {const s=solve(p,limits);assert.equal(s.status,'UNKNOWN-INCOMPLETE');assert.equal(s.maximum,null);assert.equal(s.complete,false);}
 });
 test('minimum accepts any qualifying sequence, not only a saved optimum',()=>{
- const p=structuredClone(PUZZLES[0]);p.objective={type:'MINIMUM_DAMAGE',threshold:3};
+ const p=structuredClone(byId('ira-01-finish-last'));p.objective={type:'MINIMUM_DAMAGE',threshold:3};
  const s=finish(play(load(p),(_,c)=>c.id===red));assert.equal(outcome(p,s,9).success,true);
  p.objective={type:'MAXIMUM_DAMAGE',threshold:null};assert.equal(outcome(p,s,9).success,false);
 });
 test('development minimum puzzle accepts a legal non-optimal ten-damage route',()=>{
- const p=PUZZLES[7];let s=play(load(p),(a,c)=>c.id==='zero-to-sixty-red'&&a.boost);
+ const p=byId('dash-08-neutralized-pressure');let s=play(load(p),(a,c)=>c.id==='zero-to-sixty-red'&&a.boost);
  s=finish(play(s,(_,c)=>c.id==='command-and-conquer-red'));assert.equal(s.physical,10);assert.equal(outcome(p,s,13).success,true);
 });
-test('all eight certificates replay deterministically and match fresh exhaustive searches',()=>{
+test('every collection certificate replays deterministically and matches fresh exhaustive searches',()=>{
  const saved=JSON.parse(readFileSync(new URL('./evidence/certificates.json',import.meta.url)));
- const expected=[9,14,11,14,9,22,13,13];
- for(const [i,p] of PUZZLES.entries()) {
-  assert.deepEqual(validate(p),[]);assert.equal(solve(p).maximum,expected[i]);assert.deepEqual(checkCertificate(p,saved[i]),[]);
-  const cert=certify(p);assert.equal(cert.status,'VERIFIED');assert.equal(cert.maximum,expected[i]);
+ assert.equal(saved.length,PUZZLES.length);
+ assert.equal(new Set(PUZZLES.map(p=>p.id)).size,PUZZLES.length);
+ for(const p of PUZZLES) {
+  const certificate=saved.find(c=>c.id===p.id);assert.ok(certificate,`Missing certificate: ${p.id}`);
+  assert.deepEqual(validate(p),[]);assert.equal(solve(p).maximum,certificate.maximum);assert.deepEqual(checkCertificate(p,certificate),[]);
+  const cert=certify(p);assert.equal(cert.status,'VERIFIED');assert.equal(cert.maximum,certificate.maximum);
   assert.equal(stable(replay(p,cert.solutions[0])),stable(replay(p,cert.solutions[0])));
  }
 });
+test('development maxima stay fixed independently of collection size and ordering',()=>{
+ const expected={
+  'ira-01-finish-last':9,'ira-02-blue-budget':14,'ira-03-borrowed-tempo':11,'ira-04-strike-fork':14,
+  'dash-05-mixed-fuel':9,'dash-06-velocity-gate':22,'dash-07-draw-or-burn':13,'dash-08-neutralized-pressure':13,
+ };
+ for(const [id,maximum] of Object.entries(expected))assert.equal(solve(byId(id)).maximum,maximum,id);
+});
+test('numeric IDs fail schema validation and cannot receive a certificate',()=>{
+ const p=structuredClone(byId('ira-01-finish-last'));p.id=9;
+ assert.ok(validate(p).includes('Invalid identity/version.'));
+ assert.equal(solve(p).status,'INVALID');assert.equal(certify(p).status,'INVALID');
+});
+test('inherited hero keys return INVALID instead of throwing',()=>{
+ for(const hero of ['constructor','__proto__','toString',null,9]) {
+  const p=structuredClone(byId('ira-01-finish-last'));p.hero=hero;
+  assert.ok(validate(p).length);assert.equal(solve(p).status,'INVALID');assert.equal(certify(p).status,'INVALID');
+ }
+});
 test('behavior or puzzle changes invalidate certificates; copied claims cannot certify',()=>{
- const p=PUZZLES[0],c=certify(p);assert.deepEqual(checkCertificate(p,c),[]);
+ const p=byId('ira-01-finish-last'),c=certify(p);assert.deepEqual(checkCertificate(p,c),[]);
  const changed=structuredClone(p);changed.initial.hand.reverse();assert.ok(checkCertificate(changed,c).length);
  assert.ok(checkCertificate(p,{...c,implementationHash:'stale'}).length);
  assert.ok(checkCertificate(p,{...c,maximum:999}).length);

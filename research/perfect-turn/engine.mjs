@@ -4,10 +4,11 @@ const exactKeys = (o,keys) => o && typeof o==='object' && !Array.isArray(o) && O
 export function validate(p) {
   const errors=[];
   if(!exactKeys(p,['id','version','versions','hero','setup','cards','initial','objective','requiredMechanics','quality'])) return ['Invalid puzzle object/schema fields.'];
-  if(!/^[a-z0-9-]+$/.test(p.id) || !Number.isInteger(p.version) || p.version<1) errors.push('Invalid identity/version.');
+  if(typeof p.id!=='string' || !/^[a-z0-9-]+$/.test(p.id) || !Number.isInteger(p.version) || p.version<1) errors.push('Invalid identity/version.');
   if(stable(p.versions)!==stable(VERSIONS)) errors.push('Certification version mismatch; revalidation required.');
-  const hero=HEROES[p.hero], heroCard=CARDS[p.hero];
-  if(!hero || heroCard?.text!==hero?.text || !heroCard?.legalFormats.includes('Open')) errors.push('Unsupported/changed hero or legality.');
+  const hero=typeof p.hero==='string' && Object.hasOwn(HEROES,p.hero) ? HEROES[p.hero] : undefined;
+  const heroCard=typeof p.hero==='string' && Object.hasOwn(CARDS,p.hero) ? CARDS[p.hero] : undefined;
+  if(!hero || heroCard?.text!==hero.text || !heroCard?.legalFormats?.includes('Open')) return [...errors,'Unsupported/changed hero or legality.'];
   if(!exactKeys(p.setup,['dashItem']) || p.setup.dashItem!=='declined') errors.push('Explicit optional Dash item decline required; items are unsupported.');
   if(!exactKeys(p.initial,['hand','deck','arsenal','resources','actionPoints'])) return [...errors,'Invalid initial state fields.'];
   const zones=['hand','deck','arsenal'];

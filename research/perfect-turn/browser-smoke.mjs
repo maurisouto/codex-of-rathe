@@ -17,7 +17,7 @@ try {
  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId);if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value;};
  await send('Page.navigate',{url:origin},sessionId);
  const deadline=Date.now()+10000;
- while(!await evaluate("document.querySelectorAll('#puzzle option').length===8")){if(Date.now()>deadline)throw new Error('Prototype did not load.');await new Promise(r=>setTimeout(r,100));}
+ while(!await evaluate(`document.querySelectorAll('#puzzle option').length===${puzzles.length}`)){if(Date.now()>deadline)throw new Error('Prototype did not load.');await new Promise(r=>setTimeout(r,100));}
  for(const width of [390,1280]) {
   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390},sessionId);
   for(const p of puzzles) {

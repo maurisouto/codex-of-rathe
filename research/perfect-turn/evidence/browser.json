@@ -1,6 +1,6 @@
 {
   "browser": "Chrome/158.0.8127.107",
-  "cases": 16,
+  "cases": 24,
   "results": [
     {
       "id": "ira-01-finish-last",
@@ -51,6 +51,30 @@
       "passed": true
     },
     {
+      "id": "ira-09-empty-library-refund",
+      "width": 390,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "width": 390,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "width": 390,
+      "damage": 17,
+      "passed": true
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
       "id": "ira-01-finish-last",
       "width": 1280,
       "damage": 9,
@@ -94,6 +118,30 @@
     },
     {
       "id": "dash-08-neutralized-pressure",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "width": 1280,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "width": 1280,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "width": 1280,
+      "damage": 17,
+      "passed": true
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
       "width": 1280,
       "damage": 13,
       "passed": true

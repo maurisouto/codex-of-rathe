@@ -1,0 +1,58 @@
+[
+  {
+    "file": "engine.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "solver.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "registry.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "catalog-data.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "catalog-build.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "validator.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "puzzle.schema.json",
+    "unchanged": true
+  },
+  {
+    "file": "RULES.md",
+    "unchanged": true
+  },
+  {
+    "file": "AUTHORING.md",
+    "unchanged": true
+  },
+  {
+    "file": "AUTHORING-PROMPT.md",
+    "unchanged": true
+  },
+  {
+    "file": "engine.test.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "serve.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "cli.mjs",
+    "unchanged": true
+  },
+  {
+    "file": "browser-smoke.mjs",
+    "unchanged": true
+  }
+]

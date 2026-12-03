@@ -1,0 +1,62 @@
+{
+  "id": "ira-10-buff-beyond-the-toll",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "ira-crimson-haze",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "nimblism-red",
+    "c3": "snatch-red",
+    "c4": "head-jab-blue",
+    "c5": "head-jab-red",
+    "c6": "surging-strike-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [
+      "c6"
+    ],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "go-again",
+    "ira-second",
+    "next-action-point",
+    "next-power",
+    "on-hit-draw",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Carry a buff past an ineligible attack",
+    "difficulty": "advanced",
+    "explanation": "A two-resource Surging Strike cannot consume Nimblism. Preserve the buff for Snatch and use the banked action point to play the on-hit draw.",
+    "risk": "Using Snatch before the expensive go-again attack can strand either the arsenal attack or the drawn card.",
+    "approval": "PENDING_PO"
+  }
+}

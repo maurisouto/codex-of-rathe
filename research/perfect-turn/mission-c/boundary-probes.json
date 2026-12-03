@@ -1,0 +1,14 @@
+[
+  {
+    "name": "numeric-id",
+    "expected": "INVALID",
+    "errors": [],
+    "actual": "VERIFIED"
+  },
+  {
+    "name": "unknown-hero-inherited-key",
+    "expected": "INVALID",
+    "actual": "THREW",
+    "message": "Cannot read properties of undefined (reading 'includes')"
+  }
+]

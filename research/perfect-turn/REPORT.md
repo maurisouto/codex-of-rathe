@@ -1,5 +1,8 @@
 # Mission B report — experimental engineering
 
+Historical Mission B baseline. See [Mission C](./mission-c/REPORT.md) and the
+[bounded correction register](./CORRECTIONS.md) for the integrated twelve-puzzle state.
+
 ## Conclusion and scope
 
 **Conditionally feasible for a curated offensive subset.** Eight development puzzles are
