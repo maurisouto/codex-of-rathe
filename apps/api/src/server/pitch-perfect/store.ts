@@ -51,25 +51,33 @@ function runView(run: StoredRun, result?: PitchPerfectResult): PitchPerfectRun {
   return { ...base, status: "active", legalActions: publicLegalActions(session.state, session.lookedAt) };
 }
 
-/** Starts a run for a puzzle, or resumes the owner's active run on it unless `restart` is set. */
+/**
+ * Starts a run for a puzzle, or resumes the owner's active run on it unless `restart` is set.
+ * Every start, resumed or created, is logged by request ID: an exact retry replays the stored
+ * response, and the same ID with another puzzle or `restart` flag is rejected.
+ */
 export async function startPitchPerfectRun(actor: Actor, requestId: string, puzzleId: string, restart: boolean) {
   return prisma.$transaction(async (tx) => {
     const owner = ownerKey(actor);
     await lockOwner(tx, owner);
-    const previous = await tx.pitchPerfectRun.findUnique({
-      where: { ownerKey_startRequestId: { ownerKey: owner, startRequestId: requestId } },
+    const payload = JSON.stringify([puzzleId, restart]);
+    const previous = await tx.pitchPerfectStartRequest.findUnique({
+      where: { ownerKey_requestId: { ownerKey: owner, requestId } },
     });
     if (previous) {
-      if (previous.puzzleId !== puzzleId) throw new PitchPerfectError(409, "Request ID already used.");
-      // An exact retry gets the original creation response, rebuilt from the pinned definition.
-      const initial = startSession(stored(previous).puzzle);
-      const run = runView({ ...previous, ...initial, revision: 0, actionCount: 0, status: "active" });
-      return { created: false, run };
+      if (previous.payload !== payload) throw new PitchPerfectError(409, "Request ID already used.");
+      return { created: false, run: previous.response as PitchPerfectRun };
     }
+    const record = async (run: PitchPerfectRun, created: boolean) => {
+      await tx.pitchPerfectStartRequest.create({
+        data: { ownerKey: owner, requestId, payload, runId: run.runId, created, response: run as unknown as Prisma.InputJsonValue },
+      });
+      return { created, run };
+    };
     const entry = getPitchPerfectPuzzle(puzzleId);
     if (!entry) throw new PitchPerfectError(404, "Pitch Perfect puzzle not found.");
     const active = await tx.pitchPerfectRun.findFirst({ where: { ownerKey: owner, puzzleId, status: "active" } });
-    if (active && !restart) return { created: false, run: runView(active) };
+    if (active && !restart) return record(runView(active), false);
     if (active) {
       await tx.pitchPerfectRun.update({ where: { id: active.id }, data: { status: "abandoned", revision: { increment: 1 } } });
     }
@@ -90,7 +98,7 @@ export async function startPitchPerfectRun(actor: Actor, requestId: string, puzz
         update: { attempts: { increment: 1 } },
       });
     }
-    return { created: true, run: runView(created) };
+    return record(runView(created), true);
   });
 }
 
@@ -120,7 +128,9 @@ export async function actOnPitchPerfectRun(actor: Actor, id: string, mutation: P
       if (previous.payload !== payload) throw new PitchPerfectError(409, "Request ID already used.");
       return previous.response as PitchPerfectRun;
     }
-    if (requestId === run.startRequestId) throw new PitchPerfectError(409, "Request ID already used.");
+    if (requestId === run.startRequestId || await tx.pitchPerfectStartRequest.findUnique({
+      where: { ownerKey_requestId: { ownerKey: run.ownerKey, requestId } }, select: { requestId: true },
+    })) throw new PitchPerfectError(409, "Request ID already used.");
     if (run.status !== "active" || run.revision !== expectedRevision) {
       throw new PitchPerfectError(409, "This run has changed. Fetch its current state.");
     }

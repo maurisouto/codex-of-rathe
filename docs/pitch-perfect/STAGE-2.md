@@ -41,11 +41,12 @@ keyed by it, and `PITCH_PERFECT_CONTENT_VERSION` hashes the active keys.
   - every other reference to a face-down instance becomes `null`.
 - **Never in an in-progress response:** the maximum, the traces, the input hash and the puzzle key.
 
-## Persistence (migration `20261204120000_pitch_perfect`, additive only)
+## Persistence (migrations `20261204120000_pitch_perfect` and `20261204130000_pitch_perfect_start_requests`, additive only)
 
 | Table | Purpose |
 |---|---|
 | `pitch_perfect_runs` | Owner, puzzle, pinned `puzzle_key` / `schema_version` / `rules_profile` / `maximum` / definition, server-only engine `state`, `looked_at`, `revision`, `action_count`. A partial unique index allows one active run per owner and puzzle. |
+| `pitch_perfect_start_requests` | Idempotency log for every `POST /runs` per `(owner, requestId)`, whether it created or resumed a run: canonical payload (`puzzleId`, `restart`), resulting run and stored response. |
 | `pitch_perfect_commands` | Append-only idempotency log: canonical payload and stored response per `(run, requestId)`. |
 | `pitch_perfect_results` | One per finished run, guests included (`user_id` null). |
 | `pitch_perfect_stats` | Per user and puzzle revision: attempts (runs started), completions, perfects, best score. |
@@ -55,7 +56,7 @@ keyed by it, and `PITCH_PERFECT_CONTENT_VERSION` hashes the active keys.
 
 | Route | Behavior |
 |---|---|
-| `POST /runs` `{requestId, puzzleId, restart}` | Resumes the owner's active run on the puzzle (200), or creates one (201). `restart: true` abandons the active run first. An exact retry of a creating request returns the original creation response; reusing the ID for another puzzle is 409. |
+| `POST /runs` `{requestId, puzzleId, restart}` | Resumes the owner's active run on the puzzle (200), or creates one (201). `restart: true` abandons the active run first. Every start, including one that resumes, is logged. An exact retry always returns the stored response (200), even after that run has finished. Reusing the ID with another `puzzleId` or `restart`, or as an action request ID, is 409. |
 | `GET /runs/:runId` | Redacted view, plus `legalActions` while active or `result` when complete. |
 | `POST /runs/:runId/actions` `{requestId, expectedRevision, action}` | One explicit action. It must equal an entry of `legalActions` exactly: omitted, null and false differ. A stale revision, an illegal action, a finished run or the 100-action limit gives 409, before any write. An exact retry returns the stored response; the same ID with another payload is 409. A terminal step scores on the server with the engine's `outcome()` and the run's pinned maximum, then records the result. |
 | `GET /results/:runId` | The stored server-side result, owner only. |

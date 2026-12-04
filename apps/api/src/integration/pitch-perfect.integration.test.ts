@@ -103,6 +103,37 @@ describe("Pitch Perfect HTTP and PostgreSQL", () => {
     expect((await request(`/runs/${first.runId}`, { ...headers, authorization: "malformed" })).status).toBe(401);
   });
 
+  it("replays a resuming start exactly, even after that run finishes, and rejects reuse with another payload", async () => {
+    // Regression: a start that resumed an active run used to leave no trace of its request ID.
+    const { userId, headers } = user();
+    const puzzleId = "ira-01-finish-last";
+    const where = { userId_puzzleKey: { userId, puzzleKey: getPitchPerfectPuzzle(puzzleId)!.puzzleKey } };
+    const created = await start(headers, puzzleId);
+    const body = { requestId: randomUUID(), puzzleId, restart: false };
+    const resumeResponse = await request("/runs", headers, body);
+    expect(resumeResponse.status).toBe(200);
+    const resumed = await resumeResponse.json() as PitchPerfectRun;
+    expect(resumed).toMatchObject({ runId: created.runId, status: "active" });
+
+    const done = await act(resumed, headers, { kind: "finish" });
+    expect(done.status).toBe("complete");
+    const retry = await request("/runs", headers, body);
+    expect(retry.status).toBe(200);
+    expect(await retry.json()).toEqual(resumed);
+    expect(await prisma.pitchPerfectRun.count({ where: { userId, puzzleId } })).toBe(1);
+    expect(await prisma.pitchPerfectStat.findUnique({ where })).toMatchObject({ attempts: 1 });
+
+    for (const reused of [{ ...body, restart: true }, { ...body, puzzleId: "ira-02-blue-budget" }]) {
+      const response = await request("/runs", headers, reused);
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({ code: "conflict" });
+    }
+    const next = await start(headers, puzzleId);
+    expect((await request(`/runs/${next.runId}/actions`, headers, { requestId: body.requestId, expectedRevision: 0, action: { kind: "finish" } })).status).toBe(409);
+    expect(await prisma.pitchPerfectRun.count({ where: { userId, puzzleId } })).toBe(2);
+    expect(await prisma.pitchPerfectStat.findUnique({ where })).toMatchObject({ attempts: 2 });
+  });
+
   it("applies legal actions and rejects illegal, stale, forged and replayed requests without partial mutation", async () => {
     const headers = guest();
     const run = await start(headers, "ira-01-finish-last");
@@ -198,6 +229,10 @@ describe("Pitch Perfect HTTP and PostgreSQL", () => {
         expect(run.legalActions).toEqual([{ kind: "look" }]);
         expect(run.state.deck).toEqual(Array(hidden).fill(null));
         expect((await act(run, headers, { kind: "resolve", banish: true }, 409))).toMatchObject({ code: "conflict" });
+        // Regression: a look carrying an extra field is not the offered action and writes nothing.
+        const before = await prisma.pitchPerfectRun.findUniqueOrThrow({ where: { id: run.runId }, include: { commands: true } });
+        expect((await act(run, headers, { kind: "look", crank: false }, 409))).toMatchObject({ code: "conflict" });
+        expect(await prisma.pitchPerfectRun.findUniqueOrThrow({ where: { id: run.runId }, include: { commands: true } })).toEqual(before);
         run = await act(run, headers, { kind: "look" });
         expect(run.state.deck[0]).not.toBeNull();
         expect(run.state.cards).toHaveProperty(run.state.deck[0]!);

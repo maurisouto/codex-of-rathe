@@ -766,8 +766,9 @@ model PitchPerfectRun {
   updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   user     User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  result   PitchPerfectResult?
-  commands PitchPerfectCommand[]
+  result        PitchPerfectResult?
+  commands      PitchPerfectCommand[]
+  startRequests PitchPerfectStartRequest[]
 
   @@unique([ownerKey, startRequestId])
   @@index([userId, puzzleKey])
@@ -785,6 +786,22 @@ model PitchPerfectCommand {
 
   @@id([runId, requestId])
   @@map("pitch_perfect_commands")
+}
+
+// Idempotency log for every POST /runs, including starts that resume an existing run.
+model PitchPerfectStartRequest {
+  ownerKey  String  @map("owner_key")
+  requestId String  @map("request_id") @db.Uuid
+  payload   String
+  runId     String  @map("run_id") @db.Uuid
+  created   Boolean
+  response  Json
+
+  run PitchPerfectRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([ownerKey, requestId])
+  @@index([runId])
+  @@map("pitch_perfect_start_requests")
 }
 
 model PitchPerfectResult {

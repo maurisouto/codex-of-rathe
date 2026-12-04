@@ -114,7 +114,13 @@ describe("Pitch Perfect sessions", () => {
         expect(publicLegalActions(session.state, session.lookedAt)).toEqual([{ kind: "look" }]);
         expect(toPublicView(puzzle, session.state, session.lookedAt).state.deck[0]).toBeNull();
         const resolve = engine.legalActions(session.state)[0]!;
-        expect(() => applySessionAction(puzzle, session, resolve)).toThrow(PitchPerfectIllegalActionError);
+        const before = structuredClone(session);
+        // Regression: only the exact offered action is accepted, never a look with extra fields.
+        for (const action of [resolve, { kind: "look", crank: false }, { kind: "look", banish: true }] as PitchPerfectRunAction[]) {
+          expect(() => applySessionAction(puzzle, session, action)).toThrow(PitchPerfectIllegalActionError);
+        }
+        expect(session).toEqual(before);
+        expect(applySessionAction(puzzle, session, { kind: "look" }).lookedAt).toEqual([...session.lookedAt, top]);
         checked++;
       } else {
         // After the look, the full engine list returns: both banish choices and any instant response.

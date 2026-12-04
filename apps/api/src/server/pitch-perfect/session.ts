@@ -29,7 +29,8 @@ export function applySessionAction(
   const { state, lookedAt } = session;
   if (state.terminal) throw new PitchPerfectIllegalActionError();
   if (needsKanoLook(state, lookedAt)) {
-    if (action.kind !== "look") throw new PitchPerfectIllegalActionError();
+    // `look` is the only offered action here; it must match exactly, like any engine action.
+    if (canonicalAction(action) !== canonicalAction({ kind: "look" })) throw new PitchPerfectIllegalActionError();
     return { state, lookedAt: [...lookedAt, state.deck[0]!] };
   }
   const wanted = canonicalAction(action);
