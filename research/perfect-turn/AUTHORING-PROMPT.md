@@ -95,3 +95,15 @@ comparison. Certify only authorized new content using the combined CLI; never ed
 recertify the 68 damage inputs. Report value and damage separately with token counts. Any
 weight/profile change or new family requires PO scope and new value certification. The current
 experiment deliberately contains exactly one canonical Terra case.
+
+## Infect / Bloodrot update
+
+Arakni now has a compatible on-hit value source: Infect, in schema6's isolated registry. The
+historical "no source" finding was limited to the old registered subset and must not be repeated
+as a whole-catalog conclusion. Read the latest RULES/CORRECTIONS, `value-infect/registry.mjs`
+and `value-infect/puzzle.schema.json`. Preserve all69 earlier inputs/proofs. Only Arakni and
+explicit `bloodrot-no-payment` are enabled; real opponent-controlled Bloodrot earns two assumed
+future-value points on each positive Infect hit, never two immediate damage too. Do not invent
+opponent state or pay/resolve the token during our Finish. Version0.2 retains old marker weights1.
+The new canonical example sacrifices one immediate damage for greater total value. Future
+cards require full-text review and PO scope; do not generalize this into opponent simulation.

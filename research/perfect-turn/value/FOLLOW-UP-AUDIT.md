@@ -1,5 +1,9 @@
 # Terra limits and Kassai / Arakni value follow-up
 
+**Arakni scope correction:** this historical audit inspected only already registered cards.
+The newer Infect/Bloodrot extension supersedes its broad absence conclusion; see
+[CORRECTIONS.md](../CORRECTIONS.md). Terra/Kassai rules findings remain unchanged.
+
 Base: `3d708b5f4a10491374db7225e05facec50b7f2aa`, same isolated Phase III branch/worktree.
 This is a read-only rules/feasibility audit with regression tests. No executor, schema,
 weights, puzzle input or certificate is modified. There are still 69 canonical cases.

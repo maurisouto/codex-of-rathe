@@ -226,3 +226,26 @@ Kassai cannot strictly prefer a damage-sacrificing line over its integer damage 
 best it ties. Arakni has no supported token source. Do not force either hero into schema5 or
 change weights/tie-breaks to manufacture a case. The canonical value library still has one
 Terra puzzle; these negative findings do not authorize new mechanics or content.
+
+## Infect / Bloodrot value extension (schema 6)
+
+The earlier Arakni absence statement applied only to the old registered subset and is
+superseded: Infect is now registered in the separate Arakni profile. Read CORRECTIONS.md and
+the schema6 RULES section. Use `value-infect/puzzle.schema.json` as the combined schema index,
+`INFECT_VERSIONS`, and `setup.assumptions: ['bloodrot-no-payment']`. Only Arakni is admitted.
+Infect costs0 with red/yellow/blue power3/2/1 and pitch1/2/3; its positive hit creates an
+**opponent-controlled** Bloodrot Pox. Do not spell it Bloodroot or apply it to our end phase.
+
+`value-weights-0.2` reuses the old marker weights1 and credits Pox2 as quantified future damage
+under an explicit no-payment assumption. Do not add those two to immediate damage too, simulate
+the opponent paying, or claim unconditional official damage. MAXIMUM_DAMAGE in schema6 exists
+for exact same-state comparison; the only authorized new canonical case is the MAXIMUM_VALUE
+Arakni70 puzzle. Future content requires PO scope and must demonstrate a genuine competing line.
+
+The existing 69 inputs and four certificate files remain frozen. Current CLI `certify` writes
+only `value-infect/`, while `check` re-solves the combined library without issuing replacements
+for prior proofs. Standalone `validate path.json` works for all profiles. Do not edit older
+registries/executors to admit Infect or broaden this isolated effect to Uzuri. Keep generated
+counts and opponent control in exact state, preserve the action-bound proof, and run all earlier
+tests plus `value-infect/engine.test.mjs` and the dynamic browser smoke. No new authoring review
+or production approval is implied by a complete technical certificate.

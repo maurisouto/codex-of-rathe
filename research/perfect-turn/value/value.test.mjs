@@ -66,7 +66,7 @@ test('saved value proof includes reproducible score breakdowns and rejects forge
 });
 
 test('exactly one new input; all 68 damage inputs/certificates remain byte-identical and keep their fingerprints',()=>{
- assert.equal(VALUE_PUZZLES.length,1);assert.equal(DAMAGE_PUZZLES.length,68);assert.equal(PUZZLES.length,69);
+ assert.equal(VALUE_PUZZLES.length,1);assert.equal(DAMAGE_PUZZLES.length,68);assert.equal(PUZZLES.filter(p=>Number(p.versions.schema)<=5).length,69);
  const paths=['evidence/certificates.json','phase-2/certificates.json','phase-3/certificates.json'];const cs=paths.flatMap(path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url))));
  const files=[...paths,...cs.map(c=>(c.versions.schema==='4'?'phase-3/puzzles/':c.versions.schema==='3'?'phase-2/puzzles/':'puzzles/')+c.id+'.json')];
  for(const f of files)assert.equal(readFileSync(new URL('../'+f,import.meta.url),'utf8'),execFileSync('git',['show','47a0620:research/perfect-turn/'+f],{encoding:'utf8'}),f);

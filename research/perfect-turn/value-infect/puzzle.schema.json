@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perfect-turn-profiles-through-infect-6",
+  "oneOf": [
+    {
+      "$ref": "../value/puzzle.schema.json"
+    },
+    {
+      "title": "Arakni Infect and Bloodrot value profile schema 6",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "versions",
+        "hero",
+        "setup",
+        "cards",
+        "initial",
+        "objective",
+        "requiredMechanics",
+        "quality"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "versions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "rules",
+            "engine",
+            "registry",
+            "catalog",
+            "legality"
+          ],
+          "properties": {
+            "schema": {
+              "const": "6"
+            },
+            "rules": {
+              "const": "pt-value-infect-0.2"
+            },
+            "engine": {
+              "const": "0.4.0+infect.1"
+            },
+            "registry": {
+              "const": "value-weights-0.2"
+            },
+            "catalog": {
+              "const": "3.6.239"
+            },
+            "legality": {
+              "const": "catalog-open-partial-3"
+            }
+          }
+        },
+        "hero": {
+          "const": "arakni-solitary-confinement"
+        },
+        "setup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assumptions"
+          ],
+          "properties": {
+            "assumptions": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "const": "bloodrot-no-payment"
+                }
+              ],
+              "minItems": 1,
+              "maxItems": 1
+            }
+          }
+        },
+        "cards": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "initial": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hand",
+            "deck",
+            "arsenal",
+            "graveyard",
+            "arena",
+            "resources",
+            "actionPoints",
+            "weapons",
+            "heroUsed",
+            "heroTapped",
+            "tokens"
+          ],
+          "properties": {
+            "hand": {
+              "type": "array",
+              "maxItems": 4,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "deck": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "arsenal": {
+              "type": "array",
+              "maxItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "resources": {
+              "const": 0
+            },
+            "actionPoints": {
+              "const": 1
+            },
+            "graveyard": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "heroUsed": {
+              "const": false
+            },
+            "tokens": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "uid",
+                  "card",
+                  "steam"
+                ],
+                "properties": {
+                  "uid": {
+                    "type": "string"
+                  },
+                  "card": {
+                    "const": "gold"
+                  },
+                  "steam": {
+                    "const": 0
+                  }
+                }
+              },
+              "maxItems": 2
+            },
+            "heroTapped": {
+              "const": false
+            },
+            "arena": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "uid",
+                  "steam"
+                ],
+                "properties": {
+                  "uid": {
+                    "type": "string"
+                  },
+                  "steam": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
+                }
+              }
+            },
+            "weapons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "uid",
+                  "id",
+                  "steam",
+                  "used"
+                ],
+                "properties": {
+                  "uid": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "enum": [
+                      "spiders-bite",
+                      "teklo-plasma-pistol",
+                      "cintari-saber",
+                      "redwood-hammer",
+                      "mandible-claw"
+                    ]
+                  },
+                  "steam": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "used": {
+                    "const": false
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 2
+            }
+          }
+        },
+        "objective": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "threshold"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "MAXIMUM_VALUE",
+                "MAXIMUM_DAMAGE"
+              ]
+            },
+            "threshold": {
+              "type": "null"
+            }
+          }
+        },
+        "requiredMechanics": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "theme",
+            "difficulty",
+            "explanation",
+            "risk",
+            "approval"
+          ],
+          "properties": {
+            "theme": {
+              "type": "string",
+              "minLength": 1
+            },
+            "difficulty": {
+              "enum": [
+                "introductory",
+                "intermediate",
+                "advanced"
+              ]
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "risk": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approval": {
+              "const": "PENDING_PO"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "value-arakni-70-pitch-or-infect",
+    "inputHash": "fe64d6b01dc9ef9de66751ed42a16a4b71d35a8f5d1024f393cb5629b3c52163",
+    "implementationHash": "5b6ba50cb616aa8b863dc092e50a4445ee1e7a691dd865e22e0153eef2015754",
+    "versions": {
+      "schema": "6",
+      "rules": "pt-value-infect-0.2",
+      "engine": "0.4.0+infect.1",
+      "registry": "value-weights-0.2",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 11,
+    "bestFound": 11,
+    "solutions": [
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1",
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c1"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 2,
+    "states": 267,
+    "leaves": 59,
+    "revisited": 240,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "elapsedMs": 62.46,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 240
+    },
+    "objective": "MAXIMUM_VALUE",
+    "scoreUnit": "value",
+    "referenceBreakdowns": [
+      {
+        "physical": 9,
+        "arcane": 0,
+        "damage": 9,
+        "damageValue": 9,
+        "tokens": [
+          {
+            "type": "might",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "gold",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "golden-cog",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "bloodrot-pox",
+            "count": 1,
+            "weight": 2,
+            "value": 2
+          }
+        ],
+        "tokenValue": 2,
+        "total": 11
+      },
+      {
+        "physical": 9,
+        "arcane": 0,
+        "damage": 9,
+        "damageValue": 9,
+        "tokens": [
+          {
+            "type": "might",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "gold",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "golden-cog",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "bloodrot-pox",
+            "count": 1,
+            "weight": 2,
+            "value": 2
+          }
+        ],
+        "tokenValue": 2,
+        "total": 11
+      }
+    ],
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "determinism": "Two exhaustive value searches and identical saved replays.",
+    "quality": {
+      "theme": "A weaker stealth attack buys quantified future value",
+      "explanation": "For 10 damage, pitch Infect to Spider’s Bite, play Prowl and pitch blue Wounding Blow for Brutal Assault. For 11 value, fund Spider’s Bite and Brutal Assault with Prowl and the blue card, then play Infect as the first stealth attack: 9 actual damage plus one opponent-controlled Bloodrot Pox worth 2 assumed future damage.",
+      "difficulty": "advanced",
+      "risk": "Pitching Infect preserves one immediate damage but forfeits its on-hit Pox and two assumed future-value points.",
+      "approval": "PENDING_PO"
+    }
+  }
+]

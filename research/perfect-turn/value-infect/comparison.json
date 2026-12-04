@@ -1,0 +1,354 @@
+{
+  "id": "value-arakni-70-pitch-or-infect",
+  "scope": "Same initial state evaluated two ways; only MAXIMUM_VALUE is a canonical puzzle/certificate.",
+  "damageOnly": {
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 10,
+    "bestFound": 10,
+    "solutions": [
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c2"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 2,
+    "states": 267,
+    "leaves": 59,
+    "revisited": 240,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "elapsedMs": 104.674,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 240
+    },
+    "objective": "MAXIMUM_DAMAGE",
+    "scoreUnit": "damage",
+    "referenceBreakdowns": [
+      {
+        "physical": 10,
+        "arcane": 0,
+        "damage": 10,
+        "damageValue": 10,
+        "tokens": [
+          {
+            "type": "might",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "gold",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "golden-cog",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "bloodrot-pox",
+            "count": 0,
+            "weight": 2,
+            "value": 0
+          }
+        ],
+        "tokenValue": 0,
+        "total": 10
+      },
+      {
+        "physical": 10,
+        "arcane": 0,
+        "damage": 10,
+        "damageValue": 10,
+        "tokens": [
+          {
+            "type": "might",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "gold",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "golden-cog",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "bloodrot-pox",
+            "count": 0,
+            "weight": 2,
+            "value": 0
+          }
+        ],
+        "tokenValue": 0,
+        "total": 10
+      }
+    ],
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces."
+  },
+  "maximumValue": {
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 11,
+    "bestFound": 11,
+    "solutions": [
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1",
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c1"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 2,
+    "states": 267,
+    "leaves": 59,
+    "revisited": 240,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "elapsedMs": 85.353,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 240
+    },
+    "objective": "MAXIMUM_VALUE",
+    "scoreUnit": "value",
+    "referenceBreakdowns": [
+      {
+        "physical": 9,
+        "arcane": 0,
+        "damage": 9,
+        "damageValue": 9,
+        "tokens": [
+          {
+            "type": "might",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "gold",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "golden-cog",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "bloodrot-pox",
+            "count": 1,
+            "weight": 2,
+            "value": 2
+          }
+        ],
+        "tokenValue": 2,
+        "total": 11
+      },
+      {
+        "physical": 9,
+        "arcane": 0,
+        "damage": 9,
+        "damageValue": 9,
+        "tokens": [
+          {
+            "type": "might",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "gold",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "golden-cog",
+            "count": 0,
+            "weight": 1,
+            "value": 0
+          },
+          {
+            "type": "bloodrot-pox",
+            "count": 1,
+            "weight": 2,
+            "value": 2
+          }
+        ],
+        "tokenValue": 2,
+        "total": 11
+      }
+    ],
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces."
+  }
+}

@@ -1,0 +1,17 @@
+✔ Infect variants match exact pinned functionalText and stats; Bloodrot is opponent-future ASSUMED value (2.261264ms)
+✔ each positive Infect hit creates one opponent-controlled Pox, never immediate damage or own-turn resolution (12.902437ms)
+✔ zero-power hit failure creates no Pox; multiple actual hits have independent tokens but first-stealth GA remains once (1.037329ms)
+✔ canonical tradeoff is strict: 10 pure damage without Pox versus 9 damage + one Pox = 11 value (95.459ms)
+✔ complete tree enumeration independently checks frontier, creation ledger and absence of duplicated projected damage (40.42819ms)
+✔ shared Arakni behavior agrees with frozen Phase III on all saved old Arakni solutions (18.762022ms)
+✔ new profile rejects other heroes, missing opponent-no-payment assumption, old weights, initial Pox and unsupported cards (1.448117ms)
+✔ cutoff value proofs remain incomplete; current proofs bind weights, assumptions, traces and score breakdowns (112.854581ms)
+✔ only one Infect puzzle is added; all 69 old JSON inputs and four certificate files remain byte-identical (2386.239664ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3306.770913

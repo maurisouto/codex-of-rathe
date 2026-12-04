@@ -478,3 +478,67 @@ boundary, with a genuine resource/attack tradeoff: 10 damage/no tokens versus 9 
 Might = **11 value**. One Might is created by Windup, the other by Terra. The latter spends the
 last RP and permits only Finish afterward. No invented current-turn token damage or free
 discard is needed. Both policies are exhaustively compared on identical initial cards.
+
+## Optional Arakni Infect / Bloodrot value experiment — schema 6
+
+This separately authorized extension corrects an overly broad earlier conclusion: the audit
+of 19 already registered Arakni cards did not establish the absence of compatible cards in the
+Assassin catalog. Infect was unregistered, not incompatible. The PO supplied the exact card
+and token text and the no-payment valuation decision. Only their stats/metadata were checked
+against pinned `@flesh-and-blood/cards` 3.6.239; no new broad rules investigation was needed.
+
+| Exact card identifier | Cost | Power | Pitch |
+|---|---:|---:|---:|
+| `infect-red` | 0 | 3 | 1 |
+| `infect-yellow` | 0 | 2 | 2 |
+| `infect-blue` | 0 | 1 | 3 |
+
+All are Assassin Action — Attack, have Stealth, and catalog Open/Arakni compatibility. Their
+full `functionalText` is exactly `**Stealth**` followed by the on-hit creation of one Bloodrot
+Pox under the hit hero's control. `bloodrot-pox` (not **Bloodroot**) is a Generic Token — Aura.
+The exact catalog text destroys it at the beginning of its controller's end phase and deals
+two damage to that controller unless they pay three RP.
+
+### ACTIVE actions, ASSUMED future payoff
+
+Infect's attack, Stealth marker, first-stealth Arakni Go Again and positive-hit token creation
+are ACTIVE. A zero-power attack does not hit and creates no Pox. Each positive Infect hit
+creates one distinct token with `controller: 'opponent'`. No own Might, life gain, equipment,
+opponent hand/life/RP state, opponent choice or opponent turn simulation is added.
+
+**ASSUMED owner decision:** for value only, Bloodrot Pox represents **two guaranteed future
+damage under the no-payment policy**. The opponent's option to pay three resources to avoid
+that damage is deliberately ignored because the profile does not model opponent state. This
+is not a claim of unconditional damage in official FAB or a probability estimate. The token's
+`you`/`your end phase` refers to its opponent controller, not the attacking player. Its end
+phase is not our Finish; Finish neither resolves nor destroys Pox here.
+
+`value-weights-0.2` in `value-infect/registry.mjs` centrally extends the frozen v0.1 weights:
+Might/Gold/Golden Cog remain1 as abstract unquantified future-value markers; Bloodrot Pox is2
+because the printed damage amount is quantified, **conditional on the ASSUMED no-payment
+policy**. Damage's anchor stays1. Pox creation adds two to the value ledger only. It never adds
+two to physical/arcane damage as well, never schedules an actual future tick in this one-turn
+engine and never infers that our player controls the affliction. Thus there is no double
+addition of its forecast payoff. Source/weight/assumption changes invalidate new proofs.
+
+### Isolated compatibility and termination
+
+The combined schema entry point is now `value-infect/puzzle.schema.json`: it references the
+unchanged schemas1–5 and admits schema6 only for Arakni, with exact versions and explicit
+`setup.assumptions: ['bloodrot-no-payment']`. MAXIMUM_VALUE is the one canonical new case;
+MAXIMUM_DAMAGE is also accepted in this profile solely to compare the same new card state.
+No existing damage input changes meaning and Infect is not retroactively admitted into old
+profiles, Uzuri or other heroes. Initial Pox/other tokens and unknown text/effects are rejected.
+
+Schemas1–5 continue executing their original source files and verifying their original hashes.
+The schema6 physical executor is an isolated copy of the Phase III resolver, using its own
+merged four-identity registry/validator/payment helper and one added on-hit effect. This avoids
+mutating old shared registries or relabeling old certificates. Old Arakni reference traces are
+differentially checked against the frozen executor after removing the new reporting fields.
+
+No new action, resource generation, priority window or repeatable card recovery is introduced.
+Pox creation is a bounded passive hit effect, not an action. The 40N+80 action bound therefore
+still holds. Tokens, opponent-controller markers and `valueGenerated` counts remain in the
+exact-state key; only append-only reporting history is excluded. One hit gives one creation
+credit; unknown tokens fail closed. Budgets/cycle handling and VERIFIED versus incomplete
+proof semantics remain unchanged. Historical Terra/Kassai limits are not reopened or changed.

@@ -66,3 +66,25 @@ older server before playing the corrected collection. No production code, new me
 Kano, push, PR, merge, deploy or reviewer request was introduced. PO acceptance and owner
 playtesting remain separate from these technical results. No additional gameplay issue was
 found within this bounded correction.
+
+## Arakni value feasibility correction after c5989ad
+
+The statement that Arakni lacked any compatible non-damage value source was too broad. The
+actual audit only enumerated the already registered 19-card Action subset; it did not examine
+unregistered Assassin on-hit cards. The PO identified real **Infect**, whose Stealth/on-hit
+creates **Bloodrot Pox** under opponent control. The catalog spelling is Bloodrot, not the
+previously mentioned Bloodroot. The prior negative outcome is superseded for Arakni by this
+newly authorized registration and explicit no-payment value assumption; it remains historical
+evidence of what the smaller v0.1 registry could execute, not evidence of full-catalog absence.
+
+All three Infect variants have cost0; red/yellow/blue power3/2/1 and pitch1/2/3 respectively.
+The new case shows a genuine tradeoff: **10 immediate damage / no Pox** versus **9 immediate
+damage + one Pox worth2 = 11 value**. The token's printed two future damage is credited only
+under the owner-approved assumption that its opponent controller does not pay to prevent it.
+No immediate damage is fabricated or duplicated.
+
+No existing result was corrected or recertified: all 69 earlier input JSONs and four certificate
+files stay byte-identical. In particular Terra53/54/55 remain12/10/15 and Terra69 remains11
+value (9 damage +2 Might). The Terra/Kassai no-bug findings and weights1 of the old markers are
+unchanged. This is a new versioned card/effect/value profile with one new certificate, not a
+hidden change to historical damage or value results. See the latest REPORT.md and RULES.md.

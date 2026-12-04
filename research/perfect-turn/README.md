@@ -5,12 +5,12 @@ accounts, database tables or existing minigames are changed. Mission C evidence 
 [CORRECTIONS.md](./CORRECTIONS.md); PO quality approval remains pending; technical certification is not independent approval or a launch recommendation.
 
 Current status: [Phase III report](./REPORT.md#phase-iii-hero-expansion),
-[Phase III rules](./RULES.md#phase-iii--pt-roster-04-schema-4). **69 certified inputs** (68 damage + one optional Terra value experiment):
+[Phase III rules](./RULES.md#phase-iii--pt-roster-04-schema-4). **70 certified inputs** (68 damage + Terra and Arakni value experiments):
 43 frozen Phase I/II cases (including Mission M's four independent cases), 21 Phase III
-development cases, four Stage I independent cases and one optional value case. The 21 include three each for Arakni, Puffin, Kassai, Terra, Dash I/O, Kayo and isolated Uzuri.
+development cases, four Stage I independent cases and two optional value cases. The 21 include three each for Arakni, Puffin, Kassai, Terra, Dash I/O, Kayo and isolated Uzuri.
 Oldhim is deferred. Research results are not production approval; the PO coordinates the
 independent value review separately; Phase III Stage I evidence is in `stage-i/`. No production imports or services are added.
-`certify` now writes only `value/`; schemas 1–4 and all 68 damage proofs remain frozen.
+`certify` now writes only `value-infect/`; all 69 earlier inputs/proofs remain frozen.
 Schemas 1–3 run their byte-frozen `phase-2-baseline/` runtime.
 
 ## Run locally
@@ -20,11 +20,11 @@ From the repository root:
 
 ```sh
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs research/perfect-turn/mission-m/review.test.mjs research/perfect-turn/phase-3/engine.test.mjs research/perfect-turn/stage-i/review.test.mjs research/perfect-turn/value/value.test.mjs
+node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs research/perfect-turn/mission-m/review.test.mjs research/perfect-turn/phase-3/engine.test.mjs research/perfect-turn/stage-i/review.test.mjs research/perfect-turn/value/value.test.mjs research/perfect-turn/value/follow-up-audit.test.mjs research/perfect-turn/value-infect/engine.test.mjs
 PORT=4231 node research/perfect-turn/serve.mjs
 ```
 
-Open **http://127.0.0.1:4231**. `PORT` changes the loopback-only port. Select the value experiment (1), Phase III (25), Phase II (28) or Phase I regression (15)
+Open **http://127.0.0.1:4231**. `PORT` changes the loopback-only port. Select the value experiments (2), Phase III (25), Phase II (28) or Phase I regression (15)
 puzzles, inspect cards/ordered deck and choose play/payment buttons. Finish to evaluate the
 objective and reveal a reference trace; Restart restores the initial state. Card art is remote
 TCGplayer imagery selected from catalog printing metadata; readable text remains if it fails.
@@ -123,3 +123,16 @@ The prototype labels value separately from actual damage. Run the full earlier t
 plus `research/perfect-turn/stage-i/review.test.mjs research/perfect-turn/value/value.test.mjs`.
 Use `PORT=4231 node research/perfect-turn/serve.mjs`; browser smoke accepts `PERFECT_TURN_URL`
 and `PERFECT_TURN_CDP` as before. Do not regenerate prior schemas' catalogs or certificates.
+
+## Latest optional Arakni Infect experiment
+
+See the latest REPORT/RULES and CORRECTIONS: a prior registered-pool-only absence conclusion
+missed Infect. The new value case strictly compares10 immediate damage/no token with9 damage
+plus one opponent-controlled Bloodrot Pox worth2 =11 value. Cost0 on all variants; red/yellow/blue
+power3/2/1 and pitch1/2/3. The two future points require the explicit ASSUMED opponent-no-payment
+policy; no opponent turn/state or immediate Pox damage is simulated. Marker weights remain1
+in `value-weights-0.2`.
+
+The combined schema is `value-infect/puzzle.schema.json`; CLI certify writes only `value-infect/`.
+Existing schemas1–5, all69 inputs and old proof bytes stay frozen. Current local prototype:
+`PORT=4241 node research/perfect-turn/serve.mjs`; open http://127.0.0.1:4241.

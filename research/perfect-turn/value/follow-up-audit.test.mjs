@@ -68,7 +68,7 @@ test('current legal Arakni/Kassai pools contain no card token sources; existing 
 });
 
 test('all 69 existing inputs and all four certificate files remain byte-identical to 3d708b5',()=>{
- assert.equal(PUZZLES.length,69);const paths=['evidence/certificates.json','phase-2/certificates.json','phase-3/certificates.json','value/certificates.json'];
+ assert.equal(PUZZLES.filter(p=>Number(p.versions.schema)<=5).length,69);const paths=['evidence/certificates.json','phase-2/certificates.json','phase-3/certificates.json','value/certificates.json'];
  const cs=paths.flatMap(f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url))));assert.equal(cs.length,69);
  const files=[...paths,...cs.map(c=>(c.versions.schema==='5'?'value/puzzles/':c.versions.schema==='4'?'phase-3/puzzles/':c.versions.schema==='3'?'phase-2/puzzles/':'puzzles/')+c.id+'.json')];
  for(const f of files)assert.equal(readFileSync(new URL('../'+f,import.meta.url),'utf8'),execFileSync('git',['show','3d708b5:research/perfect-turn/'+f],{encoding:'utf8'}),f);

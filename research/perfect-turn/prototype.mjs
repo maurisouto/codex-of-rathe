@@ -1,6 +1,6 @@
-import { load, legalActions, step, replay, outcome, totalDamage, score, breakdown } from './value/engine.mjs';
-import {powerInZone} from './phase-3/engine.mjs';
-import { CARDS, HEROES, WEAPONS } from './registry.mjs';
+import { load, legalActions, step, replay, outcome, totalDamage, score, breakdown } from './value-infect/engine.mjs';
+import {powerInZone} from './value-infect/engine.mjs';
+import { CARDS, HEROES, WEAPONS } from './value-infect/registry.mjs';
 const {puzzles,certificates}=await fetch('/data.json').then(r=>r.json());
 puzzles.sort((a,b)=>Number(b.versions.schema)-Number(a.versions.schema));
 const $=id=>document.getElementById(id);
@@ -26,7 +26,7 @@ function actionLabel(a){
  if(a.kind==='resolve')return state.roster?'Resolve item'+(a.crank?' • Crank':' • retain steam'):'Resolve top layer'+(a.banish?' • banish top card and gain instant permission':' • no banish');
  return 'Play '+label(a.card)+pitch+(a.bottom?' • bottom '+label(a.bottom):'')+(a.mode?' • mode '+a.mode:'')+(a.boost?' • BOOST':'')+(a.burn?' • banish graveyard '+label(a.burn):'')+(state.roster&&CARDS[state.cards[a.card]]?.effects.item?(a.crank?' • Crank':' • retain steam'):'');
 }
-for(const p of puzzles){const option=text('option',`${p.versions.schema==='5'?'[Value experiment]':p.versions.schema==='4'?'[Phase III]':p.versions.schema==='3'?'[Phase II]':'[Regression]'} ${p.id} — ${p.quality.theme}`);option.value=p.id;$('puzzle').append(option);}
+for(const p of puzzles){const option=text('option',`${['5','6'].includes(p.versions.schema)?'[Value experiment]':p.versions.schema==='4'?'[Phase III]':p.versions.schema==='3'?'[Phase II]':'[Regression]'} ${p.id} — ${p.quality.theme}`);option.value=p.id;$('puzzle').append(option);}
 function reset(){puzzle=puzzles.find(p=>p.id===$('puzzle').value);certificate=certificates.find(c=>c.id===puzzle.id);state=load(puzzle);render();}
 $('puzzle').onchange=reset;$('restart').onclick=reset;
 function cardView(uid,zone){
@@ -42,7 +42,8 @@ function render(){
  $('stats').textContent=`Damage ${totalDamage(state)} | AP ${state.actionPoints} | Resources ${state.resources} | Attacks ${state.attacks} | Boosts ${state.boosts} | Next eligible attack +${state.buffs.reduce((a,b)=>a+(typeof b==='number'?b:b.power??0),0)} | Pending AP ${state.nextActionPoints} | Physical ${state.physical} | Arcane ${state.arcane??0}`;
  if(state.played)$('stats').textContent+=` | Cards played: attack ${state.played.attack}, non-attack ${state.played.nonAttack}, Lightning ${state.played.lightning} | Earth created ${state.earthMade??0}`;
  if(state.roster)$('stats').textContent+=` | Cranks ${state.counters.crank} | Stealth attacks ${state.counters.stealth} | Draws ${state.drawn} | Six-power discarded ${state.discardedSix} | ${state.pendingAttack?'Reaction Step — attack pending':state.ending?'Pre-Finish boundary — Finish only':'Action window'}`;
- if(state.valueProfile)$('stats').textContent+=` | Value ${score(state)} = damage ${totalDamage(state)} + generated tokens ${breakdown(state).tokenValue} (weights v0.1)`;
+ if(state.valueProfile)$('stats').textContent+=` | Value ${score(state)} = damage ${totalDamage(state)} + generated tokens ${breakdown(state).tokenValue} (weights ${puzzle.versions.registry})`;
+ if(state.infectProfile)$('stats').textContent+=' | Bloodrot weight 2: assumed opponent does not pay; future value only';
  $('actions').replaceChildren();
  for(const a of legalActions(state)){const button=text('button',actionLabel(a));button.dataset.action=JSON.stringify(a);button.onclick=()=>{state=step(state,a);render();};$('actions').append(button);}
  $('zones').replaceChildren();
@@ -51,7 +52,7 @@ function render(){
   for(const uid of state[zone])el.append(cardView(uid,zone));$('zones').append(el);
  }
  if(state.stack){const stack=document.createElement('details');stack.open=true;stack.append(text('summary','Stack (top last), instant permissions and next-arcane bonuses'),text('pre',JSON.stringify({stack:state.stack,permissions:(state.instantPermissions??[]).map(label),nextArcane:state.arcaneBuffs,pendingAttack:state.pendingAttack},null,2)));$('zones').append(stack);}
- if(state.chainLinks){const panel=document.createElement('details');panel.open=true;panel.append(text('summary',`Current combat chain: ${state.chainLinks.length} links (${state.chainLinks.filter(l=>l.talents.includes('Draconic')).length} Draconic)`),text('pre',JSON.stringify(state.chainLinks,null,2)));$('zones').append(panel);const tokens=document.createElement('details');tokens.open=true;tokens.append(text('summary',`Tokens (${state.tokens.length})`));for(const t of state.tokens)tokens.append(text('p',`${t.uid}: ${CARDS[t.card].name} — ${CARDS[t.card].text} · Steam ${t.steam??0}`));$('zones').append(tokens);}
+ if(state.chainLinks){const panel=document.createElement('details');panel.open=true;panel.append(text('summary',`Current combat chain: ${state.chainLinks.length} links (${state.chainLinks.filter(l=>l.talents.includes('Draconic')).length} Draconic)`),text('pre',JSON.stringify(state.chainLinks,null,2)));$('zones').append(panel);const tokens=document.createElement('details');tokens.open=true;tokens.append(text('summary',`Tokens (${state.tokens.length})`));for(const t of state.tokens)tokens.append(text('p',`${t.uid}: ${CARDS[t.card].name} — ${CARDS[t.card].text} · Controller ${t.controller??'player'} · Steam ${t.steam??0}`));$('zones').append(tokens);}
  if(state.roster){const arena=document.createElement('details');arena.open=true;arena.append(text('summary',`Arena items (${state.arena.length})`));for(const item of state.arena)arena.append(text('p',`Steam ${item.steam}`),cardView(item.uid,'arena'));$('zones').append(arena);const modifiers=document.createElement('details');modifiers.append(text('summary','Pending modifiers and delayed effects'),text('pre',JSON.stringify({buffs:state.buffs,goldPending:state.goldPending},null,2)));$('zones').append(modifiers);}
  $('history').replaceChildren(...state.history.map((h,i)=>{const el=document.createElement('details');el.append(text('summary',`${i+1}. ${actionLabel(h.action)}`),text('pre',JSON.stringify(h.events,null,2)));return el;}));
  $('solution').replaceChildren();$('result').textContent='';

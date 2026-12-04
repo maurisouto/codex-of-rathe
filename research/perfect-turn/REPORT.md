@@ -680,3 +680,87 @@ exactly one from Terra). The full suite and CLI verification are recorded under 
 
 Follow-up final checks: **124/124 tests**, **69/69 CLI VERIFIED**. All existing puzzle bytes,
 certificate bytes, maxima, search counts and traces remain unchanged.
+
+## Optional Arakni Infect / Bloodrot value experiment
+
+Implemented on base `c5989ad723ee0baadeaae9b6a0498a28c449c565`, same isolated worktree and
+branch. The earlier Arakni conclusion was overgeneralized from registered cards; it did not
+rule out unregistered Assassin on-hit cards. CORRECTIONS.md records this factual scope error.
+The PO supplied Infect/Bloodrot text and explicitly authorized ignoring the opponent's payment
+for valuation. The earlier Terra/Kassai once-only audit is not reopened or changed.
+
+### Verified stats and one genuine new puzzle
+
+Pinned catalog3.6.239 confirms cost0 on all three Infect variants; red/yellow/blue have power
+3/2/1 and pitch1/2/3. All are real Arakni-compatible Assassin attacks with Stealth. The targeted
+full-text generator registers those three and `bloodrot-pox` (Generic Token — Aura), failing
+closed on text/stats/type drift. There is no "Bloodroot" alias. No unrelated pool expansion or
+opponent simulation is introduced.
+
+Exactly one new canonical case: **value-arakni-70-pitch-or-infect**. Hand is Prowl red, Infect
+yellow, Brutal Assault red, Wounding Blow blue; empty deck/arsenal, AP1/RP0, Spider's Bite.
+
+| Policy and real competing payment | Immediate damage | Generated Pox | Total value |
+|---|---:|---:|---:|
+| Pitch yellow Infect to Spider's Bite; play Prowl; pitch blue Wounding Blow to Brutal Assault | 1+3+6 = **10** | 0 | 10 |
+| Fund Spider's Bite and Brutal Assault with Prowl plus the blue card; play yellow Infect as the first stealth attack | 1+2+6 = **9** | 1 | **11** |
+
+One saved value trace pitches red Prowl then blue Wounding Blow to the weapon, leaving two RP
+for Brutal Assault. Another pitches blue first and Prowl later. Infect's first-stealth Go Again
+preserves the finisher AP. It costs one immediate power relative to the Prowl line but creates
+Pox. This is not a free bonus added to an already maximum-damage line. Complete tree traversal
+confirms the frontier: no Pox → max10 damage; one Pox → max9. Only the value case is canonical;
+the same-state damage-only solve is comparison evidence, not a second puzzle or certificate.
+
+New solver certificate: **VERIFIED max11 value = 9 actual damage +2 assumed future value**,
+**267 exact states**. Two agreeing exhaustive searches, saved traces, score breakdowns and
+hashes are in `value-infect/certificates.json`; comparison is in `comparison.json`.
+
+### Weight policy and architecture
+
+`value-weights-0.2` retains Might/Gold/Golden Cog1 as abstract markers and adds Bloodrot Pox2,
+quantified by its printed two damage **under the ASSUMED opponent-does-not-pay policy**. The
+optional three-RP avoidance and the opponent turn/state are not modeled. Pox is explicitly
+opponent-controlled; its `you` is not our attacking player. Creation/on-hit is ACTIVE; the
+future/no-payment payoff is ASSUMED. Nothing ticks at our Finish or enters current physical/
+arcane damage. The two points enter the generation ledger once, with no second forecast or
+actual damage addition. This is a guaranteed value contribution only inside the stated policy,
+not a claim that official Pox damage is unconditional. RULES.md states the assumption fully.
+
+The new `value-infect/` schema6 profile admits only Arakni, exact full-text definitions and the
+explicit no-payment assumption. The physical resolver is an isolated Phase III copy with its
+own registry/validation/payment binding and the positive-hit creation effect. The evaluator/
+validator/solver facade delegates every old profile unchanged. This avoids modifying source
+fingerprints or recertifying Terra. The combined CLI/prototype/benchmark entry points route
+the new profile correctly; the prototype displays opponent control and weight version.
+
+No new actions, RP/AP production, opponent payment choices or new timing window are added.
+The finite 40N+80 action proof remains valid: passive creation can happen only on bounded real
+hits. The exact key includes created-token counts and control markers, so score-relevant state
+is not hidden in ignored history. Default limits and UNKNOWN-INCOMPLETE/null optimum behavior
+remain intact. Existing Arakni reference traces have state/action differential coverage against
+the frozen executor. Older value schemas/weights/certificates remain frozen, not migrated.
+
+### Verification and scope
+
+- Full suite including Mission C/M/Stage I, Terra/Kassai audit and new cases: **133/133 pass**.
+- `cli.mjs check`: **70/70 VERIFIED**. All 69 earlier inputs/proofs, maxima, counts and traces
+  remain unchanged; old JSON files and four certificate files are byte-identical to c5989ad.
+- New tests cover full catalog text/stats, all three positive hits, zero-power no-hit, multiple
+  hit identities, controller ownership, first-stealth allowance, strict tradeoff/frontier,
+  no future-damage duplication, old-profile parity, assumption/version/hero rejection, budget
+  cutoffs, forged proofs and preservation of all69 prior inputs/certificates.
+- Browser smoke: **140/140** cases (70 puzzles at390px and1280px), actual action buttons,
+  objectives/reference replay/reset/no horizontal overflow; value cases assert explicit damage
+  versus token-value breakdowns and weight version, and Pox asserts opponent control. Exact
+  output records are retained under `value-infect/`. Startup requires current certificates and
+  the browser uses the same executor, without runtime search.
+- Catalog generation reproduces the targeted checked-in definitions; syntax/diff checks pass.
+
+Current authoring/schema entry point is `value-infect/puzzle.schema.json`; CLI certify writes
+only `value-infect/`. Source, inputs, proof, comparison and evidence are in that directory.
+Local prototype: `PORT=4241 node research/perfect-turn/serve.mjs`, http://127.0.0.1:4241.
+
+No life gain, Inertia, extra heroes or additional puzzles are added. The previous Kassai negative
+result under weight1 is unchanged. Quality and independent review remain with the PO. No push,
+PR, merge, deploy or review request was performed; this is local experimental work.
