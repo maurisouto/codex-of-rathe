@@ -110,6 +110,11 @@ model User {
   futureSightStats   FutureSightStat[]
   futureSightBests   FutureSightBest[]
 
+  pitchPerfectRuns    PitchPerfectRun[]
+  pitchPerfectResults PitchPerfectResult[]
+  pitchPerfectStats   PitchPerfectStat[]
+  pitchPerfectBests   PitchPerfectBest[]
+
   @@map("users")
 }
 
@@ -737,4 +742,96 @@ model FutureSightBest {
   @@id([userId, versionKey])
   @@index([versionKey, score(sort: Desc), totalPenalty, completedAt, userId])
   @@map("future_sight_bests")
+}
+
+model PitchPerfectRun {
+  id             String   @id @default(uuid()) @db.Uuid
+  ownerKey       String   @map("owner_key")
+  userId         String?  @map("user_id") @db.Uuid
+  startRequestId String   @map("start_request_id") @db.Uuid
+  puzzleId       String   @map("puzzle_id")
+  // Pinned at creation so a content update never changes a run in progress.
+  puzzleKey      String   @map("puzzle_key")
+  schemaVersion  String   @map("schema_version")
+  rulesProfile   String   @map("rules_profile")
+  maximum        Int
+  puzzle         Json
+  // Full engine state and presentation memory; responses only ever carry the redacted view.
+  state          Json
+  lookedAt       Json     @map("looked_at")
+  status         String
+  revision       Int      @default(0)
+  actionCount    Int      @default(0) @map("action_count")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user     User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  result   PitchPerfectResult?
+  commands PitchPerfectCommand[]
+
+  @@unique([ownerKey, startRequestId])
+  @@index([userId, puzzleKey])
+  // SQL migration enforces one active run per owner and puzzle with a partial unique index.
+  @@map("pitch_perfect_runs")
+}
+
+model PitchPerfectCommand {
+  runId     String @map("run_id") @db.Uuid
+  requestId String @map("request_id") @db.Uuid
+  payload   String
+  response  Json
+
+  run PitchPerfectRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, requestId])
+  @@map("pitch_perfect_commands")
+}
+
+model PitchPerfectResult {
+  runId       String   @id @map("run_id") @db.Uuid
+  userId      String?  @map("user_id") @db.Uuid
+  puzzleKey   String   @map("puzzle_key")
+  completed   Boolean
+  perfect     Boolean
+  score       Int
+  summary     Json
+  completedAt DateTime @map("completed_at") @db.Timestamptz(6)
+
+  run  PitchPerfectRun   @relation(fields: [runId], references: [id], onDelete: Cascade)
+  user User?             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  best PitchPerfectBest?
+
+  @@index([userId, puzzleKey])
+  @@map("pitch_perfect_results")
+}
+
+model PitchPerfectStat {
+  userId      String @map("user_id") @db.Uuid
+  puzzleKey   String @map("puzzle_key")
+  attempts    Int
+  completions Int
+  perfects    Int
+  bestScore   Int?   @map("best_score")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, puzzleKey])
+  @@map("pitch_perfect_stats")
+}
+
+model PitchPerfectBest {
+  userId     String   @map("user_id") @db.Uuid
+  puzzleKey  String   @map("puzzle_key")
+  runId      String   @unique @map("run_id") @db.Uuid
+  perfect    Boolean
+  // Runs started on this puzzle revision up to and including the best run.
+  attempts   Int
+  achievedAt DateTime @map("achieved_at") @db.Timestamptz(6)
+
+  user   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  result PitchPerfectResult @relation(fields: [runId], references: [runId], onDelete: Cascade)
+
+  @@id([userId, puzzleKey])
+  @@index([puzzleKey, userId])
+  @@map("pitch_perfect_bests")
 }
