@@ -5,12 +5,12 @@ accounts, database tables or existing minigames are changed. Mission C evidence 
 [CORRECTIONS.md](./CORRECTIONS.md); PO quality approval remains pending; technical certification is not independent approval or a launch recommendation.
 
 Current status: [Phase III report](./REPORT.md#phase-iii-hero-expansion),
-[Phase III rules](./RULES.md#phase-iii--pt-roster-04-schema-4). **70 certified inputs** (68 damage + Terra and Arakni value experiments):
+[Phase III rules](./RULES.md#phase-iii--pt-roster-04-schema-4). **71 certified inputs** (69 damage + Terra and Arakni value experiments):
 43 frozen Phase I/II cases (including Mission M's four independent cases), 21 Phase III
-development cases, four Stage I independent cases and two optional value cases. The 21 include three each for Arakni, Puffin, Kassai, Terra, Dash I/O, Kayo and isolated Uzuri.
+development cases, four Stage I independent cases two optional value cases, and one new Kassai initial-Gold damage case. The 21 include three each for Arakni, Puffin, Kassai, Terra, Dash I/O, Kayo and isolated Uzuri.
 Oldhim is deferred. Research results are not production approval; the PO coordinates the
 independent value review separately; Phase III Stage I evidence is in `stage-i/`. No production imports or services are added.
-`certify` now writes only `value-infect/`; all 69 earlier inputs/proofs remain frozen.
+`certify` now writes only `initial-tokens/`; all70 earlier inputs/proofs remain frozen.
 Schemas 1–3 run their byte-frozen `phase-2-baseline/` runtime.
 
 ## Run locally
@@ -20,11 +20,11 @@ From the repository root:
 
 ```sh
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs research/perfect-turn/mission-m/review.test.mjs research/perfect-turn/phase-3/engine.test.mjs research/perfect-turn/stage-i/review.test.mjs research/perfect-turn/value/value.test.mjs research/perfect-turn/value/follow-up-audit.test.mjs research/perfect-turn/value-infect/engine.test.mjs
+node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs research/perfect-turn/mission-m/review.test.mjs research/perfect-turn/phase-3/engine.test.mjs research/perfect-turn/stage-i/review.test.mjs research/perfect-turn/value/value.test.mjs research/perfect-turn/value/follow-up-audit.test.mjs research/perfect-turn/value-infect/engine.test.mjs research/perfect-turn/initial-tokens/engine.test.mjs
 PORT=4231 node research/perfect-turn/serve.mjs
 ```
 
-Open **http://127.0.0.1:4231**. `PORT` changes the loopback-only port. Select the value experiments (2), Phase III (25), Phase II (28) or Phase I regression (15)
+Open **http://127.0.0.1:4231**. `PORT` changes the loopback-only port. Select initial-token damage (1), the value experiments (2), Phase III (25), Phase II (28) or Phase I regression (15)
 puzzles, inspect cards/ordered deck and choose play/payment buttons. Finish to evaluate the
 objective and reveal a reference trace; Restart restores the initial state. Card art is remote
 TCGplayer imagery selected from catalog printing metadata; readable text remains if it fails.
@@ -136,3 +136,17 @@ in `value-weights-0.2`.
 The combined schema is `value-infect/puzzle.schema.json`; CLI certify writes only `value-infect/`.
 Existing schemas1–5, all69 inputs and old proof bytes stay frozen. Current local prototype:
 `PORT=4241 node research/perfect-turn/serve.mjs`; open http://127.0.0.1:4241.
+
+## Latest Kassai damage depth / reusable initial assets
+
+`damage-kassai-71-gold-and-blades` certifies14 damage: initial Gold pay2/destroy/draw enables
+Kassai's hero discount; alternate two existing red Driving Blades with two independently used
+Sabers (5+5), then a red Wounding Blow (4). Stacking buffs or drawing late loses continuation.
+This is damage content and changes no old value policy.
+
+Use combined `initial-tokens/puzzle.schema.json`, with top-level
+`initialTokens: [{"type":"gold","count":1}]`. A generic helper expands unique instances for
+all supported schema7 heroes; only Gold is initially eligible and counts are capped at2.
+Starting Might/Cog are rejected until their startup effects are implemented. Existing schemas
+and all70 old inputs/proofs remain frozen. CLI certify writes only `initial-tokens/`.
+Current prototype: `PORT=4251 node research/perfect-turn/serve.mjs`, http://127.0.0.1:4251.

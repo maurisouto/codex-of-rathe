@@ -1,0 +1,366 @@
+{
+  "id": "damage-kassai-71-gold-and-blades",
+  "scope": "Whole-line witness and exhaustive restricted-policy comparisons, not additional canonical puzzles/certificates.",
+  "maximum": 14,
+  "maximumWithoutGold": 9,
+  "maximumWithoutDrivingBlade": 4,
+  "winningTrace": [
+    {
+      "action": {
+        "kind": "gold",
+        "token": "initial-token-1",
+        "pitch": [
+          "c4"
+        ]
+      },
+      "damage": 0,
+      "resources": 1,
+      "actionPoints": 1,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": false
+        },
+        {
+          "uid": "w2",
+          "used": false
+        }
+      ],
+      "events": [
+        {
+          "type": "close-chain"
+        },
+        {
+          "type": "pitch",
+          "card": "c4",
+          "resources": 3
+        },
+        {
+          "type": "pay",
+          "cost": 2,
+          "resources": 1
+        },
+        {
+          "type": "destroy-token",
+          "uid": "initial-token-1",
+          "card": "gold",
+          "steam": 0,
+          "controller": "player"
+        },
+        {
+          "type": "draw",
+          "card": "c5"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "play",
+        "card": "c1",
+        "pitch": [
+          "c5"
+        ],
+        "boost": false,
+        "crank": false
+      },
+      "damage": 0,
+      "resources": 2,
+      "actionPoints": 1,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": false
+        },
+        {
+          "uid": "w2",
+          "used": false
+        }
+      ],
+      "events": [
+        {
+          "type": "close-chain"
+        },
+        {
+          "type": "pitch",
+          "card": "c5",
+          "resources": 4
+        },
+        {
+          "type": "pay",
+          "cost": 2,
+          "resources": 2
+        },
+        {
+          "type": "go-again"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "weapon",
+        "weapon": "w1",
+        "ability": "attack",
+        "pitch": []
+      },
+      "damage": 5,
+      "resources": 2,
+      "actionPoints": 1,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": true
+        },
+        {
+          "uid": "w2",
+          "used": false
+        }
+      ],
+      "events": [
+        {
+          "type": "pay",
+          "cost": 0,
+          "resources": 2
+        },
+        {
+          "type": "damage",
+          "card": "cintari-saber",
+          "power": 5,
+          "amount": 5,
+          "weapon": true
+        },
+        {
+          "type": "hit",
+          "card": "cintari-saber",
+          "weapon": true
+        },
+        {
+          "type": "go-again"
+        },
+        {
+          "type": "neutralized",
+          "ability": "opponent-defense-effects"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "close-chain"
+      },
+      "damage": 5,
+      "resources": 2,
+      "actionPoints": 1,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": true
+        },
+        {
+          "uid": "w2",
+          "used": false
+        }
+      ],
+      "events": [
+        {
+          "type": "close-chain"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "play",
+        "card": "c2",
+        "pitch": [],
+        "boost": false,
+        "crank": false
+      },
+      "damage": 5,
+      "resources": 0,
+      "actionPoints": 1,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": true
+        },
+        {
+          "uid": "w2",
+          "used": false
+        }
+      ],
+      "events": [
+        {
+          "type": "close-chain"
+        },
+        {
+          "type": "pay",
+          "cost": 2,
+          "resources": 0
+        },
+        {
+          "type": "go-again"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "weapon",
+        "weapon": "w2",
+        "ability": "attack",
+        "pitch": []
+      },
+      "damage": 10,
+      "resources": 0,
+      "actionPoints": 1,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": true
+        },
+        {
+          "uid": "w2",
+          "used": true
+        }
+      ],
+      "events": [
+        {
+          "type": "pay",
+          "cost": 0,
+          "resources": 0
+        },
+        {
+          "type": "damage",
+          "card": "cintari-saber",
+          "power": 5,
+          "amount": 5,
+          "weapon": true
+        },
+        {
+          "type": "hit",
+          "card": "cintari-saber",
+          "weapon": true
+        },
+        {
+          "type": "go-again"
+        },
+        {
+          "type": "neutralized",
+          "ability": "opponent-defense-effects"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "close-chain"
+      },
+      "damage": 10,
+      "resources": 0,
+      "actionPoints": 1,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": true
+        },
+        {
+          "uid": "w2",
+          "used": true
+        }
+      ],
+      "events": [
+        {
+          "type": "close-chain"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "play",
+        "card": "c3",
+        "pitch": [],
+        "boost": false,
+        "crank": false
+      },
+      "damage": 14,
+      "resources": 0,
+      "actionPoints": 0,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": true
+        },
+        {
+          "uid": "w2",
+          "used": true
+        }
+      ],
+      "events": [
+        {
+          "type": "pay",
+          "cost": 0,
+          "resources": 0
+        },
+        {
+          "type": "attack",
+          "card": "c3",
+          "bonus": 0
+        },
+        {
+          "type": "damage",
+          "card": "c3",
+          "power": 4,
+          "amount": 4,
+          "weapon": false
+        },
+        {
+          "type": "hit",
+          "card": "c3",
+          "weapon": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "finish"
+      },
+      "damage": 14,
+      "resources": 0,
+      "actionPoints": 0,
+      "drawn": 1,
+      "tokens": 0,
+      "weaponUsages": [
+        {
+          "uid": "w1",
+          "used": true
+        },
+        {
+          "uid": "w2",
+          "used": true
+        }
+      ],
+      "events": [
+        {
+          "type": "close-chain"
+        },
+        {
+          "type": "finish",
+          "physical": 14,
+          "arcane": 0
+        }
+      ]
+    }
+  ]
+}

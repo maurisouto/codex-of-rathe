@@ -69,7 +69,7 @@ test('cutoff value proofs remain incomplete; current proofs bind weights, assump
 });
 
 test('only one Infect puzzle is added; all 69 old JSON inputs and four certificate files remain byte-identical',()=>{
- const old=PUZZLES.filter(q=>!isInfect(q));assert.equal(old.length,69);assert.equal(INFECT_PUZZLES.length,1);assert.equal(PUZZLES.length,old.length+INFECT_PUZZLES.length);
+ const old=PUZZLES.filter(q=>Number(q.versions.schema)<=5);assert.equal(old.length,69);assert.equal(INFECT_PUZZLES.length,1);assert.equal(PUZZLES.filter(q=>Number(q.versions.schema)<=6).length,old.length+INFECT_PUZZLES.length);
  const paths=['evidence/certificates.json','phase-2/certificates.json','phase-3/certificates.json','value/certificates.json'];const cs=paths.flatMap(f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url))));
  const files=[...paths,...cs.map(c=>(c.versions.schema==='5'?'value/puzzles/':c.versions.schema==='4'?'phase-3/puzzles/':c.versions.schema==='3'?'phase-2/puzzles/':'puzzles/')+c.id+'.json')];
  for(const f of files)assert.equal(readFileSync(new URL('../'+f,import.meta.url),'utf8'),execFileSync('git',['show','c5989ad:research/perfect-turn/'+f],{encoding:'utf8'}),f);

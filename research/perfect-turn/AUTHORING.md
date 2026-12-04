@@ -249,3 +249,31 @@ registries/executors to admit Infect or broaden this isolated effect to Uzuri. K
 counts and opponent control in exact state, preserve the action-bound proof, and run all earlier
 tests plus `value-infect/engine.test.mjs` and the dynamic browser smoke. No new authoring review
 or production approval is implied by a complete technical certificate.
+
+## Reusable initial tokens (schema 7, damage content)
+
+Use `initial-tokens/puzzle.schema.json` as the combined index and `INITIAL_VERSIONS` for new
+physical content with setup assets. Declare top-level `initialTokens: [{type:'gold',count:1}]`
+using real catalog IDs; do not also supply `initial.tokens`. Use `[]` for none. The loader
+expands counted definitions into unique player-controlled instances, avoiding card/weapon UIDs.
+Counts must be positive integers, unique by type, with at most two tokens total. An initial
+token is not a creation event or free draw/action and gives no automatic discount or value.
+
+The declaration machinery is independent of hero and reused by any of the seven supported
+schema7 heroes. The eligibility registry currently permits Gold; unknown types and initial
+Might/Golden Cog fail closed because their start-of-turn semantics must be implemented before
+using them as pre-existing assets. Do not infer that a token supported for current-turn
+creation is automatically valid at action-phase start. Future types require explicit rules,
+metadata, tests and bound review; generic schema support is not a universal token simulator.
+
+The new Kassai example uses one initial Gold and two already-registered red Driving Blades.
+Gold pays2/destroys/draws; an actual draw enables Kassai's own Sword cost reduction. Two Sabers
+have separate once flags. Alternate Driving Blade/Sword/Driving Blade/Sword before the final
+card; stacking buffs does not double Go Again. Record competing losing lines, not only a
+maximum declaration. Do not introduce Attack Reactions or Sellsword tokens for this example.
+
+This is MAXIMUM_DAMAGE only. All70 prior inputs/proofs and value policies remain frozen;
+CLI `certify` writes only `initial-tokens/`, while `check` re-solves/checks every profile without
+replacing old certificates. Standalone `validate path.json` still works. Run all earlier suites
+plus `initial-tokens/engine.test.mjs` and the dynamic browser smoke. The loader/proof binds setup
+counts, so changing the number of starting Gold invalidates that puzzle's certificate.

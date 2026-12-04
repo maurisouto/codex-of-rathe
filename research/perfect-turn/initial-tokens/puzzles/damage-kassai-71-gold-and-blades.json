@@ -1,0 +1,83 @@
+{
+  "id": "damage-kassai-71-gold-and-blades",
+  "version": 1,
+  "versions": {
+    "schema": "7",
+    "rules": "pt-initial-tokens-0.1",
+    "engine": "0.4.0+initial-tokens.1",
+    "registry": "initial-tokens-0.1",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "kassai",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "driving-blade-red",
+    "c2": "driving-blade-red",
+    "c3": "wounding-blow-red",
+    "c4": "wounding-blow-blue",
+    "c5": "wounding-blow-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "cintari-saber",
+        "steam": 0,
+        "used": false
+      },
+      {
+        "uid": "w2",
+        "id": "cintari-saber",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "go-again",
+    "gold",
+    "initial-tokens",
+    "pitch-payment",
+    "sword-gold",
+    "weapon-buff",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Draw first, then alternate buffs and two swords",
+    "explanation": "Spend two resources to destroy Gold and draw the blue card; only the successful draw enables Kassai’s sword discount. Alternate each Driving Blade with a different Saber, saving Go Again to play the red finisher after both swords. Stacking both buffs on the first Sword loses the final attack.",
+    "difficulty": "advanced",
+    "risk": "Playing both Driving Blades before the first Sword does not grant Go Again twice; attacking before the draw or pitching the wrong card loses resources or the final action.",
+    "approval": "PENDING_PO"
+  },
+  "initialTokens": [
+    {
+      "type": "gold",
+      "count": 1
+    }
+  ]
+}

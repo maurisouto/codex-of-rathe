@@ -542,3 +542,74 @@ still holds. Tokens, opponent-controller markers and `valueGenerated` counts rem
 exact-state key; only append-only reporting history is excluded. One hit gives one creation
 credit; unknown tokens fail closed. Budgets/cycle handling and VERIFIED versus incomplete
 proof semantics remain unchanged. Historical Terra/Kassai limits are not reopened or changed.
+
+## Initial token declarations and Kassai damage depth — schema 7
+
+This owner-authorized **MAXIMUM_DAMAGE** content extension is separate from value scoring.
+The first asset is one Gold already controlled before the turn. Gold's rules, Kassai's draw
+condition, independent Cintari Saber usages and Driving Blade were already registered; no
+Attack Reaction, Cintari Sellsword token or larger Warrior pool is introduced.
+
+### General initial-state capability
+
+The current combined schema entry point is `initial-tokens/puzzle.schema.json` (schemas1–7).
+Schema7 replaces the old inline `initial.tokens` instances with a required top-level declaration:
+
+```json
+"initialTokens": [{ "type": "gold", "count": 1 }]
+```
+
+`type` is the canonical catalog identifier, not the capitalized display name. An empty array
+means no initial tokens. Each type appears once with an integer count1–2; total initial token
+budget is2. Counts zero, negative, fractional, strings, duplicate types, unknown fields/types
+and simultaneous `initial.tokens` are invalid. The finite cap preserves the existing solver
+constants; a larger future budget needs an explicit bound/version decision.
+
+`initial-tokens/initial-tokens.mjs` expands declarations deterministically into distinct UIDs,
+avoiding real card and weapon identities. Token controller/steam metadata comes from the
+eligibility registry, not arbitrary author fields. Expansion grants no RP, AP, draw, discount,
+creation event or score. Starting assets are part of the initial snapshot, not generated this
+turn. They are displayed immediately and restored by Restart.
+
+The format/helper is hero-independent. Gold is ACTIVE for all seven heroes admitted by this
+physical profile, not special-cased to Kassai/Puffin; an Arakni regression uses exactly the same
+initial Gold/draw action and receives no sword discount. Eligibility fails closed: Might and
+Golden Cog initial instances are explicitly UNSUPPORTED until their start-of-turn destruction/
+upkeep has proper snapshot semantics. Existing current-turn creation of those tokens is not
+changed. Arbitrary tokens, opponent-controlled assets and extra heroes are not silently enabled.
+
+Schemas1–6 and all70 existing inputs/certificates remain frozen. Schema7 validates the same
+Phase III physical cards/setup through the unchanged validator, then attaches the separately
+validated starting assets. It forwards actions/payments to the exact existing executor; there
+is no new physical resolver or shortcut discount. The new facade/schema/helper are fingerprinted.
+MAXIMUM_VALUE is rejected for schema7; the value weights and experiments are not modified.
+
+### Real two-step Gold / Kassai interaction
+
+Gold is an Action: pay **two RP**, destroy that instance, draw one card, Go Again. AP is
+consumed/refunded normally. Only a **successful draw** increments `drawn`. Kassai's existing
+hero condition then reduces a Sword activation by one RP, floored at zero. No Gold property
+modifies weapon costs. Empty-deck Gold still costs two and is destroyed but gives no discount;
+Gold drawn by another hero does not grant Kassai's ability. Initial Gold by itself has no draw
+history and both Sabers still cost one to activate before any actual draw.
+
+Driving Blade **red** is the one selected extension card: cost2, +3 power and Go Again to the
+next weapon attack, with its own Go Again. Two copies are used, already supported in the
+registry. Each is interleaved with a different Sword. Stacking both before the first Sword
+puts both power buffs on that attack, but Go Again does not give two AP. No general reaction
+window, Run Through or Blood Follows Blade/Sellsword implementation is needed.
+
+The new case `damage-kassai-71-gold-and-blades` starts with four hand cards (two red Driving
+Blade, red Wounding Blow, blue Wounding Blow), one blue Wounding Blow as the ordered deck,
+one declared Gold, two independent unused Cintari Sabers, AP1/RP0. Its maximum is14 damage:
+Gold costs the first blue pitch and draws the second; both blues supply six RP in total,
+paying Gold2 plus Driving Blades4. Both Swords then cost zero because Kassai has drawn.
+Each Sword hits for5 and has Go Again, allowing the red four-power attack after both.
+Stacking both buffs instead produces8+2 and ends without the final attack. Playing Gold late
+can require sacrificing that finisher; attacking before receiving Go Again spends the last AP.
+
+The finite 40N+80 action bound is unchanged: at most two starting Gold plus the existing
+once-only hero-generated token, each consumed once. Gold costs RP and grants only its ordinary
+Go Again; no resource/asset loop exists. Draw history, tokens and both weapon usages are in
+exact-state equivalence; only reporting history is excluded. Incomplete searches still cannot
+certify a maximum. Independent quality/review and publication remain PO-controlled.

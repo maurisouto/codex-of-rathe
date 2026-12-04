@@ -1,3 +1,4 @@
+import {INITIAL_TOKEN_PUZZLES} from './initial-tokens/puzzles.mjs';
 import {INFECT_PUZZLES} from './value-infect/puzzles.mjs';
 import {VALUE_PUZZLES} from './value/puzzles.mjs';
 import {ROSTER_PUZZLES} from './phase-3/puzzles.mjs';
@@ -44,4 +45,4 @@ export const LEGACY_PUZZLES = [
 
 export const BASELINE_PUZZLES=[...LEGACY_PUZZLES,...EXPANDED_PUZZLES];
 export const DAMAGE_PUZZLES=[...BASELINE_PUZZLES,...ROSTER_PUZZLES];
-export const PUZZLES=[...DAMAGE_PUZZLES,...VALUE_PUZZLES,...INFECT_PUZZLES];
+export const PUZZLES=[...DAMAGE_PUZZLES,...VALUE_PUZZLES,...INFECT_PUZZLES,...INITIAL_TOKEN_PUZZLES];

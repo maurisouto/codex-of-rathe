@@ -764,3 +764,89 @@ Local prototype: `PORT=4241 node research/perfect-turn/serve.mjs`, http://127.0.
 No life gain, Inertia, extra heroes or additional puzzles are added. The previous Kassai negative
 result under weight1 is unchanged. Quality and independent review remain with the PO. No push,
 PR, merge, deploy or review request was performed; this is local experimental work.
+
+## Kassai depth and generalized initial tokens (damage content)
+
+Owner-authorized follow-on at base `ea09a374517bae0881085362a4e78101c11a328a`, same isolated
+worktree/branch. This is normal MAXIMUM_DAMAGE content, not another value experiment. All70
+previous inputs/proofs, including Kassai50/51/52/67 and both value cases, are preserved.
+The earlier Terra/Kassai audit and Infect assumptions are not changed.
+
+### Selected card and complete new turn
+
+Selected **Driving Blade red**, using two copies of the one already supported card name.
+It costs2, gives the next weapon attack +3 and Go Again, and has its own Go Again. This gives
+a meaningful interleaving decision without Run Through's reaction window or Blood Follows
+Blade's new Sellsword token/attack machinery. No additional card registry or large Warrior
+pool is implemented. Gold's actual rules and hero-specific discount were reused unchanged.
+
+Exactly one new input: **damage-kassai-71-gold-and-blades**, two independent Cintari Sabers,
+one initial Gold. Hand: Driving Blade red twice, Wounding Blow red, Wounding Blow blue. Known
+ordered remaining deck: Wounding Blow blue. Empty arsenal; AP1/RP0; weapon/hero usages false.
+
+A solver-derived optimal line:
+
+1. Pitch the hand blue for Gold's actual cost2; destroy Gold and draw the deck blue. Float1 RP.
+   Only this successful draw enables Kassai's hero discount. Nothing was discounted at setup.
+2. Play first Driving Blade, pitching the drawn blue; pay2 and float2 RP.
+3. First Saber now costs0; hit for5 and gain Go Again.
+4. Play second Driving Blade for the remaining2 RP.
+5. Other Saber costs0, independently once-only; hit for5 and gain Go Again.
+6. Attack with red Wounding Blow for4 after **both** Swords. Total **14 damage**, zero RP left.
+
+Both blue pitches provide exactly6 RP: Gold2 + Driving Blades4. This is not a shortcut in which
+Gold directly reduces attacks or a free initial activation. Stacking both buffs before the
+first Sword makes that hit8 but Go Again refunds only one AP: attacking with the second Sword
+then hits2 and ends the turn at10, losing the four-power finisher. Playing Gold after the first
+Driving Blade can force pitching that finisher; attacking with an unextended Sword first also
+loses the AP needed for Gold/continuation. Those legal losing lines are tested. Whole-tree
+traversal confirms14 and strictly lower maxima when Gold or the extension is omitted.
+
+New technical certificate: **VERIFIED max14 damage**, **1,229 exact states**, **376 terminal
+states**, default depth cap280. Two exhaustive searches agree; saved reference traces replay
+identically. Exact-state counts are not counts of every action permutation. No quality approval
+is inferred from a technical certificate.
+
+### Generalized setup contract and actual engine reuse
+
+The prior format already allowed explicit Gold instances in selected profiles. The new reusable
+schema7 declaration is top-level `initialTokens: [{"type":"gold","count":1}]`, replacing
+`initial.tokens` only for new inputs. An empty list means none. Counts are integer1–2, unique
+by type and at most2 total. A hero-independent registry/helper validates and expands definitions
+into deterministic, collision-free real token UIDs. Ownership/steam metadata is trusted registry
+data, not arbitrary author fields. Initial assets produce no creation event, draw, AP, RP or
+value credit. Restart rebuilds the declared inventory, not the consumed runtime inventory.
+
+Gold is ACTIVE for every supported schema7 hero, not just Kassai; an Arakni regression uses
+it and gets a draw but no Kassai discount. Initial Might/Cog are explicitly UNSUPPORTED until
+upkeep/start-trigger snapshot handling exists, so no rule is silently skipped. The format is
+reusable, not an assertion that all future tokens already execute. The cap2 keeps the existing
+40N+80 finite-action bound valid; widening it requires a version/proof decision.
+
+The new `initial-tokens/` facade normalizes only the setup for the original Phase III validator/
+loader, attaches validated assets, and forwards actions/payment to the **unchanged physical
+executor**. There is no new combat resolver, discount implementation or reaction system.
+Successful draw history drives the existing Kassai Sword predicate; empty-deck Gold and Gold
+used by Arakni prove there is no direct Gold discount. Both Sword usages remain independent.
+All setup/helper/schema/runtime fingerprints are included in the new proof. Schemas1–6 and
+all70 old JSONs/certificates remain byte-identical, without recertification or changed meaning.
+The combined schema is `initial-tokens/puzzle.schema.json`; current CLI certify writes only
+`initial-tokens/`, and check verifies the whole collection. Authoring/prompt/prototype are updated.
+
+### Verification and limits
+
+Full tests and CLI/browser records are under `initial-tokens/`. Added coverage includes generic
+expansion/collisions, multiple heroes, real two-step Gold behavior, empty-deck failure, both
+Sword usages and final continuation, stacked-buff/late-draw losing lines, independent tree
+comparison, malformed/unsupported setup rejection, cutoffs/proof tampering and frozen70 JSONs.
+No initial Gold point enters value scoring; schema7 rejects MAXIMUM_VALUE. No Run Through,
+Blood Follows Blade, Sellsword token, life gain or other game/production change is added.
+
+Run `PORT=4251 node research/perfect-turn/serve.mjs` and open http://127.0.0.1:4251. Gameplay
+uses the same executor without runtime search. The PO coordinates quality/review/publication;
+no push, PR, review request, merge or deploy is performed by this implementation.
+
+Initial-token final evidence: **143/143 tests**, **71/71 CLI VERIFIED**, **142/142 browser**
+cases (71 at390px and1280px), action/reference replay/objective/reset/no horizontal overflow.
+All70 old inputs and five certificate files are byte-identical, with original maxima/counts/
+traces/fingerprints. New proof, explicit input, traces and manifests are under `initial-tokens/`.

@@ -107,3 +107,16 @@ future-value points on each positive Infect hit, never two immediate damage too.
 opponent state or pay/resolve the token during our Finish. Version0.2 retains old marker weights1.
 The new canonical example sacrifices one immediate damage for greater total value. Future
 cards require full-text review and PO scope; do not generalize this into opponent simulation.
+
+## Initial-token damage content
+
+For explicitly assigned setup-asset content read the schema7 RULES section and use
+`initial-tokens/puzzle.schema.json`. Declare `initialTokens` with canonical type/count entries;
+never also use `initial.tokens`. Gold is currently eligible across the seven supported heroes,
+max2 starting tokens; unknown types and unresolved initial Might/Cog startup effects are
+unsupported. Expansion must not create draw history, AP/RP, discount or creation credit.
+Keep the real chain Gold pay2/destroy/draw → Kassai successful-draw condition → Sword discount.
+Do not grant the discount directly to Gold. Use the independently once-only Sabers and real
+Go Again effects. The new example uses two existing red Driving Blades, interleaved with the
+two Swords to preserve a final attack. This is damage content, not a value objective or a
+request to implement reactions/Sellsword tokens. Preserve all70 earlier inputs/certificates.
