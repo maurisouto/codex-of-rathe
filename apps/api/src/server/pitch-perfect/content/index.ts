@@ -16,6 +16,11 @@ const catalog = new Map<string, PitchPerfectCatalogPuzzle>(
   PITCH_PERFECT_PUZZLES.map(({ solutions: _solutions, ...entry }) => [entry.id, { ...entry, puzzleKey: puzzleKey(entry) }]),
 );
 
+/** The active catalog in content order. */
+export function getPitchPerfectPuzzles(): PitchPerfectCatalogPuzzle[] {
+  return [...catalog.values()];
+}
+
 export function getPitchPerfectPuzzle(id: string): PitchPerfectCatalogPuzzle | undefined {
   return catalog.get(id);
 }

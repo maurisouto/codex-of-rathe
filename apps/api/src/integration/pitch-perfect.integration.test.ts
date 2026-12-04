@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import type {
-  PitchPerfectEngineAction, PitchPerfectLeaderboardResponse, PitchPerfectRun,
+  PitchPerfectEngineAction, PitchPerfectLeaderboardResponse, PitchPerfectPuzzleListResponse, PitchPerfectRun,
 } from "@gac/shared/pitch-perfect";
 import { prisma } from "@/lib/prisma";
 import { issueGuestSession } from "@/server/auth/guest-session";
@@ -263,6 +263,38 @@ describe("Pitch Perfect HTTP and PostgreSQL", () => {
       .toMatchObject({ attempts: 3, completions: 3, perfects: 2, bestScore: second.score });
     expect(await prisma.pitchPerfectBest.findUnique({ where: { userId_puzzleKey: { userId, puzzleKey } } }))
       .toMatchObject({ runId: second.runId, perfect: true, attempts: 2, achievedAt: new Date(second.completedAt) });
+  });
+
+  it("lists the catalog for anyone, with progress and active runs only for authenticated players", async () => {
+    const list = async (headers: Headers = {}) => {
+      const response = await request("/puzzles", headers);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      return response.json() as Promise<PitchPerfectPuzzleListResponse>;
+    };
+    const anonymous = await list();
+    expect(anonymous.puzzles.map((puzzle) => puzzle.puzzleId)).toEqual(PITCH_PERFECT_PUZZLES.map((puzzle) => puzzle.id));
+    expect(anonymous.puzzles.every((puzzle) => puzzle.progress === null)).toBe(true);
+    expect(anonymous.heroes["kano-dracai-of-aether"]).toMatchObject({ name: expect.stringContaining("Kano"), types: ["Hero"] });
+    const serialized = JSON.stringify(anonymous);
+    for (const hidden of ["maximum", "inputHash", "puzzleKey", "solutions"]) expect(serialized).not.toContain(`"${hidden}"`);
+
+    const guestHeaders = guest();
+    await start(guestHeaders, "ira-03-borrowed-tempo");
+    expect((await list(guestHeaders)).puzzles.every((puzzle) => puzzle.progress === null)).toBe(true);
+
+    const { headers } = user();
+    await perfect(headers, "ira-01-finish-last");
+    await finishNow(headers, "dash-08-neutralized-pressure");
+    await finishNow(headers, "ira-02-blue-budget");
+    const active = await start(headers, "ira-03-borrowed-tempo");
+    const byId = new Map((await list(headers)).puzzles.map((puzzle) => [puzzle.puzzleId, puzzle.progress]));
+    expect(byId.get("ira-01-finish-last")).toEqual({ activeRunId: null, attempts: 1, completed: true, perfect: true });
+    expect(byId.get("dash-08-neutralized-pressure")).toEqual({ activeRunId: null, attempts: 1, completed: false, perfect: false });
+    expect(byId.get("ira-02-blue-budget")).toEqual({ activeRunId: null, attempts: 1, completed: true, perfect: false });
+    expect(byId.get("ira-03-borrowed-tempo")).toEqual({ activeRunId: active.runId, attempts: 1, completed: false, perfect: false });
+    expect(byId.get("ira-04-strike-fork")).toEqual({ activeRunId: null, attempts: 0, completed: false, perfect: false });
+    expect((await request("/puzzles", { authorization: "Bearer" })).status).toBe(401);
   });
 
   it("ranks by Pitch Perfect count, then completions, then attempts, then the earliest standing", async () => {

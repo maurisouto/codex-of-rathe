@@ -47,7 +47,7 @@ export function publicLegalActions(state: PitchPerfectState, lookedAt: readonly 
   return needsKanoLook(state, lookedAt) ? [{ kind: "look" }] : engine.legalActions(state);
 }
 
-function publicCard(id: string): PitchPerfectPublicCard {
+export function publicCard(id: string): PitchPerfectPublicCard {
   const { name, text, cost, pitch, power, classes, talents, types, subtypes, art } = CARDS[id]!;
   return { id, name, text, cost, pitch, power, classes, talents, types, subtypes, art };
 }

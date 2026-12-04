@@ -4,7 +4,8 @@ import { RequestIdentityError } from "@/server/auth/request-identity-error";
 import { resolveActorFromRequest } from "@/server/auth/resolve-actor";
 import { getPitchPerfectLeaderboard } from "./leaderboard";
 import {
-  actOnPitchPerfectRun, getPitchPerfectResult, getPitchPerfectRun, PitchPerfectError, startPitchPerfectRun,
+  actOnPitchPerfectRun, getPitchPerfectResult, getPitchPerfectRun, listPitchPerfectPuzzles, PitchPerfectError,
+  startPitchPerfectRun,
 } from "./store";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -88,6 +89,10 @@ pitchPerfectRoutes.onError((error, c) => {
   if (error instanceof PitchPerfectError) return c.json({ error: error.message, code: errorCodes[error.status] }, error.status);
   if (error instanceof RequestIdentityError) return c.json({ error: error.message, code: errorCodes[401] }, 401);
   throw error;
+});
+
+pitchPerfectRoutes.get("/puzzles", async (c) => {
+  return c.json(await listPitchPerfectPuzzles(await optionalActor(c.req.raw.headers)));
 });
 
 pitchPerfectRoutes.post("/runs", async (c) => {

@@ -53,6 +53,28 @@ export type PitchPerfectPuzzleBrief = {
   initialTokens: { type: string; count: number }[] | null;
 };
 
+/** One authenticated player's standing on a puzzle's active revision. */
+export type PitchPerfectPuzzleProgress = {
+  /** The player's unfinished run on this puzzle, if any; starting the puzzle resumes it. */
+  activeRunId: string | null;
+  /** Runs started on this puzzle revision. */
+  attempts: number;
+  /** TURN COMPLETE at least once. */
+  completed: boolean;
+  /** PITCH PERFECT at least once. */
+  perfect: boolean;
+};
+export type PitchPerfectPuzzleListing = PitchPerfectPuzzleBrief & {
+  /** Null for guests and anonymous requests. */
+  progress: PitchPerfectPuzzleProgress | null;
+};
+/** `GET /puzzles`: the active catalog in content order, with each hero's card text. */
+export type PitchPerfectPuzzleListResponse = {
+  contentVersion: string;
+  heroes: Record<string, PitchPerfectPublicCard>;
+  puzzles: PitchPerfectPuzzleListing[];
+};
+
 export type PitchPerfectScoreBreakdown = {
   physical: number; arcane?: number; damage: number; total: number;
   damageValue?: number; tokenValue?: number; tokens?: { type: string; count: number; weight: number; value: number }[];

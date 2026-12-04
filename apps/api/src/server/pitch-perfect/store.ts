@@ -1,13 +1,14 @@
 import {
   PITCH_PERFECT_CONTRACT_VERSION, PITCH_PERFECT_MAX_RUN_ACTIONS,
-  type PitchPerfectResult, type PitchPerfectRun, type PitchPerfectRunAction,
+  type PitchPerfectPublicCard, type PitchPerfectPuzzleListResponse, type PitchPerfectResult, type PitchPerfectRun,
+  type PitchPerfectRunAction,
 } from "@gac/shared/pitch-perfect";
 import type { Actor } from "@/lib/actor";
 import { prisma } from "@/lib/prisma";
 import type { PitchPerfectRun as StoredRun, Prisma } from "@/generated/prisma/client";
-import { getPitchPerfectPuzzle } from "./content";
+import { getPitchPerfectPuzzle, getPitchPerfectPuzzles, PITCH_PERFECT_CONTENT_VERSION } from "./content";
 import type { PitchPerfectPuzzle, PitchPerfectState } from "./engine/types";
-import { canonicalAction, publicLegalActions, puzzleBrief, toPublicView } from "./presentation";
+import { canonicalAction, publicCard, publicLegalActions, puzzleBrief, toPublicView } from "./presentation";
 import {
   applySessionAction, PitchPerfectIllegalActionError, scoreSession, startSession, type PitchPerfectSession,
 } from "./session";
@@ -100,6 +101,34 @@ export async function startPitchPerfectRun(actor: Actor, requestId: string, puzz
     }
     return record(runView(created), true);
   });
+}
+
+/**
+ * The active catalog. An authenticated player also gets their standing on each puzzle's active
+ * revision and any unfinished run; guests and anonymous requests get `progress: null`.
+ */
+export async function listPitchPerfectPuzzles(actor: Actor | null): Promise<PitchPerfectPuzzleListResponse> {
+  const entries = getPitchPerfectPuzzles();
+  const userId = actor?.kind === "user" ? actor.userId : null;
+  const [stats, active] = userId ? await Promise.all([
+    prisma.pitchPerfectStat.findMany({ where: { userId, puzzleKey: { in: entries.map((entry) => entry.puzzleKey) } } }),
+    prisma.pitchPerfectRun.findMany({ where: { ownerKey: ownerKey(actor!), status: "active" }, select: { id: true, puzzleId: true } }),
+  ]) : [[], []];
+  const statByKey = new Map(stats.map((stat) => [stat.puzzleKey, stat]));
+  const activeByPuzzle = new Map(active.map((run) => [run.puzzleId, run.id]));
+  const heroes: Record<string, PitchPerfectPublicCard> = {};
+  const puzzles = entries.map((entry) => {
+    heroes[entry.puzzle.hero] ??= publicCard(entry.puzzle.hero);
+    const stat = statByKey.get(entry.puzzleKey);
+    return {
+      ...puzzleBrief(entry.puzzle),
+      progress: userId ? {
+        activeRunId: activeByPuzzle.get(entry.id) ?? null, attempts: stat?.attempts ?? 0,
+        completed: (stat?.completions ?? 0) > 0, perfect: (stat?.perfects ?? 0) > 0,
+      } : null,
+    };
+  });
+  return { contentVersion: PITCH_PERFECT_CONTENT_VERSION, heroes, puzzles };
 }
 
 export async function getPitchPerfectRun(actor: Actor, id: string) {
