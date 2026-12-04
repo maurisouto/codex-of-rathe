@@ -10,6 +10,7 @@ import chronicleStyles from "@/features/chronicle/chronicle.module.css";
 import { cormorant } from "@/features/future-sight/fonts";
 import futureSightStyles from "@/features/future-sight/future-sight.module.css";
 import { Wordmark } from "@/features/future-sight/parts";
+import pitchPerfectStyles from "@/features/pitch-perfect/pitch-perfect.module.css";
 import runesStyles from "@/features/runes/runes.module.css";
 import threeStyles from "@/features/three-of-a-kind/three-of-a-kind.module.css";
 import tomeStyles from "@/features/tome/tome.module.css";
@@ -278,6 +279,24 @@ export default function HubHomePage() {
             <p className="mt-3 text-sm leading-relaxed text-[#dccbd6]">Think of a card. We&apos;ll read your mind. Hold it in your thoughts, answer truthfully, and see how long your card can stay hidden.</p>
             <Button asChild size="lg" variant="outline" data-hub-cta className={cn(futureSightStyles.hubCta, "mt-6 w-full sm:w-auto")}>
               <Link href="/future-sight" target="_blank" rel="noopener noreferrer">Enter Future Sight</Link>
+            </Button>
+          </Panel>
+          <Panel
+            variant="subtle"
+            className={cn(
+              hub.tile,
+              pitchPerfectStyles.hubTile,
+              "relative overflow-hidden border border-[#D9BC7A]/45 p-6 shadow-[0_0_28px_rgba(217,188,122,0.12)] sm:p-8",
+            )}
+            style={{ ["--hub-rgb" as string]: "217 188 122", ["--hub-logo-rgb" as string]: "229 191 87" }}
+          >
+            <div className="flex justify-center" data-hub-logo>
+              <Image src="/design/pitch-perfect/mark-compact.webp" width={115} height={112} alt="" className="h-12 w-auto sm:h-14" />
+            </div>
+            <h3 className="font-codex mt-3 text-xl font-semibold tracking-[0.08em] text-[#D9BC7A] sm:text-2xl">Pitch Perfect</h3>
+            <p className="mt-3 text-sm leading-relaxed text-[#BDB5A6]">Master the sequence. Play one turn of Flesh and Blood and find the line that no one can better.</p>
+            <Button asChild size="lg" variant="outline" data-hub-cta className={cn(pitchPerfectStyles.hubCta, "mt-6 w-full sm:w-auto")}>
+              <Link href="/pitch-perfect" target="_blank" rel="noopener noreferrer">Enter Pitch Perfect</Link>
             </Button>
           </Panel>
         </div>

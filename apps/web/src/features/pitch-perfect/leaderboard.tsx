@@ -26,7 +26,7 @@ export function Leaderboard({ data, selfId }: { data: PitchPerfectLeaderboardRes
       <div className={styles.panel}><table className={styles.table}>
         <caption className={styles.srOnly}>Pitch Perfect leaderboard</caption>
         <thead><tr>
-          <th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Pitch Perfect</th><th scope="col">Completed</th><th scope="col">Attempts</th><th scope="col">Standing reached</th>
+          <th scope="col">Rank</th><th scope="col">Player</th><th scope="col"><span className={styles.star} aria-hidden="true">★ </span>Pitch Perfect</th><th scope="col">Completed</th><th scope="col">Attempts</th><th scope="col">Standing reached</th>
         </tr></thead>
         <tbody>{data.entries.map((entry) => <Row key={entry.userId} entry={entry} self={entry.userId === selfId} />)}</tbody>
       </table></div>}

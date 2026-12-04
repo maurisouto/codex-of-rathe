@@ -1,14 +1,11 @@
-import type { CSSProperties } from "react";
 import type { PitchPerfectPublicCard } from "@gac/shared/pitch-perfect";
 import { cardName, pitchName, textSegments } from "./format";
 import styles from "./pitch-perfect.module.css";
 
-const PITCH_COLORS: Record<number, string> = { 1: "#d9636a", 2: "#e1c35c", 3: "#6e9fd6" };
-
 /** Pitch with its colour and its name, so it never depends on colour alone. */
 export function Pitch({ pitch }: { pitch: number | null }) {
   if (pitch === null) return null;
-  return <span className={styles.pitch} style={{ "--pitch": PITCH_COLORS[pitch] ?? "#a4aaa6" } as CSSProperties}>Pitch {pitch} ({pitchName(pitch)})</span>;
+  return <span className={styles.pitch} data-pitch={pitch}>Pitch {pitch} ({pitchName(pitch)})</span>;
 }
 
 export function CardText({ text }: { text: string }) {
@@ -30,7 +27,8 @@ export function CardArt({ card }: { card: PitchPerfectPublicCard }) {
 
 export function CardView({ card, wide = false, note }: { card: PitchPerfectPublicCard; wide?: boolean; note?: string }) {
   const typeLine = [...card.classes, ...card.talents, ...card.types].join(" ") + (card.subtypes.length ? ` – ${card.subtypes.join(" ")}` : "");
-  return <article className={styles.card} data-wide={wide} data-card-id={card.id}>
+  // The stripe repeats the Pitch chip for a known card; a face-down position (CardBack) never has one.
+  return <article className={styles.card} data-wide={wide} data-card-id={card.id} data-pitch={card.pitch ?? "none"}>
     <CardArt card={card} />
     <div className={styles.cardBody}>
       <strong>{cardName(card)}</strong>

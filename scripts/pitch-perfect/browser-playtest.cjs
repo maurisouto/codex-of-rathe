@@ -68,8 +68,10 @@ async function openPage(browser, name) {
     },
     overflow: () => evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"),
     async shot(file) {
-      const { data } = await browser.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true }, sessionId);
-      fs.writeFileSync(path.join(OUT, `${file}.png`), Buffer.from(data, "base64"));
+      // JPEG keeps tall textured pages under the DevTools message limit (a full-page PNG of the catalog is not) and
+      // past WebP's 16383 px height limit.
+      const { data } = await browser.send("Page.captureScreenshot", { format: "jpeg", quality: 85, captureBeyondViewport: true }, sessionId);
+      fs.writeFileSync(path.join(OUT, `${file}.jpg`), Buffer.from(data, "base64"));
     },
     async key(key) {
       const code = { Tab: 9, Enter: 13 }[key];

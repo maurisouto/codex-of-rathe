@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Ref } from "react";
 import type { PitchPerfectResult } from "@gac/shared/pitch-perfect";
 import styles from "./pitch-perfect.module.css";
@@ -26,9 +27,11 @@ function explanation(result: PitchPerfectResult) {
 export function ResultPanel({ result, headingRef }: { result: PitchPerfectResult; headingRef?: Ref<HTMLHeadingElement> }) {
   const { tone, badge } = outcome(result);
   const value = result.objective.type === "MAXIMUM_VALUE" ? result.breakdown : null;
-  return <section className={styles.panel} aria-labelledby="pitch-perfect-result">
+  return <section className={styles.panel} data-result={tone} aria-labelledby="pitch-perfect-result">
     <p className={styles.eyebrow}>Result</p>
+    {tone === "perfect" && <Image className={styles.seal} src="/design/pitch-perfect/mark-seal.webp" width={247} height={240} alt="" />}
     <h2 id="pitch-perfect-result" ref={headingRef} tabIndex={-1}><span className={styles.badge} data-tone={tone}>{tone === "perfect" ? "★ " : tone === "complete" ? "✓ " : ""}{badge}</span></h2>
+    {tone === "perfect" && <div className={styles.ornament} aria-hidden="true"><span>✦</span></div>}
     <p>{explanation(result)}</p>
     <ul className={styles.scoreGrid} aria-label="Final score">
       {value ? <>

@@ -1,19 +1,23 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SiteHeaderAuth } from "@/components/auth/site-header-auth";
 
-const navLink = "inline-flex min-h-11 items-center rounded-sm px-1 text-sm text-[var(--mist)] underline-offset-4 hover:text-[var(--parchment)] hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold-bright)] aria-[current=page]:text-[var(--parchment)] aria-[current=page]:underline";
+// Pitch Perfect palette (docs/pitch-perfect/STAGE-4-BRIEF.md): Obsidian #14181E, Gold #D9BC7A, Ivory #F2E8D5,
+// Ivory-dim #BDB5A6. Focus is Ivory, so it differs from the Gold borders.
+const focus = "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#F2E8D5]";
+const navLink = `inline-flex min-h-11 items-center rounded-sm px-1 text-sm text-[#BDB5A6] underline-offset-4 hover:text-[#F2E8D5] hover:underline ${focus} aria-[current=page]:text-[#F2E8D5] aria-[current=page]:underline`;
 
-/** Neutral Codex chrome until the Pitch Perfect brand stage adds its logo and colours. */
 export function PitchPerfectHeader() {
   const path = usePathname().replace(/\/+$/, "");
   const current = (href: string) => (path === href ? "page" : undefined);
   return (
-    <header className="border-b border-[var(--gold)]/25 bg-[var(--void)]/90 text-[var(--parchment)]">
+    <header className="border-b border-[#D9BC7A]/30 bg-[#14181E]/95 text-[#F2E8D5]">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 sm:px-6">
-        <Link href="/pitch-perfect" aria-current={current("/pitch-perfect")} className="font-display flex min-h-11 items-center rounded-sm text-lg font-semibold tracking-[0.12em] text-[var(--gold-bright)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold-bright)]">
+        <Link href="/pitch-perfect" aria-current={current("/pitch-perfect")} className={`font-display flex min-h-11 items-center gap-2.5 rounded-sm text-lg font-semibold tracking-[0.12em] text-[#D9BC7A] ${focus}`}>
+          <Image src="/design/pitch-perfect/mark-compact.webp" width={115} height={112} alt="" priority className="h-9 w-auto md:h-10" />
           Pitch Perfect
         </Link>
         <nav aria-label="Pitch Perfect" className="order-3 flex basis-full flex-wrap gap-x-4 md:order-none md:basis-auto md:flex-1">

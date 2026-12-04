@@ -22,7 +22,7 @@ export function RunStats({ run }: { run: PitchPerfectRun }) {
   const value = state.valueProfile === true;
   const generated = Object.entries((state.valueGenerated ?? {}) as Record<string, number>);
   return <ul className={styles.stats} aria-label="Turn status">
-    <li className={styles.stat}><span>Resources</span><strong>{state.resources}</strong></li>
+    <li className={styles.stat} data-stat="resources"><span>Resources</span><strong>{state.resources}</strong></li>
     <li className={styles.stat}><span>Action points</span><strong>{state.actionPoints}</strong></li>
     <li className={styles.stat}><span>Physical damage</span><strong>{state.physical}</strong></li>
     {arcane !== null && <li className={styles.stat}><span>Arcane damage</span><strong>{arcane}</strong></li>}

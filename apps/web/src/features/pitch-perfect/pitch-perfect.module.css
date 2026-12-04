@@ -1,35 +1,56 @@
-/* Pitch Perfect uses the neutral Codex palette until its brand stage. Gold is the accent and the focus colour. */
-.root{color:var(--parchment);line-height:1.5;min-width:0}
+/* Pitch Perfect identity (docs/pitch-perfect/STAGE-4-BRIEF.md). Gold is the accent and the control border; focus is
+   Ivory so it never matches a border. Red, Yellow and Blue mean pitch and nothing else: dots, stripes and borders
+   beside a text label, never text or a fill behind text. */
+.root{
+  --pp-obsidian:#14181E;--pp-graphite:#242B35;--pp-gold:#D9BC7A;--pp-ivory:#F2E8D5;--pp-ivory-dim:#BDB5A6;
+  --pp-red:#D25B55;--pp-yellow:#E5BF57;--pp-blue:#568DCE;
+  color:var(--pp-ivory);line-height:1.5;min-width:0;padding:4px 20px 24px;border-radius:16px;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%,rgb(217 188 122 / 12%),transparent 70%),
+    repeating-linear-gradient(115deg,rgb(217 188 122 / 2.5%) 0 1px,transparent 1px 22px),
+    linear-gradient(160deg,rgb(20 24 30 / 90%) 0%,rgb(36 43 53 / 90%) 55%,rgb(20 24 30 / 90%) 100%),
+    url("/assets/guess-panel.png") center/cover;
+  background-blend-mode:normal,normal,normal,soft-light;
+}
 .root *{box-sizing:border-box}
-.root :is(a,button,input,select,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:6px}
+.root :is(a,button,input,select,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--pp-ivory);outline-offset:3px;border-radius:6px}
 .root [tabindex="-1"]:focus{outline:none}
-.main{max-width:1152px;margin:0 auto;padding:16px 0 48px;min-width:0}
-.main h1,.main h2,.main h3{font-family:var(--font-display),serif;letter-spacing:.04em;line-height:1.2;color:var(--parchment)}
+.main{max-width:1152px;margin:0 auto;padding:16px 0 24px;min-width:0}
+.main h1,.main h2,.main h3{font-family:var(--font-display),serif;letter-spacing:.04em;line-height:1.2}
+.main h1,.main h2{color:var(--pp-gold)}
+.main h3{color:var(--pp-ivory)}
 .main h1{font-size:1.8rem;margin:0 0 8px}.main h2{font-size:1.25rem;margin:24px 0 10px}.main h3{font-size:1.05rem;margin:0 0 6px}
 .main p{margin:6px 0}
-.main a:not([class]){color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px}
-.lead{color:var(--mist);font-size:1.05rem}.muted{color:var(--mist);font-size:.9rem}
-.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);margin:0}
+.main a:not([class]){color:var(--pp-gold);text-decoration:underline;text-underline-offset:3px}
+.lead{color:var(--pp-ivory-dim);font-size:1.05rem}.muted{color:var(--pp-ivory-dim);font-size:.9rem}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pp-gold);margin:0}
 .srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.star{color:var(--pp-gold)}
 
-.panel{border:1px solid rgb(201 162 39 / 22%);border-radius:12px;padding:16px;background:rgb(18 10 22 / 82%);min-width:0}
+/* Brand imagery: the owner's raster logos, on dark surfaces only. */
+.heroLogo{margin:4px auto 8px!important;text-align:center;line-height:0}
+.heroLogo img{display:block;width:400px;max-width:100%;height:auto;margin:0 auto}
+.heroLead{text-align:center}
+.masthead{display:block;width:360px;max-width:100%;height:auto;margin:4px 0 12px}
+
+.panel{border:1px solid rgb(217 188 122 / 28%);border-radius:12px;padding:16px;background:rgb(36 43 53 / 88%);box-shadow:inset 0 1px 0 rgb(242 232 213 / 6%);min-width:0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .error{border:1px solid #e0909c;background:#3a1621;color:#ffe3e6;border-radius:10px;padding:10px 14px;margin:12px 0}
-.notice{border:1px solid rgb(201 162 39 / 50%);background:rgb(201 162 39 / 10%);border-radius:10px;padding:10px 14px;margin:12px 0}
+.notice{border:1px solid rgb(217 188 122 / 50%);background:rgb(217 188 122 / 10%);border-radius:10px;padding:10px 14px;margin:12px 0}
 
 /* Catalog */
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .field label{font-weight:600;font-size:.9rem}
-.select{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid rgb(201 162 39 / 40%);background:var(--void);color:var(--parchment);font-size:1rem;max-width:100%}
+.select{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid rgb(217 188 122 / 55%);background:var(--pp-obsidian);color:var(--pp-ivory);font-size:1rem;max-width:100%}
 .puzzles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .puzzle{display:flex;flex-direction:column;gap:8px;height:100%}
 .puzzle h3{overflow-wrap:anywhere}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
-.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid rgb(220 203 214 / 35%);font-size:.8rem;color:var(--parchment)}
-.tag[data-tone=perfect]{border-color:var(--gold-bright);color:var(--gold-bright);font-weight:700}
-.tag[data-tone=complete]{border-color:#9fe6b8;color:#9fe6b8}
-.tag[data-tone=active]{border-color:#9ccbff;color:#cfe5ff}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid rgb(242 232 213 / 30%);font-size:.8rem;color:var(--pp-ivory)}
+.tag[data-tone=perfect]{background:linear-gradient(135deg,var(--pp-gold),var(--pp-yellow));border-color:var(--pp-gold);color:var(--pp-obsidian);font-weight:700}
+.tag[data-tone=complete]{border-color:var(--pp-ivory);color:var(--pp-ivory)}
+.tag[data-tone=active]{border-style:dashed;border-color:var(--pp-ivory-dim);color:var(--pp-ivory-dim)}
 .puzzle .actions{margin-top:auto}
 .heroLine{display:flex;align-items:center;gap:10px;min-width:0}
 .heroLine img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
@@ -37,12 +58,13 @@
 /* Play */
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
 .top > div{min-width:0}
-.heroAbility{border-left:3px solid var(--gold);padding:6px 12px;margin:10px 0 0;background:rgb(201 162 39 / 7%);border-radius:0 8px 8px 0;max-width:720px}
+.heroAbility{border-left:3px solid var(--pp-gold);padding:6px 12px;margin:10px 0 0;background:rgb(36 43 53 / 88%);border-radius:0 8px 8px 0;max-width:720px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:14px 0;list-style:none;padding:0}
-.stat{border:1px solid rgb(220 203 214 / 22%);border-radius:10px;padding:8px 10px;background:rgb(12 6 18 / 70%);min-width:0}
-.stat span{display:block;font-size:.75rem;color:var(--mist);text-transform:uppercase;letter-spacing:.08em}
-.stat strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
-.stat small{display:block;color:var(--mist);font-size:.75rem}
+.stat{border:1px solid rgb(217 188 122 / 20%);border-radius:10px;padding:8px 10px;background:rgb(36 43 53 / 88%);min-width:0}
+.stat span{display:block;font-size:.75rem;color:var(--pp-ivory-dim);text-transform:uppercase;letter-spacing:.08em}
+.stat strong{font-family:var(--font-mono),ui-monospace,monospace;font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--pp-ivory)}
+.stat[data-stat=resources] strong{color:var(--pp-gold)}
+.stat small{display:block;color:var(--pp-ivory-dim);font-size:.75rem}
 .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
 .column{display:flex;flex-direction:column;gap:16px;min-width:0}
 
@@ -50,80 +72,106 @@
 .section{margin-top:14px}
 .section h3{display:flex;align-items:center;gap:8px}
 .groups{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
-.group{border:1px solid rgb(220 203 214 / 22%);border-radius:10px;background:rgb(12 6 18 / 60%);min-width:0}
+.group{border:1px solid rgb(217 188 122 / 20%);border-radius:10px;background:rgb(20 24 30 / 55%);min-width:0}
 .groupHead{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;flex-wrap:wrap}
 .groupTitle{font-weight:600;overflow-wrap:anywhere;min-width:0}
 .variants{list-style:none;padding:0 12px 12px;margin:0;display:flex;flex-direction:column;gap:8px}
-.actionButton{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid rgb(201 162 39 / 55%);background:rgb(201 162 39 / 8%);color:var(--parchment);font:inherit;text-align:left;cursor:pointer}
-.actionButton:hover{background:rgb(201 162 39 / 18%);border-color:var(--gold-bright)}
+.actionButton{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid rgb(217 188 122 / 55%);background:var(--pp-graphite);color:var(--pp-ivory);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.actionButton:hover{border-color:var(--pp-gold);background:#2c3440}
 .actionButton[aria-disabled=true]{opacity:.55;cursor:progress}
-.actionButton[data-kind=finish]{border-color:rgb(224 144 156 / 70%);background:rgb(224 144 156 / 8%)}
+.actionButton[data-kind=finish]{border:2px solid var(--pp-ivory)}
 .actionButton[data-kind=resolve],.actionButton[data-kind=look]{border-width:2px}
-.verb{flex:none;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;padding:2px 8px;border-radius:999px;border:1px solid currentColor;color:var(--gold-bright)}
-.actionButton[data-kind=finish] .verb{color:#ffb0bf}
-.toggle{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid rgb(220 203 214 / 40%);background:transparent;color:var(--parchment);font:inherit;font-size:.9rem;cursor:pointer;flex:none}
-.toggle:hover{border-color:var(--gold-bright)}
+.verb{flex:none;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;padding:2px 8px;border-radius:999px;border:1px solid currentColor;color:var(--pp-gold)}
+.actionButton[data-kind=finish] .verb{color:var(--pp-ivory)}
+.toggle{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid rgb(242 232 213 / 40%);background:transparent;color:var(--pp-ivory);font:inherit;font-size:.9rem;cursor:pointer;flex:none}
+.toggle:hover{border-color:var(--pp-gold)}
 
 .zone{min-width:0}
-.zone > summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-family:var(--font-display),serif;letter-spacing:.04em}
+.zone > summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-family:var(--font-display),serif;letter-spacing:.04em;color:var(--pp-gold)}
 .cards{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px;border:1px solid rgb(220 203 214 / 22%);border-radius:10px;background:rgb(12 6 18 / 65%);min-width:0}
+/* A 4 px stripe in the card's pitch colour beside the "Pitch N (Colour)" chip; cards without pitch get Gold 20%. */
+.card{--stripe:rgb(217 188 122 / 20%);display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px 10px 10px 14px;border:1px solid rgb(217 188 122 / 20%);border-left:4px solid var(--stripe);border-radius:10px;background:var(--pp-graphite);min-width:0}
+.card[data-pitch="1"]{--stripe:var(--pp-red)}
+.card[data-pitch="2"]{--stripe:var(--pp-yellow)}
+.card[data-pitch="3"]{--stripe:var(--pp-blue)}
 .card[data-wide=true]{grid-template-columns:96px minmax(0,1fr)}
-.cardArt{position:relative;aspect-ratio:5/7;border-radius:6px;overflow:hidden;background:linear-gradient(150deg,#2a1530,#0c0612);border:1px solid rgb(220 203 214 / 18%)}
+.cardArt{position:relative;aspect-ratio:5/7;border-radius:6px;overflow:hidden;background:linear-gradient(150deg,#2c3440,var(--pp-obsidian));border:1px solid rgb(242 232 213 / 18%)}
 .cardArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cardArt span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.7rem;color:var(--mist);padding:4px}
+.cardArt span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.7rem;color:var(--pp-ivory-dim);padding:4px}
 .cardArt[data-missing=false] span{display:none}
 .cardBody{min-width:0}
-.cardBody strong{display:block;overflow-wrap:anywhere}
-.cardMeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.78rem;color:var(--mist);margin:2px 0 4px}
+.cardBody strong{display:block;overflow-wrap:anywhere;font-weight:600}
+.cardMeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.78rem;color:var(--pp-ivory-dim);margin:2px 0 4px}
 .cardText{font-size:.85rem;white-space:pre-line;overflow-wrap:anywhere;margin:0}
-.cardText b{color:var(--parchment);font-weight:700}
-.symbol{font-variant:small-caps;font-weight:600;color:var(--gold-bright)}
-.pitch{display:inline-flex;align-items:center;gap:5px}
-.pitch::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pitch);box-shadow:0 0 0 1px #000a}
-.back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:10px;border-radius:10px;border:1px dashed rgb(220 203 214 / 45%);background:repeating-linear-gradient(135deg,rgb(201 162 39 / 7%) 0 8px,transparent 8px 16px),#120a16;text-align:center}
-.back strong{font-size:.9rem}.back small{color:var(--mist)}
+.cardText b{color:var(--pp-ivory);font-weight:700}
+.symbol{font-variant:small-caps;font-weight:600;color:var(--pp-gold)}
+.pitch{display:inline-flex;align-items:center;gap:6px}
+.pitch::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--dot,var(--pp-ivory-dim));box-shadow:0 0 0 1px var(--pp-obsidian)}
+.pitch[data-pitch="1"]{--dot:var(--pp-red)}
+.pitch[data-pitch="2"]{--dot:var(--pp-yellow)}
+.pitch[data-pitch="3"]{--dot:var(--pp-blue)}
+/* A face-down position: Obsidian with a Gold inset frame and a centred four-point star. Never a pitch colour, which
+   would leak the hidden card. */
+.back{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:28px 10px 10px;border-radius:10px;border:1px solid rgb(217 188 122 / 40%);background:var(--pp-obsidian);box-shadow:inset 0 0 0 4px var(--pp-obsidian),inset 0 0 0 5px rgb(217 188 122 / 40%);text-align:center}
+.back::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;transform:translateX(-50%);background:var(--pp-gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.back strong{font-size:.9rem}.back small{color:var(--pp-ivory-dim)}
 .deckList{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .deckList .card{grid-template-columns:48px minmax(0,1fr)}
-.empty{color:var(--mist);font-size:.9rem;margin:6px 0}
+.empty{color:var(--pp-ivory-dim);font-size:.9rem;margin:6px 0}
 .chain{list-style:none;padding:0;margin:8px 0 0;counter-reset:link}
-.chain li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgb(220 203 214 / 15%)}
+.chain li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgb(242 232 213 / 15%)}
 .history{margin:8px 0 0;padding-left:22px}
 .history li{margin:4px 0;overflow-wrap:anywhere}
 
-/* Result */
-.badge{display:inline-block;font-family:var(--font-display),serif;letter-spacing:.14em;font-size:1.6rem;font-weight:700;padding:6px 16px;border-radius:10px;border:2px solid currentColor;margin:4px 0 8px}
-.badge[data-tone=perfect]{color:var(--gold-bright);box-shadow:0 0 28px rgb(201 162 39 / 35%)}
-.badge[data-tone=complete]{color:#9fe6b8}
-.badge[data-tone=missed]{color:#ffb0bf}
+/* Result: the three states differ by text, glyph, size, fill and ornament, not by colour alone. */
+.badge{position:relative;overflow:hidden;display:inline-block;font-family:var(--font-display),serif;text-transform:uppercase;letter-spacing:.14em;font-weight:700;padding:6px 16px;border-radius:10px;margin:4px 0 8px}
+.badge[data-tone=perfect]{font-size:1.75rem;color:var(--pp-obsidian);background:linear-gradient(135deg,var(--pp-gold),var(--pp-yellow));border:2px solid var(--pp-gold);box-shadow:0 0 32px rgb(217 188 122 / 40%)}
+.badge[data-tone=perfect]::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255 / 45%) 50%,transparent 70%);transform:translateX(-120%);animation:shine 700ms ease-out 200ms 1 both}
+.badge[data-tone=complete]{font-size:1.4rem;color:var(--pp-ivory);background:var(--pp-graphite);border:1px solid rgb(242 232 213 / 40%)}
+.badge[data-tone=missed]{font-size:1.25rem;color:var(--pp-ivory-dim);background:transparent;border:1px dashed rgb(242 232 213 / 30%)}
+@keyframes shine{to{transform:translateX(120%)}}
+.panel[data-result=perfect]{text-align:center}
+.panel[data-result=perfect] .scoreGrid{text-align:left}
+.seal{display:block;width:auto;height:96px;margin:4px auto 4px}
+.ornament{display:flex;align-items:center;gap:10px;max-width:320px;margin:0 auto 10px;color:var(--pp-gold);font-size:.9rem}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--pp-gold))}
+.ornament::after{background:linear-gradient(90deg,var(--pp-gold),transparent)}
 .scoreGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;list-style:none;padding:0;margin:12px 0}
 
 /* Tables */
 .table{width:100%;border-collapse:collapse;font-size:.95rem}
-.table th,.table td{padding:10px 8px;border-bottom:1px solid rgb(220 203 214 / 18%);text-align:left;vertical-align:top}
-.table th{color:var(--mist);font-weight:600;font-size:.82rem}
+.table th,.table td{padding:10px 8px;border-bottom:1px solid rgb(242 232 213 / 18%);text-align:left;vertical-align:top}
+.table th{color:var(--pp-ivory-dim);font-weight:600;font-size:.82rem}
 .table td{overflow-wrap:anywhere}
-.numeric{font-variant-numeric:tabular-nums;white-space:nowrap}
-.table tr[data-self=true]{background:rgb(201 162 39 / 10%)}
+.numeric{font-family:var(--font-mono),ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table tr[data-self=true]{background:rgb(217 188 122 / 10%)}
 
 /* Help */
 .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:12px 0}
-.faq details{border-bottom:1px solid rgb(220 203 214 / 18%);padding:6px 0}
+.faq details{border-bottom:1px solid rgb(242 232 213 / 18%);padding:6px 0}
 .faq summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 
 .dialogBody{display:flex;flex-direction:column;gap:8px}
 
+/* Codex hub tile: the Future Sight recipe in Pitch Perfect colours. */
+.hubTile{background:radial-gradient(ellipse 70% 45% at 50% 0%,rgb(217 188 122 / 20%),transparent 70%),linear-gradient(160deg,rgb(20 24 30 / 90%),rgb(36 43 53 / 90%) 55%,rgb(20 24 30 / 90%)),url("/assets/guess-panel.png") center/cover;background-blend-mode:normal,normal,soft-light}
+.hubCta{border-color:#D9BC7A!important;color:#F2E8D5!important;background:transparent!important}
+
 @media(max-width:899px){.layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:639px){
+  .root{padding:4px 12px 20px}
   .main h1{font-size:1.45rem}
+  .heroLogo img{width:260px}
+  .masthead{width:260px}
+  .seal{height:80px}
   .steps{grid-template-columns:1fr}
   .puzzles{grid-template-columns:minmax(0,1fr)}
   .cards{grid-template-columns:minmax(0,1fr)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-  .table tr{display:block;padding:8px 0;border-bottom:1px solid rgb(220 203 214 / 18%)}
+  .table tr{display:block;padding:8px 0;border-bottom:1px solid rgb(242 232 213 / 18%)}
   .table td{display:block;border:0;padding:2px 0}
-  .table td[data-label]::before{content:attr(data-label) ": ";color:var(--mist);font-size:.85rem}
+  .table td[data-label]::before{content:attr(data-label) ": ";color:var(--pp-ivory-dim);font-size:.85rem}
 }
 @media(prefers-reduced-motion:reduce){.root *,.root *::before,.root *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.root :is(a,button,input,select,summary):focus-visible{outline:3px solid Highlight}.pitch::before{forced-color-adjust:none}}
