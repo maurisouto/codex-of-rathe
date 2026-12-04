@@ -1,0 +1,310 @@
+// Pitch Perfect Stage 4 identity checks in a real browser (same prerequisites as browser-playtest.cjs).
+// Then: node --experimental-websocket scripts/pitch-perfect/brand-check.cjs
+// - Codex hub: 8 tiles, the Pitch Perfect tile, no horizontal overflow at 390 and 1280.
+// - Contrast measured on the rendered pixels: for each element the text (or the border, stripe or dot) is hidden,
+//   the exact region behind it is captured, and the worst ratio against every backdrop pixel must reach 4.5:1 for
+//   text (3:1 for 24 px, or 18.66 px bold) and 3:1 for borders, pitch stripes and dots.
+// - Face-down deck positions carry no pitch colour; revealed and pitched cards carry the stripe and chip.
+// - Tab icons, logo alt text, and the Ivory focus ring.
+// - The PITCH PERFECT shine, paused across its sweep: it must never cover the letters, and the badge text must keep
+//   its contrast at every point. Reaching PITCH PERFECT uses ira-01's certified trace from the oracle file
+//   (see browser-playtest.cjs for how to write /tmp/pitch-perfect-oracle.json).
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const CDP = process.env.PITCH_PERFECT_CDP_URL ?? "http://127.0.0.1:9333";
+const APP = process.env.PITCH_PERFECT_APP_URL ?? "http://localhost:3100";
+const OUT = process.env.PITCH_PERFECT_SCREENSHOTS ?? "/tmp/pitch-perfect-brand";
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+fs.mkdirSync(OUT, { recursive: true });
+
+const sharp = require(path.join(__dirname, "../../node_modules/sharp"));
+const mix = (a, b, t) => a.map((value, index) => value + (b[index] - value) * t);
+const luminance = ([r, g, b]) => {
+  const channel = (value) => { const c = value / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+const ratio = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const over = (top, bottom) => mix(bottom, top.slice(0, 3), top[3]);
+
+const MEASURE_CSS = `
+[data-pp-measure=text][data-pp-measure],[data-pp-measure=text][data-pp-measure] *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;border-color:transparent!important;transition:none!important}
+[data-pp-measure=text][data-pp-measure] img,[data-pp-measure=text][data-pp-measure] *::before,[data-pp-measure=text][data-pp-measure] *::after,[data-pp-measure=text][data-pp-measure]::before,[data-pp-measure=text][data-pp-measure]::after{visibility:hidden!important}
+[data-pp-measure=textOnly][data-pp-measure]{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+[data-pp-measure=borderTopColor][data-pp-measure]{border-top-color:transparent!important;transition:none!important}
+[data-pp-measure=borderLeftColor][data-pp-measure]{border-left-color:transparent!important;transition:none!important}
+[data-pp-measure=pseudo][data-pp-measure]::before{visibility:hidden!important}`;
+
+/** In the page: marks the element, and returns its colour, size class and the region to capture. */
+const PREPARE = `((check) => {
+  if (!document.getElementById('pp-measure')) document.head.append(Object.assign(document.createElement('style'), { id: 'pp-measure', textContent: ${JSON.stringify(MEASURE_CSS)} }));
+  // A previous measurement's restored colours may still be transitioning back; settle them before reading.
+  document.getAnimations().filter((animation) => animation instanceof CSSTransition).forEach((animation) => animation.finish());
+  const element = [...document.querySelectorAll(check.selector)].find((e) => e.getClientRects().length);
+  if (!element) return null;
+  element.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const ctx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const parse = (value) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = 'rgba(0,0,0,0)'; ctx.fillStyle = value; ctx.fillRect(0, 0, 1, 1); const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data; return [r, g, b, a / 255]; };
+  const style = getComputedStyle(element);
+  const property = check.property ?? 'color';
+  let fg, rect, mode;
+  if (check.pseudo) {
+    fg = parse(getComputedStyle(element, '::before').backgroundColor); mode = 'pseudo';
+    const box = element.getBoundingClientRect(); const size = parseFloat(getComputedStyle(element, '::before').width);
+    rect = { x: box.x, y: box.y + (box.height - size) / 2, width: size, height: size };
+  } else if (property === 'color') {
+    // keepPseudo: hide only the letters, so a ::before/::after layer (the badge shine) stays in the measured backdrop.
+    fg = parse(style.color); mode = check.keepPseudo ? 'textOnly' : 'text';
+    const range = document.createRange(); range.selectNodeContents(element); rect = range.getBoundingClientRect();
+  } else {
+    fg = parse(style[property]); mode = property;
+    const box = element.getBoundingClientRect();
+    rect = property === 'borderLeftColor' ? { x: box.x, y: box.y + 8, width: parseFloat(style.borderLeftWidth), height: box.height - 16 }
+      : { x: box.x + 8, y: box.y, width: box.width - 16, height: parseFloat(style.borderTopWidth) };
+  }
+  element.setAttribute('data-pp-measure', mode);
+  // An inline !important declaration outranks any stylesheet's, including a tile's own !important border colour.
+  if (mode.startsWith('border')) { element.style.setProperty('transition', 'none', 'important'); element.style.setProperty(mode === 'borderTopColor' ? 'border-top-color' : 'border-left-color', 'transparent', 'important'); }
+  // Only what is on screen can be captured: clamp the region to the viewport.
+  const x0 = Math.max(rect.x, 0), y0 = Math.max(rect.y, 0), x1 = Math.min(rect.x + rect.width, innerWidth), y1 = Math.min(rect.y + rect.height, innerHeight);
+  rect = { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+  const fontSize = parseFloat(style.fontSize), bold = Number(style.fontWeight) >= 700;
+  return { fg, large: fontSize >= 24 || (bold && fontSize >= 18.66), clip: { x: rect.x + scrollX, y: rect.y + scrollY, width: Math.max(1, rect.width), height: Math.max(1, rect.height), scale: 1 } };
+})`;
+
+async function main() {
+  const { webSocketDebuggerUrl } = await (await fetch(`${CDP}/json/version`)).json();
+  const ws = new WebSocket(webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+  ws.onclose = () => { console.error("DevTools connection closed."); process.exit(1); };
+  let next = 0; const pending = new Map();
+  ws.onmessage = ({ data }) => {
+    const message = JSON.parse(data); const entry = message.id && pending.get(message.id);
+    if (entry) { pending.delete(message.id); message.error ? entry.reject(new Error(message.error.message)) : entry.resolve(message.result); }
+  };
+  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+    const id = ++next; pending.set(id, { resolve, reject }); ws.send(JSON.stringify({ id, method, params, sessionId }));
+  });
+  const { browserContextId } = await send("Target.createBrowserContext");
+  const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
+  const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+  await send("Runtime.enable", {}, sessionId);
+  await send("Emulation.setFocusEmulationEnabled", { enabled: true }, sessionId);
+  const evaluate = async (expression) => {
+    const result = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }, sessionId);
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? expression);
+    return result.result.value;
+  };
+  const waitFor = async (expression, label) => {
+    for (const end = Date.now() + 30_000; Date.now() < end; await sleep(120)) if (await evaluate(expression).catch(() => false)) return;
+    throw new Error(`Timed out waiting for ${label}.`);
+  };
+  const goto = async (url) => { await send("Page.navigate", { url: APP + url }, sessionId); await sleep(500); await waitFor("document.readyState === 'complete' && !document.body.innerText.includes('Loading your session')", url); await sleep(600); };
+  const viewport = (width, height, mobile) => send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile }, sessionId);
+  const shot = async (file, full = true) => {
+    const { data } = await send("Page.captureScreenshot", { format: "jpeg", quality: 88, captureBeyondViewport: full }, sessionId);
+    fs.writeFileSync(path.join(OUT, `${file}.jpg`), Buffer.from(data, "base64"));
+  };
+  const overflow = () => evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth");
+  const report = [];
+  const failures = [];
+  const contrast = async (where, checks) => {
+    for (const check of checks) {
+      const item = await evaluate(`${PREPARE}(${JSON.stringify(check)})`);
+      if (!item) { assert.ok(check.optional, `${where}: ${check.label} not rendered`); continue; }
+      await sleep(120);
+      const { data } = await send("Page.captureScreenshot", { format: "png", clip: item.clip, captureBeyondViewport: false }, sessionId);
+      await evaluate("document.querySelectorAll('[data-pp-measure]').forEach((e) => { e.removeAttribute('data-pp-measure'); ['transition', 'border-top-color', 'border-left-color'].forEach((p) => e.style.removeProperty(p)); })");
+      const { data: pixels, info } = await sharp(Buffer.from(data, "base64")).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      let worst = Infinity, lightest = 0, darkest = 1;
+      for (let index = 0; index < pixels.length; index += info.channels) {
+        const backdrop = [pixels[index], pixels[index + 1], pixels[index + 2]];
+        worst = Math.min(worst, ratio(over(item.fg, backdrop), backdrop));
+        const l = luminance(backdrop); lightest = Math.max(lightest, l); darkest = Math.min(darkest, l);
+      }
+      const need = check.need ?? (item.large ? 3 : 4.5);
+      report.push(`  ${worst >= need ? "ok  " : "FAIL"} ${where} · ${check.label}: ${worst.toFixed(2)}:1 (needs ${need}; ${info.width}×${info.height} px, backdrop luminance ${darkest.toFixed(3)}–${lightest.toFixed(3)})`);
+      if (worst < need) failures.push(`${where} · ${check.label}: ${worst.toFixed(2)} < ${need}`);
+    }
+  };
+
+  for (const [name, width, height, mobile] of [["mobile", 390, 844, true], ["desktop", 1280, 900, false]]) {
+    await viewport(width, height, mobile);
+    // Hub
+    await goto("/");
+    const tiles = await evaluate("document.querySelectorAll('[data-hub-cta]').length");
+    assert.equal(tiles, 8);
+    const tile = await evaluate("(() => { const a = [...document.querySelectorAll('[data-hub-cta] , a[data-hub-cta]')].find((e) => e.textContent.includes('Pitch Perfect')); const link = a.tagName === 'A' ? a : a.querySelector('a'); return { href: link.getAttribute('href'), target: link.target, h3: a.closest('[class*=hubTile]').querySelector('h3').textContent }; })()");
+    assert.deepEqual(tile, { href: "/pitch-perfect", target: "_blank", h3: "Pitch Perfect" });
+    assert.equal(await overflow(), 0);
+    report.push(`${name} hub: ${tiles} tiles, Pitch Perfect tile ${JSON.stringify(tile)}, overflow 0`);
+    await evaluate("document.querySelector('[class*=hubTile] h3')?.closest('[class*=hubTile]') && [...document.querySelectorAll('h3')].find((h) => h.textContent === 'Pitch Perfect').scrollIntoView({ block: 'center' })");
+    await shot(`${name}-hub`);
+    await contrast(`${name} hub tile`, [
+      { label: "title (Gold)", selector: "[class*=pitch-perfect-module][class*=hubTile] h3.font-codex" },
+      { label: "description (Ivory-dim)", selector: "[class*=pitch-perfect-module][class*=hubTile] p" },
+      { label: "CTA text (Ivory)", selector: "[class*=pitch-perfect-module][class*=hubTile] [data-hub-cta]" },
+      { label: "CTA border (Gold)", selector: "[class*=pitch-perfect-module][class*=hubTile] [data-hub-cta]", property: "borderTopColor", need: 3 },
+    ]);
+
+    // Catalog
+    await goto("/pitch-perfect");
+    await waitFor("document.querySelectorAll('[data-puzzle-id]').length === 71", "catalog");
+    const hero = await evaluate("(() => { const img = document.querySelector('h1 img'); return { alt: img.alt, width: Math.round(img.getBoundingClientRect().width), src: img.currentSrc.includes('logo-hero') }; })()");
+    assert.equal(hero.alt, "Pitch Perfect"); assert.equal(hero.width, mobile ? 260 : 400); assert.ok(hero.src);
+    const icons = await evaluate("[...document.querySelectorAll('link[rel~=icon], link[rel=apple-touch-icon]')].map((l) => l.rel + ' ' + l.getAttribute('href').split('?')[0])");
+    assert.ok(icons.some((entry) => entry.endsWith("/design/pitch-perfect/icon-32.png")));
+    assert.ok(icons.some((entry) => entry.startsWith("apple-touch-icon") && entry.endsWith("/design/pitch-perfect/icon-180.png")));
+    const header = await evaluate("(() => { const brand = document.querySelector('header a[href=\"/pitch-perfect\"]'); const img = brand.querySelector('img'); return { name: brand.textContent.trim(), alt: img.alt, height: Math.round(img.getBoundingClientRect().height) }; })()");
+    assert.deepEqual(header, { name: "Pitch Perfect", alt: "", height: mobile ? 36 : 40 });
+    assert.equal(await overflow(), 0);
+    report.push(`${name} catalog: hero logo ${JSON.stringify(hero)}; header mark ${JSON.stringify(header)}; icons ${JSON.stringify(icons)}; overflow 0`);
+    await shot(`${name}-catalog-hero`, false);
+    await contrast(`${name} catalog`, [
+      { label: "header nav (Ivory-dim)", selector: "header nav a:not([aria-current])", optional: true },
+      { label: "eyebrow (Gold)", selector: "[class*=eyebrow]" },
+      { label: "lead (Ivory-dim)", selector: "[class*=heroLead]" },
+      { label: "h2 (Gold)", selector: "main h2" },
+      { label: "puzzle h3 (Ivory)", selector: "[data-puzzle-id] h3" },
+      { label: "tag (Ivory)", selector: "[data-puzzle-id] [class*=tag]" },
+      { label: "select border (Gold 55%)", selector: "select", property: "borderTopColor", need: 3 },
+      { label: "Start puzzle text", selector: "[data-puzzle-id] a[class*=actionButton]" },
+      { label: "Start puzzle border (Gold 55%)", selector: "[data-puzzle-id] a[class*=actionButton]", property: "borderTopColor", need: 3 },
+    ]);
+
+    // Help masthead
+    await goto("/pitch-perfect/help");
+    const masthead = await evaluate("(() => { const img = document.querySelector('main img[class*=masthead]'); return { alt: img.alt, width: Math.round(img.getBoundingClientRect().width), h1: document.querySelector('main h1').textContent }; })()");
+    assert.deepEqual(masthead, { alt: "", width: mobile ? 260 : 360, h1: "How to play" });
+    assert.equal(await overflow(), 0);
+    report.push(`${name} help: masthead ${JSON.stringify(masthead)}, overflow 0`);
+    await shot(`${name}-help-masthead`, false);
+
+    // Play: a revealed top card and a face-down position, then a pitched card.
+    await goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
+    await waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
+    await evaluate("document.querySelectorAll('details').forEach((d) => d.open = true)");
+    const before = await evaluate(`(() => {
+      const backs = [...document.querySelectorAll('[data-face-down]')];
+      return backs.map((back) => { const s = getComputedStyle(back), b = getComputedStyle(back, '::before');
+        return { text: back.innerText.replace(/\\s+/g, ' '), hasPitchAttr: back.hasAttribute('data-pitch') || !!back.closest('[data-pitch]'), border: s.borderTopColor, borderLeft: s.borderLeftColor, background: s.backgroundColor, star: b.backgroundColor, shadow: s.boxShadow }; });
+    })()`);
+    assert.equal(before.length, 1);
+    const pitchColours = ["rgb(210, 91, 85)", "rgb(229, 191, 87)", "rgb(86, 141, 206)"];
+    for (const back of before) {
+      assert.equal(back.hasPitchAttr, false);
+      for (const value of [back.border, back.borderLeft, back.background, back.star, back.shadow]) assert.ok(!pitchColours.some((colour) => value.includes(colour)), `face-down back uses a pitch colour: ${value}`);
+    }
+    report.push(`${name} play: face-down back ${JSON.stringify(before[0])} — no pitch colour`);
+    const revealed = await evaluate("(() => { const li = [...document.querySelectorAll('ol[aria-label=\"Deck, top first\"] > li')][0]; const card = li.querySelector('article'); return { label: li.getAttribute('aria-label'), pitch: card.dataset.pitch, stripe: getComputedStyle(card).borderLeftColor, chip: card.querySelector('[data-pitch]')?.textContent }; })()");
+    assert.deepEqual(revealed, { label: "Position 1: Mini Forcefield (Red), revealed", pitch: "1", stripe: "rgb(210, 91, 85)", chip: "Pitch 1 (Red)" });
+    report.push(`${name} play: revealed top ${JSON.stringify(revealed)}`);
+    // Pitch a card by loading the pistol.
+    await evaluate("document.querySelectorAll('[aria-expanded=false][aria-controls^=pitch-perfect-variants]').forEach((t) => t.click())");
+    await sleep(200);
+    await evaluate("[...document.querySelectorAll('[data-action]')].find((b) => { const a = JSON.parse(b.dataset.action); return a.kind === 'weapon' && a.ability === 'load' && a.pitch.length; }).click()");
+    await waitFor("/Pitched this turn \\(1\\)/i.test(document.body.innerText)", "pitched card");
+    await evaluate("document.querySelectorAll('details').forEach((d) => d.open = true)");
+    await sleep(300);
+    const pitched = await evaluate("(() => { const zone = [...document.querySelectorAll('details')].find((d) => /Pitched this turn/i.test(d.querySelector('summary').textContent)); const card = zone.querySelector('article'); return { name: card.querySelector('strong').textContent, stripe: getComputedStyle(card).borderLeftColor, chip: card.querySelector('[data-pitch]').textContent }; })()");
+    report.push(`${name} play: pitched ${JSON.stringify(pitched)}`);
+    assert.equal(await overflow(), 0);
+    await shot(`${name}-play-pitched-and-face-down`);
+    await contrast(`${name} play`, [
+      { label: "hero ability text (Ivory)", selector: "[class*=heroAbility] [class*=cardText]" },
+      { label: "stat label (Ivory-dim)", selector: "[class*=stat] span" },
+      { label: "Resources number (Gold, mono)", selector: "[data-stat=resources] strong" },
+      { label: "stat number (Ivory, mono)", selector: "[class*=stat]:not([data-stat]) strong" },
+      { label: "decision h2 (Gold)", selector: "#pitch-perfect-decision" },
+      { label: "action text (Ivory)", selector: "button[data-action]" },
+      { label: "action border (Gold 55%)", selector: "button[data-action]:not([data-kind=finish])", property: "borderTopColor", need: 3 },
+      { label: "verb chip (Gold)", selector: "button[data-action]:not([data-kind=finish]) [class*=verb]" },
+      { label: "Finish border (Ivory)", selector: "button[data-kind=finish]", property: "borderTopColor", need: 3 },
+      { label: "zone summary (Gold)", selector: "details > summary" },
+      { label: "card name (Ivory)", selector: "article[data-card-id] strong" },
+      { label: "card meta (Ivory-dim)", selector: "article[data-card-id] [class*=cardMeta]" },
+      { label: "symbol (Gold)", selector: "[class*=symbol]" },
+      { label: "Red stripe", selector: "article[data-pitch='1']", property: "borderLeftColor", need: 3 },
+      { label: "Blue stripe", selector: "article[data-pitch='3']", property: "borderLeftColor", need: 3 },
+      { label: "Red dot", selector: "article [data-pitch='1']", pseudo: "::before", property: "backgroundColor", need: 3 },
+      { label: "Blue dot", selector: "article [data-pitch='3']", pseudo: "::before", property: "backgroundColor", need: 3 },
+      { label: "face-down label (Ivory)", selector: "[data-face-down] strong", optional: true },
+      { label: "face-down position (Ivory-dim)", selector: "[data-face-down] small", optional: true },
+    ]);
+
+    // Focus ring: Ivory, distinct from the Gold borders.
+    await evaluate("document.querySelector('button[data-action]').focus()");
+    const ring = await evaluate("(() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.outlineOffset].join(' '); })()");
+    assert.equal(ring, "solid 3px rgb(242, 232, 213) 3px");
+    report.push(`${name} focus ring: ${ring}`);
+  }
+
+  // Result states on the final surfaces (the badge text over its own fill).
+  await goto("/pitch-perfect/play/ira-04-strike-fork");
+  await waitFor("!!document.querySelector('[data-action][data-kind=finish]')", "play");
+  await evaluate("document.querySelector('[data-action][data-kind=finish]').click()");
+  await waitFor("[...document.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Finish the turn').length > 0 && !!document.querySelector('[role=dialog]')", "dialog");
+  await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
+  await waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
+  await contrast("result Turn complete", [{ label: "badge (Ivory on Graphite)", selector: "[data-tone=complete]" }]);
+  await goto("/pitch-perfect/play/dash-08-neutralized-pressure");
+  await waitFor("!!document.querySelector('[data-action][data-kind=finish]')", "play");
+  await evaluate("document.querySelector('[data-action][data-kind=finish]').click()");
+  await waitFor("!!document.querySelector('[role=dialog]')", "dialog");
+  await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
+  await waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
+  await contrast("result Objective not met", [{ label: "badge (Ivory-dim, transparent)", selector: "[data-tone=missed]" }]);
+
+  // PITCH PERFECT: play the certified line, then pause the shine across its sweep.
+  const trace = JSON.parse(fs.readFileSync(process.env.PITCH_PERFECT_ORACLE ?? "/tmp/pitch-perfect-oracle.json", "utf8"))["ira-01-finish-last"].trace;
+  const canonical = (value) => JSON.stringify(value, (_key, field) => field !== null && typeof field === "object" && !Array.isArray(field)
+    ? Object.fromEntries(Object.entries(field).sort(([a], [b]) => a.localeCompare(b))) : field);
+  await goto("/pitch-perfect/play/ira-01-finish-last");
+  for (const [index, action] of trace.entries()) {
+    await waitFor("!!document.querySelector('[data-action]') && !document.querySelector('[data-action][aria-disabled=true]')", "decision");
+    await evaluate("document.querySelectorAll('[aria-expanded=false][aria-controls^=pitch-perfect-variants]').forEach((t) => t.click())");
+    await sleep(150);
+    const clicked = await evaluate(`(() => { const canonical = ${canonical.toString()}; const b = [...document.querySelectorAll('[data-action]')].find((e) => canonical(JSON.parse(e.dataset.action)) === ${JSON.stringify(canonical(action))}); if (!b) return false; b.click(); return true; })()`);
+    assert.ok(clicked, `no button for ${canonical(action)}`);
+    if (action.kind === "finish") {
+      await waitFor("!!document.querySelector('[role=dialog]')", "dialog");
+      await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
+    } else await waitFor(`/Actions taken\\s*${index + 1}/i.test(document.body.innerText)`, "action applied");
+  }
+  await waitFor("!!document.querySelector('[data-tone=perfect]')", "PITCH PERFECT");
+  await evaluate("document.querySelector('[data-tone=perfect]').scrollIntoView({ block: 'center', behavior: 'instant' })");
+  const badgeClip = await evaluate("(() => { const r = document.querySelector('[data-tone=perfect]').getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height, scale: 1 }; })()");
+  const raw = async () => { const { data } = await send("Page.captureScreenshot", { format: "png", clip: badgeClip }, sessionId); return sharp(Buffer.from(data, "base64")).removeAlpha().raw().toBuffer({ resolveWithObject: true }); };
+  await evaluate("document.head.append(Object.assign(document.createElement('style'), { id: 'pp-no-shine', media: 'not all', textContent: '[data-tone=perfect]::after{visibility:hidden!important}' }))");
+  const setShine = (on) => evaluate(`document.getElementById('pp-no-shine').media = ${on ? "'not all'" : "'all'"}`);
+  const shine = "document.getAnimations().find((a) => a.effect?.pseudoElement === '::after' && a.effect.target.matches('[data-tone=perfect]'))";
+  assert.ok(await evaluate(`!!${shine}`), "the shine animation exists");
+  let worstText = Infinity, coveredPixels = 0;
+  for (const time of [250, 350, 450, 550, 650, 750, 850]) {
+    await evaluate(`(() => { const a = ${shine}; a.pause(); a.currentTime = ${time}; })()`);
+    await setShine(true); await sleep(80); const withShine = await raw();
+    if (time === 450) { const { data } = await send("Page.captureScreenshot", { format: "png", clip: { ...badgeClip, x: badgeClip.x - 24, y: badgeClip.y - 140, width: badgeClip.width + 48, height: badgeClip.height + 200 } }, sessionId); fs.writeFileSync(path.join(OUT, "pitch-perfect-badge-shine-peak.png"), Buffer.from(data, "base64")); }
+    await setShine(false); await sleep(80); const without = await raw();
+    await setShine(true);
+    // Core letter pixels (luminance < 0.02; Obsidian is 0.009) must be untouched by the shine. Antialiased glyph edges
+    // blend with the fill behind them, so they shift slightly as the shine passes behind; they are not counted.
+    for (let i = 0; i < without.data.length; i += without.info.channels) {
+      const base = [without.data[i], without.data[i + 1], without.data[i + 2]];
+      if (luminance(base) < 0.02 && Math.max(...base.map((v, c) => Math.abs(v - withShine.data[i + c]))) > 12) coveredPixels++;
+    }
+    const before = report.length;
+    await contrast(`PITCH PERFECT badge, shine paused at ${time} ms`, [{ label: "text (Obsidian on Gold→Yellow + shine)", selector: "[data-tone=perfect]", keepPseudo: true }]);
+    worstText = Math.min(worstText, Number(report[before].match(/: ([0-9.]+):1/)[1]));
+  }
+  assert.equal(coveredPixels, 0, `the shine covers ${coveredPixels} letter pixels`);
+  report.push(`PITCH PERFECT shine: letter pixels changed by the shine across 7 paused frames = ${coveredPixels}; worst text contrast during the sweep ${worstText.toFixed(2)}:1`);
+
+  await send("Target.disposeBrowserContext", { browserContextId });
+  console.log(report.join("\n"));
+  if (failures.length) { console.error(`Contrast failures:\n${failures.join("\n")}`); process.exit(1); }
+  console.log(`Screenshots: ${OUT}`);
+  process.exit(0);
+}
+
+main().catch((error) => { console.error(error); process.exit(1); });
