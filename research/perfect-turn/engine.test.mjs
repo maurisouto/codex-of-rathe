@@ -5,7 +5,7 @@ import { CARDS, requiredMechanics } from './registry.mjs';
 import { load, step, legalActions, replay, outcome, validate, stable } from './engine.mjs';
 import { solve } from './solver.mjs';
 import { certify, checkCertificate } from './validator.mjs';
-import { PUZZLES, puzzle } from './puzzles.mjs';
+import { LEGACY_PUZZLES as PUZZLES, puzzle } from './puzzles.mjs';
 const byId=id=>{const p=PUZZLES.find(p=>p.id===id);assert.ok(p,`Missing regression fixture: ${id}`);return p;};
 const simple=(hand,deck=[],arsenal=[],hero='ira-crimson-haze')=>puzzle('unit-fixture',hero,hand,deck,arsenal,'Unit fixture','Small hand-derived reference case.');
 const play=(s,predicate)=>{const a=legalActions(s).find(a=>a.kind==='play'&&predicate(a,CARDS[s.cards[a.card]]));assert.ok(a,'Expected legal action');return step(s,a);};

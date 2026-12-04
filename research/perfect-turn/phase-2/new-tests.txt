@@ -1,0 +1,34 @@
+✔ Edge primitive: AP/RP cost, once-per-turn, Go Again and Ira second attack include the weapon (15.291591ms)
+✔ next attack-action modifier skips weapon activation and consumes only on a card (1.985527ms)
+✔ Pistol has independent repeatable load/shot actions and no intrinsic shot Go Again (341.091148ms)
+✔ loading an already-loaded Pistol is a legal paid no-op, not a second counter (0.918802ms)
+✔ Fai explicit initial graveyard and actual identity are mandatory (0.683408ms)
+✔ Fai cost floors at zero for three or more current Draconic links; retrieval is once and moves the instance (0.874328ms)
+✔ Emberblade includes its own link; generic attacks do not count as Draconic (0.614744ms)
+✔ explicit and non-attack chain closure reset links but preserve turn attack counts (0.876666ms)
+✔ Phoenix Flame may make a link at zero damage, but only positive damage hits (0.984959ms)
+✔ a retrieved Flame can later pay Burn Away only after returning to graveyard on chain closure (299.981425ms)
+✔ Rupture counts all links including its own, and closure removes the bonus (1.333371ms)
+✔ Aurora requires a played Lightning card, not a pitched one, and is once per turn (0.81926ms)
+✔ Lightning survives Star Fall, then consumes on hand attack-card play; Go Again does not stack (0.625466ms)
+✔ Lightning also consumes on arsenal attack-card play (0.543622ms)
+✔ Briar triggers exactly at second played non-attack; third card does not create another Lightning (0.594418ms)
+✔ Earth creation is observable once for mixed attack-action damage; a weapon hit never creates it (0.605033ms)
+✔ Rosetta checks played card types across chains, not weapon attacks or pitches (0.864235ms)
+✔ Electrify draw is arsenal-only; its next-hit effect skips weapon attacks (1.562687ms)
+✔ Lightning Surge gains intrinsic Go Again only from arsenal (0.886985ms)
+✔ Crucible is a once-per-turn instant and cannot amplify an already-announced spell (2.22031ms)
+✔ strict validation covers signature policy, talents, unknown text, counters and inherited keys (1.598647ms)
+✔ all six pairings are metadata-compatible; the Runeblade split is curatorial, not exclusivity (0.484321ms)
+✔ solver statuses and deduplication agree with an unmerged exhaustive small reference (40.608806ms)
+✔ the original runtime and all fifteen certificates are byte-preserved, not recertified (310.744283ms)
+✔ expanded references conserve real card instances, finish and use the current certificates (157.293444ms)
+✔ Level B added one exact identity through the registry with unchanged executable engine hashes (1.256089ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1369.280354

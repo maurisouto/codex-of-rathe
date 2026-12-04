@@ -1,0 +1,113 @@
+{
+  "baseline": "33bf7f103443dcf8b8b179143ce3b8b048dc18ce",
+  "files": [
+    {
+      "file": "engine.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "kano-engine.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "solver.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "registry.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "validator.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "catalog-data.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzle.schema.json",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-2/engine.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-2/primitives.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-2/validation.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-2/catalog-data.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-2/card-specs.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-2/level-b-card.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "RULES.md",
+      "byteIdentical": true
+    },
+    {
+      "file": "AUTHORING.md",
+      "byteIdentical": true
+    },
+    {
+      "file": "AUTHORING-PROMPT.md",
+      "byteIdentical": true
+    },
+    {
+      "file": "cli.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "serve.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "browser-smoke.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-1/engine.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-1/kano-engine.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-1/solver.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-1/registry.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-1/validator.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-1/catalog-data.mjs",
+      "byteIdentical": true
+    },
+    {
+      "file": "phase-1/puzzle.schema.json",
+      "byteIdentical": true
+    },
+    {
+      "file": "evidence/certificates.json",
+      "byteIdentical": true
+    }
+  ]
+}

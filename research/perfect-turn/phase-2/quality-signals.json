@@ -1,0 +1,82 @@
+{
+  "nearDuplicates": [
+    {
+      "a": "ira-02-blue-budget",
+      "b": "ii-ira-17-leave-the-sword",
+      "cardIdentityJaccard": 1,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "dash-06-velocity-gate",
+      "b": "ii-dash-22-velocity-or-pistol",
+      "cardIdentityJaccard": 1,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "dash-07-draw-or-burn",
+      "b": "ii-dash-20-load-boost-fire",
+      "cardIdentityJaccard": 0.7142857142857143,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "kano-13-beyond-one-action",
+      "b": "ii-kano-37-crucible-or-look",
+      "cardIdentityJaccard": 1,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "kano-14-flare-cascade",
+      "b": "kano-15-bank-the-permission",
+      "cardIdentityJaccard": 0.8333333333333334,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "kano-14-flare-cascade",
+      "b": "ii-kano-38-amplify-flare",
+      "cardIdentityJaccard": 1,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "kano-15-bank-the-permission",
+      "b": "ii-kano-38-amplify-flare",
+      "cardIdentityJaccard": 0.8333333333333334,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "kano-15-bank-the-permission",
+      "b": "ii-kano-39-stack-before-amplify",
+      "cardIdentityJaccard": 0.7142857142857143,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "ii-dash-20-load-boost-fire",
+      "b": "ii-dash-21-loaded-budget",
+      "cardIdentityJaccard": 0.7142857142857143,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "ii-dash-20-load-boost-fire",
+      "b": "ii-dash-23-bank-extra-actions",
+      "cardIdentityJaccard": 0.8333333333333334,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "ii-dash-21-loaded-budget",
+      "b": "ii-dash-23-bank-extra-actions",
+      "cardIdentityJaccard": 0.8333333333333334,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "ii-aurora-30-pay-hero-or-card",
+      "b": "ii-briar-36-play-not-pitch",
+      "cardIdentityJaccard": 0.8,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "ii-aurora-41-bank-or-embody",
+      "b": "ii-briar-42-third-spell-budget",
+      "cardIdentityJaccard": 0.7142857142857143,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    }
+  ]
+}

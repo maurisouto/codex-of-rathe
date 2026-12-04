@@ -1,0 +1,85 @@
+{
+  "base": "7874c339487ce7479366847589299ae925ff34dd",
+  "files": [
+    {
+      "file": "evidence/certificates.json",
+      "sha256": "ac83f46ec4cd4b29c66996b35baaa2bde0b83c758047e9367a0a070204df957f",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/ira-01-finish-last.json",
+      "sha256": "0917c8714093d3d25d25ffc52f19c32b6cd6154d1e65e38b75ea1a40727e883a",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/ira-02-blue-budget.json",
+      "sha256": "b54e15ca6a23b631d63655229e8258ee328b39e0e578bb7b4b50162eafa8301e",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/ira-03-borrowed-tempo.json",
+      "sha256": "c1a918eecd52de8a589995691dd02eccbefe66514db15c565d442792823deca2",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/ira-04-strike-fork.json",
+      "sha256": "1d5f2864b66f779d81bf1c5c3ed4693f5f3ee701c51e2e3b0d0c820c860c1c70",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/dash-05-mixed-fuel.json",
+      "sha256": "560bb04d01bd3efecf8a39c8909e515185e7a096a7bb0e1d4de771379127e47c",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/dash-06-velocity-gate.json",
+      "sha256": "7989f954627b5813f1bba8fb277f070e54e3fc42b14d54b5499036d7f53c8453",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/dash-07-draw-or-burn.json",
+      "sha256": "1bbebce43b404a94f6dcfa1a4a167a6ef3fc563d6ce1a19e2aa2117db76502d5",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/dash-08-neutralized-pressure.json",
+      "sha256": "ada9de678e21ff0259cb8842a117c49ef86a0e2622c1b9cd6fe5e0dc5ead88e3",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/ira-09-empty-library-refund.json",
+      "sha256": "a65f79bc1424281576d3298c097f696535f8be906a4e13acae8b5968a1f33273",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/ira-10-buff-beyond-the-toll.json",
+      "sha256": "dd34cb2610c918d41c8b2cef2ae1cd1f0a6aa14b18a1777f53f44902ed81b2bc",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/dash-11-clear-the-draw.json",
+      "sha256": "34babdf711cc2852d197454210976e16cc0ba78dbd555a234fee72faa69f2bc9",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/ira-12-draw-fuel-late.json",
+      "sha256": "88345ec87fabd76bda19948d7eb9acb3342271101fa4db233535515fc064ce6f",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/kano-13-beyond-one-action.json",
+      "sha256": "d2a419da5b2c0e8ad885d95c17c7a887002ce71fe7182c88f07fbf0eb6cf99de",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/kano-14-flare-cascade.json",
+      "sha256": "e25a303e9ddb435e62118fa8dd3a9d1821de457e813d04ba2a9ede2c41ff353b",
+      "byteIdentical": true
+    },
+    {
+      "file": "puzzles/kano-15-bank-the-permission.json",
+      "sha256": "bfbb4f503fe6b5da607b7d60249f037181a8c215a7b5dcccddd34f8fdcd15dd5",
+      "byteIdentical": true
+    }
+  ]
+}

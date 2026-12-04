@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { PUZZLES } from '../puzzles.mjs';
+import { LEGACY_PUZZLES as PUZZLES } from '../puzzles.mjs';
 import { legalActions, load, step, outcome, stable } from '../engine.mjs';
 import { checkCertificate } from '../validator.mjs';
 

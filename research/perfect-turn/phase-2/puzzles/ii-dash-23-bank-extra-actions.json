@@ -1,0 +1,70 @@
+{
+  "id": "ii-dash-23-bank-extra-actions",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "dash-inventor-extraordinaire",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "lead-the-charge-red",
+    "c3": "zero-to-sixty-red",
+    "c4": "zipper-hit-blue",
+    "c5": "zero-to-sixty-blue",
+    "c6": "throttle-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6"
+    ],
+    "arsenal": [],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "teklo-plasma-pistol",
+      "steam": 1,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "boost",
+    "dash-setup",
+    "go-again",
+    "next-action-point",
+    "pitch-payment",
+    "steam",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Shots consume AP, loads consume resources",
+    "explanation": "Two delayed AP grants allow repeated shots; Go Again on loading does not make a shot free.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

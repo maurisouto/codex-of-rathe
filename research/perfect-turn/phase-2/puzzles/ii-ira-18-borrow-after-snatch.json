@@ -1,0 +1,67 @@
+{
+  "id": "ii-ira-18-borrow-after-snatch",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "ira-crimson-haze",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "snatch-red",
+    "c3": "wounding-blow-blue",
+    "c4": "wounding-blow-red",
+    "c5": "head-jab-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "edge-of-autumn",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "go-again",
+    "ira-second",
+    "next-action-point",
+    "on-hit-draw",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Draw, then weave in the sword",
+    "explanation": "Lead the Charge makes the hit-drawn attack usable; the blue pitch also pays for an extra weapon attack.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "ii-ira-19-heavy-option",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "ira-crimson-haze",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "raging-onslaught-red",
+    "c2": "head-jab-blue",
+    "c3": "head-jab-red",
+    "c4": "nimblism-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "edge-of-autumn",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "go-again",
+    "ira-second",
+    "next-power",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "A heavy finisher competes with the sword",
+    "explanation": "The Level B card uses only printed attack statistics. Keep the blue payment and compare a buffed cheap opener plus heavy finisher with spending a resource on Edge.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

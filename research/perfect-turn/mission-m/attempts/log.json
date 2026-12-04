@@ -1,0 +1,19 @@
+{
+  "frozenBaseline": "33bf7f103443dcf8b8b179143ce3b8b048dc18ce",
+  "attempted": 4,
+  "acceptedTechnically": 4,
+  "rejected": 0,
+  "assistanceRequired": false,
+  "engineOrRegistryChanges": false,
+  "editorialRefinements": [
+    "Briar 42 explanation acknowledges two valid draw timings after inspecting the traces."
+  ],
+  "qualityFlags": [
+    {
+      "a": "ii-aurora-41-bank-or-embody",
+      "b": "ii-briar-42-third-spell-budget",
+      "jaccard": 0.7142857142857143,
+      "assessment": "Provisional acceptance: paid Aurora token competes for RP while Briar creates Lightning at the second non-attack. Owner quality/playtest approval remains pending."
+    }
+  ]
+}

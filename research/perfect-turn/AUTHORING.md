@@ -95,3 +95,55 @@ of an attractive mistake, discoverability, fairness/full information, originalit
 existing content, rules fidelity, provisional difficulty and educational value. Solver terminal
 score gaps and alternative traces are evidence, not an automatic grade. Difficulty remains
 provisional until owner playtesting. Technical certification alone must never publish content.
+
+## Phase II authoring (current library)
+
+Use schema **3**, `EXPANDED_VERSIONS`, `PAIRS`, `WEAPONS`, the new entries in `MECHANICS`, and
+`phase-2/puzzles.mjs`. The PO confirmed 24–30 **equipped** cases excluding the fifteen frozen
+regression fixtures. Twenty-four are implemented; Mission M's four Level A cases would bring
+that to 28. Do not exceed 30 or count weaponless fixtures toward the equipped library.
+
+The `phase-2/puzzles.mjs` factory creates explicit instance maps and initial fields. Every
+puzzle needs its curated signature weapon, counters/usage and hero usage declared. Fai's
+content helper explicitly adds the registered graveyard Flame to author input; the engine
+never invents it. Non-Fai initial graveyards and initial tokens are empty. Initial AP/RP remain
+1/0. Talents and class/specialization membership are checked independently of the curated pair.
+See `phase-2/puzzles/ii-fai-24-retrieve-at-two.json` and its certificate for a complete example.
+
+Level A changes only expanded definitions/wiring and generated `phase-2/` evidence. Do not edit
+`phase-1/`, old inputs, old certificates or the original source snapshots. Legacy tests import
+`LEGACY_PUZZLES` explicitly; expanded tests iterate `EXPANDED_PUZZLES` without fixed size assumptions.
+The server exposes both groups and labels them; Phase II is selected first in the prototype.
+
+Level B adds exact text and existing effects through `phase-2/level-b-card.mjs` / the targeted
+catalog generator, compatible hero/weapon metadata and focused tests. The completed experiment
+added only Raging Onslaught red, with no engine edit: `phase-2/level-b.json` records INVALID
+before, VERIFIED max14 after, and unchanged executable file hashes. Other pitch variants remain
+unsupported. A new card requiring reaction windows, Fusion or unbounded resource generation
+is Level C and cannot be smuggled through a similar-text match.
+
+Current workflow from repository root:
+
+```sh
+node research/perfect-turn/phase-2/catalog-build.mjs
+node research/perfect-turn/cli.mjs validate path/to/schema-3-input.json > /tmp/puzzle-result.json
+node research/perfect-turn/cli.mjs certify > /tmp/phase-two-certify.json
+node research/perfect-turn/cli.mjs check > /tmp/all-profile-check.json
+node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs
+node research/perfect-turn/phase-2/quality.mjs
+PORT=4191 node research/perfect-turn/serve.mjs
+```
+
+`certify` reuses the archived legacy records and writes only expanded inputs/certificates;
+`check` freshly reproduces both profiles read-only. Duplicate collection IDs are rejected.
+Content/source changes invalidate expanded certificates. Do not edit maximum values manually.
+Expanded source hashes and version tuples differ from the frozen legacy implementation hashes.
+Quality output supplies sampled complete losing lines, not proof that a first deviation alone
+forces that score. Card-overlap signals include intentional equipped revisions of old fixtures;
+review equipped-to-equipped pairs separately. Owner playtesting/quality approval remains required.
+
+For a Level C extension, first revisit the documented 20N+20 proof and exact-state key. A new
+resource engine, retrieval loop or rule reading omitted history invalidates current assumptions.
+Do not raise limits or drop state fields just to turn UNKNOWN-INCOMPLETE into VERIFIED.
+Mission M's independent Level A authors must work against the delivered frozen Phase II SHA,
+cover at least two new hero/mechanics families, preserve current inputs and record any assistance.

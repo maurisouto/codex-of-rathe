@@ -4,19 +4,23 @@
 accounts, database tables or existing minigames are changed. Mission C evidence and its bounded correction are recorded in
 [CORRECTIONS.md](./CORRECTIONS.md); PO quality approval remains pending; technical certification is not independent approval or a launch recommendation.
 
+Current Phase II status and engineering report: [REPORT.md#phase-ii-expanded-mechanics](./REPORT.md#phase-ii-expanded-mechanics).
+The collection now contains **24 equipped puzzles plus 15 frozen Phase I regressions**.
+Original certificates and runtime are preserved; `certify` writes only `phase-2/` outputs.
+
 ## Run locally
 
 Requires Node **22.4+** (measured on 24.22.1), repository dependencies from `npm ci`, and no database.
 From the repository root:
 
 ```sh
-node research/perfect-turn/catalog-build.mjs
+node research/perfect-turn/phase-2/catalog-build.mjs
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs
-node research/perfect-turn/serve.mjs
+node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs
+PORT=4191 node research/perfect-turn/serve.mjs
 ```
 
-Open **http://127.0.0.1:4179**. `PORT` changes the loopback-only port. Select any of the fifteen
+Open **http://127.0.0.1:4191**. `PORT` changes the loopback-only port. Select the Phase II library (24 cases) or the preserved regression fixtures (15 cases)
 puzzles, inspect cards/ordered deck and choose play/payment buttons. Finish to evaluate the
 objective and reveal a reference trace; Restart restores the initial state. Card art is remote
 TCGplayer imagery selected from catalog printing metadata; readable text remains if it fails.
@@ -27,7 +31,7 @@ To regenerate technical certificates after intentional content/implementation ch
 ```sh
 node research/perfect-turn/cli.mjs certify > /tmp/perfect-turn-certification.json
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node research/perfect-turn/benchmark.mjs > research/perfect-turn/evidence/benchmark.json
+node research/perfect-turn/benchmark.mjs > research/perfect-turn/phase-2/benchmark.json
 ```
 
 Both solver runs, every saved reference replay and certificate fingerprints must pass. Source
@@ -38,7 +42,7 @@ The startup server rejects stale certificates; restart after changing research f
 Optional browser regression, with a local Chrome remote-debugging endpoint (default 9337):
 
 ```sh
-node research/perfect-turn/browser-smoke.mjs > /tmp/perfect-turn-browser.json
+PERFECT_TURN_URL=http://127.0.0.1:4191 node research/perfect-turn/browser-smoke.mjs > /tmp/perfect-turn-browser.json
 ```
 
 Override `PERFECT_TURN_URL` / `PERFECT_TURN_CDP` as needed. This plays all saved reference
@@ -61,7 +65,7 @@ to `/tmp/perfect-turn-prototype.png`. It opens and disposes only its own browser
 - `evidence/quality-signals.json`: near-duplicate indicators, not quality approval.
 - `evidence/benchmark.json` / `browser.json`: measured performance and UI results.
 
-## Ownership and delivery
+## Phase I ownership and delivery (historical)
 
 Assigned worktree `/tmp/rathe-perfect-turn`, branch `research/perfect-turn-feasibility`, base
 `6dc8c59a105b80ef12f67ca31bfb9d35317581f5`. Implementation did not invoke a reviewer; the PO coordinated Mission C separately. No push, PR, merge or deploy. Mission C independently authored four Level A puzzles, now integrated with the original
@@ -75,3 +79,18 @@ Optional Kano profile: `kano-engine.mjs` adds explicit stack/permission resoluti
 schema-2 Kano inputs; legacy schema-1 inputs are unchanged. Use `PORT=4185` for an isolated
 local prototype instance. The normal browser smoke covers all fifteen cases; the optional
 experiment does not determine the core project GO recommendation.
+
+Phase II source: `phase-2/engine.mjs` (shared physical resolver), `phase-2/validation.mjs`,
+`phase-2/primitives.mjs`, declarative weapon/hero definitions in `registry.mjs`, and the
+extended existing `kano-engine.mjs` for Crucible. `phase-1/` is a byte-frozen executable
+archive whose old fingerprints still verify `evidence/certificates.json`. Do not regenerate
+or edit it. New certificates are in `phase-2/certificates.json`; inputs in `phase-2/puzzles/`.
+The CLI checks both collections read-only and supports standalone schema-3 JSON inputs.
+
+Phase II baseline and final test/check summaries, browser output, timing, quality witnesses
+and the Level B proof are under `phase-2/`. Mission M and its four independent Level A
+puzzles are intentionally pending; 24 + 4 would make 28 equipped cases, within the 30 cap.
+
+Current worktree: `/tmp/rathe-perfect-turn-2`; branch `research/perfect-turn-expanded-mechanics`,
+base `7874c339487ce7479366847589299ae925ff34dd`. Engineering D–L is local only; independent
+Phase II review/authoring and publication remain PO-controlled.

@@ -1,0 +1,68 @@
+{
+  "id": "ii-aurora-32-one-token-two-finishers",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "aurora-shooting-star",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "heavens-claws-red",
+    "c2": "heavens-claws-yellow",
+    "c3": "nimblism-red",
+    "c4": "wounding-blow-blue",
+    "c5": "lightning-surge-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [
+      "c5"
+    ],
+    "graveyard": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "star-fall",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "arsenal-go-again",
+    "attack",
+    "aurora-token",
+    "go-again",
+    "next-power",
+    "pitch-payment",
+    "tokens",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "One token cannot cover two cards",
+    "explanation": "A weapon activation does not consume Lightning, but only the next attack card receives its Go Again. Compare weapon tempo with token cost.",
+    "risk": "Spending resources or the last AP too early loses a later action.",
+    "difficulty": "intermediate",
+    "approval": "PENDING_PO"
+  }
+}

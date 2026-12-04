@@ -9,6 +9,7 @@ const canBanish = s => {
 export function kanoActions(s, payments) {
   if (s.terminal) return [];
   const actions = s.stack.length ? [] : [{kind:'finish'}];
+  if(s.weapon && !s.weapon.used)for(const pitch of payments(s,1,[]))actions.push({kind:'weapon',ability:'amplify',pitch});
   if (s.stack.length) {
     actions.push({kind:'resolve',banish:false});
     if (s.stack.at(-1).kind==='kano' && canBanish(s)) actions.push({kind:'resolve',banish:true});
@@ -36,6 +37,8 @@ export function stepKano(state, action) {
   };
   if (action.kind==='finish') {
     s.terminal=true;emit('finish',{physical:s.physical,arcane:s.arcane,total:s.physical+s.arcane});
+  } else if (action.kind==='weapon') {
+    pay(1);s.weapon.used=true;s.stack.push({kind:'crucible'});emit('activate-crucible');
   } else if (action.kind==='kano') {
     pay(3);s.stack.push({kind:'kano'});emit('activate-kano');
   } else if (action.kind==='play') {
@@ -53,7 +56,8 @@ export function stepKano(state, action) {
     s.stack.push({kind:'spell',card:uid,bonus});emit('announce-spell',{card:uid,asInstant,bonus});
   } else {
     const layer=s.stack.pop();
-    if (layer.kind==='kano') {
+    if(layer.kind==='crucible'){s.arcaneBuffs.push(1);emit('next-arcane',{amount:1});}
+    else if (layer.kind==='kano') {
       emit('look',{card:s.deck[0]??null});
       if (action.banish) {
         const uid=s.deck.shift();s.banish.push(uid);s.instantPermissions.push(uid);

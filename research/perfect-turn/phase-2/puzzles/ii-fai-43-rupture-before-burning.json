@@ -1,0 +1,72 @@
+{
+  "id": "ii-fai-43-rupture-before-burning",
+  "version": 1,
+  "versions": {
+    "schema": "3",
+    "rules": "pt-expanded-0.3",
+    "engine": "0.3.0",
+    "registry": "0.3.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-2"
+  },
+  "hero": "fai-rising-rebellion",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "burn-away-red",
+    "c2": "lava-burst-red",
+    "c3": "ronin-renegade-red",
+    "c4": "head-jab-blue",
+    "c5": "lead-the-charge-red",
+    "c6": "phoenix-flame-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [
+      "c5"
+    ],
+    "graveyard": [
+      "c6"
+    ],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapon": {
+      "id": "searing-emberblade",
+      "steam": 0,
+      "used": false
+    },
+    "heroUsed": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "draconic-chain",
+    "fai-retrieve",
+    "go-again",
+    "graveyard-cost",
+    "next-action-point",
+    "pitch-payment",
+    "rupture",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Preserve the chain for Rupture, then reclaim its graveyard cost",
+    "explanation": "Bank AP before the Draconic chain, retrieve and attack with the real Flame, resolve Rupture, then close the chain so that same Flame can pay Burn Away.",
+    "risk": "Closing for the Burn Away cost before Rupture loses three power; forgetting to bank AP strands the final attack.",
+    "difficulty": "advanced",
+    "approval": "PENDING_PO"
+  }
+}
