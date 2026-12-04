@@ -4,9 +4,14 @@
 accounts, database tables or existing minigames are changed. Mission C evidence and its bounded correction are recorded in
 [CORRECTIONS.md](./CORRECTIONS.md); PO quality approval remains pending; technical certification is not independent approval or a launch recommendation.
 
-Current Phase II status and engineering report: [REPORT.md#phase-ii-expanded-mechanics](./REPORT.md#phase-ii-expanded-mechanics).
-The collection now contains **24 equipped puzzles plus 15 frozen Phase I regressions**.
-Original certificates and runtime are preserved; `certify` writes only `phase-2/` outputs.
+Current status: [Phase III report](./REPORT.md#phase-iii-hero-expansion),
+[Phase III rules](./RULES.md#phase-iii--pt-roster-04-schema-4). **71 certified inputs** (69 damage + Terra and Arakni value experiments):
+43 frozen Phase I/II cases (including Mission M's four independent cases), 21 Phase III
+development cases, four Stage I independent cases two optional value cases, and one new Kassai initial-Gold damage case. The 21 include three each for Arakni, Puffin, Kassai, Terra, Dash I/O, Kayo and isolated Uzuri.
+Oldhim is deferred. Research results are not production approval; the PO coordinates the
+independent value review separately; Phase III Stage I evidence is in `stage-i/`. No production imports or services are added.
+`certify` now writes only `initial-tokens/`; all70 earlier inputs/proofs remain frozen.
+Schemas 1–3 run their byte-frozen `phase-2-baseline/` runtime.
 
 ## Run locally
 
@@ -14,24 +19,23 @@ Requires Node **22.4+** (measured on 24.22.1), repository dependencies from `npm
 From the repository root:
 
 ```sh
-node research/perfect-turn/phase-2/catalog-build.mjs
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs
-PORT=4191 node research/perfect-turn/serve.mjs
+node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs research/perfect-turn/mission-m/review.test.mjs research/perfect-turn/phase-3/engine.test.mjs research/perfect-turn/stage-i/review.test.mjs research/perfect-turn/value/value.test.mjs research/perfect-turn/value/follow-up-audit.test.mjs research/perfect-turn/value-infect/engine.test.mjs research/perfect-turn/initial-tokens/engine.test.mjs
+PORT=4231 node research/perfect-turn/serve.mjs
 ```
 
-Open **http://127.0.0.1:4191**. `PORT` changes the loopback-only port. Select the Phase II library (24 cases) or the preserved regression fixtures (15 cases)
+Open **http://127.0.0.1:4231**. `PORT` changes the loopback-only port. Select initial-token damage (1), the value experiments (2), Phase III (25), Phase II (28) or Phase I regression (15)
 puzzles, inspect cards/ordered deck and choose play/payment buttons. Finish to evaluate the
 objective and reveal a reference trace; Restart restores the initial state. Card art is remote
 TCGplayer imagery selected from catalog printing metadata; readable text remains if it fails.
-The browser uses the same `engine.mjs` as the offline solver. Gameplay performs **no search**.
+The browser uses the same `value/engine.mjs` facade and frozen physical executors as the offline solver. Gameplay performs **no search**.
 
 To regenerate technical certificates after intentional content/implementation changes:
 
 ```sh
 node research/perfect-turn/cli.mjs certify > /tmp/perfect-turn-certification.json
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node research/perfect-turn/benchmark.mjs > research/perfect-turn/phase-2/benchmark.json
+node research/perfect-turn/benchmark.mjs > /tmp/perfect-turn-benchmark.json
 ```
 
 Both solver runs, every saved reference replay and certificate fingerprints must pass. Source
@@ -42,7 +46,7 @@ The startup server rejects stale certificates; restart after changing research f
 Optional browser regression, with a local Chrome remote-debugging endpoint (default 9337):
 
 ```sh
-PERFECT_TURN_URL=http://127.0.0.1:4191 node research/perfect-turn/browser-smoke.mjs > /tmp/perfect-turn-browser.json
+PERFECT_TURN_URL=http://127.0.0.1:4231 node research/perfect-turn/browser-smoke.mjs > /tmp/perfect-turn-browser.json
 ```
 
 Override `PERFECT_TURN_URL` / `PERFECT_TURN_CDP` as needed. This plays all saved reference
@@ -65,7 +69,7 @@ to `/tmp/perfect-turn-prototype.png`. It opens and disposes only its own browser
 - `evidence/quality-signals.json`: near-duplicate indicators, not quality approval.
 - `evidence/benchmark.json` / `browser.json`: measured performance and UI results.
 
-## Phase I ownership and delivery (historical)
+## Earlier ownership and delivery (historical)
 
 Assigned worktree `/tmp/rathe-perfect-turn`, branch `research/perfect-turn-feasibility`, base
 `6dc8c59a105b80ef12f67ca31bfb9d35317581f5`. Implementation did not invoke a reviewer; the PO coordinated Mission C separately. No push, PR, merge or deploy. Mission C independently authored four Level A puzzles, now integrated with the original
@@ -94,3 +98,69 @@ puzzles are intentionally pending; 24 + 4 would make 28 equipped cases, within t
 Current worktree: `/tmp/rathe-perfect-turn-2`; branch `research/perfect-turn-expanded-mechanics`,
 base `7874c339487ce7479366847589299ae925ff34dd`. Engineering D–L is local only; independent
 Phase II review/authoring and publication remain PO-controlled.
+
+## Phase III local handoff
+
+Worktree `/tmp/rathe-perfect-turn-3`; branch `research/perfect-turn-phase-3-hero-expansion`,
+base `01fa00e18fb69035383b28fda0a2bfe0bc13d081`. See `phase-3/` for exact certificates,
+materialized inputs, baseline source manifest, Level B proof, test/browser/benchmark and quality
+records. The report and rules explain the narrowed item pool, real replacement window,
+effective Kayo discard power and Might's next-turn limit. All verification is local; publication,
+independent Stage H authoring, Stage I review and merge/deploy remain with the PO.
+
+## Optional MAXIMUM_VALUE experiment (after Stage I)
+
+The collection now has **69** certificates: all **68 unchanged damage puzzles** plus exactly one
+Terra value experiment. See REPORT.md's optional experiment and `value/` for full evidence.
+Use `value/puzzle.schema.json` as the combined schemas1–5 entry point; the original schema and
+all damage executors/proofs remain frozen. `cli.mjs certify` now writes **only `value/`**;
+`check` verifies all69 without issuing replacement damage certificates.
+
+The new puzzle has a real choice: 10 damage/no tokens or 9 damage/two generated Might =
+11 value. `value/registry.mjs` centralizes adjustable weights (damage1; Might/Gold/Cog1 each).
+Only Terra is enabled; no life, Inertia, Bloodroot Pox or remaining-resource value is included.
+The prototype labels value separately from actual damage. Run the full earlier test command
+plus `research/perfect-turn/stage-i/review.test.mjs research/perfect-turn/value/value.test.mjs`.
+Use `PORT=4231 node research/perfect-turn/serve.mjs`; browser smoke accepts `PERFECT_TURN_URL`
+and `PERFECT_TURN_CDP` as before. Do not regenerate prior schemas' catalogs or certificates.
+
+## Latest optional Arakni Infect experiment
+
+See the latest REPORT/RULES and CORRECTIONS: a prior registered-pool-only absence conclusion
+missed Infect. The new value case strictly compares10 immediate damage/no token with9 damage
+plus one opponent-controlled Bloodrot Pox worth2 =11 value. Cost0 on all variants; red/yellow/blue
+power3/2/1 and pitch1/2/3. The two future points require the explicit ASSUMED opponent-no-payment
+policy; no opponent turn/state or immediate Pox damage is simulated. Marker weights remain1
+in `value-weights-0.2`.
+
+The combined schema is `value-infect/puzzle.schema.json`; CLI certify writes only `value-infect/`.
+Existing schemas1–5, all69 inputs and old proof bytes stay frozen. Current local prototype:
+`PORT=4241 node research/perfect-turn/serve.mjs`; open http://127.0.0.1:4241.
+
+## Latest Kassai damage depth / reusable initial assets
+
+`damage-kassai-71-gold-and-blades` certifies14 damage: initial Gold pay2/destroy/draw enables
+Kassai's hero discount; alternate two existing red Driving Blades with two independently used
+Sabers (5+5), then a red Wounding Blow (4). Stacking buffs or drawing late loses continuation.
+This is damage content and changes no old value policy.
+
+Use combined `initial-tokens/puzzle.schema.json`, with top-level
+`initialTokens: [{"type":"gold","count":1}]`. A generic helper expands unique instances for
+all supported schema7 heroes; only Gold is initially eligible and counts are capped at2.
+Starting Might/Cog are rejected until their startup effects are implemented. Existing schemas
+and all70 old inputs/proofs remain frozen. CLI certify writes only `initial-tokens/`.
+Current prototype: `PORT=4251 node research/perfect-turn/serve.mjs`, http://127.0.0.1:4251.
+
+## Latest prototype presentation: face-down deck
+
+The human UI now hides remaining deck identities until real draw/public movement or an allowed
+look; engine/solver ordered data and all71 certificates are unchanged. Hand/arsenal remain
+visible. Initial inspector and reference hints do not bypass the hidden presentation. Dash I/O
+shows only the permitted top; Kano has a view-only look control before its banish decision.
+Restart hides unseen cards again. Selection uses puzzle number and hero.
+
+Run `PORT=4261 node research/perfect-turn/serve.mjs` and open http://127.0.0.1:4261.
+Try Puzzle71/Kassai, Puzzle03/Ira, Puzzle56/Dash I/O or Puzzle13/Kano.
+[Presentation evidence and screenshots](./ui-deck/README.md) records143 tests,71 exact proofs,
+142 full browser playthroughs and14 focused deck scenarios, plus reproducible commands for
+`browser-deck-smoke.mjs`. No engine, solver, validator, CLI or certification file changed.

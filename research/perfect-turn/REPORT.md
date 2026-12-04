@@ -434,3 +434,454 @@ routes, leaderboards, generic equipment and broader simulations remain separate 
 No push, PR creation, merge, deploy or review request was performed in this task. The PO records
 the delivered local SHA, freezes this source and coordinates Mission M; no independent cases
 were silently counted toward the delivered 24.
+
+
+## Phase III — Hero expansion
+
+### Scope, baseline and frozen compatibility
+
+Implemented Stages C–H locally in `/tmp/rathe-perfect-turn-3`, branch
+`research/perfect-turn-phase-3-hero-expansion`, based on exact commit
+`01fa00e18fb69035383b28fda0a2bfe0bc13d081`. The supplied Phase III master brief and A–B
+report were read before implementation. No broad catalog audit or repeat rules investigation
+was performed; only the new Dash item pool and specific timing clauses were checked.
+The PO had already fixed Stage D's ordering/variants and authorized the Terra assumption.
+The later clarification uses effective Kayo power, not printed power, for discard thresholds.
+
+Before editing: **74/74 tests and 43/43 certificates reproduced**. Those 43 include 15 Phase I
+regressions, 24 Phase II development cases and Mission M's four independent cases. Their input
+JSON and certificate files remain **byte-identical**, with original maxima, search evidence and
+implementation fingerprints. `phase-2-baseline/` contains exact archived executable sources,
+including nested dependencies; `phase-3/baseline-source-manifest.json` proves each copied file
+against the base commit. Schemas 1–3 dispatch there, rather than being recertified on a changed
+runtime. Historical Level B hash assertions point to their archived source.
+
+The new version is schema 4 / `pt-roster-0.4` / engine-registry `0.4.0`. Production apps,
+shared packages, DB, other minigames and the shared checkout were not changed. The CLI checks
+all 64 inputs, regenerates only the new 21, and accepts standalone author JSON. Prototype
+startup checks the saved certificates and gameplay never imports the solver.
+
+### Demonstrated roster and results
+
+Seven heroes have three certified development puzzles each, following the PO's priority:
+Arakni, Puffin, base Kassai, Terra, Dash I/O, base Kayo and optional isolated Uzuri. Oldhim is
+DEFER/UNSUPPORTED, not an implemented empty hero. Exact weapons, classifications and reuse
+are in RULES.md and [the Stage C impact matrix](./phase-3/CAPABILITIES.md).
+
+| Hero / signature weapon | Puzzle suffixes (in order) | Exhaustively verified maximum damage |
+|---|---|---|
+| Arakni, Solitary Confinement / Spider's Bite | 44, 45, 46 | 9, 13, 13 |
+| Puffin / Teklo Plasma Pistol | 47, 48, 49 | 15, 10, 14 |
+| Kassai / two independent Cintari Sabers | 50, 51, 52 | 10, 10, 12 |
+| Terra / Redwood Hammer | 53, 54, 55 | 12, 10, 15 |
+| Dash I/O / Teklo Plasma Pistol | 56, 57, 58 | 8, 14, 10 |
+| Kayo / one Mandible Claw | 59, 60, 61 | 9, 15, 13 |
+| Uzuri (isolated experiment) / Spider's Bite | 62, 63, 64 | 10, 13, 11 |
+
+Every new certificate includes two agreeing exhaustive solves, source/input/version hashes,
+complete legal reference traces, exact state counts and replay checks. Definitions are complete
+`phase-3/puzzles/*.json` inputs. The three per hero exercise introductory mechanics, competing
+payment/sequencing choices and advanced shared interactions. Weapons are useful across each
+collection, not required in every optimum. Every equally scoring legal line is accepted.
+Some saved optima intentionally omit an optional hero/weapon activation; Kassai50's third
+saved trace uses both discounted swords, Uzuri63 and 64's second traces use substitution while
+other saved optima do not. These are alternate optima, not a prescribed single solution.
+
+`phase-3/quality.json` records **21/21 legal losing-line witnesses**, reference weapon/activation
+use and created tokens. A whole losing line does not prove its first choice alone forces a loss.
+`quality-signals.json` flags high card-identity overlap across the combined library; overlap is
+not proof of duplication. Difficulty, fun, perceived diversity and content approval stay
+**PENDING_PO**. Terra is the most important quality caveat: its end-boundary Might is faithfully
+observable but has no current-turn payoff, so optimal traces may simply Finish. This does not
+justify inventing a current-turn buff or claiming rich Earth hero identity from three cases.
+
+### Actual engine and solver impact
+
+New shared primitives/state are nth-event counters; entering steam choices; Gold/Cog instances
+and a tap flag; per-Sword usages, draw-conditioned costs and deferred next-hit Gold; filtered
+modifiers; effective zone power and actual self-discard; a typed/class/cost-limited item instant
+permission; and an isolated pending attacker/replacement window. Existing AP/RP payment,
+Boost, zones, on-hit draw, weapon steam and exhaustive state-search conventions are reused.
+No generic equipment, item rules language, opponent model or universal reaction stack was added.
+
+The targeted catalog pass records **33 names / 53 identities / 48 supported / 299 printings**.
+The Dash I/O conditional gate is met by Backup Protocol RED, BLU and Mini Forcefield (Item is
+a subtype). These give Crank, typed retrieval and deck-vs-Boost decisions. Boom Grenade is
+supported only for Puffin's normal play, explicitly rejected for IO because a mid-attack
+permission could alter the pending hit and require another window. Mini Ward and opponent
+weapon/Isolate clauses are NEUTRALIZED; next-turn upkeep/Might and the public offensive
+projection are ASSUMED. Reprise, defensive/random/crowd variants, Oldhim, Induction Chamber,
+unknown effects and wider reaction/item pools remain UNSUPPORTED. See RULES.md for all text.
+
+Uzuri is the only non-atomic attack: costs precede Reaction Step; a real hand card is banished,
+revealed and, if eligible, replaces the actual stealth attacker in the same link. The old UID
+goes to deck bottom; the replacement is not played or paid for, old card-specific modifiers
+do not transfer, and its own on-hit works. Snatch can draw the bottomed old card. Failed
+eligibility still spends the once allowance. No opponent or generic reaction engine is needed.
+The A–B report's suggestion of a pre-cost window is corrected using the actual combat timing.
+
+The exact-state solver retains every relevant counter, ordered zone, usage/tap flag, token,
+modifier, item layer, pending attacker and boundary state. Only reporting history is omitted.
+The previous 20N+20 cap is not reused: RULES.md derives a conservative **40N+80** finite bound
+from once-only pitch, destroy-once retrieval/items/tokens, bounded AP/loads/shots, and Uzuri's
+one return plus explicit resolves. Active cycles and any resource/time/depth cutoff return
+UNKNOWN-INCOMPLETE with no certified maximum. No heuristic or best-found result is called
+optimal; statuses INVALID / UNSOLVABLE / UNKNOWN-INCOMPLETE / VERIFIED remain separate.
+
+### Level B and verification
+
+Yellow Isolate was deliberately unsupported first: the candidate returned INVALID. Adding
+only its exact Stealth/Dominate registry definition and a new complete puzzle made it VERIFIED,
+maximum **13**, **845 states**. Engine, solver, validation, payment and permission hashes
+remained byte-identical. `phase-3/level-b.json` records the before/after evidence, and a live
+test rechecks those hashes. This is the requested internal Level B experiment, not independent
+authoring. The independent four Level A cases across three new heroes remain with the PO.
+
+Final local evidence:
+
+- Full Phase I/II/III suites, including Mission C and Mission M: **103/103 tests pass**;
+  `phase-3/tests.txt`. Baseline-before-edit evidence: `baseline-tests.txt`.
+- `node research/perfect-turn/cli.mjs check`: **64/64 VERIFIED**, all 43 previous maxima and
+  traces/counts/fingerprints reproduced; `phase-3/check-summary.json`. Each new certificate
+  performs two exhaustive searches and deterministic replays.
+- Dynamic Chrome smoke: **128/128** cases (64 puzzles at 390px and 1280px), actual UI action
+  buttons, objective result, reference replay, Restart/reset and no horizontal overflow;
+  `phase-3/browser.json`. New multi-weapon flags, tokens, counter and reaction controls render.
+- Prototype starts on loopback, serves all 64 certified inputs and their browser dependencies,
+  refuses stale certificates, and uses no authentication/database. Syntax and `git diff --check`
+  pass. No production test/build is needed for these isolated Node/browser research files.
+- Benchmark: **68,053** new exact states across 21 inputs, **11,888.833 ms** total solve time,
+  **13.370–3,400.486 ms** per new input, replay **0.0632–0.1236 ms/action**. All 64 workloads
+  return VERIFIED. Node v24.22.1, darwin x64, OS25.6.0; process RSS high-water **277,156 KiB**
+  includes runtime and all workloads, not isolated solver allocation. Machine-specific evidence,
+  not a production SLA. Full records: `phase-3/benchmark.json`.
+
+Reproduce from the worktree with the commands in README.md. Run
+`PORT=4213 node research/perfect-turn/serve.mjs` and open **http://127.0.0.1:4213**.
+No runtime optimum search occurs. Exact source and limitations are in the versioned artifacts.
+
+### Handoff and limits
+
+Stages C–H engineering is complete locally. There is no claim of final project GO, tournament
+simulation, full game-state reachability or quality approval. The historical 43 cases and their
+independent evidence are preserved, not relabeled as independent proof of these new mechanics.
+The main independent targets are IO as-instant commutation/pool exclusions; Crank entering and
+second-event timing; Kayo effective power vs pitch; actual Sword/draw/grave costs; Terra's
+explicit owner assumption and limited offense; Uzuri costs-before-window, real zone replacement,
+buff/on-hit handling; and the finite-bound/exact-equivalence proof.
+
+PO next: freeze this local commit; coordinate the four independent Level A inputs and Stage I
+review, then decide content/roster quality and publication. No push, PR, review request, merge or
+deploy was performed. Supporting independent work was not authored by the implementation agent.
+
+## Optional MAXIMUM_VALUE experiment (after Stage I)
+
+This is an additional, bounded owner-authorized experiment on base **47a0620**, not a master
+prompt Phase III requirement or a replacement for damage objectives. Same worktree/branch:
+`/tmp/rathe-perfect-turn-3`, `research/perfect-turn-phase-3-hero-expansion`.
+Before changes the Stage I-inclusive full suite reproduced **110/110** tests. All 68 previous
+inputs/certificates and their source fingerprints are preserved; no old proof is reissued.
+
+### A genuine competing line, not a current-turn Might buff
+
+Exactly one new canonical input is certified: `value-terra-69-damage-or-might`.
+
+- Hand: Lead the Charge red, Brutal Assault red, Mighty Windup yellow, Earthlore Surge blue.
+- Arsenal: Wounding Blow yellow. Empty ordered deck; Redwood Hammer equipped. Standard AP1,
+  RP0, no initial tokens, and the existing explicit Terra pre-Finish assumption.
+- **Damage optimum 10:** Lead → Brutal Assault (pitch Windup's two RP) → Hammer (pitch Earth
+  for three RP, granting its actual +1 bonus). Damage is 6+4; no generated tokens.
+- **Value optimum 11:** discard Windup via its registered Instant to create Might → Lead →
+  Brutal Assault (pitch Earth, float one RP) → Wounding Blow from arsenal → Terra spends the
+  final RP at the pre-Finish boundary to create another Might → Finish. Damage is 6+3 = 9;
+  generated tokens are two Might, giving **9+2 = 11 value**.
+
+Windup is a real card cost/ability, not an invented discard button. The one-RP reservation and
+choice of attack compete with the stronger Hammer line. Giving up one damage wins one total
+value, rather than merely selecting a free token after an already optimal damage line. A
+separate complete tree enumeration (internal test, not independent review) confirms the
+terminal frontier: zero tokens → max10 damage; one token → max9; two tokens → max9. The same
+initial state is compared in memory under damage-only scoring, not added as a second puzzle.
+
+### Formula, implementation and limits
+
+`value-weights-0.1`: damage1, Might1, Gold1, Golden Cog1. Each token's explicit registry entry
+is ACTIVE; equal weights are an adjustable **product assumption**, not a FAB rules claim.
+Only Terra is enabled for MAXIMUM_VALUE. Gold/Cog are weight entries, not a rollout to other
+heroes. No own-life state was found; life gain is not implemented. No Inertia, Bloodroot Pox,
+resource/AP/steam balance value, other new cards, mechanics or actions are added.
+
+No indirect damage is forecast from a token. Actual damage is counted once. Credits are for
+**gross generation**: initial tokens do not count; generated tokens retain their credit even
+if consumed. Thus a future Gold/Cog extension might reward creation/consumption activity as
+well as actual enabled damage. The formula is not residual board value. Differentiated future
+versus immediate-use weights or net surviving tokens are documented alternatives, not changes
+made here. All weights are centralized and versioned; modifications invalidate the value proof.
+
+The implementation is isolated in `value/` (schema5, rules `pt-value-0.1`): a narrow facade over
+the exact physical executor, an explicit bounded generation ledger, the existing exact-state
+search structure with terminal value evaluation, certificate validator, combined schema entry
+point and the single input. Existing engine/solver/registry/schema/validator source files are
+unchanged, avoiding another source archive or recertifying old content. CLI and prototype use
+the new facade; old profiles delegate unchanged. The CLI's `certify` writes only `value/` and
+reuses all saved damage proofs. `check` re-solves/checks them without replacing certificates.
+
+`valueGenerated` is included in exact-state equivalence, so ignoring reporting history cannot
+lose score-relevant generation. No new actions or action-producing effects exist; the proved
+40N+80 termination cap remains valid. Cutoffs still return UNKNOWN-INCOMPLETE/null maximum,
+invalid inputs fail closed, and unreachable MINIMUM_DAMAGE still returns UNSOLVABLE. The
+new maximum has explicit unit `value` and damage/token reference breakdowns; UI distinguishes
+11 value from 9 actual damage. This is not a redefinition of MAXIMUM_DAMAGE/MINIMUM_DAMAGE.
+
+### Verification and handoff
+
+- Full Phase I–III suites including Mission C, M and Stage I plus new tests: **118/118 pass**.
+- Combined CLI `check`: **69/69 VERIFIED**; the 68 old maxima, counts, traces, input/source
+  fingerprints and saved JSON bytes remain unchanged. No old certificate was regenerated.
+- New certificate: **11 value**, **9 damage + 2 Might**, **550 exact states**, 181 terminal
+  states, depth cap280; two exhaustive searches agree and all saved solutions replay identically.
+- An internal full-tree traversal independently from solver memoization checks the frontier,
+  ledger/real creation events and optimum. Tests also cover no physical/action change, weights,
+  malformed/other-hero/version inputs, incomplete search, forged proofs and all 68 frozen files.
+- Browser smoke: **138/138** cases (69 inputs at 390px and 1280px), actual action buttons,
+  explicit value-versus-damage result, reference replay, Restart/reset and no horizontal
+  overflow. Evidence and exact command outputs are retained under `value/`; prototype startup
+  serves 69 current certificates. No runtime search or production integration is added.
+
+See `value/comparison.json`, `value/certificates.json`, `value/check-summary.json`, `tests.txt`
+and `browser.json` for evidence. Current combined schema/authoring instructions are documented
+in AUTHORING.md and the reusable prompt. To play locally:
+`PORT=4231 node research/perfect-turn/serve.mjs`, then http://127.0.0.1:4231.
+
+Conclusion: a real Terra tradeoff is demonstrated under the owner's simple weights. Calibration,
+residual versus gross credit, life/other-token semantics and any expansion to other heroes are
+future product decisions. Quality/independent review remains pending with the PO. No publication,
+review request, merge or deploy was performed; this is one additional local experimental commit.
+
+## Follow-up: Terra rules limit and Kassai / Arakni value feasibility
+
+Audited on base `3d708b5`; [full evidence and source/test references](./value/FOLLOW-UP-AUDIT.md).
+Terra was already limited to one hero trigger, exactly one RP and one Might, followed only by
+Finish. Alternative pitch choices do not repeat resolution. Windup creation remains independent.
+Kassai also already limits both its action and its next-weapon-hit Gold to once. No engine bug,
+material correction, recertification or changed maximum was found.
+
+No Kassai value puzzle was forced: its only generated value token is one Gold worth1. With
+integer damage and M the damage maximum, any sacrificed-damage line has D<=M-1 and D+Gold<=M;
+it can at best tie, not strictly beat, the damage optimum. The existing cases 51/67 already gain
+both damage and Gold; they do not satisfy the requested sacrifice tradeoff. The legal 22-card
+Action pool has no extra token source. Weights and Terra-only value permissions stay unchanged.
+Arakni's legal 19-card Action pool and hero/weapon have no compatible token source; draw/AP/Go
+Again are not separate value contributions under v0.1. No Arakni content or mechanism is added.
+
+Only audit documentation, tests and evidence are added. All 69 existing inputs/proofs stay
+byte-identical; Terra53/54/55 remain12/10/15 damage and value69 remains11 (9 damage +2 Might,
+exactly one from Terra). The full suite and CLI verification are recorded under `value/follow-up/`.
+
+Follow-up final checks: **124/124 tests**, **69/69 CLI VERIFIED**. All existing puzzle bytes,
+certificate bytes, maxima, search counts and traces remain unchanged.
+
+## Optional Arakni Infect / Bloodrot value experiment
+
+Implemented on base `c5989ad723ee0baadeaae9b6a0498a28c449c565`, same isolated worktree and
+branch. The earlier Arakni conclusion was overgeneralized from registered cards; it did not
+rule out unregistered Assassin on-hit cards. CORRECTIONS.md records this factual scope error.
+The PO supplied Infect/Bloodrot text and explicitly authorized ignoring the opponent's payment
+for valuation. The earlier Terra/Kassai once-only audit is not reopened or changed.
+
+### Verified stats and one genuine new puzzle
+
+Pinned catalog3.6.239 confirms cost0 on all three Infect variants; red/yellow/blue have power
+3/2/1 and pitch1/2/3. All are real Arakni-compatible Assassin attacks with Stealth. The targeted
+full-text generator registers those three and `bloodrot-pox` (Generic Token — Aura), failing
+closed on text/stats/type drift. There is no "Bloodroot" alias. No unrelated pool expansion or
+opponent simulation is introduced.
+
+Exactly one new canonical case: **value-arakni-70-pitch-or-infect**. Hand is Prowl red, Infect
+yellow, Brutal Assault red, Wounding Blow blue; empty deck/arsenal, AP1/RP0, Spider's Bite.
+
+| Policy and real competing payment | Immediate damage | Generated Pox | Total value |
+|---|---:|---:|---:|
+| Pitch yellow Infect to Spider's Bite; play Prowl; pitch blue Wounding Blow to Brutal Assault | 1+3+6 = **10** | 0 | 10 |
+| Fund Spider's Bite and Brutal Assault with Prowl plus the blue card; play yellow Infect as the first stealth attack | 1+2+6 = **9** | 1 | **11** |
+
+One saved value trace pitches red Prowl then blue Wounding Blow to the weapon, leaving two RP
+for Brutal Assault. Another pitches blue first and Prowl later. Infect's first-stealth Go Again
+preserves the finisher AP. It costs one immediate power relative to the Prowl line but creates
+Pox. This is not a free bonus added to an already maximum-damage line. Complete tree traversal
+confirms the frontier: no Pox → max10 damage; one Pox → max9. Only the value case is canonical;
+the same-state damage-only solve is comparison evidence, not a second puzzle or certificate.
+
+New solver certificate: **VERIFIED max11 value = 9 actual damage +2 assumed future value**,
+**267 exact states**. Two agreeing exhaustive searches, saved traces, score breakdowns and
+hashes are in `value-infect/certificates.json`; comparison is in `comparison.json`.
+
+### Weight policy and architecture
+
+`value-weights-0.2` retains Might/Gold/Golden Cog1 as abstract markers and adds Bloodrot Pox2,
+quantified by its printed two damage **under the ASSUMED opponent-does-not-pay policy**. The
+optional three-RP avoidance and the opponent turn/state are not modeled. Pox is explicitly
+opponent-controlled; its `you` is not our attacking player. Creation/on-hit is ACTIVE; the
+future/no-payment payoff is ASSUMED. Nothing ticks at our Finish or enters current physical/
+arcane damage. The two points enter the generation ledger once, with no second forecast or
+actual damage addition. This is a guaranteed value contribution only inside the stated policy,
+not a claim that official Pox damage is unconditional. RULES.md states the assumption fully.
+
+The new `value-infect/` schema6 profile admits only Arakni, exact full-text definitions and the
+explicit no-payment assumption. The physical resolver is an isolated Phase III copy with its
+own registry/validation/payment binding and the positive-hit creation effect. The evaluator/
+validator/solver facade delegates every old profile unchanged. This avoids modifying source
+fingerprints or recertifying Terra. The combined CLI/prototype/benchmark entry points route
+the new profile correctly; the prototype displays opponent control and weight version.
+
+No new actions, RP/AP production, opponent payment choices or new timing window are added.
+The finite 40N+80 action proof remains valid: passive creation can happen only on bounded real
+hits. The exact key includes created-token counts and control markers, so score-relevant state
+is not hidden in ignored history. Default limits and UNKNOWN-INCOMPLETE/null optimum behavior
+remain intact. Existing Arakni reference traces have state/action differential coverage against
+the frozen executor. Older value schemas/weights/certificates remain frozen, not migrated.
+
+### Verification and scope
+
+- Full suite including Mission C/M/Stage I, Terra/Kassai audit and new cases: **133/133 pass**.
+- `cli.mjs check`: **70/70 VERIFIED**. All 69 earlier inputs/proofs, maxima, counts and traces
+  remain unchanged; old JSON files and four certificate files are byte-identical to c5989ad.
+- New tests cover full catalog text/stats, all three positive hits, zero-power no-hit, multiple
+  hit identities, controller ownership, first-stealth allowance, strict tradeoff/frontier,
+  no future-damage duplication, old-profile parity, assumption/version/hero rejection, budget
+  cutoffs, forged proofs and preservation of all69 prior inputs/certificates.
+- Browser smoke: **140/140** cases (70 puzzles at390px and1280px), actual action buttons,
+  objectives/reference replay/reset/no horizontal overflow; value cases assert explicit damage
+  versus token-value breakdowns and weight version, and Pox asserts opponent control. Exact
+  output records are retained under `value-infect/`. Startup requires current certificates and
+  the browser uses the same executor, without runtime search.
+- Catalog generation reproduces the targeted checked-in definitions; syntax/diff checks pass.
+
+Current authoring/schema entry point is `value-infect/puzzle.schema.json`; CLI certify writes
+only `value-infect/`. Source, inputs, proof, comparison and evidence are in that directory.
+Local prototype: `PORT=4241 node research/perfect-turn/serve.mjs`, http://127.0.0.1:4241.
+
+No life gain, Inertia, extra heroes or additional puzzles are added. The previous Kassai negative
+result under weight1 is unchanged. Quality and independent review remain with the PO. No push,
+PR, merge, deploy or review request was performed; this is local experimental work.
+
+## Kassai depth and generalized initial tokens (damage content)
+
+Owner-authorized follow-on at base `ea09a374517bae0881085362a4e78101c11a328a`, same isolated
+worktree/branch. This is normal MAXIMUM_DAMAGE content, not another value experiment. All70
+previous inputs/proofs, including Kassai50/51/52/67 and both value cases, are preserved.
+The earlier Terra/Kassai audit and Infect assumptions are not changed.
+
+### Selected card and complete new turn
+
+Selected **Driving Blade red**, using two copies of the one already supported card name.
+It costs2, gives the next weapon attack +3 and Go Again, and has its own Go Again. This gives
+a meaningful interleaving decision without Run Through's reaction window or Blood Follows
+Blade's new Sellsword token/attack machinery. No additional card registry or large Warrior
+pool is implemented. Gold's actual rules and hero-specific discount were reused unchanged.
+
+Exactly one new input: **damage-kassai-71-gold-and-blades**, two independent Cintari Sabers,
+one initial Gold. Hand: Driving Blade red twice, Wounding Blow red, Wounding Blow blue. Known
+ordered remaining deck: Wounding Blow blue. Empty arsenal; AP1/RP0; weapon/hero usages false.
+
+A solver-derived optimal line:
+
+1. Pitch the hand blue for Gold's actual cost2; destroy Gold and draw the deck blue. Float1 RP.
+   Only this successful draw enables Kassai's hero discount. Nothing was discounted at setup.
+2. Play first Driving Blade, pitching the drawn blue; pay2 and float2 RP.
+3. First Saber now costs0; hit for5 and gain Go Again.
+4. Play second Driving Blade for the remaining2 RP.
+5. Other Saber costs0, independently once-only; hit for5 and gain Go Again.
+6. Attack with red Wounding Blow for4 after **both** Swords. Total **14 damage**, zero RP left.
+
+Both blue pitches provide exactly6 RP: Gold2 + Driving Blades4. This is not a shortcut in which
+Gold directly reduces attacks or a free initial activation. Stacking both buffs before the
+first Sword makes that hit8 but Go Again refunds only one AP: attacking with the second Sword
+then hits2 and ends the turn at10, losing the four-power finisher. Playing Gold after the first
+Driving Blade can force pitching that finisher; attacking with an unextended Sword first also
+loses the AP needed for Gold/continuation. Those legal losing lines are tested. Whole-tree
+traversal confirms14 and strictly lower maxima when Gold or the extension is omitted.
+
+New technical certificate: **VERIFIED max14 damage**, **1,229 exact states**, **376 terminal
+states**, default depth cap280. Two exhaustive searches agree; saved reference traces replay
+identically. Exact-state counts are not counts of every action permutation. No quality approval
+is inferred from a technical certificate.
+
+### Generalized setup contract and actual engine reuse
+
+The prior format already allowed explicit Gold instances in selected profiles. The new reusable
+schema7 declaration is top-level `initialTokens: [{"type":"gold","count":1}]`, replacing
+`initial.tokens` only for new inputs. An empty list means none. Counts are integer1–2, unique
+by type and at most2 total. A hero-independent registry/helper validates and expands definitions
+into deterministic, collision-free real token UIDs. Ownership/steam metadata is trusted registry
+data, not arbitrary author fields. Initial assets produce no creation event, draw, AP, RP or
+value credit. Restart rebuilds the declared inventory, not the consumed runtime inventory.
+
+Gold is ACTIVE for every supported schema7 hero, not just Kassai; an Arakni regression uses
+it and gets a draw but no Kassai discount. Initial Might/Cog are explicitly UNSUPPORTED until
+upkeep/start-trigger snapshot handling exists, so no rule is silently skipped. The format is
+reusable, not an assertion that all future tokens already execute. The cap2 keeps the existing
+40N+80 finite-action bound valid; widening it requires a version/proof decision.
+
+The new `initial-tokens/` facade normalizes only the setup for the original Phase III validator/
+loader, attaches validated assets, and forwards actions/payment to the **unchanged physical
+executor**. There is no new combat resolver, discount implementation or reaction system.
+Successful draw history drives the existing Kassai Sword predicate; empty-deck Gold and Gold
+used by Arakni prove there is no direct Gold discount. Both Sword usages remain independent.
+All setup/helper/schema/runtime fingerprints are included in the new proof. Schemas1–6 and
+all70 old JSONs/certificates remain byte-identical, without recertification or changed meaning.
+The combined schema is `initial-tokens/puzzle.schema.json`; current CLI certify writes only
+`initial-tokens/`, and check verifies the whole collection. Authoring/prompt/prototype are updated.
+
+### Verification and limits
+
+Full tests and CLI/browser records are under `initial-tokens/`. Added coverage includes generic
+expansion/collisions, multiple heroes, real two-step Gold behavior, empty-deck failure, both
+Sword usages and final continuation, stacked-buff/late-draw losing lines, independent tree
+comparison, malformed/unsupported setup rejection, cutoffs/proof tampering and frozen70 JSONs.
+No initial Gold point enters value scoring; schema7 rejects MAXIMUM_VALUE. No Run Through,
+Blood Follows Blade, Sellsword token, life gain or other game/production change is added.
+
+Run `PORT=4251 node research/perfect-turn/serve.mjs` and open http://127.0.0.1:4251. Gameplay
+uses the same executor without runtime search. The PO coordinates quality/review/publication;
+no push, PR, review request, merge or deploy is performed by this implementation.
+
+Initial-token final evidence: **143/143 tests**, **71/71 CLI VERIFIED**, **142/142 browser**
+cases (71 at390px and1280px), action/reference replay/objective/reset/no horizontal overflow.
+All70 old inputs and five certificate files are byte-identical, with original maxima/counts/
+traces/fingerprints. New proof, explicit input, traces and manifests are under `initial-tokens/`.
+
+## Prototype-only face-down deck presentation
+
+Owner-authorized UI change on base `ae7b72d4e781003fc2805e00921df5be8ea0e2a8`. No rule,
+solver information, deterministic deck order or certification behavior is changed. Only the
+prototype renderer/styles and browser verification change, with evidence under `ui-deck/`.
+All71 definitions/certificates and **273 protected baseline files** remain byte-identical,
+including every engine, solver, validator, CLI, registry and schema.
+
+Deck slots now show count/position and face-down placeholders without advance identities or
+art. Hand/arsenal and actual public destinations render normally. Initial setup, reference
+labels and authored hints are handled so they cannot reveal future deck identities through
+an alternate visible panel. Selection uses puzzle number/hero. Draw/Boost/public moves reveal
+only the actual cards moved; Restart clears presentation memory. No model state is mutated by
+visibility handling and full complete-information data remains internal to engine/solver.
+
+Dash I/O legitimately shows its current top at priority, hiding deeper cards and the next top
+during unresolved item entry. Kano gets a view-only look step during its pending look/banish
+decision, without changing history, AP, RP or the existing atomic resolve. A subsequent card
+stays hidden until another real permission. Reference replay executes the existing certified
+trace and derives knowledge from its real moves/look events; it does not expose an unplayed
+deck by printing the reference input or authored prose.
+
+Final checks: **143/143 tests**, **71/71 CLI VERIFIED** with identical old scores/search evidence,
+**142/142** full browser reference playthroughs (71 puzzles, mobile/desktop), plus **14/14**
+focused deck scenarios. The focused playtest covers initial hidden backs, real Gold/on-hit/
+attack draws, Boost-only fuel exposure, hidden setup/reference text, restart, Dash I/O timing
+and Kano look without engine counter/history changes. Captures: `ui-deck/gold-before-draw.png`
+and `gold-after-draw.png`. Full reproducible commands and an initial test-script expectation
+correction (the draw mode also bottoms a card) are recorded in `ui-deck/README.md`.
+
+Local prototype: `PORT=4261 node research/perfect-turn/serve.mjs`, http://127.0.0.1:4261.
+Try Puzzle71/Kassai (Gold draw), Puzzle03/Ira (on-hit), Puzzle04/Ira (draw mode), Puzzle56/Dash
+I/O (permitted top look), Puzzle13/Kano (explicit look). No publication, merge, deploy or
+review request was made.

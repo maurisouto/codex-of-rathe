@@ -1,0 +1,69 @@
+{
+  "id": "iii-uzuri-62-save-the-resource-cost",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "uzuri",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "isolate-red",
+    "c2": "brutal-assault-red",
+    "c3": "lead-the-charge-red",
+    "c4": "wounding-blow-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "spiders-bite",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "go-again",
+    "next-action-point",
+    "opponent-dominate",
+    "pitch-payment",
+    "reaction-swap",
+    "stealth",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Replace the actual attacker after costs",
+    "explanation": "Pay the weapon with small red pitches, then substitute the eligible two-cost attack without paying its printed play cost. The stealth card goes to deck bottom.",
+    "difficulty": "introductory",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

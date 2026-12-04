@@ -1,0 +1,501 @@
+{
+  "base": "3d708b5",
+  "tests": {
+    "passed": 124,
+    "failed": 0
+  },
+  "check": {
+    "total": 69,
+    "verified": 69,
+    "allExistingInputsAndCertificatesByteIdentical": true,
+    "allMaximaCountsAndTracesUnchanged": true
+  },
+  "terraBug": false,
+  "kassaiOnceBug": false,
+  "newCanonicalPuzzles": 0,
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": "damage",
+      "states": 30
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 64
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "damage",
+      "states": 70
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 102
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": "damage",
+      "states": 86
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "scoreUnit": "damage",
+      "states": 266
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 114
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 80
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 412
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 442
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "scoreUnit": "damage",
+      "states": 514
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 896
+    },
+    {
+      "id": "kano-13-beyond-one-action",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": "damage",
+      "states": 2759
+    },
+    {
+      "id": "kano-14-flare-cascade",
+      "status": "VERIFIED",
+      "maximum": 18,
+      "scoreUnit": "damage",
+      "states": 47021
+    },
+    {
+      "id": "kano-15-bank-the-permission",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 29303
+    },
+    {
+      "id": "ii-ira-16-weapon-before-finisher",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 432
+    },
+    {
+      "id": "ii-ira-17-leave-the-sword",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 344
+    },
+    {
+      "id": "ii-ira-18-borrow-after-snatch",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 251
+    },
+    {
+      "id": "ii-ira-19-heavy-option",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 299
+    },
+    {
+      "id": "ii-dash-20-load-boost-fire",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 2033
+    },
+    {
+      "id": "ii-dash-21-loaded-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 2024
+    },
+    {
+      "id": "ii-dash-22-velocity-or-pistol",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "scoreUnit": "damage",
+      "states": 4979
+    },
+    {
+      "id": "ii-dash-23-bank-extra-actions",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 2705
+    },
+    {
+      "id": "ii-fai-24-retrieve-at-two",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 2056
+    },
+    {
+      "id": "ii-fai-25-free-at-three",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 5431
+    },
+    {
+      "id": "ii-fai-26-burn-or-retrieve",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 2024
+    },
+    {
+      "id": "ii-fai-27-rupture-link",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 3808
+    },
+    {
+      "id": "ii-fai-28-flame-before-sword",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "damage",
+      "states": 2482
+    },
+    {
+      "id": "ii-aurora-29-arsenal-start",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 1078
+    },
+    {
+      "id": "ii-aurora-30-pay-hero-or-card",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 179
+    },
+    {
+      "id": "ii-aurora-31-charged-draw",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 4040
+    },
+    {
+      "id": "ii-aurora-32-one-token-two-finishers",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 1098
+    },
+    {
+      "id": "ii-briar-33-second-non-attack",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 465
+    },
+    {
+      "id": "ii-briar-34-history-before-thorn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 521
+    },
+    {
+      "id": "ii-briar-35-earth-is-observable",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 465
+    },
+    {
+      "id": "ii-briar-36-play-not-pitch",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 194
+    },
+    {
+      "id": "ii-kano-37-crucible-or-look",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": "damage",
+      "states": 1230
+    },
+    {
+      "id": "ii-kano-38-amplify-flare",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "damage",
+      "states": 7107
+    },
+    {
+      "id": "ii-kano-39-stack-before-amplify",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 12269
+    },
+    {
+      "id": "ii-fai-40-draw-the-rupture",
+      "status": "VERIFIED",
+      "maximum": 19,
+      "scoreUnit": "damage",
+      "states": 12634
+    },
+    {
+      "id": "ii-aurora-41-bank-or-embody",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 3105
+    },
+    {
+      "id": "ii-briar-42-third-spell-budget",
+      "status": "VERIFIED",
+      "maximum": 19,
+      "scoreUnit": "damage",
+      "states": 1985
+    },
+    {
+      "id": "ii-fai-43-rupture-before-burning",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 11073
+    },
+    {
+      "id": "iii-arakni-44-first-stealth",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": "damage",
+      "states": 65
+    },
+    {
+      "id": "iii-arakni-45-preserve-prowl",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 901
+    },
+    {
+      "id": "iii-arakni-46-yellow-window",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 845
+    },
+    {
+      "id": "iii-puffin-47-second-crank",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 15094
+    },
+    {
+      "id": "iii-puffin-48-retrieve-or-play",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 4067
+    },
+    {
+      "id": "iii-puffin-49-clear-the-fuel",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 20614
+    },
+    {
+      "id": "iii-kassai-50-draw-discount",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 1300
+    },
+    {
+      "id": "iii-kassai-51-next-weapon-hit",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 2762
+    },
+    {
+      "id": "iii-kassai-52-keep-the-blue-action",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 833
+    },
+    {
+      "id": "iii-terra-53-earth-at-finish",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 193
+    },
+    {
+      "id": "iii-terra-54-pay-earth-to-hammer",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 205
+    },
+    {
+      "id": "iii-terra-55-draw-then-buff",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 613
+    },
+    {
+      "id": "iii-io-56-permission-and-crank",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": "damage",
+      "states": 263
+    },
+    {
+      "id": "iii-io-57-item-or-fuel",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 10644
+    },
+    {
+      "id": "iii-io-58-recovered-blue",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 5089
+    },
+    {
+      "id": "iii-kayo-59-five-is-six-off-chain",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": "damage",
+      "states": 120
+    },
+    {
+      "id": "iii-kayo-60-save-the-blue",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 1234
+    },
+    {
+      "id": "iii-kayo-61-do-not-chase-might",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 1064
+    },
+    {
+      "id": "iii-uzuri-62-save-the-resource-cost",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 290
+    },
+    {
+      "id": "iii-uzuri-63-buff-is-not-inherited",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 794
+    },
+    {
+      "id": "iii-uzuri-64-draw-the-original",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "damage",
+      "states": 1063
+    },
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 945
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "scoreUnit": "damage",
+      "states": 35152
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 1183
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 611
+    },
+    {
+      "id": "value-terra-69-damage-or-might",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "value",
+      "states": 550
+    }
+  ]
+}

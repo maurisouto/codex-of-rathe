@@ -1,0 +1,75 @@
+{
+  "id": "value-terra-69-damage-or-might",
+  "version": 1,
+  "versions": {
+    "schema": "5",
+    "rules": "pt-value-0.1",
+    "engine": "0.4.0+value.1",
+    "registry": "value-weights-0.1",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "terra",
+  "setup": {
+    "assumptions": [
+      "terra-prefinish"
+    ]
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "brutal-assault-red",
+    "c3": "mighty-windup-yellow",
+    "c4": "earthlore-surge-blue",
+    "c5": "wounding-blow-yellow"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [
+      "c5"
+    ],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "redwood-hammer",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_VALUE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "card-buff",
+    "discard",
+    "earth-finish",
+    "go-again",
+    "might",
+    "next-action-point",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Pitch for the Hammer or discard for future value",
+    "explanation": "Pitch Windup for Brutal Assault and Earth for Redwood Hammer: 10 damage. Alternatively discard Windup for Might, use Earth to pay for Brutal Assault, attack with the arsenal Wounding Blow and reserve the last resource for Terra: 9 damage + 2 Might = 11 value.",
+    "difficulty": "advanced",
+    "risk": "Pitching Windup preserves immediate damage but loses the generated Might and the resource needed for Terra.",
+    "approval": "PENDING_PO"
+  }
+}

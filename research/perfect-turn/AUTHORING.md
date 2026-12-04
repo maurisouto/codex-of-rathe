@@ -147,3 +147,133 @@ resource engine, retrieval loop or rule reading omitted history invalidates curr
 Do not raise limits or drop state fields just to turn UNKNOWN-INCOMPLETE into VERIFIED.
 Mission M's independent Level A authors must work against the delivered frozen Phase II SHA,
 cover at least two new hero/mechanics families, preserve current inputs and record any assistance.
+
+## Phase III authoring (schema 4)
+
+Start from `phase-3/puzzles/` or its `puzzle()` factory, not a legacy regression. Do not edit
+schema-1/2/3 inputs, certificates or `phase-2-baseline/`. Full frozen baselines are executable,
+not candidates for automatic migration. `cli.mjs certify` writes only schema-4 development
+artifacts; `validate path.json` certifies standalone author content without adding it to the
+collection. `check` reproduces all certificates. A complete solve is mandatory: no budgets or
+best-found values may be renamed VERIFIED.
+
+Use exact `ROSTER_WEAPONS` sets (Kassai two distinct Sword UIDs, Kayo one 1H). Assign each real
+card UID once to hand/ordered deck/arsenal/graveyard/arena. Explicitly seed Gold or item steam
+only when the puzzle needs it; the validator limits initial Gold to two, steam to the printed
+entry amount and starting usage/tap flags to false. Start with AP1/RP0. Never seed hidden
+prior-turn offensive effects. Explain the partial-game scenario rather than inventing cards.
+Terra requires `setup.assumptions: ['terra-prefinish']`; all others require `[]`.
+
+Check full catalog text/status, class membership, talents, Open/hero-family metadata and the
+profile-specific exclusions. Multi-class membership is OR, not requiring every class of a
+card to match. Do not add Reprise even as pitch/grave material. Dash I/O's allowed pool is
+Backup RED/BLU and Mini Forcefield; no Grenade. Uzuri's isolated pool excludes Prowl, modal,
+item and unresolved on-attack text. Might created this turn never buffs current damage.
+Kayo uses effective non-chain power for a real Windup discard; a pitch is not a discard.
+
+Level A: change only complete puzzle content using the current registered pool and mechanics;
+include explanatory difficulty/theme, a real sequencing/resource tradeoff and an observable
+losing line. Reproduce CLI certificate and trace in the UI. Level B: add an exact full-text
+identity using existing primitives; prove INVALID before / VERIFIED after with engine/solver/
+validation/permission hashes unchanged, as in `phase-3/level-b.json` (yellow Isolate).
+Level C: any new timing, zone, recurring-resource or replacement behavior requires tests,
+finite-bound analysis, version/fingerprint update and separate review. Do not generalize Uzuri
+or item logic just to admit an unneeded card.
+
+Run `node --test research/perfect-turn/phase-3/engine.test.mjs` plus all earlier suites;
+`node research/perfect-turn/cli.mjs check` and the dynamic browser smoke. The server refuses
+stale certificates. `phase-3/quality.mjs` records whole legal losing-line witnesses; they do not
+prove the first alternative alone forces a loss. Near-duplicate signals require human review.
+Technical status is separate from `PENDING_PO` quality and independent review.
+
+The independent Stage H authoring experiment (four Level A puzzles across at least three new
+heroes and more than one new mechanic family) is intentionally NOT performed by the author.
+The PO coordinates it and Stage I after this handoff. No such cases are counted among the 21.
+
+## Optional MAXIMUM_VALUE / schema 5
+
+Use `value/puzzle.schema.json`, `value/registry.mjs` and `value/puzzles/*.json` for this separate
+experiment. Only Terra is admitted; do not extend the library to other heroes or register new
+tokens as part of a Level A content task. Versions must exactly match `VALUE_VERSIONS` and the
+objective is `{ "type": "MAXIMUM_VALUE", "threshold": null }`. The physical content/setup is
+validated against the unchanged schema-4 Terra profile. The only canonical new case is
+`value-terra-69-damage-or-might`; other future content needs explicit PO scope.
+
+Use `node research/perfect-turn/cli.mjs validate path.json` for a standalone candidate. The
+combined CLI routes old damage inputs to their unchanged implementation and schema 5 to the
+value evaluator. `certify` writes only `value/` artifacts and reuses all 68 saved damage
+certificates untouched. `check` re-solves the whole collection and checks old hashes, maxima,
+search counts and traces without issuing replacement damage certificates. Do not run a
+historical generator against old certificate locations or migrate old inputs to value.
+
+A new value proof includes score unit `value`, exact source/input/profile hashes, two agreeing
+exhaustive searches and replayed damage/token breakdowns. `maximum` is objective-specific:
+11 value is not 11 damage. Require a concrete comparison against a damage-only solve of the
+same initial state, and explain the opportunity cost; do not force a contrived extra-token
+exercise. Do not add that comparison clone as a second canonical puzzle/certificate.
+
+Counts mean generated during this run, not tokens present at Finish. Initial tokens, leftover
+RP/AP and life give no value. Do not estimate future damage from a token. RULES.md documents
+the gross-generation assumption and possible residual-value alternatives. A weight change
+must bump the value profile/weight version and invalidate only value certificates. New actions
+or token families are Level C and outside this experiment. Run every earlier test suite plus
+`value/value.test.mjs`, CLI check and the prototype smoke. Independent review remains PO-led.
+
+Follow-up feasibility note: [Terra/Kassai/Arakni audit](./value/FOLLOW-UP-AUDIT.md) confirms the
+one-RP/one-Might Terra hero boundary separately from Windup tokens. Do not interpret pitch
+payment alternatives as repeated trigger resolutions. With Gold weight1 and at most one Gold,
+Kassai cannot strictly prefer a damage-sacrificing line over its integer damage maximum; at
+best it ties. Arakni has no supported token source. Do not force either hero into schema5 or
+change weights/tie-breaks to manufacture a case. The canonical value library still has one
+Terra puzzle; these negative findings do not authorize new mechanics or content.
+
+## Infect / Bloodrot value extension (schema 6)
+
+The earlier Arakni absence statement applied only to the old registered subset and is
+superseded: Infect is now registered in the separate Arakni profile. Read CORRECTIONS.md and
+the schema6 RULES section. Use `value-infect/puzzle.schema.json` as the combined schema index,
+`INFECT_VERSIONS`, and `setup.assumptions: ['bloodrot-no-payment']`. Only Arakni is admitted.
+Infect costs0 with red/yellow/blue power3/2/1 and pitch1/2/3; its positive hit creates an
+**opponent-controlled** Bloodrot Pox. Do not spell it Bloodroot or apply it to our end phase.
+
+`value-weights-0.2` reuses the old marker weights1 and credits Pox2 as quantified future damage
+under an explicit no-payment assumption. Do not add those two to immediate damage too, simulate
+the opponent paying, or claim unconditional official damage. MAXIMUM_DAMAGE in schema6 exists
+for exact same-state comparison; the only authorized new canonical case is the MAXIMUM_VALUE
+Arakni70 puzzle. Future content requires PO scope and must demonstrate a genuine competing line.
+
+The existing 69 inputs and four certificate files remain frozen. Current CLI `certify` writes
+only `value-infect/`, while `check` re-solves the combined library without issuing replacements
+for prior proofs. Standalone `validate path.json` works for all profiles. Do not edit older
+registries/executors to admit Infect or broaden this isolated effect to Uzuri. Keep generated
+counts and opponent control in exact state, preserve the action-bound proof, and run all earlier
+tests plus `value-infect/engine.test.mjs` and the dynamic browser smoke. No new authoring review
+or production approval is implied by a complete technical certificate.
+
+## Reusable initial tokens (schema 7, damage content)
+
+Use `initial-tokens/puzzle.schema.json` as the combined index and `INITIAL_VERSIONS` for new
+physical content with setup assets. Declare top-level `initialTokens: [{type:'gold',count:1}]`
+using real catalog IDs; do not also supply `initial.tokens`. Use `[]` for none. The loader
+expands counted definitions into unique player-controlled instances, avoiding card/weapon UIDs.
+Counts must be positive integers, unique by type, with at most two tokens total. An initial
+token is not a creation event or free draw/action and gives no automatic discount or value.
+
+The declaration machinery is independent of hero and reused by any of the seven supported
+schema7 heroes. The eligibility registry currently permits Gold; unknown types and initial
+Might/Golden Cog fail closed because their start-of-turn semantics must be implemented before
+using them as pre-existing assets. Do not infer that a token supported for current-turn
+creation is automatically valid at action-phase start. Future types require explicit rules,
+metadata, tests and bound review; generic schema support is not a universal token simulator.
+
+The new Kassai example uses one initial Gold and two already-registered red Driving Blades.
+Gold pays2/destroys/draws; an actual draw enables Kassai's own Sword cost reduction. Two Sabers
+have separate once flags. Alternate Driving Blade/Sword/Driving Blade/Sword before the final
+card; stacking buffs does not double Go Again. Record competing losing lines, not only a
+maximum declaration. Do not introduce Attack Reactions or Sellsword tokens for this example.
+
+This is MAXIMUM_DAMAGE only. All70 prior inputs/proofs and value policies remain frozen;
+CLI `certify` writes only `initial-tokens/`, while `check` re-solves/checks every profile without
+replacing old certificates. Standalone `validate path.json` still works. Run all earlier suites
+plus `initial-tokens/engine.test.mjs` and the dynamic browser smoke. The loader/proof binds setup
+counts, so changing the number of starting Gold invalidates that puzzle's certificate.

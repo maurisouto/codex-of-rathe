@@ -1,0 +1,434 @@
+{
+  "baseline": "4facbd1fc0de3a344696cd0999663188d157c023",
+  "independentAuthor": "Codex",
+  "puzzleConcepts": 4,
+  "draftConfigurations": 6,
+  "accepted": 4,
+  "rejectedDrafts": 2,
+  "engineOrRegistryChanges": false,
+  "externalAssistance": false,
+  "rows": [
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "hero": "uzuri",
+      "accepted": "LEVEL_A_TECHNICAL",
+      "quality": "PENDING_PO",
+      "inputHash": "532664ca4831ce2b6d72bb201a5b39401d3f865c1b444677cbe94efbd4725326",
+      "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+      "maximum": 12,
+      "states": 945,
+      "elapsedMs": 120.026,
+      "optimalWitness": {
+        "damage": 12,
+        "trace": [
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "uzuri",
+            "card": "c1"
+          },
+          {
+            "kind": "resolve-attack"
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "resolve-attack"
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      },
+      "losingWitness": {
+        "damage": 9,
+        "trace": [
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "uzuri",
+            "card": "c1"
+          },
+          {
+            "kind": "resolve-attack"
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "resolve-attack"
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      },
+      "scope": "A complete losing line, not a proof that its first deviation forces a loss.",
+      "overlapSignals": []
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "hero": "puffin",
+      "accepted": "LEVEL_A_TECHNICAL",
+      "quality": "PENDING_PO",
+      "inputHash": "6a0017f239da32bc06b2fdeea21059cc6806317c5740bb580112d168c5d30dd2",
+      "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+      "maximum": 17,
+      "states": 35152,
+      "elapsedMs": 5898.654,
+      "optimalWitness": {
+        "damage": 17,
+        "trace": [
+          {
+            "kind": "puffin",
+            "token": "gold-1",
+            "crank": true
+          },
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "boost": false,
+            "crank": true
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "boost": false,
+            "crank": true
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [
+              "c4"
+            ],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      },
+      "losingWitness": {
+        "damage": 13,
+        "trace": [
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "boost": false,
+            "crank": true
+          },
+          {
+            "kind": "puffin",
+            "token": "gold-1",
+            "crank": true
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [
+              "c4"
+            ],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      },
+      "scope": "A complete losing line, not a proof that its first deviation forces a loss.",
+      "overlapSignals": []
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "hero": "kassai",
+      "accepted": "LEVEL_A_TECHNICAL",
+      "quality": "PENDING_PO",
+      "inputHash": "32c9148c3458a73f2db61e1a20430a795b21b7a623eedaf30fd2c03b8f1a4425",
+      "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+      "maximum": 10,
+      "states": 1183,
+      "elapsedMs": 231.95,
+      "optimalWitness": {
+        "damage": 10,
+        "trace": [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "kassai",
+            "cards": [
+              "c6",
+              "c7",
+              "c8",
+              "c1"
+            ]
+          },
+          {
+            "kind": "weapon",
+            "weapon": "w1",
+            "ability": "attack",
+            "pitch": [
+              "c4"
+            ]
+          },
+          {
+            "kind": "gold",
+            "token": "token-1",
+            "pitch": []
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [
+              "c5"
+            ],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "weapon",
+            "weapon": "w2",
+            "ability": "attack",
+            "pitch": []
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      },
+      "losingWitness": {
+        "damage": 8,
+        "trace": [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "weapon",
+            "weapon": "w1",
+            "ability": "attack",
+            "pitch": [
+              "c4"
+            ]
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      },
+      "scope": "A complete losing line, not a proof that its first deviation forces a loss.",
+      "overlapSignals": [
+        {
+          "id": "iii-kassai-51-next-weapon-hit",
+          "jaccard": 0.7142857142857143
+        }
+      ]
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "hero": "kayo",
+      "accepted": "LEVEL_A_TECHNICAL",
+      "quality": "PENDING_PO",
+      "inputHash": "dd06fc1738324f04be9e1f60bff21caf28525ef2e641bb2fa0f7deb950d9b5d3",
+      "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+      "maximum": 13,
+      "states": 611,
+      "elapsedMs": 90.889,
+      "optimalWitness": {
+        "damage": 13,
+        "trace": [
+          {
+            "kind": "discard",
+            "card": "c1"
+          },
+          {
+            "kind": "weapon",
+            "weapon": "w1",
+            "ability": "attack",
+            "pitch": [
+              "c4"
+            ]
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [
+              "c5"
+            ],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      },
+      "losingWitness": {
+        "damage": 10,
+        "trace": [
+          {
+            "kind": "discard",
+            "card": "c1"
+          },
+          {
+            "kind": "weapon",
+            "weapon": "w1",
+            "ability": "attack",
+            "pitch": [
+              "c3"
+            ]
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [],
+            "boost": false,
+            "crank": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      },
+      "scope": "A complete losing line, not a proof that its first deviation forces a loss.",
+      "overlapSignals": []
+    }
+  ]
+}

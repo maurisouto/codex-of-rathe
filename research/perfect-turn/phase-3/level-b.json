@@ -1,0 +1,24 @@
+{
+  "newIdentity": "isolate-yellow",
+  "before": {
+    "status": "INVALID",
+    "errors": [
+      "Unsupported card isolate-yellow"
+    ]
+  },
+  "frozenEngineHashes": {
+    "engine.mjs": "2a4516b136c198ce0d8e34a180bf5693b3c07c74bf221df83fc7beeb61f310f6",
+    "solver.mjs": "fd2c901ff345f757bd741c475bb4d7d0165270d028e922b87efb80101f4683b4",
+    "phase-3/engine.mjs": "70d57f891aab7098da39e6d558a0199fd51f6dc4c31e3ca419bde726805dd106",
+    "phase-3/validation.mjs": "8e0f629c482f0af8efbe319a17ab86501c0cdd1a8d011c08dd00878cb409e4a5",
+    "phase-3/permissions.mjs": "26d6312400a11f6624fa7877e9f47e0e936455715adb2532192ba2c90f49831c",
+    "phase-2/primitives.mjs": "5ea76f4620a01675492e13c410408d77505d67ab3fb4848245e2c94552ef0d01"
+  },
+  "after": {
+    "status": "VERIFIED",
+    "maximum": 13,
+    "states": 845
+  },
+  "engineChanged": false,
+  "reason": "Exact catalog text is Stealth and Dominate; the existing stealth marker, first-event counter, printed power/cost and neutralized defender restriction suffice. Registry-only addition; no engine/solver/validation/permission changes."
+}

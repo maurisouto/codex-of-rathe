@@ -1,0 +1,306 @@
+{
+  "base": "ea09a37",
+  "all70InputFilesAndFiveCertificateFilesByteIdentical": true,
+  "files": [
+    {
+      "file": "evidence/certificates.json",
+      "sha256": "ac83f46ec4cd4b29c66996b35baaa2bde0b83c758047e9367a0a070204df957f"
+    },
+    {
+      "file": "phase-2/certificates.json",
+      "sha256": "62b9d4dd91f1d61a53c7728c59c4a87e4ab6541b88927e5b0508aea9c980f0c3"
+    },
+    {
+      "file": "phase-3/certificates.json",
+      "sha256": "8190f5f0e3b60063f76e2b02264dd7f08c62bd823c31d40e961d6815f7716792"
+    },
+    {
+      "file": "value/certificates.json",
+      "sha256": "4eeec4a63a4a0cd0bf566481f9f9f3be099782eaca9bd555a936a3c6e2e8e8c5"
+    },
+    {
+      "file": "value-infect/certificates.json",
+      "sha256": "c6deddc3583ebffa4cd58ece60aae13c92fca0116c56ad22a96fd250ef1a02bd"
+    },
+    {
+      "file": "puzzles/ira-01-finish-last.json",
+      "sha256": "0917c8714093d3d25d25ffc52f19c32b6cd6154d1e65e38b75ea1a40727e883a"
+    },
+    {
+      "file": "puzzles/ira-02-blue-budget.json",
+      "sha256": "b54e15ca6a23b631d63655229e8258ee328b39e0e578bb7b4b50162eafa8301e"
+    },
+    {
+      "file": "puzzles/ira-03-borrowed-tempo.json",
+      "sha256": "c1a918eecd52de8a589995691dd02eccbefe66514db15c565d442792823deca2"
+    },
+    {
+      "file": "puzzles/ira-04-strike-fork.json",
+      "sha256": "1d5f2864b66f779d81bf1c5c3ed4693f5f3ee701c51e2e3b0d0c820c860c1c70"
+    },
+    {
+      "file": "puzzles/dash-05-mixed-fuel.json",
+      "sha256": "560bb04d01bd3efecf8a39c8909e515185e7a096a7bb0e1d4de771379127e47c"
+    },
+    {
+      "file": "puzzles/dash-06-velocity-gate.json",
+      "sha256": "7989f954627b5813f1bba8fb277f070e54e3fc42b14d54b5499036d7f53c8453"
+    },
+    {
+      "file": "puzzles/dash-07-draw-or-burn.json",
+      "sha256": "1bbebce43b404a94f6dcfa1a4a167a6ef3fc563d6ce1a19e2aa2117db76502d5"
+    },
+    {
+      "file": "puzzles/dash-08-neutralized-pressure.json",
+      "sha256": "ada9de678e21ff0259cb8842a117c49ef86a0e2622c1b9cd6fe5e0dc5ead88e3"
+    },
+    {
+      "file": "puzzles/ira-09-empty-library-refund.json",
+      "sha256": "a65f79bc1424281576d3298c097f696535f8be906a4e13acae8b5968a1f33273"
+    },
+    {
+      "file": "puzzles/ira-10-buff-beyond-the-toll.json",
+      "sha256": "dd34cb2610c918d41c8b2cef2ae1cd1f0a6aa14b18a1777f53f44902ed81b2bc"
+    },
+    {
+      "file": "puzzles/dash-11-clear-the-draw.json",
+      "sha256": "34babdf711cc2852d197454210976e16cc0ba78dbd555a234fee72faa69f2bc9"
+    },
+    {
+      "file": "puzzles/ira-12-draw-fuel-late.json",
+      "sha256": "88345ec87fabd76bda19948d7eb9acb3342271101fa4db233535515fc064ce6f"
+    },
+    {
+      "file": "puzzles/kano-13-beyond-one-action.json",
+      "sha256": "d2a419da5b2c0e8ad885d95c17c7a887002ce71fe7182c88f07fbf0eb6cf99de"
+    },
+    {
+      "file": "puzzles/kano-14-flare-cascade.json",
+      "sha256": "e25a303e9ddb435e62118fa8dd3a9d1821de457e813d04ba2a9ede2c41ff353b"
+    },
+    {
+      "file": "puzzles/kano-15-bank-the-permission.json",
+      "sha256": "bfbb4f503fe6b5da607b7d60249f037181a8c215a7b5dcccddd34f8fdcd15dd5"
+    },
+    {
+      "file": "phase-2/puzzles/ii-ira-16-weapon-before-finisher.json",
+      "sha256": "4a719022b40b1b87f54fb33489db0175f514828d9c7c5636ae2d88a4fb566787"
+    },
+    {
+      "file": "phase-2/puzzles/ii-ira-17-leave-the-sword.json",
+      "sha256": "80b8ddb04aede36aeae5aa6985528df8e259d8d83fb35d95e1f4070cbd323636"
+    },
+    {
+      "file": "phase-2/puzzles/ii-ira-18-borrow-after-snatch.json",
+      "sha256": "e3ec83c266a6a5ad0b9508374a2978d1d041218c3be2209bb67452a1da0ac93c"
+    },
+    {
+      "file": "phase-2/puzzles/ii-ira-19-heavy-option.json",
+      "sha256": "76e0f04308fad008c26140905307393b2d50dfa34f1c79422433d6a376f10ddc"
+    },
+    {
+      "file": "phase-2/puzzles/ii-dash-20-load-boost-fire.json",
+      "sha256": "00eca9852476bb11aaff448d8797d9fa5470492293a10ed96af618d569697e1f"
+    },
+    {
+      "file": "phase-2/puzzles/ii-dash-21-loaded-budget.json",
+      "sha256": "64f6a83c142b761f418762ab0ee95b1eac05da7a741a77ca0e699dab3724ef48"
+    },
+    {
+      "file": "phase-2/puzzles/ii-dash-22-velocity-or-pistol.json",
+      "sha256": "29f96c1f7f6152c8257de32fcc39b5d63eee89cfbba42f42ff5a8d705e3e42bd"
+    },
+    {
+      "file": "phase-2/puzzles/ii-dash-23-bank-extra-actions.json",
+      "sha256": "f297126e13a2c67e9b3ed1df740f68360c4cc3c9f57ac5725c8738f280f76b9e"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-24-retrieve-at-two.json",
+      "sha256": "d872bedefd1d72a9f954bfa99885489e5d9621631c02363a4a07cb92fd9b3fc8"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-25-free-at-three.json",
+      "sha256": "6bfbb5b5835981ba196c1c5cb48b2ecc4c0aa87c199415982478d135b727302b"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-26-burn-or-retrieve.json",
+      "sha256": "bdb9c1335f08acfd187962eeead5e497a442ce46a0f5178b31a4a678c5371a93"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-27-rupture-link.json",
+      "sha256": "4ec8d376cad5426c9611360efe8638596f70ca65f8626f2fa371e93184bb7c4f"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-28-flame-before-sword.json",
+      "sha256": "b2b0788dcdf3a0d520b8b4543503f94d17635a9284f382eb0395d4395a70f232"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-29-arsenal-start.json",
+      "sha256": "652ed1c2a3bb07e5e96f4311fa157ef817d4b16992161aceb04ec7b945696673"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-30-pay-hero-or-card.json",
+      "sha256": "9222083936e976c0c5d44a9fd9b82fc5707bb84f4a8932033c73777904f4a01a"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-31-charged-draw.json",
+      "sha256": "a504603a2a36e8291486d7e92388fdb8ef1032738b9a5eb59ccdd70e1c721a28"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-32-one-token-two-finishers.json",
+      "sha256": "5d46452f251231b4dcb2906b182038a56518c2316ed0e3d2a0c487a3955f2742"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-33-second-non-attack.json",
+      "sha256": "4e0433f3a8c8e8781e117164062e72a311fd45894f1606b26003fc3335972a93"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-34-history-before-thorn.json",
+      "sha256": "bea84fe297813847fa9f1e443ccba73ded6e0092e4433a42aab9df46d559f2b5"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-35-earth-is-observable.json",
+      "sha256": "68cd266f4786123f93f6e459aa066f25e7d7bf9e3577ea1bb6e2ab648e3fe675"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-36-play-not-pitch.json",
+      "sha256": "97d3430619deda7430229150728d6794328cef1c35ca8eb86f8d86ff5b3bec75"
+    },
+    {
+      "file": "phase-2/puzzles/ii-kano-37-crucible-or-look.json",
+      "sha256": "8c4022ffe12a55b690ccf5a8e4f7141c754c71699cee84763fdac9580595bc2f"
+    },
+    {
+      "file": "phase-2/puzzles/ii-kano-38-amplify-flare.json",
+      "sha256": "3bfc0618f949e31bf0be3970939049c87855ff7cb9a916b46f10b574973744c6"
+    },
+    {
+      "file": "phase-2/puzzles/ii-kano-39-stack-before-amplify.json",
+      "sha256": "c9c48c99fc4eb685cb2a99e5b4a3c1a5d521020c112c1b7b1654e926a526d256"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-40-draw-the-rupture.json",
+      "sha256": "8612c8143b9d883a7c04d626983d31d9f3815a22c31e3190ec3243a280f64e93"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-41-bank-or-embody.json",
+      "sha256": "8fe5cc6ddf579287c51f15db346b69333423a0a6a8830ee121f6db14e2a3c28e"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-42-third-spell-budget.json",
+      "sha256": "3128d391dc557a1a844923afab55d45ecce09e16501763aa5b5c0db43152ec84"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-43-rupture-before-burning.json",
+      "sha256": "dce34a412489ffa3f97cce829126f186d17cc98ba2438db1a48a219466c8e7b2"
+    },
+    {
+      "file": "phase-3/puzzles/iii-arakni-44-first-stealth.json",
+      "sha256": "91d1c8e8ef87022c08d1746ffdfee0f56b4d56cad4356aa2410831926df63c8e"
+    },
+    {
+      "file": "phase-3/puzzles/iii-arakni-45-preserve-prowl.json",
+      "sha256": "35d782cbd54659768dc32ac4135d445ddc8de8056d7efeed763d35924b97323c"
+    },
+    {
+      "file": "phase-3/puzzles/iii-arakni-46-yellow-window.json",
+      "sha256": "930ba2b47d111bebfc82da9057e45092059de8abc04de7de5bd95728d8fe4c58"
+    },
+    {
+      "file": "phase-3/puzzles/iii-puffin-47-second-crank.json",
+      "sha256": "67413c05815cae29bb64ff74de7dad34245d2050c0f7211f5b7ead166610c5e6"
+    },
+    {
+      "file": "phase-3/puzzles/iii-puffin-48-retrieve-or-play.json",
+      "sha256": "be420c4cc3bb9e6ebf374a392e67bd8fb02a62511f983c7c1ba655899d46204d"
+    },
+    {
+      "file": "phase-3/puzzles/iii-puffin-49-clear-the-fuel.json",
+      "sha256": "004a315c84396336ee39b6f07beae7571538fd3b9736b59a48eeee1320e7e1db"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kassai-50-draw-discount.json",
+      "sha256": "8501c9c348c699cd6abecf9006697d97e743daf18d3e11ec0ecfc1885bb0d3d2"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kassai-51-next-weapon-hit.json",
+      "sha256": "2018303564eed9c8718bcb5882eadf86ec86ff72cb06bf14bdf9c6b051c55f6a"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kassai-52-keep-the-blue-action.json",
+      "sha256": "5e709fb250ef69f61bbe680209ebdc0edeb6f0d74d45567c31e7543b79f0d42f"
+    },
+    {
+      "file": "phase-3/puzzles/iii-terra-53-earth-at-finish.json",
+      "sha256": "4872782454d5d2ac03ae36390ac415ffedd0cf07164464ae5996b1cba663ceba"
+    },
+    {
+      "file": "phase-3/puzzles/iii-terra-54-pay-earth-to-hammer.json",
+      "sha256": "4949cf67a02387ba0a8e33b9d3b2cd44f3b315725da7d473ce878df83e4ba997"
+    },
+    {
+      "file": "phase-3/puzzles/iii-terra-55-draw-then-buff.json",
+      "sha256": "8e48722a4776951d3b360b632b76f554f7c1f806b676f128e8181a023a32d303"
+    },
+    {
+      "file": "phase-3/puzzles/iii-io-56-permission-and-crank.json",
+      "sha256": "bc60afeb8b14f43163baf199a3ae180bdbc5a80569aeec3a874edfa0b7d4fc60"
+    },
+    {
+      "file": "phase-3/puzzles/iii-io-57-item-or-fuel.json",
+      "sha256": "27ad4ce48697feda89280530dfd25d027f059f8919289d822a3711b5a8cfa3ba"
+    },
+    {
+      "file": "phase-3/puzzles/iii-io-58-recovered-blue.json",
+      "sha256": "f15cd67c1fe359009b75f974b9f9a8961fa0cabeef1331e7140754ddab27a730"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kayo-59-five-is-six-off-chain.json",
+      "sha256": "c08a32b4350ddec326128be0af645c77271e041a1f54ee75d6ea29c7580be929"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kayo-60-save-the-blue.json",
+      "sha256": "6b463b1df3853841bb132b85023930fde521fc7298399e8cc1354a2dcc6056c9"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kayo-61-do-not-chase-might.json",
+      "sha256": "01bf529bb16892f75cd8338b6df5b5d32311c4c53e3f51e5bbac5a9d43c3575d"
+    },
+    {
+      "file": "phase-3/puzzles/iii-uzuri-62-save-the-resource-cost.json",
+      "sha256": "2bca5e301d4d75b9c1ac126ab03ccd3371a9cf8af6d6d97e6604754a00f71844"
+    },
+    {
+      "file": "phase-3/puzzles/iii-uzuri-63-buff-is-not-inherited.json",
+      "sha256": "6938d8db1e92822d79c5bf3811bdda808f8af22962ffeba4d5766d25e37023a3"
+    },
+    {
+      "file": "phase-3/puzzles/iii-uzuri-64-draw-the-original.json",
+      "sha256": "ede03618783026267d99f08e4dd0845344fadcb7976554886bf8acac8e86da14"
+    },
+    {
+      "file": "phase-3/puzzles/iii-uzuri-65-arsenal-cannot-pay.json",
+      "sha256": "f799b52d42651d946cfd46bc6cbefbfd32a27deb64217ffe43e89c40e47859b0"
+    },
+    {
+      "file": "phase-3/puzzles/iii-puffin-66-third-crank-is-not-a-draw.json",
+      "sha256": "f746e427bbe887c8fedc7ae5f8ad6f7dfe1176db00465ede1ef9ca2a5873fa44"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kassai-67-complete-the-grave-cost.json",
+      "sha256": "6b924b460fd515cb5e1de15b0e110185f6e78e4f6ec752c0305972f23eb24121"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kayo-68-a-yellow-draw-bridges-the-cost.json",
+      "sha256": "b967c65df1c90705d6b86c830d084a18f44d27dec9f12f9e0957513e27414f0e"
+    },
+    {
+      "file": "value/puzzles/value-terra-69-damage-or-might.json",
+      "sha256": "d42f21cf110a22ea8c5653aacec687a0ec8860e33032cd90520af1a4a94fa1cb"
+    },
+    {
+      "file": "value-infect/puzzles/value-arakni-70-pitch-or-infect.json",
+      "sha256": "37af54caa100417f7ad78e81cc0cfaf0a7a9acab29e81b9e85f57ccea0259835"
+    }
+  ]
+}

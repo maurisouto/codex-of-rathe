@@ -1,0 +1,73 @@
+{
+  "id": "iii-uzuri-65-arsenal-cannot-pay",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "uzuri",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "brutal-assault-red",
+    "c2": "nimblism-red",
+    "c3": "lead-the-charge-red",
+    "c4": "wounding-blow-yellow",
+    "c5": "isolate-yellow"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [
+      "c5"
+    ],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "spiders-bite",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "go-again",
+    "next-action-point",
+    "next-power",
+    "opponent-dominate",
+    "pitch-payment",
+    "reaction-swap",
+    "stealth",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "An arsenal opener is not pitch material",
+    "explanation": "The yellow stealth card cannot fund a normal Brutal Assault from arsenal. Substitute first, then play Nimblism for the remaining cheap attack; an earlier buff belongs to the original attacker.",
+    "difficulty": "intermediate",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

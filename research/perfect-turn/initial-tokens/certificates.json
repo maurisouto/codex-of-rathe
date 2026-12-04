@@ -1,0 +1,164 @@
+[
+  {
+    "id": "damage-kassai-71-gold-and-blades",
+    "inputHash": "36a7d5a79c390b5d13054e1e5e63086bc10859760c51713d6aa736dfbe1a8ff0",
+    "implementationHash": "eb9d347827ef7cb6c2a530cc76b432f704fcfa6228f27275af265fe136dceaf3",
+    "versions": {
+      "schema": "7",
+      "rules": "pt-initial-tokens-0.1",
+      "engine": "0.4.0+initial-tokens.1",
+      "registry": "initial-tokens-0.1",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 14,
+    "bestFound": 14,
+    "solutions": [
+      [
+        {
+          "kind": "gold",
+          "token": "initial-token-1",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "gold",
+          "token": "initial-token-1",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 2,
+    "states": 1229,
+    "leaves": 376,
+    "revisited": 711,
+    "terminalScores": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "elapsedMs": 203.216,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 280
+    },
+    "scoreUnit": "damage",
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Draw first, then alternate buffs and two swords",
+      "explanation": "Spend two resources to destroy Gold and draw the blue card; only the successful draw enables Kassai’s sword discount. Alternate each Driving Blade with a different Saber, saving Go Again to play the red finisher after both swords. Stacking both buffs on the first Sword loses the final attack.",
+      "difficulty": "advanced",
+      "risk": "Playing both Driving Blades before the first Sword does not grant Go Again twice; attacking before the draw or pitching the wrong card loses resources or the final action.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 10,
+      "bestSuboptimalDamage": 12
+    }
+  }
+]

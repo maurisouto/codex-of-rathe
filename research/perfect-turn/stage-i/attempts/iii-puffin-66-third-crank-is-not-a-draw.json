@@ -1,0 +1,84 @@
+{
+  "id": "iii-puffin-66-third-crank-is-not-a-draw",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "puffin",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "boom-grenade-red",
+    "c2": "boom-grenade-red",
+    "c3": "zero-to-sixty-red",
+    "c4": "throttle-blue",
+    "c5": "zipper-hit-red",
+    "c6": "zero-to-sixty-blue",
+    "c7": "lead-the-charge-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6"
+    ],
+    "arsenal": [
+      "c7"
+    ],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "teklo-plasma-pistol",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": [
+      {
+        "uid": "gold-1",
+        "card": "gold",
+        "steam": 0
+      }
+    ]
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "boost",
+    "crank",
+    "crank-second",
+    "go-again",
+    "items",
+    "next-action-point",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Two grenades, one second-Crank draw",
+    "explanation": "The Cog and both actual grenades can all Crank, but only the second event draws. Preserve the remaining Mechanologist deck card for Boost, and allocate the blue pitch to the drawn attack and pistol.",
+    "difficulty": "advanced",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

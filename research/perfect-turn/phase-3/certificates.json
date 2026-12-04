@@ -1,0 +1,4635 @@
+[
+  {
+    "id": "iii-arakni-44-first-stealth",
+    "inputHash": "38286616626fc0495eb10b24d690cf202217aa01ad449dde632c3d599987c71a",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 9,
+    "bestFound": 9,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 1,
+    "states": 65,
+    "leaves": 18,
+    "revisited": 41,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+    ],
+    "elapsedMs": 29.521,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 200
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "First qualifying attack, not first action",
+      "explanation": "A stealth opener supplies the AP needed for a stronger finisher; a weapon does not spend the first-stealth allowance.",
+      "difficulty": "introductory",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 9,
+      "bestSuboptimalDamage": 7
+    }
+  },
+  {
+    "id": "iii-arakni-45-preserve-prowl",
+    "inputHash": "defa99049b2e4465ccd147373306437617cbe419d6d9956deb1d791b60f6a2a8",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 13,
+    "bestFound": 13,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 3,
+    "states": 901,
+    "leaves": 197,
+    "revisited": 853,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13
+    ],
+    "elapsedMs": 172.682,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 280
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "A non-attack closes Prowl's chain",
+      "explanation": "Place the AP-granting non-attack before Prowl rather than between the stealth attacks. Closing does not reset the hero's turn counter.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 13,
+      "bestSuboptimalDamage": 12
+    }
+  },
+  {
+    "id": "iii-arakni-46-yellow-window",
+    "inputHash": "58daf6f16682266cb4440c09f1efc610b525ddbfb53e6d6edd8bf68a0e40352f",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 13,
+    "bestFound": 13,
+    "solutions": [
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 6,
+    "states": 845,
+    "leaves": 163,
+    "revisited": 897,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "elapsedMs": 169.522,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "A yellow stealth attack shares existing mechanics",
+      "explanation": "Compare a weapon opening with the stealth draw sequence; preserve payment and the turn-wide first-stealth allowance.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 14,
+      "bestSuboptimalDamage": 12
+    }
+  },
+  {
+    "id": "iii-puffin-47-second-crank",
+    "inputHash": "6e12aa96f735583f044a20ad35448112409dc997b4c38d3d59591a2d9aae4497",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 15,
+    "bestFound": 15,
+    "solutions": [
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 12,
+    "states": 15094,
+    "leaves": 5481,
+    "revisited": 8405,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15
+    ],
+    "elapsedMs": 2367.383,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Two Cranks turn Gold into a draw",
+      "explanation": "Compare paid Gold draw with consuming it for a cranked Golden Cog. The second Crank draws a useful card and preserves RP for the pistol.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 14,
+      "bestSuboptimalDamage": 13
+    }
+  },
+  {
+    "id": "iii-puffin-48-retrieve-or-play",
+    "inputHash": "d5ffe5f8166a5c10c5a9bf8a77c82f1aa390d2e66bf4327189763cc87877f580",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 10,
+    "bestFound": 10,
+    "solutions": [
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "item",
+          "item": "c1",
+          "card": "c6",
+          "pitch": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "item",
+          "item": "c1",
+          "card": "c6",
+          "pitch": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "item",
+          "item": "c1",
+          "card": "c6",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 19,
+    "states": 4067,
+    "leaves": 1474,
+    "revisited": 2141,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "elapsedMs": 628.765,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "The drawn attack can become payment",
+      "explanation": "Backup Protocol moves a real red attack from graveyard; compare paying for that larger attack with playing the card drawn by the second Crank.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 10,
+      "bestSuboptimalDamage": 9
+    }
+  },
+  {
+    "id": "iii-puffin-49-clear-the-fuel",
+    "inputHash": "bcc23a8f1b68d4abefa0be2c844f35609d0829a862c1b266c9d7934d81d4d880",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 14,
+    "bestFound": 14,
+    "solutions": [
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "item",
+          "item": "c2",
+          "card": "c7",
+          "pitch": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c7",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "item",
+          "item": "c2",
+          "card": "c7",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c7",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "item",
+          "item": "c2",
+          "card": "c7",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c7",
+          "pitch": [
+            "c3"
+          ],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 26,
+    "states": 20614,
+    "leaves": 7843,
+    "revisited": 9417,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14
+    ],
+    "elapsedMs": 3062.763,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 360
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Crank draw clears non-Mechanologist fuel",
+      "explanation": "The Generic top card makes Boost fail unless drawn first. Compare Gold draw, Cog creation and the two actual item entries.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 13,
+      "bestSuboptimalDamage": 12
+    }
+  },
+  {
+    "id": "iii-kassai-50-draw-discount",
+    "inputHash": "c7ff58f98cb5aec80bbcaf58eb6bf69fa8da908ab7aa809287497a0db564c78e",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 10,
+    "bestFound": 10,
+    "solutions": [
+      [
+        {
+          "kind": "gold",
+          "token": "gold-1",
+          "pitch": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "gold",
+          "token": "gold-1",
+          "pitch": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "gold",
+          "token": "gold-1",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 7,
+    "states": 1300,
+    "leaves": 357,
+    "revisited": 942,
+    "terminalScores": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "elapsedMs": 209.531,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 280
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "An actual draw discounts both swords",
+      "explanation": "Gold draw costs resources, but makes the two separate sword activations cheaper. Keep enough AP and payment for the card finisher.",
+      "difficulty": "introductory",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 6,
+      "bestSuboptimalDamage": 8
+    }
+  },
+  {
+    "id": "iii-kassai-51-next-weapon-hit",
+    "inputHash": "65eeeba66b486f01b043d57c214cc3709ca1466c7ae1209b7e48aff6ac79fae1",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 10,
+    "bestFound": 10,
+    "solutions": [
+      [
+        {
+          "kind": "kassai",
+          "cards": [
+            "c6",
+            "c7",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "gold",
+          "token": "token-1",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "kassai",
+          "cards": [
+            "c6",
+            "c7",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "gold",
+          "token": "token-1",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "kassai",
+          "cards": [
+            "c6",
+            "c1",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "gold",
+          "token": "token-1",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 8,
+    "states": 2762,
+    "leaves": 836,
+    "revisited": 2449,
+    "terminalScores": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "elapsedMs": 537.165,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 440
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Grave colors fund delayed Gold",
+      "explanation": "Banish the declared two red and two yellow instances. The next weapon hit, not an attack-card hit, creates Gold; drawing then changes the second sword's cost.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 6,
+      "bestSuboptimalDamage": 8
+    }
+  },
+  {
+    "id": "iii-kassai-52-keep-the-blue-action",
+    "inputHash": "bb545de570921f7fab9f9da208c9673611445fa2d7fa74828410305dcf542bb6",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 12,
+    "bestFound": 12,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 2,
+    "states": 833,
+    "leaves": 245,
+    "revisited": 512,
+    "terminalScores": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      12
+    ],
+    "elapsedMs": 120.022,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 280
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Keep a blue action rather than pitch it",
+      "explanation": "Draw Swords supplies a real draw and a Warrior-only buff. Save a Go Again grant for the first sword, then play red Hit and Run after a weapon has attacked.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 8,
+      "bestSuboptimalDamage": 10
+    }
+  },
+  {
+    "id": "iii-terra-53-earth-at-finish",
+    "inputHash": "c80f9f80c5b22873cf26f9ce55b31a84b5c71b85929d0657da651bd93e59a457",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 12,
+    "bestFound": 12,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "terra-finish",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 4,
+    "states": 193,
+    "leaves": 67,
+    "revisited": 59,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      7,
+      12
+    ],
+    "elapsedMs": 20.191,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 240
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Earth payment enables the owner's boundary action",
+      "explanation": "Budget the Earth buff and attack, then optionally pay the remaining resource before Finish. Created Might grants no damage this turn.",
+      "difficulty": "introductory",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 7,
+      "bestSuboptimalDamage": 7
+    }
+  },
+  {
+    "id": "iii-terra-54-pay-earth-to-hammer",
+    "inputHash": "30d90b3e08726925f7739496a706f048ca9742966cd2432ef29b2ba7e3ada625",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 10,
+    "bestFound": 10,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "terra-finish",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 2,
+    "states": 205,
+    "leaves": 68,
+    "revisited": 75,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "elapsedMs": 21.196,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 240
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Earth must be pitched for this attack",
+      "explanation": "Route the Earth payment to Redwood Hammer rather than assuming any earlier Earth pitch gives its bonus. Compare playing the Earth card with using it for resources.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 9,
+      "bestSuboptimalDamage": 9
+    }
+  },
+  {
+    "id": "iii-terra-55-draw-then-buff",
+    "inputHash": "ca5d34f051cb54a736685d64e6828424fbe9274d0a17b62ce70af502645e1fcb",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 15,
+    "bestFound": 15,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "terra-finish",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 8,
+    "states": 613,
+    "leaves": 205,
+    "revisited": 231,
+    "terminalScores": [
+      0,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      15
+    ],
+    "elapsedMs": 71.582,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "A drawn Earth card funds the final sequence",
+      "explanation": "Bank AP for Snatch, then allocate the draw between payment and attack buffs. The end-boundary Might remains observable, not a next-turn objective.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 11,
+      "bestSuboptimalDamage": 13
+    }
+  },
+  {
+    "id": "iii-io-56-permission-and-crank",
+    "inputHash": "67d8041c70df89da8b8a4dc1e95bf4d90c954e9150d6be53af87e5020c2274af",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 8,
+    "bestFound": 8,
+    "solutions": [
+      [
+        {
+          "kind": "io-play",
+          "card": "c3",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "crank": true
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 1,
+    "states": 263,
+    "leaves": 82,
+    "revisited": 160,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "elapsedMs": 33.332,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 240
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Instant item play supplies an AP",
+      "explanation": "Pay the printed cost plus one, resolve the Item and choose Crank; compare that AP with simply banishing the item as Boost fuel.",
+      "difficulty": "introductory",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 7,
+      "bestSuboptimalDamage": 6
+    }
+  },
+  {
+    "id": "iii-io-57-item-or-fuel",
+    "inputHash": "56aa1a73458b9579852c79eb1a5c4ca4eff60b695714200f1a15fc645c4e08e2",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 14,
+    "bestFound": 14,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c3"
+          ],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c3"
+          ],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 4,
+    "states": 10644,
+    "leaves": 3296,
+    "revisited": 8271,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "elapsedMs": 1812.862,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Item permission competes with attack resources",
+      "explanation": "Playing the top item preserves it but costs a real resource. Retrieval is optional and can cost more damage than it adds.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 12,
+      "bestSuboptimalDamage": 12
+    }
+  },
+  {
+    "id": "iii-io-58-recovered-blue",
+    "inputHash": "544b3854a84c95edcd93821de7bd57959e459099933b19d477d57eabb22a0f31",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 10,
+    "bestFound": 10,
+    "solutions": [
+      [
+        {
+          "kind": "io-play",
+          "card": "c4",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "crank": true
+        },
+        {
+          "kind": "item",
+          "item": "c4",
+          "card": "c6",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c6"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "io-play",
+          "card": "c4",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "crank": true
+        },
+        {
+          "kind": "item",
+          "item": "c4",
+          "card": "c6",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c6"
+          ]
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "io-play",
+          "card": "c4",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "resolve",
+          "crank": true
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 7,
+    "states": 5089,
+    "leaves": 1721,
+    "revisited": 3592,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "elapsedMs": 819.132,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Retrieve a blue attack for repeated weapon payment",
+      "explanation": "Crank grants AP; Backup Protocol BLU restores a known blue card which may fund loads rather than be played as an attack.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 10,
+      "bestSuboptimalDamage": 9
+    }
+  },
+  {
+    "id": "iii-kayo-59-five-is-six-off-chain",
+    "inputHash": "8ed200b217d70ab898754e85d48b568ccf80c53e375ed92b68f23aa3142a0565",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 9,
+    "bestFound": 9,
+    "solutions": [
+      [
+        {
+          "kind": "discard",
+          "card": "c1"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "discard",
+          "card": "c1"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 2,
+    "states": 120,
+    "leaves": 40,
+    "revisited": 54,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      9
+    ],
+    "elapsedMs": 13.065,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 240
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Effective discard power unlocks Claw tempo",
+      "explanation": "The blue Windup has five printed power but six in hand. Its real discard enables Mandible Claw; neither of the created Might tokens buffs this turn.",
+      "difficulty": "introductory",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 6,
+      "bestSuboptimalDamage": 6
+    }
+  },
+  {
+    "id": "iii-kayo-60-save-the-blue",
+    "inputHash": "4420fe445a1bdb97645dfb7b08d28ab8bc56e151106ce1c7c8eb5ad8d7b1a644",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 15,
+    "bestFound": 15,
+    "solutions": [
+      [
+        {
+          "kind": "discard",
+          "card": "c2"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "discard",
+          "card": "c2"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c5"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c1"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "discard",
+          "card": "c2"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 6,
+    "states": 1234,
+    "leaves": 378,
+    "revisited": 782,
+    "terminalScores": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      15
+    ],
+    "elapsedMs": 187.694,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Discard a stronger card to preserve pitch",
+      "explanation": "Choosing which Windup to discard changes the resource budget. Riled Up and Claw read discard history, never pitch history.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 11,
+      "bestSuboptimalDamage": 12
+    }
+  },
+  {
+    "id": "iii-kayo-61-do-not-chase-might",
+    "inputHash": "4f4f2e563a5e424e3c24b4773b3d644182517b36e8a0bdcb6827ba2fa809db20",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 13,
+    "bestFound": 13,
+    "solutions": [
+      [
+        {
+          "kind": "discard",
+          "card": "c2"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "discard",
+          "card": "c2"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c3",
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "discard",
+          "card": "c2"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 6,
+    "states": 1064,
+    "leaves": 327,
+    "revisited": 653,
+    "terminalScores": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "elapsedMs": 151.772,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "More tokens need not mean more current damage",
+      "explanation": "Discarding every eligible card loses payment. Preserve a blue and use the drawn finisher; Might is a future-turn effect.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 12,
+      "bestSuboptimalDamage": 12
+    }
+  },
+  {
+    "id": "iii-uzuri-62-save-the-resource-cost",
+    "inputHash": "6a9a1b79f81604b507501e0e0fdaf6bfd93d5b285540d9805360b65f622cad1b",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 10,
+    "bestFound": 10,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "uzuri",
+          "card": "c2"
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "uzuri",
+          "card": "c2"
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 2,
+    "states": 290,
+    "leaves": 63,
+    "revisited": 141,
+    "terminalScores": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10
+    ],
+    "elapsedMs": 34.028,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 240
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Replace the actual attacker after costs",
+      "explanation": "Pay the weapon with small red pitches, then substitute the eligible two-cost attack without paying its printed play cost. The stealth card goes to deck bottom.",
+      "difficulty": "introductory",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 8,
+      "bestSuboptimalDamage": 7
+    }
+  },
+  {
+    "id": "iii-uzuri-63-buff-is-not-inherited",
+    "inputHash": "f05dba8fb3a3406d0ab6d2cedfe55d4208b52a40ed676af2b064694a79779dc2",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 13,
+    "bestFound": 13,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c1"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "uzuri",
+          "card": "c3"
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c1"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 8,
+    "states": 794,
+    "leaves": 151,
+    "revisited": 444,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13
+    ],
+    "elapsedMs": 104.307,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 280
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "A card-specific buff is not a power number to transfer",
+      "explanation": "Compare substitution with normal play. Nimblism consumed by the original card does not move onto the replacement.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 11,
+      "bestSuboptimalDamage": 11
+    }
+  },
+  {
+    "id": "iii-uzuri-64-draw-the-original",
+    "inputHash": "f28d21e0f6fc65b5fa8c7b88ef61f0f71fe42b8c333d13ffdfd1617ed6658e3d",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 11,
+    "bestFound": 11,
+    "solutions": [
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "uzuri",
+          "card": "c3"
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 7,
+    "states": 1063,
+    "leaves": 203,
+    "revisited": 650,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "elapsedMs": 155.448,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 280
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "The bottomed attacker is a real future draw",
+      "explanation": "A substituted Snatch still has its on-hit ability. With no other deck cards it can draw the original attacker; once-per-turn usage prevents another substitution.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 12,
+      "bestSuboptimalDamage": 10
+    }
+  },
+  {
+    "id": "iii-uzuri-65-arsenal-cannot-pay",
+    "inputHash": "532664ca4831ce2b6d72bb201a5b39401d3f865c1b444677cbe94efbd4725326",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 12,
+    "bestFound": 12,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "uzuri",
+          "card": "c1"
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "uzuri",
+          "card": "c1"
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "uzuri",
+          "card": "c1"
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 3,
+    "states": 945,
+    "leaves": 181,
+    "revisited": 525,
+    "terminalScores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ],
+    "elapsedMs": 120.026,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 280
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "An arsenal opener is not pitch material",
+      "explanation": "The yellow stealth card cannot fund a normal Brutal Assault from arsenal. Substitute first, then play Nimblism for the remaining cheap attack; an earlier buff belongs to the original attacker.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 12,
+      "bestSuboptimalDamage": 11
+    }
+  },
+  {
+    "id": "iii-puffin-66-third-crank-is-not-a-draw",
+    "inputHash": "6a0017f239da32bc06b2fdeea21059cc6806317c5740bb580112d168c5d30dd2",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 17,
+    "bestFound": 17,
+    "solutions": [
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 66,
+    "states": 35152,
+    "leaves": 13526,
+    "revisited": 20954,
+    "terminalScores": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17
+    ],
+    "elapsedMs": 5898.654,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Two grenades, one second-Crank draw",
+      "explanation": "The Cog and both actual grenades can all Crank, but only the second event draws. The ordered deck is empty after that draw, so Boost cannot return an AP; bank Lead for the two card attacks rather than spend the last AP on the pistol.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 15,
+      "bestSuboptimalDamage": 15
+    }
+  },
+  {
+    "id": "iii-kassai-67-complete-the-grave-cost",
+    "inputHash": "32c9148c3458a73f2db61e1a20430a795b21b7a623eedaf30fd2c03b8f1a4425",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 10,
+    "bestFound": 10,
+    "solutions": [
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "kassai",
+          "cards": [
+            "c6",
+            "c7",
+            "c8",
+            "c1"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "gold",
+          "token": "token-1",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "kassai",
+          "cards": [
+            "c6",
+            "c2",
+            "c8",
+            "c1"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "gold",
+          "token": "token-1",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "kassai",
+          "cards": [
+            "c7",
+            "c2",
+            "c8",
+            "c1"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "gold",
+          "token": "token-1",
+          "pitch": []
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 3,
+    "states": 1183,
+    "leaves": 349,
+    "revisited": 1163,
+    "terminalScores": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "elapsedMs": 231.95,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 400
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "Play the fourth graveyard payment card",
+      "explanation": "The graveyard initially lacks one yellow card. Resolve yellow Hit and Run before activating Kassai, then use the first sword hit to create Gold. Its real draw both restores payment and discounts the remaining sword.",
+      "difficulty": "advanced",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 6,
+      "bestSuboptimalDamage": 8
+    }
+  },
+  {
+    "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+    "inputHash": "dd06fc1738324f04be9e1f60bff21caf28525ef2e641bb2fa0f7deb950d9b5d3",
+    "implementationHash": "1c94570fc6595c35a220992bc4dd6022cc70d6b6b6f9f757c12e862fb470fb05",
+    "versions": {
+      "schema": "4",
+      "rules": "pt-roster-0.4",
+      "engine": "0.4.0",
+      "registry": "0.4.0",
+      "catalog": "3.6.239",
+      "legality": "catalog-open-partial-3"
+    },
+    "status": "VERIFIED",
+    "complete": true,
+    "reason": null,
+    "maximum": 13,
+    "bestFound": 13,
+    "solutions": [
+      [
+        {
+          "kind": "discard",
+          "card": "c1"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "discard",
+          "card": "c1"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c5"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ],
+      [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "discard",
+          "card": "c1"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c5"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    ],
+    "optimalCount": 6,
+    "states": 611,
+    "leaves": 169,
+    "revisited": 421,
+    "terminalScores": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      13
+    ],
+    "elapsedMs": 90.889,
+    "limits": {
+      "maxStates": 100000,
+      "maxMs": 10000,
+      "maxDepth": 320
+    },
+    "equivalence": "Exact runtime state except append-only history; terminal/optimal counts count states, not all action traces.",
+    "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+    "technical": "CERTIFIED",
+    "approval": "PENDING_PO",
+    "quality": {
+      "theme": "A two-resource draw completes the budget",
+      "explanation": "Discard Windup for the actual six-power history, preserve the blue Wounding Blow as payment, and let Snatch draw the yellow resource before paying three for Riled Up. Might tokens supply no damage or resources now.",
+      "difficulty": "intermediate",
+      "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+      "approval": "PENDING_PO",
+      "distinctTerminalScores": 11,
+      "bestSuboptimalDamage": 10
+    }
+  }
+]

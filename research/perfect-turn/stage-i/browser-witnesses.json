@@ -1,0 +1,134 @@
+{
+  "browser": "Chrome/158.0.8127.107",
+  "cases": 16,
+  "results": [
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "width": 390,
+      "type": "optimalWitness",
+      "damage": 12,
+      "result": "Objective met — 12 damage. Verified maximum: 12.",
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "width": 390,
+      "type": "losingWitness",
+      "damage": 9,
+      "result": "Objective not met — 9 damage. Verified maximum: 12.",
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "width": 390,
+      "type": "optimalWitness",
+      "damage": 17,
+      "result": "Objective met — 17 damage. Verified maximum: 17.",
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "width": 390,
+      "type": "losingWitness",
+      "damage": 13,
+      "result": "Objective not met — 13 damage. Verified maximum: 17.",
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "width": 390,
+      "type": "optimalWitness",
+      "damage": 10,
+      "result": "Objective met — 10 damage. Verified maximum: 10.",
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "width": 390,
+      "type": "losingWitness",
+      "damage": 8,
+      "result": "Objective not met — 8 damage. Verified maximum: 10.",
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "width": 390,
+      "type": "optimalWitness",
+      "damage": 13,
+      "result": "Objective met — 13 damage. Verified maximum: 13.",
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "width": 390,
+      "type": "losingWitness",
+      "damage": 10,
+      "result": "Objective not met — 10 damage. Verified maximum: 13.",
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "width": 1280,
+      "type": "optimalWitness",
+      "damage": 12,
+      "result": "Objective met — 12 damage. Verified maximum: 12.",
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "width": 1280,
+      "type": "losingWitness",
+      "damage": 9,
+      "result": "Objective not met — 9 damage. Verified maximum: 12.",
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "width": 1280,
+      "type": "optimalWitness",
+      "damage": 17,
+      "result": "Objective met — 17 damage. Verified maximum: 17.",
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "width": 1280,
+      "type": "losingWitness",
+      "damage": 13,
+      "result": "Objective not met — 13 damage. Verified maximum: 17.",
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "width": 1280,
+      "type": "optimalWitness",
+      "damage": 10,
+      "result": "Objective met — 10 damage. Verified maximum: 10.",
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "width": 1280,
+      "type": "losingWitness",
+      "damage": 8,
+      "result": "Objective not met — 8 damage. Verified maximum: 10.",
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "width": 1280,
+      "type": "optimalWitness",
+      "damage": 13,
+      "result": "Objective met — 13 damage. Verified maximum: 13.",
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "width": 1280,
+      "type": "losingWitness",
+      "damage": 10,
+      "result": "Objective not met — 10 damage. Verified maximum: 13.",
+      "passed": true
+    }
+  ]
+}

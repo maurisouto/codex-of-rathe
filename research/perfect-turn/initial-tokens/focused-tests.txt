@@ -1,0 +1,18 @@
+✔ initial token declaration deterministically expands unique real instances, avoids card/weapon UID collisions and emits no creation (11.747226ms)
+✔ Gold setup is reusable across heroes; the draw discount belongs to Kassai, not to Gold (3.235265ms)
+✔ destroying initial Gold with an empty library pays two but causes no draw and no sword discount (0.761207ms)
+✔ winning sequence uses Gold, two independently activated free Swords and a real card attack after both (168.082713ms)
+✔ stacking both Driving Blades does not duplicate Go Again; two swords then lose the final attack (1.215498ms)
+✔ late Gold and spending a Sword before any Go Again are legal but lose continuation (1.3819ms)
+✔ exhaustive full-tree traversal independently confirms optimum and lower bounds when Gold or extension is omitted (165.363446ms)
+✔ generic format rejects bad counts, duplicate/unknown types, inherited names, extra fields and unresolved startup token mechanics (2.449884ms)
+✔ token setup remains finite and proof-bound; cutoffs never certify a maximum and forged proofs are rejected (342.665094ms)
+✔ only one damage puzzle is added; all 70 previous inputs and five certificate files remain byte-identical (2422.180168ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3302.336733

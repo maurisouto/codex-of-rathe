@@ -1,0 +1,80 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "cases": 14,
+  "screenshots": [
+    "gold-before-draw.png",
+    "gold-after-draw.png"
+  ],
+  "results": [
+    {
+      "width": 390,
+      "scenario": "Gold real draw/reveal and Restart hide",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "scenario": "Unseen reference identities stay hidden until real reference replay",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "scenario": "Attack draw mode reveals unique hidden card without initial inspector/title leak",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "scenario": "On-hit draw reveals card normally",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "scenario": "Boost reveals only the actual banished fuel, not the next top",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "scenario": "Dash I/O shows only legitimate top and waits through unresolved item",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "scenario": "Kano explicit presentation look does not mutate engine counters/history; next top stays hidden",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "scenario": "Gold real draw/reveal and Restart hide",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "scenario": "Unseen reference identities stay hidden until real reference replay",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "scenario": "Attack draw mode reveals unique hidden card without initial inspector/title leak",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "scenario": "On-hit draw reveals card normally",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "scenario": "Boost reveals only the actual banished fuel, not the next top",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "scenario": "Dash I/O shows only legitimate top and waits through unresolved item",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "scenario": "Kano explicit presentation look does not mutate engine counters/history; next top stays hidden",
+      "passed": true
+    }
+  ]
+}

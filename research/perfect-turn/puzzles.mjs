@@ -1,3 +1,7 @@
+import {INITIAL_TOKEN_PUZZLES} from './initial-tokens/puzzles.mjs';
+import {INFECT_PUZZLES} from './value-infect/puzzles.mjs';
+import {VALUE_PUZZLES} from './value/puzzles.mjs';
+import {ROSTER_PUZZLES} from './phase-3/puzzles.mjs';
 import {EXPANDED_PUZZLES} from './phase-2/puzzles.mjs';
 import { versionsFor, requiredMechanics } from './registry.mjs';
 import missionC09 from './puzzles/ira-09-empty-library-refund.json' with { type: 'json' };
@@ -39,4 +43,6 @@ export const LEGACY_PUZZLES = [
     'Banish order is not play order','Bank the first permission. Play and resolve red Flare before blue Flare, then spend the saved AP on Zap.',{difficulty:'advanced'}),
 ];
 
-export const PUZZLES=[...LEGACY_PUZZLES,...EXPANDED_PUZZLES];
+export const BASELINE_PUZZLES=[...LEGACY_PUZZLES,...EXPANDED_PUZZLES];
+export const DAMAGE_PUZZLES=[...BASELINE_PUZZLES,...ROSTER_PUZZLES];
+export const PUZZLES=[...DAMAGE_PUZZLES,...VALUE_PUZZLES,...INFECT_PUZZLES,...INITIAL_TOKEN_PUZZLES];

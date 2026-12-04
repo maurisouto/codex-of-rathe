@@ -1,0 +1,14 @@
+✔ Terra spends exactly one RP and creates one hero Might even with surplus RP; repeats and extra-payment fields are illegal (17.265336ms)
+✔ Terra multiple legal pitch choices are alternatives for one payment, never repeatable trigger resolutions (1.759546ms)
+✔ two independent Windup discards remain legal and distinct from Terra single hero trigger (1.33322ms)
+✔ Kassai cannot rearm despite enough grave cards for two costs; two weapon hits create at most one Gold (2.539154ms)
+✔ current legal Arakni/Kassai pools contain no card token sources; existing Kassai frontiers do not demonstrate a damage sacrifice for greater value (1155.371596ms)
+✔ all 69 existing inputs and all four certificate files remain byte-identical to 3d708b5 (2075.423682ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3425.57467

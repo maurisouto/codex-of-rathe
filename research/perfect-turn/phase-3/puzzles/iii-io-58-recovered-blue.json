@@ -1,0 +1,76 @@
+{
+  "id": "iii-io-58-recovered-blue",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "dash-io",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "zero-to-sixty-red",
+    "c2": "lead-the-charge-red",
+    "c3": "zipper-hit-blue",
+    "c4": "backup-protocol-blu-blue",
+    "c5": "zero-to-sixty-blue",
+    "c6": "throttle-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "deck": [
+      "c4",
+      "c5"
+    ],
+    "arsenal": [],
+    "graveyard": [
+      "c6"
+    ],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "teklo-plasma-pistol",
+        "steam": 1,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "boost",
+    "crank",
+    "go-again",
+    "item-permission",
+    "items",
+    "next-action-point",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Retrieve a blue attack for repeated weapon payment",
+    "explanation": "Crank grants AP; Backup Protocol BLU restores a known blue card which may fund loads rather than be played as an attack.",
+    "difficulty": "advanced",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

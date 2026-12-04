@@ -1,0 +1,71 @@
+{
+  "id": "value-arakni-70-pitch-or-infect",
+  "version": 1,
+  "versions": {
+    "schema": "6",
+    "rules": "pt-value-infect-0.2",
+    "engine": "0.4.0+infect.1",
+    "registry": "value-weights-0.2",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "arakni-solitary-confinement",
+  "setup": {
+    "assumptions": [
+      "bloodrot-no-payment"
+    ]
+  },
+  "cards": {
+    "c1": "prowl-red",
+    "c2": "infect-yellow",
+    "c3": "brutal-assault-red",
+    "c4": "wounding-blow-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "spiders-bite",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_VALUE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "bloodrot-on-hit",
+    "bloodrot-valuation",
+    "chain-buff",
+    "first-stealth",
+    "pitch-payment",
+    "stealth",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "A weaker stealth attack buys quantified future value",
+    "explanation": "For 10 damage, pitch Infect to Spider’s Bite, play Prowl and pitch blue Wounding Blow for Brutal Assault. For 11 value, fund Spider’s Bite and Brutal Assault with Prowl and the blue card, then play Infect as the first stealth attack: 9 actual damage plus one opponent-controlled Bloodrot Pox worth 2 assumed future damage.",
+    "difficulty": "advanced",
+    "risk": "Pitching Infect preserves one immediate damage but forfeits its on-hit Pox and two assumed future-value points.",
+    "approval": "PENDING_PO"
+  }
+}

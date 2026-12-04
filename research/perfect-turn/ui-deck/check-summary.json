@@ -1,0 +1,1602 @@
+{
+  "base": "ae7b72d4e781003fc2805e00921df5be8ea0e2a8",
+  "scope": "UI presentation only; no engine, solver, validator, CLI, registry, schema, input or certificate changes.",
+  "testsPassed": 143,
+  "cliVerified": 71,
+  "all71MaximaCountsTracesUnchanged": true,
+  "browserCasesPassed": 142,
+  "targetedDeckCasesPassed": 14,
+  "protectedBaselineFilesByteIdentical": [
+    {
+      "path": "research/perfect-turn/benchmark.mjs",
+      "gitBlob": "0ee08ed80abc8813588119d913dd5649e9a1e0cd"
+    },
+    {
+      "path": "research/perfect-turn/catalog-build.mjs",
+      "gitBlob": "a8d2c9c3422719c34adc9c5c6757e43039406c97"
+    },
+    {
+      "path": "research/perfect-turn/catalog-data.mjs",
+      "gitBlob": "0b300b4b81d05d473cda3539bb343026b8b3717e"
+    },
+    {
+      "path": "research/perfect-turn/cli.mjs",
+      "gitBlob": "e7906cca061d6cbdce9dba481723d91620bf5739"
+    },
+    {
+      "path": "research/perfect-turn/engine.mjs",
+      "gitBlob": "5334ecd15269b25f6cc36623ad20765198fd65d7"
+    },
+    {
+      "path": "research/perfect-turn/engine.test.mjs",
+      "gitBlob": "c7586f4af71ea56aba15fb95bc493d140831b32c"
+    },
+    {
+      "path": "research/perfect-turn/evidence/benchmark.json",
+      "gitBlob": "e3f27b965edf900d84cd48451539d20f472b0e6f"
+    },
+    {
+      "path": "research/perfect-turn/evidence/browser.json",
+      "gitBlob": "495af14aa49807250809727b3d2d6e58fa0f4dda"
+    },
+    {
+      "path": "research/perfect-turn/evidence/certificates.json",
+      "gitBlob": "3c26fa221a3670ff7ffe5fb82a66a6acab60918b"
+    },
+    {
+      "path": "research/perfect-turn/evidence/correction-independent.json",
+      "gitBlob": "2ac48e150a86883407a3cf092a7ca10300209bac"
+    },
+    {
+      "path": "research/perfect-turn/evidence/correction-summary.json",
+      "gitBlob": "57d7fd2d33cc3c8b278b3a92830734135777d448"
+    },
+    {
+      "path": "research/perfect-turn/evidence/correction-tests.txt",
+      "gitBlob": "d1b29c291fb2119ca8e243ca77719d62a51099c5"
+    },
+    {
+      "path": "research/perfect-turn/evidence/kano-benchmark.json",
+      "gitBlob": "98b184e8d2ab62a3ed015bf5e7384fcfc739c953"
+    },
+    {
+      "path": "research/perfect-turn/evidence/kano-browser.json",
+      "gitBlob": "9a595a00d9ce70b03218804016a05ef28fcb4691"
+    },
+    {
+      "path": "research/perfect-turn/evidence/kano-independent.json",
+      "gitBlob": "2ac48e150a86883407a3cf092a7ca10300209bac"
+    },
+    {
+      "path": "research/perfect-turn/evidence/kano-summary.json",
+      "gitBlob": "b1f3c5c7a67119b1000b9a059848e2ce3c767879"
+    },
+    {
+      "path": "research/perfect-turn/evidence/kano-tests.txt",
+      "gitBlob": "f94b31fea416a882a1ad9b15b02cc61c03965a90"
+    },
+    {
+      "path": "research/perfect-turn/evidence/quality-signals.json",
+      "gitBlob": "320cd850d2b8a643971cf46e90a7f9ab77220e64"
+    },
+    {
+      "path": "research/perfect-turn/evidence/tests.txt",
+      "gitBlob": "d8fb09eb1c9abdee6d2e3a538d5a044ab998b533"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/browser.json",
+      "gitBlob": "fcfc7fe5eb7433fc550ccac9808c76dc0f59633d"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/certificates.json",
+      "gitBlob": "344e011f06991791cdd7cc2850b851b1aeb638ff"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/check-summary.json",
+      "gitBlob": "a199917485c47ad904a3e3169182f0dff55f0fc3"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/engine.mjs",
+      "gitBlob": "13f5c7fcf9aba7ecb307abb2f90c5d28fbe11254"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/engine.test.mjs",
+      "gitBlob": "fe2ba073c86f9f4bf5b6ab676c0f69405a50d986"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/focused-tests.txt",
+      "gitBlob": "2f91518fa0f1866bafd085e1d4c976107adc99f1"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/initial-tokens.mjs",
+      "gitBlob": "2a8d3125d510f80d3e7ae14792bacb852ba41fb1"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/preserved-manifest.json",
+      "gitBlob": "5b9036c33f144abe5b6e8d4e4d86aa0a03bb3706"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/puzzle.schema.json",
+      "gitBlob": "6531bfbf8e2883f9b0712fec6ae8b63da2a5de41"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/puzzles.mjs",
+      "gitBlob": "437e2d0c7da88a0e0b4be1412397f821d3dc1b03"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/puzzles/damage-kassai-71-gold-and-blades.json",
+      "gitBlob": "6768180f024b8d0d7f6cc83fa667e39511411a62"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/quality-signals.json",
+      "gitBlob": "7c9e5e7694a248f7520d8d1f569342a7dcd11b32"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/registry.mjs",
+      "gitBlob": "1c215582895cd7d309d9a442187c1f8809368434"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/sequencing.json",
+      "gitBlob": "3469870289ef7b6185634023585713205045d9b1"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/solver.mjs",
+      "gitBlob": "6f48abf2fb6ff1516346e9c0d28d53fe0ca028bd"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/tests.txt",
+      "gitBlob": "2f72ee4b08a68a709bb069d7497d3af54248fbbc"
+    },
+    {
+      "path": "research/perfect-turn/initial-tokens/validator.mjs",
+      "gitBlob": "20edcb995eff1521a6eeac491a5d83633b26d963"
+    },
+    {
+      "path": "research/perfect-turn/kano-engine.mjs",
+      "gitBlob": "fa9d346ff1bffa4f2acfb125852643dae8a3d0e9"
+    },
+    {
+      "path": "research/perfect-turn/kano.test.mjs",
+      "gitBlob": "b200b71a384aa16f449b5f89cb4f387c8987af25"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/attempts/dash-10-arsenal-or-draw.json",
+      "gitBlob": "2619e8ec67a25375ee380179a4659dda83ba6b55"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/attempts/dash-11-clear-the-draw.json",
+      "gitBlob": "5bc3d648f2c877772aaac3078fe6ac9e748dc514"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/attempts/ira-09-empty-library-refund.json",
+      "gitBlob": "e4ee51a3f633d23753bddbe3da38d5fb704711a2"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/attempts/ira-10-buff-beyond-the-toll.json",
+      "gitBlob": "12d41a256ca14a4b6336a38b17d9fd57169cb474"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/attempts/ira-12-draw-fuel-late.json",
+      "gitBlob": "0d8289ee05fe338d6ebf4e5d37f0ba4d97428f7c"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/attempts/log.json",
+      "gitBlob": "f1d7d112b108de66c2b58d89e68f8468536042f1"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/attempts/rejected-missing-third-boost.json",
+      "gitBlob": "8b6b5ddc8277cb19be7682ef2f5b30b2e0b5a6d8"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/attempts/results.json",
+      "gitBlob": "666cdbb96178790a86a6b5025bf173668d09bacc"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/authoring-tests.tap",
+      "gitBlob": "b0409329b258579fa77e56d72e89721670cdcec5"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/authoring.test.mjs",
+      "gitBlob": "9abe692e0132374a63cfe95f38962009a320d1c4"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/baseline-check.json",
+      "gitBlob": "2acd32843bec3a5eeb0ce472741ce593d598169a"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/baseline-tests.tap",
+      "gitBlob": "b24c0910d6f295ab3e090a3e9d238126ae886598"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/boundary-probes.json",
+      "gitBlob": "57b00636b7356d10fe2669d6ba3879e117f6fb3c"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/browser-check.mjs",
+      "gitBlob": "cc2c1efa6cc8a30e88fe86290235df8930b8b556"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/browser.json",
+      "gitBlob": "495af14aa49807250809727b3d2d6e58fa0f4dda"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/collection-check.json",
+      "gitBlob": "352ceb8e24b91c60f53834aaa30f7ada955eea46"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/collection-tests.tap",
+      "gitBlob": "f53212c78dbcf58420ddb3edbb99a70ea211df44"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/freeze-check.json",
+      "gitBlob": "3f3216b8350cb0155cc68041e29bde8bd4f30469"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/independent-check.json",
+      "gitBlob": "2ac48e150a86883407a3cf092a7ca10300209bac"
+    },
+    {
+      "path": "research/perfect-turn/mission-c/independent-check.mjs",
+      "gitBlob": "a2f563f32cf4b65f273f1efbbdce740ca2f99896"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/attempts/ii-aurora-41-bank-or-embody.json",
+      "gitBlob": "ac890eaed88fac1a208b2a29e8af0274453cc142"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/attempts/ii-briar-42-third-spell-budget.json",
+      "gitBlob": "15c15635e825460f4fa5309ab6178c048d81808d"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/attempts/ii-fai-40-draw-the-rupture.json",
+      "gitBlob": "a2b6cbc1a0f6cb4418e06361783d0b7af0926240"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/attempts/ii-fai-43-rupture-before-burning.json",
+      "gitBlob": "0898a9f43ad006e673d970de8652340c1c5e8229"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/attempts/log.json",
+      "gitBlob": "4ca8a5a40b9bc5800aea677f130c8251ab18ebbf"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/attempts/results.json",
+      "gitBlob": "be26259e32db65379a5b8d7faf9da0919ae6e06f"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/benchmark.json",
+      "gitBlob": "0ec48ef9be65fbe948fd9ce0cc99eb297f337b83"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/browser.json",
+      "gitBlob": "e71e708b9d04f2c4b7f9c2805ce4f5fb55c770fb"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/certification-timing.json",
+      "gitBlob": "fd1f772f23e244774ffbbfd818cb66bb1a69c92b"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/check-summary.json",
+      "gitBlob": "e1d39a300f7c1d99b26867a04f654209ec49ac0b"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/freeze-check.json",
+      "gitBlob": "542489445abed722fc192b5d45f7c1765f2c9ed0"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/independent-derivations.json",
+      "gitBlob": "3b7bb996012c571535a4b8bea4d1dd642f0c6c81"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/independent-derivations.mjs",
+      "gitBlob": "3bc937b9e1cd270c7fed6e313491ecc3092ac9c6"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/review.test.mjs",
+      "gitBlob": "82b2f666d0e675e853daaa9e08d78c2be5a52761"
+    },
+    {
+      "path": "research/perfect-turn/mission-m/tests.txt",
+      "gitBlob": "a5714fc6795fe9e2046af8b224111f388a8ae4ba"
+    },
+    {
+      "path": "research/perfect-turn/phase-1/catalog-data.mjs",
+      "gitBlob": "0b300b4b81d05d473cda3539bb343026b8b3717e"
+    },
+    {
+      "path": "research/perfect-turn/phase-1/engine.mjs",
+      "gitBlob": "93b453b27238b3d100728abb1c09b90e49010362"
+    },
+    {
+      "path": "research/perfect-turn/phase-1/kano-engine.mjs",
+      "gitBlob": "43f909b1646b13303e2db151023e7015b0f2cdea"
+    },
+    {
+      "path": "research/perfect-turn/phase-1/puzzle.schema.json",
+      "gitBlob": "f7175e8ef67425f62f00c882294c0b4372af1f0d"
+    },
+    {
+      "path": "research/perfect-turn/phase-1/registry.mjs",
+      "gitBlob": "0cd884f96c9bea374ed5ab02f93fce408a7bee2a"
+    },
+    {
+      "path": "research/perfect-turn/phase-1/solver.mjs",
+      "gitBlob": "750ad530d11eac0326d5873a71def3a07b4e2628"
+    },
+    {
+      "path": "research/perfect-turn/phase-1/validator.mjs",
+      "gitBlob": "b8528128eb782849b409415fde27aaec912e65d6"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/engine.mjs",
+      "gitBlob": "da3a8187e08567bb446360875054a13c502eabcc"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/kano-engine.mjs",
+      "gitBlob": "fa9d346ff1bffa4f2acfb125852643dae8a3d0e9"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-1/catalog-data.mjs",
+      "gitBlob": "0b300b4b81d05d473cda3539bb343026b8b3717e"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-1/engine.mjs",
+      "gitBlob": "93b453b27238b3d100728abb1c09b90e49010362"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-1/kano-engine.mjs",
+      "gitBlob": "43f909b1646b13303e2db151023e7015b0f2cdea"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-1/puzzle.schema.json",
+      "gitBlob": "f7175e8ef67425f62f00c882294c0b4372af1f0d"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-1/registry.mjs",
+      "gitBlob": "0cd884f96c9bea374ed5ab02f93fce408a7bee2a"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-1/solver.mjs",
+      "gitBlob": "750ad530d11eac0326d5873a71def3a07b4e2628"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-1/validator.mjs",
+      "gitBlob": "b8528128eb782849b409415fde27aaec912e65d6"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-2/card-specs.mjs",
+      "gitBlob": "7e717cf9967847cb5704d3d98fd699382a6bd5d0"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-2/catalog-data.mjs",
+      "gitBlob": "fc07afbb17aa7b2c573593aea82c4e4149ea2a33"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-2/engine.mjs",
+      "gitBlob": "243459690704d7ba8263200141f81dcf9c394446"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-2/level-b-card.mjs",
+      "gitBlob": "e5d7a0d519c0a3ea42339b29e20ad8e1756cbb97"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-2/primitives.mjs",
+      "gitBlob": "f65e359c1388fc0311522192595d04a35c05adf6"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/phase-2/validation.mjs",
+      "gitBlob": "9c10566ae56000831af2f12f169d973e53b0f1fb"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/puzzle.schema.json",
+      "gitBlob": "2908c6b85ecda7ef272f168a0ac2d0cb4526d4c6"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/registry.mjs",
+      "gitBlob": "bee71acffc9b3c02b2c74ae985631d7857f7db99"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/solver.mjs",
+      "gitBlob": "f7e85d73a11e7b242a6e7e9a823796be167eb7f5"
+    },
+    {
+      "path": "research/perfect-turn/phase-2-baseline/validator.mjs",
+      "gitBlob": "823c76c782241f6f3a27c91ffefca38868f87118"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/baseline-tests.txt",
+      "gitBlob": "b07082ba3b8f2b03b158792f87d77b01e7af7852"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/benchmark.json",
+      "gitBlob": "38c750f012853d397cd196c59387cd33ce01b0f5"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/browser.json",
+      "gitBlob": "924a6e8bc6c31311b263ab1ee21c9338d0eb84ff"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/card-specs.mjs",
+      "gitBlob": "7e717cf9967847cb5704d3d98fd699382a6bd5d0"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/catalog-build.mjs",
+      "gitBlob": "e136bca045cd1937cda5f4aaf325610bd016726b"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/catalog-data.mjs",
+      "gitBlob": "fc07afbb17aa7b2c573593aea82c4e4149ea2a33"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/certificates.json",
+      "gitBlob": "83f9cdec4343b498beb1578a22a1d3275b149d63"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/check-summary.json",
+      "gitBlob": "4a50446e651cf8761e06b62f97532195e37d6f88"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/engine.mjs",
+      "gitBlob": "243459690704d7ba8263200141f81dcf9c394446"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/engine.test.mjs",
+      "gitBlob": "afa76ef866647b63fc8d537ec1e876142222ec0d"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/independent-baseline.json",
+      "gitBlob": "2ac48e150a86883407a3cf092a7ca10300209bac"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/level-b-card.mjs",
+      "gitBlob": "e5d7a0d519c0a3ea42339b29e20ad8e1756cbb97"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/level-b.json",
+      "gitBlob": "3004d92dbcbc4e0b05902b65eb3829444efe733b"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/new-tests.txt",
+      "gitBlob": "b22b4a41c3a67525f65a7b1a01698481bdee1000"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/preservation.json",
+      "gitBlob": "9778259ff7ca773af364c780ffa95f9e6cc55792"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/primitives.mjs",
+      "gitBlob": "f65e359c1388fc0311522192595d04a35c05adf6"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles.mjs",
+      "gitBlob": "386127cee8b15da1666b55be3f49afed7006d7d6"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-aurora-29-arsenal-start.json",
+      "gitBlob": "dfc55f5b3a36eaa0406cadf8e8a9d5d3caeb8704"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-aurora-30-pay-hero-or-card.json",
+      "gitBlob": "e6aabd1f9badbe61e6243dad5f9854ddbf91596b"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-aurora-31-charged-draw.json",
+      "gitBlob": "79313deed276f14289857b2a44506f0e966d283f"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-aurora-32-one-token-two-finishers.json",
+      "gitBlob": "8bd161cb5db16ed86d3ed1547aafda01a5f996d3"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-aurora-41-bank-or-embody.json",
+      "gitBlob": "ac890eaed88fac1a208b2a29e8af0274453cc142"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-briar-33-second-non-attack.json",
+      "gitBlob": "0447e14f032b449df7b72984f64f6bfa7ddf9552"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-briar-34-history-before-thorn.json",
+      "gitBlob": "e824b1ea89ddeef9a92b376b3a4cf97d4b938656"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-briar-35-earth-is-observable.json",
+      "gitBlob": "1a799ab99810a0c5004d0c85f1637b6706b008b0"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-briar-36-play-not-pitch.json",
+      "gitBlob": "3a841641b442909ed28ce36900bf866e2161be28"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-briar-42-third-spell-budget.json",
+      "gitBlob": "05de06eb30a61f8c86b717336cd088221768e2ec"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-dash-20-load-boost-fire.json",
+      "gitBlob": "e4797a2e4ea6b81f77b459e64bd60486634e4d6c"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-dash-21-loaded-budget.json",
+      "gitBlob": "d33f7ede96e83cca355a05a32b47d6bc70a643ec"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-dash-22-velocity-or-pistol.json",
+      "gitBlob": "486835392b97ac7a0b3dca73628ced6a1ea6f625"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-dash-23-bank-extra-actions.json",
+      "gitBlob": "7a21b907dc09eaba9ed0e18243bab8cec2e02d56"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-fai-24-retrieve-at-two.json",
+      "gitBlob": "ca6c1d85913b062c257dc6416c35871002da2ec1"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-fai-25-free-at-three.json",
+      "gitBlob": "eab6dd46350bf85887ce137a335b6274b90b45e7"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-fai-26-burn-or-retrieve.json",
+      "gitBlob": "f694822e1a6f36651e01676df651d795877f3163"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-fai-27-rupture-link.json",
+      "gitBlob": "bc1935b22c330b2880930f71f4466e566cbf6089"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-fai-28-flame-before-sword.json",
+      "gitBlob": "d6ac1ebb7124ac8eeb043e6d4e383d5e04a28183"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-fai-40-draw-the-rupture.json",
+      "gitBlob": "a2b6cbc1a0f6cb4418e06361783d0b7af0926240"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-fai-43-rupture-before-burning.json",
+      "gitBlob": "0898a9f43ad006e673d970de8652340c1c5e8229"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-ira-16-weapon-before-finisher.json",
+      "gitBlob": "5d8f6e4ded2a100d63d1479120a2006152ea2888"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-ira-17-leave-the-sword.json",
+      "gitBlob": "4e33e33122c95c8fa3acc71c70b2a74615671187"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-ira-18-borrow-after-snatch.json",
+      "gitBlob": "e5bd3b8d3bc55db48f067cf2ce44bbf222860d69"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-ira-19-heavy-option.json",
+      "gitBlob": "7ecc1563d7f3100a5da2c5cb71ffc22ce9392730"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-kano-37-crucible-or-look.json",
+      "gitBlob": "6333d4ddfaabfd1b7d57650250b1c9a84c631dce"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-kano-38-amplify-flare.json",
+      "gitBlob": "67fe6a2a1bdcb5099604d7e08699acf2dd34dfd2"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/puzzles/ii-kano-39-stack-before-amplify.json",
+      "gitBlob": "05440a75f4f4b2140ef3ee85df6463e21463e08b"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/quality-signals.json",
+      "gitBlob": "9364939729a9ea2b7cd7ad50acf56b996ef4ba5b"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/quality.json",
+      "gitBlob": "1894ace99ca752527c8e66bda472cb4429cf4fce"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/quality.mjs",
+      "gitBlob": "f4c5bd7bc61a9179670efe81166fa512ca14caa9"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/tests.txt",
+      "gitBlob": "d771e489569a0deec90a12e9cd4b2438857d72d6"
+    },
+    {
+      "path": "research/perfect-turn/phase-2/validation.mjs",
+      "gitBlob": "9c10566ae56000831af2f12f169d973e53b0f1fb"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/baseline-check-summary.json",
+      "gitBlob": "1a46b1db6cec67cb0b5a985edf347640d04813ad"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/baseline-source-manifest.json",
+      "gitBlob": "b821c7a53a67ddbd6f8449df931b56f8cba294db"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/baseline-tests.txt",
+      "gitBlob": "99b3faf60abf28acffbddf9e0b7dc2126125d64c"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/benchmark.json",
+      "gitBlob": "961ff59a312686e4a9f55e2ca16bbbbf28fe3c1b"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/browser.json",
+      "gitBlob": "d9dd59130df0e307b6239b83763007f11b3cf1ed"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/catalog-build.mjs",
+      "gitBlob": "8b1eab39aae7133d746a68bee427f9dd991764df"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/catalog-data.mjs",
+      "gitBlob": "6966c433ce1513e5359ea137b62bfdece52a4c17"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/certificates.json",
+      "gitBlob": "6b1954c71b426c5dd085faa66a8d4e0e7b60d222"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/check-summary.json",
+      "gitBlob": "c498f07e4e3daa6739312dcd5d456ccf1d8928a2"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/engine.mjs",
+      "gitBlob": "7899e3f0fb8783a132e79c5885b7d42bf4143c1b"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/engine.test.mjs",
+      "gitBlob": "95fb1a257cd9f936381417ebe83664999a2cde52"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/level-b.json",
+      "gitBlob": "e5925bdf169e20a0fb6fc211902f4a650729f523"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/level-b.mjs",
+      "gitBlob": "05bcf0aac759294a9c26cd3c614d86ad6a20b651"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/permissions.mjs",
+      "gitBlob": "473f8648f2dbcebcc96c5866b82b6b132012cdc4"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles.mjs",
+      "gitBlob": "41bde1c50bfc2b9a25018bbc8aed41a389f0a78c"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-arakni-44-first-stealth.json",
+      "gitBlob": "7575d2ab3471b2b6da6261329a5043a20a7e88f3"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-arakni-45-preserve-prowl.json",
+      "gitBlob": "1286eec05c192605a7c67720bfb63e2c7f808d65"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-arakni-46-yellow-window.json",
+      "gitBlob": "4030cbe6adbf159016732d6d3cc52dd7ee833ccf"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-io-56-permission-and-crank.json",
+      "gitBlob": "5e3b7b66446ea7d9fdc19b73610cf49cc0f2020c"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-io-57-item-or-fuel.json",
+      "gitBlob": "af04f655cf1a90918dcec3f2d5b1388ced087637"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-io-58-recovered-blue.json",
+      "gitBlob": "18e512c26f1fb0398c000a0c925cedf701117e7c"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-kassai-50-draw-discount.json",
+      "gitBlob": "5193509157ff90f306eed1e66a2d43b557855a06"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-kassai-51-next-weapon-hit.json",
+      "gitBlob": "292051a7f593ad1e9d74dc866e1dd987b6208802"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-kassai-52-keep-the-blue-action.json",
+      "gitBlob": "f5be3b5084e61d0834c5d24f4d9a9d7f8fec8b8d"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-kassai-67-complete-the-grave-cost.json",
+      "gitBlob": "41272d99a7696a233ea01e36bb9301fa606cbbea"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-kayo-59-five-is-six-off-chain.json",
+      "gitBlob": "6b1d5eb2d6a391d3fb7598d60aeeb415de8f2cba"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-kayo-60-save-the-blue.json",
+      "gitBlob": "407936631bae27fe33f4426232421676525a03bc"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-kayo-61-do-not-chase-might.json",
+      "gitBlob": "e13e3fc97a9c9568b5981306e17b95999f35390f"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-kayo-68-a-yellow-draw-bridges-the-cost.json",
+      "gitBlob": "bb0ec07d8af9af80bd2fe595dc7179f3916a61ce"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-puffin-47-second-crank.json",
+      "gitBlob": "0c14d03910cbeb3eba2e265ac79415f722c479a9"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-puffin-48-retrieve-or-play.json",
+      "gitBlob": "f68f09067e7082286b7024b7778039f4429aeb77"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-puffin-49-clear-the-fuel.json",
+      "gitBlob": "6befa92fcba6eae770b052e2bee2e08c177a768c"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-puffin-66-third-crank-is-not-a-draw.json",
+      "gitBlob": "bd6b53f71b1d9b6de2aa2a1cd0b9b76d1b28f59c"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-terra-53-earth-at-finish.json",
+      "gitBlob": "a4719deddc0ddca5ea96426580b1ae7ecff22463"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-terra-54-pay-earth-to-hammer.json",
+      "gitBlob": "01bbdc6acdce6039d96318308ed25b5396945b35"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-terra-55-draw-then-buff.json",
+      "gitBlob": "b0117ab788d7536bf8e555ba3689f3b1d8613995"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-uzuri-62-save-the-resource-cost.json",
+      "gitBlob": "5ff619869ddfdc1543d2085753874a8ff152021d"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-uzuri-63-buff-is-not-inherited.json",
+      "gitBlob": "e89a4a9f94f8aba4b79e245e43feb76518485da5"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-uzuri-64-draw-the-original.json",
+      "gitBlob": "b4c2d1bb209106ce6c6011fced8af279d900fb7d"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/puzzles/iii-uzuri-65-arsenal-cannot-pay.json",
+      "gitBlob": "1dde3a0193ba975bda3a63729eb5b9a69c463915"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/quality-signals.json",
+      "gitBlob": "7c9e5e7694a248f7520d8d1f569342a7dcd11b32"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/quality.json",
+      "gitBlob": "b8853ba50b3a415292bc1b490b1254e7b1c179a7"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/quality.mjs",
+      "gitBlob": "28907d7080eac3a7c1d01b6937862c46fb99e3e6"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/specs.mjs",
+      "gitBlob": "ecd942fa6a77b12e39b7f86d37b2b6d02ac2bb0c"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/tests.txt",
+      "gitBlob": "90364fa9b396249815377ccec18704a56ea45a57"
+    },
+    {
+      "path": "research/perfect-turn/phase-3/validation.mjs",
+      "gitBlob": "914e29743992acc5c7b4abaebdf1c258bd9e76b8"
+    },
+    {
+      "path": "research/perfect-turn/puzzle.schema.json",
+      "gitBlob": "129756cce39d17341088e0a6f3f243b4826b97ce"
+    },
+    {
+      "path": "research/perfect-turn/puzzles.mjs",
+      "gitBlob": "6937fe169ac337f169e6eea6170a0df3eb18930f"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/dash-05-mixed-fuel.json",
+      "gitBlob": "d38ad0e1e1c03d633a6bf7108efa4a8f973fdc93"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/dash-06-velocity-gate.json",
+      "gitBlob": "a428d3bcb70de07dfa965183053fad15c820d091"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/dash-07-draw-or-burn.json",
+      "gitBlob": "93ae43995da8573dea4c45f702d26636df0af6ce"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/dash-08-neutralized-pressure.json",
+      "gitBlob": "9ae794d3b3b48c19f668ca28ad2e1b1b667cc588"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/dash-11-clear-the-draw.json",
+      "gitBlob": "5bc3d648f2c877772aaac3078fe6ac9e748dc514"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/ira-01-finish-last.json",
+      "gitBlob": "c665970e212d059832e17fb7a5d0a10498463ae7"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/ira-02-blue-budget.json",
+      "gitBlob": "4f4f0950a55fcfafc71967f8cc7f6259193eae67"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/ira-03-borrowed-tempo.json",
+      "gitBlob": "17aeda1b56243d38f3586c501f282e507ec9166f"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/ira-04-strike-fork.json",
+      "gitBlob": "9f21870f16662e4b5aba3d6094511164814472bd"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/ira-09-empty-library-refund.json",
+      "gitBlob": "aa428ac3c1bfc0e85eb9ab6c716b15e45a7cb36f"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/ira-10-buff-beyond-the-toll.json",
+      "gitBlob": "79189870a52a35f9f96a06fcc910c88be835f69a"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/ira-12-draw-fuel-late.json",
+      "gitBlob": "0d8289ee05fe338d6ebf4e5d37f0ba4d97428f7c"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/kano-13-beyond-one-action.json",
+      "gitBlob": "89e5b5b4cafe87aa1af3caea7fc2f125d3a1fcb0"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/kano-14-flare-cascade.json",
+      "gitBlob": "2e23b80755154cc8281782b6b987783fce2fb5da"
+    },
+    {
+      "path": "research/perfect-turn/puzzles/kano-15-bank-the-permission.json",
+      "gitBlob": "b4c24756f1bdc30f85a2194faad8cbd89cf79c7a"
+    },
+    {
+      "path": "research/perfect-turn/registry.mjs",
+      "gitBlob": "646174f05fd06f7c749d66cb89751f83e0d3fd62"
+    },
+    {
+      "path": "research/perfect-turn/serve.mjs",
+      "gitBlob": "d52a411cff0540a1a51a9316cf96b37ce44fed4f"
+    },
+    {
+      "path": "research/perfect-turn/solver.mjs",
+      "gitBlob": "6e0d4b830eb954929677a13f18ead814ae44be7c"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/attempts/first-pass-results.json",
+      "gitBlob": "9c8244a37162b9ecde7ff332ed50adad5278f94e"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/attempts/iii-kayo-68-a-red-draw-bridges-the-cost.json",
+      "gitBlob": "f6bce1fff58493542f43cd95ed71f879f69730ba"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/attempts/iii-puffin-66-third-crank-is-not-a-draw.json",
+      "gitBlob": "3d2a3cdbdadb301d77cd43fecbb7e04c7e42d4c2"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/authoring-evidence.mjs",
+      "gitBlob": "413ff5fdc36411ee81ab585f1625090758bc90d7"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/authoring.json",
+      "gitBlob": "e9600aafc674addedda6218fb4a6ebefa6483616"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/baseline-check.json",
+      "gitBlob": "b1d20ad595bafc66619aae24c34ed288de354068"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/browser-reference.json",
+      "gitBlob": "09b7275fe53ea2b2b1ac93def8c9a94fb8393eea"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/browser-witnesses.json",
+      "gitBlob": "e417b42e3f4b8e17ece5caf60ea47a8a5f7351cd"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/browser-witnesses.mjs",
+      "gitBlob": "320e369906d3d028ed7dcb700681889476a5a68f"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/final-check.json",
+      "gitBlob": "1f1a12e89025db13cd99589a685f6fcc00be48e2"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/preservation.json",
+      "gitBlob": "3e823e5add3beaa5da9325f39fe2258b4975e91b"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/preservation.mjs",
+      "gitBlob": "99477f9500f76299049943bc913771c7449b6f67"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/review.test.mjs",
+      "gitBlob": "b49bc65279703c76b8aa19175ae44b2013f8a943"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/tests-baseline.txt",
+      "gitBlob": "e5f21822f3ed986912c0acad69d3162490e37498"
+    },
+    {
+      "path": "research/perfect-turn/stage-i/tests-final.txt",
+      "gitBlob": "d2a509603e396fb66b66873850bb66337f8da8ba"
+    },
+    {
+      "path": "research/perfect-turn/validator.mjs",
+      "gitBlob": "34524cb5348fd32b739307f589053aeb8a7a9de8"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/browser.json",
+      "gitBlob": "80f9a369de0b6120b238e1a50dcb2b0dd46eee04"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/catalog-build.mjs",
+      "gitBlob": "584cf93d819d34c930bde4c5011e8b4639b8253c"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/catalog-data.mjs",
+      "gitBlob": "a79cfc5e549651f3d34c72a01ff3307d48a497c4"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/certificates.json",
+      "gitBlob": "32b4cd79d667896ef57d5b37aadb89e035728e65"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/check-summary.json",
+      "gitBlob": "9dd25ccd909a38a78c67ae5783e748d4a1e78f35"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/comparison.json",
+      "gitBlob": "fe929172e5c2a7110f6f9d651bbc7b8d1fce3c39"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/engine.mjs",
+      "gitBlob": "97f6f2a120a70482eea2d5e66c6c9b14036380f6"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/engine.test.mjs",
+      "gitBlob": "3c0544a37530ba7250f8f533ae0a8f3a9465eeb0"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/focused-tests.txt",
+      "gitBlob": "10ae926617695b5e69a901e3bbed3d85a5a4c67d"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/physical.mjs",
+      "gitBlob": "67d77d9792b36078521c769532baa8297a1a5190"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/preserved-manifest.json",
+      "gitBlob": "58a0365d8a27e9218a1bb5d440a65a516647b0b1"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/primitives.mjs",
+      "gitBlob": "8a2339a09b7f0f3869ef4d3ec81a6fd14839db67"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/puzzle.schema.json",
+      "gitBlob": "8fd9365365dcb7429310c1fcb2bb5f7b97466216"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/puzzles.mjs",
+      "gitBlob": "8dd5bb2e3e69e3ae2c4a2195b7c32682de9f9ceb"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/puzzles/value-arakni-70-pitch-or-infect.json",
+      "gitBlob": "a7b69db65a06a02bd47bb1d95fdb69091973bc9c"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/quality-signals.json",
+      "gitBlob": "7c9e5e7694a248f7520d8d1f569342a7dcd11b32"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/registry.mjs",
+      "gitBlob": "27e52ca8fe77f422fa911b6c08db2f15ab1356db"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/solver.mjs",
+      "gitBlob": "8d920df5ad671defb7a61d39e6bacd0f450ae51e"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/tests.txt",
+      "gitBlob": "52d209d62fe75298797ab7ca2c4086aca43ad7ea"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/validation.mjs",
+      "gitBlob": "b22668b1c72f3a01ed95d41793a213e59fe41c1c"
+    },
+    {
+      "path": "research/perfect-turn/value-infect/validator.mjs",
+      "gitBlob": "acfa17a7d4547fce78bffcde9fe58005fc6b1df7"
+    },
+    {
+      "path": "research/perfect-turn/value/baseline-tests.txt",
+      "gitBlob": "301a88a6b094efcaef7df6ee663ed4f5b3b97e86"
+    },
+    {
+      "path": "research/perfect-turn/value/browser.json",
+      "gitBlob": "bdcf071dd029b0944ac2d4548544d996a174453e"
+    },
+    {
+      "path": "research/perfect-turn/value/certificates.json",
+      "gitBlob": "787adc886f028c39a394da0b418883c22f3114aa"
+    },
+    {
+      "path": "research/perfect-turn/value/check-summary.json",
+      "gitBlob": "648c28e82cc4ce558c8698302354902907e8cdca"
+    },
+    {
+      "path": "research/perfect-turn/value/comparison.json",
+      "gitBlob": "c20f14dd1901a7784f73cd023e49e4ffe645fb29"
+    },
+    {
+      "path": "research/perfect-turn/value/engine.mjs",
+      "gitBlob": "85eeba83a3a430bd39b998e963bddc37ecb897cc"
+    },
+    {
+      "path": "research/perfect-turn/value/follow-up-audit.test.mjs",
+      "gitBlob": "1786f5682acbdd1ae2b9a951030caf7e86c1aa91"
+    },
+    {
+      "path": "research/perfect-turn/value/follow-up/audit.json",
+      "gitBlob": "834431b691d63c6d4ecb997251ef4e1f9e4ba176"
+    },
+    {
+      "path": "research/perfect-turn/value/follow-up/check-summary.json",
+      "gitBlob": "8e01e9c2d5cda82fda4ac1a7ac3902516774d092"
+    },
+    {
+      "path": "research/perfect-turn/value/follow-up/focused-tests.txt",
+      "gitBlob": "4b0ab8edc20ff82609e0a17032c5e854fa3c5ea5"
+    },
+    {
+      "path": "research/perfect-turn/value/follow-up/tests.txt",
+      "gitBlob": "b306255954988d29500ec9ef8821651c1b486de7"
+    },
+    {
+      "path": "research/perfect-turn/value/preserved-manifest.json",
+      "gitBlob": "55296628e894252f8820412ee7ce538af3d2e216"
+    },
+    {
+      "path": "research/perfect-turn/value/puzzle.schema.json",
+      "gitBlob": "c43e65d84fb45811752e7baab5efcd0ce266e0e0"
+    },
+    {
+      "path": "research/perfect-turn/value/puzzles.mjs",
+      "gitBlob": "64adeb31d3261858c79dd707277bdcbcfc10cbc3"
+    },
+    {
+      "path": "research/perfect-turn/value/puzzles/value-terra-69-damage-or-might.json",
+      "gitBlob": "23b190c3f1a8feccf5357581484efd80a79c39cf"
+    },
+    {
+      "path": "research/perfect-turn/value/quality-signals.json",
+      "gitBlob": "7c9e5e7694a248f7520d8d1f569342a7dcd11b32"
+    },
+    {
+      "path": "research/perfect-turn/value/registry.mjs",
+      "gitBlob": "4d10f6a3e933f38f52b440eef8e58637a92f4249"
+    },
+    {
+      "path": "research/perfect-turn/value/solver.mjs",
+      "gitBlob": "1ed08c30ec8a7f0c09c0937aaca31ac3a25a51fe"
+    },
+    {
+      "path": "research/perfect-turn/value/tests.txt",
+      "gitBlob": "56ee6a83ca227e02b898e4ebf3f95bae5be1f0eb"
+    },
+    {
+      "path": "research/perfect-turn/value/validator.mjs",
+      "gitBlob": "f1abab9ce4ef4b20465ea7a565b0868dc4de2068"
+    },
+    {
+      "path": "research/perfect-turn/value/value.test.mjs",
+      "gitBlob": "954d48fa27114c0a170778d8fd520de70b37f68b"
+    }
+  ],
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": "damage",
+      "states": 30
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 64
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "damage",
+      "states": 70
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 102
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": "damage",
+      "states": 86
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "scoreUnit": "damage",
+      "states": 266
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 114
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 80
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 412
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 442
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "scoreUnit": "damage",
+      "states": 514
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 896
+    },
+    {
+      "id": "kano-13-beyond-one-action",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": "damage",
+      "states": 2759
+    },
+    {
+      "id": "kano-14-flare-cascade",
+      "status": "VERIFIED",
+      "maximum": 18,
+      "scoreUnit": "damage",
+      "states": 47021
+    },
+    {
+      "id": "kano-15-bank-the-permission",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 29303
+    },
+    {
+      "id": "ii-ira-16-weapon-before-finisher",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 432
+    },
+    {
+      "id": "ii-ira-17-leave-the-sword",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 344
+    },
+    {
+      "id": "ii-ira-18-borrow-after-snatch",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 251
+    },
+    {
+      "id": "ii-ira-19-heavy-option",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 299
+    },
+    {
+      "id": "ii-dash-20-load-boost-fire",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 2033
+    },
+    {
+      "id": "ii-dash-21-loaded-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 2024
+    },
+    {
+      "id": "ii-dash-22-velocity-or-pistol",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "scoreUnit": "damage",
+      "states": 4979
+    },
+    {
+      "id": "ii-dash-23-bank-extra-actions",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 2705
+    },
+    {
+      "id": "ii-fai-24-retrieve-at-two",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 2056
+    },
+    {
+      "id": "ii-fai-25-free-at-three",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 5431
+    },
+    {
+      "id": "ii-fai-26-burn-or-retrieve",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 2024
+    },
+    {
+      "id": "ii-fai-27-rupture-link",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 3808
+    },
+    {
+      "id": "ii-fai-28-flame-before-sword",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "damage",
+      "states": 2482
+    },
+    {
+      "id": "ii-aurora-29-arsenal-start",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 1078
+    },
+    {
+      "id": "ii-aurora-30-pay-hero-or-card",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 179
+    },
+    {
+      "id": "ii-aurora-31-charged-draw",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 4040
+    },
+    {
+      "id": "ii-aurora-32-one-token-two-finishers",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 1098
+    },
+    {
+      "id": "ii-briar-33-second-non-attack",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 465
+    },
+    {
+      "id": "ii-briar-34-history-before-thorn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 521
+    },
+    {
+      "id": "ii-briar-35-earth-is-observable",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 465
+    },
+    {
+      "id": "ii-briar-36-play-not-pitch",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 194
+    },
+    {
+      "id": "ii-kano-37-crucible-or-look",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": "damage",
+      "states": 1230
+    },
+    {
+      "id": "ii-kano-38-amplify-flare",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "damage",
+      "states": 7107
+    },
+    {
+      "id": "ii-kano-39-stack-before-amplify",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 12269
+    },
+    {
+      "id": "ii-fai-40-draw-the-rupture",
+      "status": "VERIFIED",
+      "maximum": 19,
+      "scoreUnit": "damage",
+      "states": 12634
+    },
+    {
+      "id": "ii-aurora-41-bank-or-embody",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 3105
+    },
+    {
+      "id": "ii-briar-42-third-spell-budget",
+      "status": "VERIFIED",
+      "maximum": 19,
+      "scoreUnit": "damage",
+      "states": 1985
+    },
+    {
+      "id": "ii-fai-43-rupture-before-burning",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": "damage",
+      "states": 11073
+    },
+    {
+      "id": "iii-arakni-44-first-stealth",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": "damage",
+      "states": 65
+    },
+    {
+      "id": "iii-arakni-45-preserve-prowl",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 901
+    },
+    {
+      "id": "iii-arakni-46-yellow-window",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 845
+    },
+    {
+      "id": "iii-puffin-47-second-crank",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 15094
+    },
+    {
+      "id": "iii-puffin-48-retrieve-or-play",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 4067
+    },
+    {
+      "id": "iii-puffin-49-clear-the-fuel",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 20614
+    },
+    {
+      "id": "iii-kassai-50-draw-discount",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 1300
+    },
+    {
+      "id": "iii-kassai-51-next-weapon-hit",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 2762
+    },
+    {
+      "id": "iii-kassai-52-keep-the-blue-action",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 833
+    },
+    {
+      "id": "iii-terra-53-earth-at-finish",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 193
+    },
+    {
+      "id": "iii-terra-54-pay-earth-to-hammer",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 205
+    },
+    {
+      "id": "iii-terra-55-draw-then-buff",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 613
+    },
+    {
+      "id": "iii-io-56-permission-and-crank",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": "damage",
+      "states": 263
+    },
+    {
+      "id": "iii-io-57-item-or-fuel",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 10644
+    },
+    {
+      "id": "iii-io-58-recovered-blue",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 5089
+    },
+    {
+      "id": "iii-kayo-59-five-is-six-off-chain",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": "damage",
+      "states": 120
+    },
+    {
+      "id": "iii-kayo-60-save-the-blue",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": "damage",
+      "states": 1234
+    },
+    {
+      "id": "iii-kayo-61-do-not-chase-might",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 1064
+    },
+    {
+      "id": "iii-uzuri-62-save-the-resource-cost",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 290
+    },
+    {
+      "id": "iii-uzuri-63-buff-is-not-inherited",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 794
+    },
+    {
+      "id": "iii-uzuri-64-draw-the-original",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "damage",
+      "states": 1063
+    },
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": "damage",
+      "states": 945
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "scoreUnit": "damage",
+      "states": 35152
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": "damage",
+      "states": 1183
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": "damage",
+      "states": 611
+    },
+    {
+      "id": "value-terra-69-damage-or-might",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "value",
+      "states": 550
+    },
+    {
+      "id": "value-arakni-70-pitch-or-infect",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "value",
+      "states": 267
+    },
+    {
+      "id": "damage-kassai-71-gold-and-blades",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": "damage",
+      "states": 1229
+    }
+  ]
+}

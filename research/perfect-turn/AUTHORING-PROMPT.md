@@ -68,3 +68,55 @@ new generic equipment, Fusion, Induction Chamber or broader card pools. Use the 
 four-file test command, read-only all-profile `cli check`, quality witness tool and prototype.
 Record attempts/rejections, concrete losing lines, originality concerns and ambiguities. Do not
 claim independent approval by passing the author's tests. No push, PR, merge or deploy.
+
+## Phase III addendum for the next author
+
+Use `pt-roster-0.4` schema 4 and read RULES.md's Phase III section, `ROSTER_WEAPONS`,
+`phase-3/catalog-data.mjs`, and a complete `phase-3/puzzles/*.json` before authoring. Preserve all
+43 frozen baseline fixtures and certificates. Use only the exact selected hero variants;
+Oldhim and Reprise are excluded. Stay within the assigned Level A/B/C scope. For a Level A
+assignment do not modify engines, registries, schema, validators or certificates of existing
+puzzles. Return complete new JSON inputs, reproducible `cli.mjs validate path.json` evidence,
+solver-derived maxima and traces, an explained competing line, classification coverage and
+known limitations. Stop if a needed ability is unsupported; do not approximate it silently.
+Remember effective Kayo discard power, real Gold/item UIDs, per-weapon use, Might's next-turn
+boundary, Terra's explicit pre-Finish assumption and Uzuri's isolated real reaction/replacement
+window. Do not invent free discard or current-turn Might bonuses. Independent review and
+quality approval belong to the PO; a technical certificate is not approval or production GO.
+
+## Optional MAXIMUM_VALUE scope
+
+If explicitly assigned value content, read RULES.md's `pt-value-0.1` section and use
+`value/puzzle.schema.json` and `VALUE_VERSIONS`. Only Terra and the existing actions are
+supported. Score actual damage once plus versioned gross-generated Might/Gold/Cog credits;
+never estimate future damage, treat pitch as discard, credit initial tokens or add own-life/RP
+valuation. No Inertia or Bloodroot Pox. Explain a genuine decision with a same-state damage-only
+comparison. Certify only authorized new content using the combined CLI; never edit or
+recertify the 68 damage inputs. Report value and damage separately with token counts. Any
+weight/profile change or new family requires PO scope and new value certification. The current
+experiment deliberately contains exactly one canonical Terra case.
+
+## Infect / Bloodrot update
+
+Arakni now has a compatible on-hit value source: Infect, in schema6's isolated registry. The
+historical "no source" finding was limited to the old registered subset and must not be repeated
+as a whole-catalog conclusion. Read the latest RULES/CORRECTIONS, `value-infect/registry.mjs`
+and `value-infect/puzzle.schema.json`. Preserve all69 earlier inputs/proofs. Only Arakni and
+explicit `bloodrot-no-payment` are enabled; real opponent-controlled Bloodrot earns two assumed
+future-value points on each positive Infect hit, never two immediate damage too. Do not invent
+opponent state or pay/resolve the token during our Finish. Version0.2 retains old marker weights1.
+The new canonical example sacrifices one immediate damage for greater total value. Future
+cards require full-text review and PO scope; do not generalize this into opponent simulation.
+
+## Initial-token damage content
+
+For explicitly assigned setup-asset content read the schema7 RULES section and use
+`initial-tokens/puzzle.schema.json`. Declare `initialTokens` with canonical type/count entries;
+never also use `initial.tokens`. Gold is currently eligible across the seven supported heroes,
+max2 starting tokens; unknown types and unresolved initial Might/Cog startup effects are
+unsupported. Expansion must not create draw history, AP/RP, discount or creation credit.
+Keep the real chain Gold pay2/destroy/draw → Kassai successful-draw condition → Sword discount.
+Do not grant the discount directly to Gold. Use the independently once-only Sabers and real
+Go Again effects. The new example uses two existing red Driving Blades, interleaved with the
+two Swords to preserve a final attack. This is damage content, not a value objective or a
+request to implement reactions/Sellsword tokens. Preserve all70 earlier inputs/certificates.
