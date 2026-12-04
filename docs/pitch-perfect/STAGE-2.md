@@ -83,10 +83,11 @@ keep their history but no longer count. Ranking keys, in order:
 
 `rank() OVER` gives exact ties the same rank.
 
-Interpretations to confirm:
-- Attempts stop counting once a puzzle's best is set, so replaying a solved puzzle costs nothing.
-- The version boundary is per puzzle revision rather than catalog-wide, so adding puzzles never resets
-  the ranking.
+Owner-confirmed interpretations (2026-12-04):
+- Attempts count the runs started on a puzzle revision up to and including the run that set the best.
+  Replaying a solved puzzle is never penalized.
+- The version boundary is per puzzle revision, not per catalog. Recertifying one puzzle drops only that
+  puzzle's old credit, and adding puzzles never resets the overall ranking.
 
 ## Verification
 
