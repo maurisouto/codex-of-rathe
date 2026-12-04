@@ -184,3 +184,11 @@ allowed as an alternative, because it fixes the cause and keeps the approved eff
 - `browser-playtest.cjs` at 390 and 1280: passes.
 - `fault-playtest.cjs`: passes.
 - `git diff a909d2c -- research/perfect-turn/`: empty.
+
+### Round 2 — `eec4321`, accumulated diff `a909d2c..eec4321`: READY TO MERGE
+
+rathe-revision confirmed that the paint order is fixed. `isolation: isolate` keeps the `z-index: -1` layer inside the
+badge, above its fill and below its letters, so the shine lightens the backdrop without lightening the Obsidian text.
+Its own calculation keeps a minimum of 9.69:1. It reviewed the new seven-frame pixel check and the peak capture,
+18/18 focused tests passed again, and it found no new blockers in the accumulated diff. Approvals for Stages 1–3
+remain valid. The commit recording this verdict changes only this document.
