@@ -58,7 +58,7 @@ Routes under `apps/web/src/app/(public)/pitch-perfect/`. The code lives in `apps
 |-------|--------|
 | `npx tsc --noEmit` (apps/web, apps/api) | 0 errors, both |
 | `npx vitest run --project api` | 572/572 (unchanged from before) |
-| Root `npm test` | 94 files, 767 tests pass. New: `format.test.ts`, `board.test.ts`, plus Pitch Perfect cases in `experience-brand.test.ts` |
+| Root `npm test` | 95 files, 770 tests pass (after the correction below). New: `format.test.ts`, `board.test.ts`, `play.test.ts`, plus Pitch Perfect cases in `experience-brand.test.ts` |
 | API integration (`npm run test:integration`, test DB) | 6 files, 32 tests pass, including the new `/puzzles` test |
 | ESLint on every changed or new file | 0 problems. `eslint .` still reports 4 errors and 14 warnings, all in files this stage does not touch (coop, leaderboard, profile, fragments, three-of-a-kind, future-sight) |
 | `next build` | Passes; `/pitch-perfect`, `/help` and `/leaderboard` are static, `/play/[puzzleId]` is dynamic |
@@ -90,4 +90,33 @@ Routes under `apps/web/src/app/(public)/pitch-perfect/`. The code lives in `apps
 
 ## Cross-review (rathe-revision)
 
-Pending. The verdict is recorded below once received.
+### Round 1 — `5917e0c`: CHANGES REQUIRED
+
+rathe-revision ran its own HTTP checks on `/puzzles`: 71 briefs, `progress` null for anonymous callers and guests, and no maximum, hash or solutions. It found no reimplemented rules, no leaked hidden information and no oracle import in the client. It reproduced two P2 session-recovery bugs in `play.tsx` with injected faults.
+
+1. **A restart after a network failure blocked the new run.** When an action failed at the network, its request stayed in `pending.current`, which was cleared only inside `send()`. If the player then restarted instead of retrying, the new run loaded, but `act()`'s guard (`pending.current` set) silently ignored every move.
+   - **Fix:** `show()` clears `pending.current`. Start, restart, resume, refresh after a conflict, and a successful send all pass through `show()`. The legitimate retry, which resends the same request after a network failure, never calls `show()` before resending, so it still reuses the identical `requestId` and `expectedRevision`.
+2. **Restoring the saved run treated any GET error as "the run is gone".** Any failure of `GET /runs/:savedId`, including a transient 503 or a network error, fell through to `POST /runs`. If the saved run had already completed, that started a new run and counted another attempt.
+   - **Fix:** only a 404, which the API returns for a missing run or one owned by someone else, falls back to the start; the existing `abandoned` case is unchanged. Any other failure shows the error with "Try again", and that retries the same GET, never `start()`.
+
+**Regression tests** (`apps/web/src/features/pitch-perfect/play.test.ts`) drive the real component. React's four hooks are replaced by a minimal implementation through `vi.mock("react")`, and `./api` and the auth context are mocked. The web project has no DOM environment, and adding one was out of scope.
+
+- A network failure on an action, then a retry: it resends the identical request. Then a restart: a move on the new run is sent with the new run ID and revision 0.
+- A 503 on the saved run's GET: there is no `start()`. "Try again" repeats the GET for the same run ID and shows that run.
+- A 404 on the saved run's GET: it falls back to `start({ restart: false })`.
+- Against `play.tsx` from `5917e0c`, the first two tests fail and the third passes. With the fix, all three pass.
+
+**Browser fault test** (`scripts/pitch-perfect/fault-playtest.cjs`): real Chrome at 390px against `next dev`, the API and a disposable database (since dropped), with faults injected through the DevTools Fetch domain.
+
+- **Bug 1:** an action POST fails with `InternetDisconnected`. The player restarts through the dialog, and the new run accepts the next move (action POSTs 1 → 2, alert cleared).
+- **Bug 2:** after completing a run, the GET of that saved run answers 503. The error and "Try again" appear, and no `POST /runs` is sent. Once the outage ends, "Try again" repeats the GET and shows the completed result, still with no POST. In dev the effect runs twice under StrictMode, so two GETs are logged on load.
+- On the `5917e0c` component, the bug 1 scenario times out with the move blocked.
+
+**Re-verification:**
+
+- tsc: web and api, 0 errors.
+- Root `npm test`: 95 files, 770 tests.
+- ESLint on the feature: 0 problems.
+- `next build`: passes.
+- The full browser playtest above passes again at 390 and 1280.
+- `git diff c36b14a -- research/perfect-turn/` is empty.

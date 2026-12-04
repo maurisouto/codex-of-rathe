@@ -39,6 +39,9 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
   const lastView = useRef<string | null>(null);
 
   const show = useCallback((next: PitchPerfectRun) => {
+    // Every run shown here is the server's current state, so an action left unsent by a network failure no
+    // longer applies; a retry of that same request never passes through here.
+    pending.current = null;
     setRun(next);
     try { sessionStorage.setItem(storageKey(actor, puzzleId), next.runId); } catch { /* storage is optional */ }
   }, [actor, puzzleId]);
@@ -61,12 +64,17 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
     let cancelled = false;
     let saved: string | null = null;
     try { saved = sessionStorage.getItem(storageKey(actor, puzzleId)); } catch { /* storage is optional */ }
-    const open = async () => {
+    const open = async (): Promise<void> => {
       if (saved) {
         try {
           const existing = await api.run(saved);
-          if (!cancelled && existing.status !== "abandoned") return show(existing);
-        } catch { /* fall through to a start, which resumes any active run */ }
+          if (cancelled) return;
+          if (existing.status !== "abandoned") return show(existing);
+        } catch (failure) {
+          if (cancelled) return;
+          // Only a run that is gone may fall back to a start: a transient failure must not start (and count) a new attempt.
+          if (errorStatus(failure) !== 404) return setError({ message: errorMessage(failure), retry: () => { setError(null); void open(); } });
+        }
       }
       if (!cancelled) await start(false);
     };
