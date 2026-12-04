@@ -124,9 +124,11 @@
 .history li{margin:4px 0;overflow-wrap:anywhere}
 
 /* Result: the three states differ by text, glyph, size, fill and ornament, not by colour alone. */
-.badge{position:relative;overflow:hidden;display:inline-block;font-family:var(--font-display),serif;text-transform:uppercase;letter-spacing:.14em;font-weight:700;padding:6px 16px;border-radius:10px;margin:4px 0 8px}
+.badge{position:relative;isolation:isolate;overflow:hidden;display:inline-block;font-family:var(--font-display),serif;text-transform:uppercase;letter-spacing:.14em;font-weight:700;padding:6px 16px;border-radius:10px;margin:4px 0 8px}
 .badge[data-tone=perfect]{font-size:1.75rem;color:var(--pp-obsidian);background:linear-gradient(135deg,var(--pp-gold),var(--pp-yellow));border:2px solid var(--pp-gold);box-shadow:0 0 32px rgb(217 188 122 / 40%)}
-.badge[data-tone=perfect]::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255 / 45%) 50%,transparent 70%);transform:translateX(-120%);animation:shine 700ms ease-out 200ms 1 both}
+/* The shine sweeps behind the letters (z-index -1 inside the isolated badge), over the fill only: it lightens the
+   backdrop of the Obsidian text, so contrast only rises while it runs. */
+.badge[data-tone=perfect]::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255 / 45%) 50%,transparent 70%);transform:translateX(-120%);animation:shine 700ms ease-out 200ms 1 both}
 .badge[data-tone=complete]{font-size:1.4rem;color:var(--pp-ivory);background:var(--pp-graphite);border:1px solid rgb(242 232 213 / 40%)}
 .badge[data-tone=missed]{font-size:1.25rem;color:var(--pp-ivory-dim);background:transparent;border:1px dashed rgb(242 232 213 / 30%)}
 @keyframes shine{to{transform:translateX(120%)}}

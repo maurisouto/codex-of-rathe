@@ -141,4 +141,46 @@ states, value results, and the signed-in catalog and leaderboard at both widths.
 
 ## Cross-review (rathe-revision)
 
-Pending. The verdict is recorded below once received.
+### Round 1 — `89dfa2c`: CHANGES REQUIRED
+
+rathe-revision found the rest of the stage clean:
+- face-down cards carry no pitch colour;
+- styles are isolated to Pitch Perfect;
+- the originals are intact;
+- the derivatives weigh a reasonable 422 KB;
+- 18/18 focused tests pass.
+
+It found one P2: **the PITCH PERFECT shine covered the letters.** The badge's `::after` (a 45% white band, `inset: 0`)
+was painted above the text, so at the peak of the 700 ms sweep the Obsidian letters sat under the white layer.
+Contrast fell from 9.69:1 to 2.87:1. The 66 contrast checks had measured only the static badge.
+
+**Fix:** the shine now paints behind the letters, with the same look. `.badge` gets `isolation: isolate`, and the
+shine gets `z-index: -1`, so it paints above the badge's fill but below its text. The brief's 45% band, 700 ms
+timing and reduced-motion removal are unchanged. The shine now only lightens the backdrop of the dark text, so
+contrast never drops while it runs. This option was chosen over lowering the opacity to 25%, which the correction
+allowed as an alternative, because it fixes the cause and keeps the approved effect.
+
+**New check in `scripts/pitch-perfect/brand-check.cjs`:**
+- **Setup:** plays `ira-01` to PITCH PERFECT through the UI, using the certified trace from the oracle file. It then
+  pauses the shine animation at 250, 350, 450, 550, 650, 750 and 850 ms, which covers the delay, the sweep and the end.
+- **Covered letters:** at each frame it captures the badge with and without the shine and counts core letter pixels
+  (luminance < 0.02; Obsidian is 0.009) that the shine changes. This is the check that detects a shine painted over
+  the text.
+- **Contrast:** at each frame it measures the text contrast against the backdrop with the shine included, hiding
+  only the letters.
+- **Edge pixels:** antialiased glyph edges are excluded, because they blend with the fill behind them. Six such pixels,
+  at luminance 0.04–0.05, shift by 2–14 levels as the shine passes behind.
+- **On `89dfa2c` (shine on top):** the check fails, with 1,196–1,325 letter pixels covered across runs.
+- **With the fix:** 0 letter pixels covered in all 7 frames. The worst text contrast during the sweep is 9.63:1, at
+  the peak, where the backdrop reaches luminance 0.72. The resting badge is 9.68:1. All 73 brand checks pass.
+- **Capture:** `docs/local/pitch-perfect/stage-4-captures/pitch-perfect-badge-shine-peak.png` shows the 450 ms frame,
+  with the band behind solid letters.
+
+**Re-verification:**
+- tsc web and api: 0 errors.
+- Root `npm test`: 95 files, 770 tests.
+- ESLint: 0 problems.
+- `next build`: passes.
+- `browser-playtest.cjs` at 390 and 1280: passes.
+- `fault-playtest.cjs`: passes.
+- `git diff a909d2c -- research/perfect-turn/`: empty.

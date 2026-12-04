@@ -6,6 +6,9 @@
 //   text (3:1 for 24 px, or 18.66 px bold) and 3:1 for borders, pitch stripes and dots.
 // - Face-down deck positions carry no pitch colour; revealed and pitched cards carry the stripe and chip.
 // - Tab icons, logo alt text, and the Ivory focus ring.
+// - The PITCH PERFECT shine, paused across its sweep: it must never cover the letters, and the badge text must keep
+//   its contrast at every point. Reaching PITCH PERFECT uses ira-01's certified trace from the oracle file
+//   (see browser-playtest.cjs for how to write /tmp/pitch-perfect-oracle.json).
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -28,6 +31,7 @@ const over = (top, bottom) => mix(bottom, top.slice(0, 3), top[3]);
 const MEASURE_CSS = `
 [data-pp-measure=text][data-pp-measure],[data-pp-measure=text][data-pp-measure] *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;border-color:transparent!important;transition:none!important}
 [data-pp-measure=text][data-pp-measure] img,[data-pp-measure=text][data-pp-measure] *::before,[data-pp-measure=text][data-pp-measure] *::after,[data-pp-measure=text][data-pp-measure]::before,[data-pp-measure=text][data-pp-measure]::after{visibility:hidden!important}
+[data-pp-measure=textOnly][data-pp-measure]{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
 [data-pp-measure=borderTopColor][data-pp-measure]{border-top-color:transparent!important;transition:none!important}
 [data-pp-measure=borderLeftColor][data-pp-measure]{border-left-color:transparent!important;transition:none!important}
 [data-pp-measure=pseudo][data-pp-measure]::before{visibility:hidden!important}`;
@@ -50,7 +54,8 @@ const PREPARE = `((check) => {
     const box = element.getBoundingClientRect(); const size = parseFloat(getComputedStyle(element, '::before').width);
     rect = { x: box.x, y: box.y + (box.height - size) / 2, width: size, height: size };
   } else if (property === 'color') {
-    fg = parse(style.color); mode = 'text';
+    // keepPseudo: hide only the letters, so a ::before/::after layer (the badge shine) stays in the measured backdrop.
+    fg = parse(style.color); mode = check.keepPseudo ? 'textOnly' : 'text';
     const range = document.createRange(); range.selectNodeContents(element); rect = range.getBoundingClientRect();
   } else {
     fg = parse(style[property]); mode = property;
@@ -250,6 +255,50 @@ async function main() {
   await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
   await waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
   await contrast("result Objective not met", [{ label: "badge (Ivory-dim, transparent)", selector: "[data-tone=missed]" }]);
+
+  // PITCH PERFECT: play the certified line, then pause the shine across its sweep.
+  const trace = JSON.parse(fs.readFileSync(process.env.PITCH_PERFECT_ORACLE ?? "/tmp/pitch-perfect-oracle.json", "utf8"))["ira-01-finish-last"].trace;
+  const canonical = (value) => JSON.stringify(value, (_key, field) => field !== null && typeof field === "object" && !Array.isArray(field)
+    ? Object.fromEntries(Object.entries(field).sort(([a], [b]) => a.localeCompare(b))) : field);
+  await goto("/pitch-perfect/play/ira-01-finish-last");
+  for (const [index, action] of trace.entries()) {
+    await waitFor("!!document.querySelector('[data-action]') && !document.querySelector('[data-action][aria-disabled=true]')", "decision");
+    await evaluate("document.querySelectorAll('[aria-expanded=false][aria-controls^=pitch-perfect-variants]').forEach((t) => t.click())");
+    await sleep(150);
+    const clicked = await evaluate(`(() => { const canonical = ${canonical.toString()}; const b = [...document.querySelectorAll('[data-action]')].find((e) => canonical(JSON.parse(e.dataset.action)) === ${JSON.stringify(canonical(action))}); if (!b) return false; b.click(); return true; })()`);
+    assert.ok(clicked, `no button for ${canonical(action)}`);
+    if (action.kind === "finish") {
+      await waitFor("!!document.querySelector('[role=dialog]')", "dialog");
+      await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
+    } else await waitFor(`/Actions taken\\s*${index + 1}/i.test(document.body.innerText)`, "action applied");
+  }
+  await waitFor("!!document.querySelector('[data-tone=perfect]')", "PITCH PERFECT");
+  await evaluate("document.querySelector('[data-tone=perfect]').scrollIntoView({ block: 'center', behavior: 'instant' })");
+  const badgeClip = await evaluate("(() => { const r = document.querySelector('[data-tone=perfect]').getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height, scale: 1 }; })()");
+  const raw = async () => { const { data } = await send("Page.captureScreenshot", { format: "png", clip: badgeClip }, sessionId); return sharp(Buffer.from(data, "base64")).removeAlpha().raw().toBuffer({ resolveWithObject: true }); };
+  await evaluate("document.head.append(Object.assign(document.createElement('style'), { id: 'pp-no-shine', media: 'not all', textContent: '[data-tone=perfect]::after{visibility:hidden!important}' }))");
+  const setShine = (on) => evaluate(`document.getElementById('pp-no-shine').media = ${on ? "'not all'" : "'all'"}`);
+  const shine = "document.getAnimations().find((a) => a.effect?.pseudoElement === '::after' && a.effect.target.matches('[data-tone=perfect]'))";
+  assert.ok(await evaluate(`!!${shine}`), "the shine animation exists");
+  let worstText = Infinity, coveredPixels = 0;
+  for (const time of [250, 350, 450, 550, 650, 750, 850]) {
+    await evaluate(`(() => { const a = ${shine}; a.pause(); a.currentTime = ${time}; })()`);
+    await setShine(true); await sleep(80); const withShine = await raw();
+    if (time === 450) { const { data } = await send("Page.captureScreenshot", { format: "png", clip: { ...badgeClip, x: badgeClip.x - 24, y: badgeClip.y - 140, width: badgeClip.width + 48, height: badgeClip.height + 200 } }, sessionId); fs.writeFileSync(path.join(OUT, "pitch-perfect-badge-shine-peak.png"), Buffer.from(data, "base64")); }
+    await setShine(false); await sleep(80); const without = await raw();
+    await setShine(true);
+    // Core letter pixels (luminance < 0.02; Obsidian is 0.009) must be untouched by the shine. Antialiased glyph edges
+    // blend with the fill behind them, so they shift slightly as the shine passes behind; they are not counted.
+    for (let i = 0; i < without.data.length; i += without.info.channels) {
+      const base = [without.data[i], without.data[i + 1], without.data[i + 2]];
+      if (luminance(base) < 0.02 && Math.max(...base.map((v, c) => Math.abs(v - withShine.data[i + c]))) > 12) coveredPixels++;
+    }
+    const before = report.length;
+    await contrast(`PITCH PERFECT badge, shine paused at ${time} ms`, [{ label: "text (Obsidian on Gold→Yellow + shine)", selector: "[data-tone=perfect]", keepPseudo: true }]);
+    worstText = Math.min(worstText, Number(report[before].match(/: ([0-9.]+):1/)[1]));
+  }
+  assert.equal(coveredPixels, 0, `the shine covers ${coveredPixels} letter pixels`);
+  report.push(`PITCH PERFECT shine: letter pixels changed by the shine across 7 paused frames = ${coveredPixels}; worst text contrast during the sweep ${worstText.toFixed(2)}:1`);
 
   await send("Target.disposeBrowserContext", { browserContextId });
   console.log(report.join("\n"));
