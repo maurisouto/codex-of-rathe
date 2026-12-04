@@ -189,3 +189,32 @@ Technical status is separate from `PENDING_PO` quality and independent review.
 The independent Stage H authoring experiment (four Level A puzzles across at least three new
 heroes and more than one new mechanic family) is intentionally NOT performed by the author.
 The PO coordinates it and Stage I after this handoff. No such cases are counted among the 21.
+
+## Optional MAXIMUM_VALUE / schema 5
+
+Use `value/puzzle.schema.json`, `value/registry.mjs` and `value/puzzles/*.json` for this separate
+experiment. Only Terra is admitted; do not extend the library to other heroes or register new
+tokens as part of a Level A content task. Versions must exactly match `VALUE_VERSIONS` and the
+objective is `{ "type": "MAXIMUM_VALUE", "threshold": null }`. The physical content/setup is
+validated against the unchanged schema-4 Terra profile. The only canonical new case is
+`value-terra-69-damage-or-might`; other future content needs explicit PO scope.
+
+Use `node research/perfect-turn/cli.mjs validate path.json` for a standalone candidate. The
+combined CLI routes old damage inputs to their unchanged implementation and schema 5 to the
+value evaluator. `certify` writes only `value/` artifacts and reuses all 68 saved damage
+certificates untouched. `check` re-solves the whole collection and checks old hashes, maxima,
+search counts and traces without issuing replacement damage certificates. Do not run a
+historical generator against old certificate locations or migrate old inputs to value.
+
+A new value proof includes score unit `value`, exact source/input/profile hashes, two agreeing
+exhaustive searches and replayed damage/token breakdowns. `maximum` is objective-specific:
+11 value is not 11 damage. Require a concrete comparison against a damage-only solve of the
+same initial state, and explain the opportunity cost; do not force a contrived extra-token
+exercise. Do not add that comparison clone as a second canonical puzzle/certificate.
+
+Counts mean generated during this run, not tokens present at Finish. Initial tokens, leftover
+RP/AP and life give no value. Do not estimate future damage from a token. RULES.md documents
+the gross-generation assumption and possible residual-value alternatives. A weight change
+must bump the value profile/weight version and invalidate only value certificates. New actions
+or token families are Level C and outside this experiment. Run every earlier test suite plus
+`value/value.test.mjs`, CLI check and the prototype smoke. Independent review remains PO-led.

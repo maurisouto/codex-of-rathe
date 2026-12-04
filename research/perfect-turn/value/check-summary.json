@@ -1,0 +1,978 @@
+{
+  "baseline": "47a0620",
+  "total": 69,
+  "verified": 69,
+  "priorProofsUnchanged": 68,
+  "newObjective": "MAXIMUM_VALUE",
+  "newMaximum": 11,
+  "newActualDamage": 9,
+  "newMightGenerated": 2,
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": null,
+      "states": 30,
+      "leaves": 15,
+      "optimalCount": 4,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 5
+      }
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 64,
+      "leaves": 32,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 5
+      }
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": null,
+      "states": 70,
+      "leaves": 35,
+      "optimalCount": 4,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      }
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 102,
+      "leaves": 51,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      }
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": null,
+      "states": 86,
+      "leaves": 43,
+      "optimalCount": 10,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 7
+      }
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "scoreUnit": null,
+      "states": 266,
+      "leaves": 133,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 9
+      }
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 114,
+      "leaves": 57,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 7
+      }
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 80,
+      "leaves": 40,
+      "optimalCount": 1,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      }
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": null,
+      "states": 412,
+      "leaves": 206,
+      "optimalCount": 14,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      }
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": null,
+      "states": 442,
+      "leaves": 221,
+      "optimalCount": 15,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 7
+      }
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "scoreUnit": null,
+      "states": 514,
+      "leaves": 257,
+      "optimalCount": 16,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 10
+      }
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 896,
+      "leaves": 448,
+      "optimalCount": 48,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 8
+      }
+    },
+    {
+      "id": "kano-13-beyond-one-action",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": null,
+      "states": 2759,
+      "leaves": 846,
+      "optimalCount": 258,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 21
+      }
+    },
+    {
+      "id": "kano-14-flare-cascade",
+      "status": "VERIFIED",
+      "maximum": 18,
+      "scoreUnit": null,
+      "states": 47021,
+      "leaves": 14088,
+      "optimalCount": 162,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 25
+      }
+    },
+    {
+      "id": "kano-15-bank-the-permission",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 29303,
+      "leaves": 9322,
+      "optimalCount": 12,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 25
+      }
+    },
+    {
+      "id": "ii-ira-16-weapon-before-finisher",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 432,
+      "leaves": 73,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 100
+      }
+    },
+    {
+      "id": "ii-ira-17-leave-the-sword",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 344,
+      "leaves": 66,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 100
+      }
+    },
+    {
+      "id": "ii-ira-18-borrow-after-snatch",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 251,
+      "leaves": 52,
+      "optimalCount": 1,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-ira-19-heavy-option",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 299,
+      "leaves": 68,
+      "optimalCount": 1,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 100
+      }
+    },
+    {
+      "id": "ii-dash-20-load-boost-fire",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 2033,
+      "leaves": 660,
+      "optimalCount": 4,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-dash-21-loaded-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 2024,
+      "leaves": 654,
+      "optimalCount": 4,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-dash-22-velocity-or-pistol",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "scoreUnit": null,
+      "states": 4979,
+      "leaves": 1298,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 180
+      }
+    },
+    {
+      "id": "ii-dash-23-bank-extra-actions",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 2705,
+      "leaves": 909,
+      "optimalCount": 4,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-fai-24-retrieve-at-two",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 2056,
+      "leaves": 604,
+      "optimalCount": 3,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-fai-25-free-at-three",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": null,
+      "states": 5431,
+      "leaves": 1488,
+      "optimalCount": 36,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-fai-26-burn-or-retrieve",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": null,
+      "states": 2024,
+      "leaves": 581,
+      "optimalCount": 1,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-fai-27-rupture-link",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 3808,
+      "leaves": 1050,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-fai-28-flame-before-sword",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": null,
+      "states": 2482,
+      "leaves": 691,
+      "optimalCount": 3,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-aurora-29-arsenal-start",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": null,
+      "states": 1078,
+      "leaves": 254,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-aurora-30-pay-hero-or-card",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 179,
+      "leaves": 58,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 100
+      }
+    },
+    {
+      "id": "ii-aurora-31-charged-draw",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 4040,
+      "leaves": 1016,
+      "optimalCount": 36,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-aurora-32-one-token-two-finishers",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": null,
+      "states": 1098,
+      "leaves": 261,
+      "optimalCount": 12,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-briar-33-second-non-attack",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": null,
+      "states": 465,
+      "leaves": 118,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-briar-34-history-before-thorn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 521,
+      "leaves": 138,
+      "optimalCount": 8,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-briar-35-earth-is-observable",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 465,
+      "leaves": 118,
+      "optimalCount": 12,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-briar-36-play-not-pitch",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": null,
+      "states": 194,
+      "leaves": 63,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-kano-37-crucible-or-look",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": null,
+      "states": 1230,
+      "leaves": 245,
+      "optimalCount": 12,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-kano-38-amplify-flare",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": null,
+      "states": 7107,
+      "leaves": 939,
+      "optimalCount": 12,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-kano-39-stack-before-amplify",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 12269,
+      "leaves": 2278,
+      "optimalCount": 24,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-fai-40-draw-the-rupture",
+      "status": "VERIFIED",
+      "maximum": 19,
+      "scoreUnit": null,
+      "states": 12634,
+      "leaves": 3478,
+      "optimalCount": 12,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 160
+      }
+    },
+    {
+      "id": "ii-aurora-41-bank-or-embody",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": null,
+      "states": 3105,
+      "leaves": 720,
+      "optimalCount": 12,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-briar-42-third-spell-budget",
+      "status": "VERIFIED",
+      "maximum": 19,
+      "scoreUnit": null,
+      "states": 1985,
+      "leaves": 564,
+      "optimalCount": 24,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-fai-43-rupture-before-burning",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "scoreUnit": null,
+      "states": 11073,
+      "leaves": 3107,
+      "optimalCount": 1,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "iii-arakni-44-first-stealth",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": null,
+      "states": 65,
+      "leaves": 18,
+      "optimalCount": 1,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 200
+      }
+    },
+    {
+      "id": "iii-arakni-45-preserve-prowl",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 901,
+      "leaves": 197,
+      "optimalCount": 3,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 280
+      }
+    },
+    {
+      "id": "iii-arakni-46-yellow-window",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 845,
+      "leaves": 163,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-puffin-47-second-crank",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": null,
+      "states": 15094,
+      "leaves": 5481,
+      "optimalCount": 12,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-puffin-48-retrieve-or-play",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 4067,
+      "leaves": 1474,
+      "optimalCount": 19,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-puffin-49-clear-the-fuel",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 20614,
+      "leaves": 7843,
+      "optimalCount": 26,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 360
+      }
+    },
+    {
+      "id": "iii-kassai-50-draw-discount",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 1300,
+      "leaves": 357,
+      "optimalCount": 7,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 280
+      }
+    },
+    {
+      "id": "iii-kassai-51-next-weapon-hit",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 2762,
+      "leaves": 836,
+      "optimalCount": 8,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 440
+      }
+    },
+    {
+      "id": "iii-kassai-52-keep-the-blue-action",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": null,
+      "states": 833,
+      "leaves": 245,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 280
+      }
+    },
+    {
+      "id": "iii-terra-53-earth-at-finish",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": null,
+      "states": 193,
+      "leaves": 67,
+      "optimalCount": 4,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 240
+      }
+    },
+    {
+      "id": "iii-terra-54-pay-earth-to-hammer",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 205,
+      "leaves": 68,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 240
+      }
+    },
+    {
+      "id": "iii-terra-55-draw-then-buff",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": null,
+      "states": 613,
+      "leaves": 205,
+      "optimalCount": 8,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-io-56-permission-and-crank",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "scoreUnit": null,
+      "states": 263,
+      "leaves": 82,
+      "optimalCount": 1,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 240
+      }
+    },
+    {
+      "id": "iii-io-57-item-or-fuel",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "scoreUnit": null,
+      "states": 10644,
+      "leaves": 3296,
+      "optimalCount": 4,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-io-58-recovered-blue",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 5089,
+      "leaves": 1721,
+      "optimalCount": 7,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-kayo-59-five-is-six-off-chain",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "scoreUnit": null,
+      "states": 120,
+      "leaves": 40,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 240
+      }
+    },
+    {
+      "id": "iii-kayo-60-save-the-blue",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "scoreUnit": null,
+      "states": 1234,
+      "leaves": 378,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-kayo-61-do-not-chase-might",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 1064,
+      "leaves": 327,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-uzuri-62-save-the-resource-cost",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 290,
+      "leaves": 63,
+      "optimalCount": 2,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 240
+      }
+    },
+    {
+      "id": "iii-uzuri-63-buff-is-not-inherited",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 794,
+      "leaves": 151,
+      "optimalCount": 8,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 280
+      }
+    },
+    {
+      "id": "iii-uzuri-64-draw-the-original",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": null,
+      "states": 1063,
+      "leaves": 203,
+      "optimalCount": 7,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 280
+      }
+    },
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "scoreUnit": null,
+      "states": 945,
+      "leaves": 181,
+      "optimalCount": 3,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 280
+      }
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "scoreUnit": null,
+      "states": 35152,
+      "leaves": 13526,
+      "optimalCount": 66,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "scoreUnit": null,
+      "states": 1183,
+      "leaves": 349,
+      "optimalCount": 3,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 400
+      }
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "scoreUnit": null,
+      "states": 611,
+      "leaves": 169,
+      "optimalCount": 6,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 320
+      }
+    },
+    {
+      "id": "value-terra-69-damage-or-might",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "scoreUnit": "value",
+      "states": 550,
+      "leaves": 181,
+      "optimalCount": 8,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 280
+      }
+    }
+  ]
+}

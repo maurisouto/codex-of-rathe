@@ -1,0 +1,834 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "cases": 138,
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "width": 390,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "width": 390,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "width": 390,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "width": 390,
+      "damage": 22,
+      "passed": true
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "width": 390,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "width": 390,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "width": 390,
+      "damage": 17,
+      "passed": true
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "kano-13-beyond-one-action",
+      "width": 390,
+      "damage": 8,
+      "passed": true
+    },
+    {
+      "id": "kano-14-flare-cascade",
+      "width": 390,
+      "damage": 18,
+      "passed": true
+    },
+    {
+      "id": "kano-15-bank-the-permission",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-ira-16-weapon-before-finisher",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-ira-17-leave-the-sword",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-ira-18-borrow-after-snatch",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-ira-19-heavy-option",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-dash-20-load-boost-fire",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-dash-21-loaded-budget",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-dash-22-velocity-or-pistol",
+      "width": 390,
+      "damage": 22,
+      "passed": true
+    },
+    {
+      "id": "ii-dash-23-bank-extra-actions",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-24-retrieve-at-two",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-25-free-at-three",
+      "width": 390,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-26-burn-or-retrieve",
+      "width": 390,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-27-rupture-link",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-28-flame-before-sword",
+      "width": 390,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-29-arsenal-start",
+      "width": 390,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-30-pay-hero-or-card",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-31-charged-draw",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-32-one-token-two-finishers",
+      "width": 390,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-33-second-non-attack",
+      "width": 390,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-34-history-before-thorn",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-35-earth-is-observable",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-36-play-not-pitch",
+      "width": 390,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "ii-kano-37-crucible-or-look",
+      "width": 390,
+      "damage": 8,
+      "passed": true
+    },
+    {
+      "id": "ii-kano-38-amplify-flare",
+      "width": 390,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "ii-kano-39-stack-before-amplify",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-40-draw-the-rupture",
+      "width": 390,
+      "damage": 19,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-41-bank-or-embody",
+      "width": 390,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-42-third-spell-budget",
+      "width": 390,
+      "damage": 19,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-43-rupture-before-burning",
+      "width": 390,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "iii-arakni-44-first-stealth",
+      "width": 390,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "iii-arakni-45-preserve-prowl",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "iii-arakni-46-yellow-window",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-47-second-crank",
+      "width": 390,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-48-retrieve-or-play",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-49-clear-the-fuel",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-50-draw-discount",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-51-next-weapon-hit",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-52-keep-the-blue-action",
+      "width": 390,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "iii-terra-53-earth-at-finish",
+      "width": 390,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "iii-terra-54-pay-earth-to-hammer",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-terra-55-draw-then-buff",
+      "width": 390,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "iii-io-56-permission-and-crank",
+      "width": 390,
+      "damage": 8,
+      "passed": true
+    },
+    {
+      "id": "iii-io-57-item-or-fuel",
+      "width": 390,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "iii-io-58-recovered-blue",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-59-five-is-six-off-chain",
+      "width": 390,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-60-save-the-blue",
+      "width": 390,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-61-do-not-chase-might",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-62-save-the-resource-cost",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-63-buff-is-not-inherited",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-64-draw-the-original",
+      "width": 390,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "width": 390,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "width": 390,
+      "damage": 17,
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "width": 390,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "width": 390,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "value-terra-69-damage-or-might",
+      "width": 390,
+      "value": 11,
+      "passed": true
+    },
+    {
+      "id": "ira-01-finish-last",
+      "width": 1280,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "width": 1280,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "width": 1280,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "width": 1280,
+      "damage": 22,
+      "passed": true
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "width": 1280,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "width": 1280,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "width": 1280,
+      "damage": 17,
+      "passed": true
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "kano-13-beyond-one-action",
+      "width": 1280,
+      "damage": 8,
+      "passed": true
+    },
+    {
+      "id": "kano-14-flare-cascade",
+      "width": 1280,
+      "damage": 18,
+      "passed": true
+    },
+    {
+      "id": "kano-15-bank-the-permission",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-ira-16-weapon-before-finisher",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-ira-17-leave-the-sword",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-ira-18-borrow-after-snatch",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-ira-19-heavy-option",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-dash-20-load-boost-fire",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-dash-21-loaded-budget",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-dash-22-velocity-or-pistol",
+      "width": 1280,
+      "damage": 22,
+      "passed": true
+    },
+    {
+      "id": "ii-dash-23-bank-extra-actions",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-24-retrieve-at-two",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-25-free-at-three",
+      "width": 1280,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-26-burn-or-retrieve",
+      "width": 1280,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-27-rupture-link",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-28-flame-before-sword",
+      "width": 1280,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-29-arsenal-start",
+      "width": 1280,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-30-pay-hero-or-card",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-31-charged-draw",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-32-one-token-two-finishers",
+      "width": 1280,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-33-second-non-attack",
+      "width": 1280,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-34-history-before-thorn",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-35-earth-is-observable",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-36-play-not-pitch",
+      "width": 1280,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "ii-kano-37-crucible-or-look",
+      "width": 1280,
+      "damage": 8,
+      "passed": true
+    },
+    {
+      "id": "ii-kano-38-amplify-flare",
+      "width": 1280,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "ii-kano-39-stack-before-amplify",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-40-draw-the-rupture",
+      "width": 1280,
+      "damage": 19,
+      "passed": true
+    },
+    {
+      "id": "ii-aurora-41-bank-or-embody",
+      "width": 1280,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "ii-briar-42-third-spell-budget",
+      "width": 1280,
+      "damage": 19,
+      "passed": true
+    },
+    {
+      "id": "ii-fai-43-rupture-before-burning",
+      "width": 1280,
+      "damage": 16,
+      "passed": true
+    },
+    {
+      "id": "iii-arakni-44-first-stealth",
+      "width": 1280,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "iii-arakni-45-preserve-prowl",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "iii-arakni-46-yellow-window",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-47-second-crank",
+      "width": 1280,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-48-retrieve-or-play",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-49-clear-the-fuel",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-50-draw-discount",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-51-next-weapon-hit",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-52-keep-the-blue-action",
+      "width": 1280,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "iii-terra-53-earth-at-finish",
+      "width": 1280,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "iii-terra-54-pay-earth-to-hammer",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-terra-55-draw-then-buff",
+      "width": 1280,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "iii-io-56-permission-and-crank",
+      "width": 1280,
+      "damage": 8,
+      "passed": true
+    },
+    {
+      "id": "iii-io-57-item-or-fuel",
+      "width": 1280,
+      "damage": 14,
+      "passed": true
+    },
+    {
+      "id": "iii-io-58-recovered-blue",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-59-five-is-six-off-chain",
+      "width": 1280,
+      "damage": 9,
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-60-save-the-blue",
+      "width": 1280,
+      "damage": 15,
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-61-do-not-chase-might",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-62-save-the-resource-cost",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-63-buff-is-not-inherited",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-64-draw-the-original",
+      "width": 1280,
+      "damage": 11,
+      "passed": true
+    },
+    {
+      "id": "iii-uzuri-65-arsenal-cannot-pay",
+      "width": 1280,
+      "damage": 12,
+      "passed": true
+    },
+    {
+      "id": "iii-puffin-66-third-crank-is-not-a-draw",
+      "width": 1280,
+      "damage": 17,
+      "passed": true
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "width": 1280,
+      "damage": 10,
+      "passed": true
+    },
+    {
+      "id": "iii-kayo-68-a-yellow-draw-bridges-the-cost",
+      "width": 1280,
+      "damage": 13,
+      "passed": true
+    },
+    {
+      "id": "value-terra-69-damage-or-might",
+      "width": 1280,
+      "value": 11,
+      "passed": true
+    }
+  ]
+}

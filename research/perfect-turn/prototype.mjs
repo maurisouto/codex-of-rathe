@@ -1,4 +1,4 @@
-import { load, legalActions, step, replay, outcome, totalDamage } from './engine.mjs';
+import { load, legalActions, step, replay, outcome, totalDamage, score, breakdown } from './value/engine.mjs';
 import {powerInZone} from './phase-3/engine.mjs';
 import { CARDS, HEROES, WEAPONS } from './registry.mjs';
 const {puzzles,certificates}=await fetch('/data.json').then(r=>r.json());
@@ -26,7 +26,7 @@ function actionLabel(a){
  if(a.kind==='resolve')return state.roster?'Resolve item'+(a.crank?' • Crank':' • retain steam'):'Resolve top layer'+(a.banish?' • banish top card and gain instant permission':' • no banish');
  return 'Play '+label(a.card)+pitch+(a.bottom?' • bottom '+label(a.bottom):'')+(a.mode?' • mode '+a.mode:'')+(a.boost?' • BOOST':'')+(a.burn?' • banish graveyard '+label(a.burn):'')+(state.roster&&CARDS[state.cards[a.card]]?.effects.item?(a.crank?' • Crank':' • retain steam'):'');
 }
-for(const p of puzzles){const option=text('option',`${p.versions.schema==='4'?'[Phase III]':p.versions.schema==='3'?'[Phase II]':'[Regression]'} ${p.id} — ${p.quality.theme}`);option.value=p.id;$('puzzle').append(option);}
+for(const p of puzzles){const option=text('option',`${p.versions.schema==='5'?'[Value experiment]':p.versions.schema==='4'?'[Phase III]':p.versions.schema==='3'?'[Phase II]':'[Regression]'} ${p.id} — ${p.quality.theme}`);option.value=p.id;$('puzzle').append(option);}
 function reset(){puzzle=puzzles.find(p=>p.id===$('puzzle').value);certificate=certificates.find(c=>c.id===puzzle.id);state=load(puzzle);render();}
 $('puzzle').onchange=reset;$('restart').onclick=reset;
 function cardView(uid,zone){
@@ -35,13 +35,14 @@ function cardView(uid,zone){
  el.append(text('strong',`${label(uid)} · Cost ${c.cost} · Power ${c.power??'—'}${state.roster&&c.power!==null?' · effective in '+zone+': '+powerInZone(state,uid,zone):''}`),text('p',c.text||'No functional abilities.'),text('small',`${c.classes.join(', ')} · ${c.types.join(', ')} · ${c.abilities.map(a=>`${a.id}: ${a.classification}`).join('; ')||'Blank text'}`));return el;
 }
 function render(){
- $('brief').replaceChildren(text('h2',CARDS[puzzle.hero].name),text('p',HEROES[puzzle.hero].text),text('p',`${HEROES[puzzle.hero].classification}: ${HEROES[puzzle.hero].semantics}`),text('p',`Objective: ${puzzle.objective.type==='MAXIMUM_DAMAGE'?'maximize total damage':`deal at least ${puzzle.objective.threshold} damage`}. ${puzzle.quality.difficulty} (provisional). All remaining deck cards are known. ${state.roster?'Signature weapon(s) and scoped items only.':state.weapon?'Signature weapon equipped; no other equipment or items.':'Weaponless Phase I regression fixture.'} ${puzzle.versions.rules}; catalog ${puzzle.versions.catalog}; Open partial-state compatibility only.`));
+ $('brief').replaceChildren(text('h2',CARDS[puzzle.hero].name),text('p',HEROES[puzzle.hero].text),text('p',`${HEROES[puzzle.hero].classification}: ${HEROES[puzzle.hero].semantics}`),text('p',`Objective: ${puzzle.objective.type==='MAXIMUM_VALUE'?'maximize damage + generated-token value':puzzle.objective.type==='MAXIMUM_DAMAGE'?'maximize total damage':`deal at least ${puzzle.objective.threshold} damage`}. ${puzzle.quality.difficulty} (provisional). All remaining deck cards are known. ${state.roster?'Signature weapon(s) and scoped items only.':state.weapon?'Signature weapon equipped; no other equipment or items.':'Weaponless Phase I regression fixture.'} ${puzzle.versions.rules}; catalog ${puzzle.versions.catalog}; Open partial-state compatibility only.`));
  if(state.weapon){const weapon=CARDS[state.weapon.id];$('brief').append(text('h3',weapon.name),text('p',weapon.text),text('p',`Steam ${state.weapon.steam} · Once-per-turn weapon spent ${state.weapon.used} · Hero activation spent ${state.heroUsed}`));}
  for(const w of state.weapons??[])$('brief').append(text('h3',CARDS[w.id].name+' ['+w.uid+']'),text('p',CARDS[w.id].text),text('p',`Steam ${w.steam} · Once-per-turn weapon spent ${w.used} · Hero activation spent ${state.heroUsed} · Hero tapped ${state.heroTapped}`));
  const initial=document.createElement('details');initial.append(text('summary','Inspect complete initial state'),text('pre',JSON.stringify(puzzle.initial,null,2)));$('brief').append(initial);
  $('stats').textContent=`Damage ${totalDamage(state)} | AP ${state.actionPoints} | Resources ${state.resources} | Attacks ${state.attacks} | Boosts ${state.boosts} | Next eligible attack +${state.buffs.reduce((a,b)=>a+(typeof b==='number'?b:b.power??0),0)} | Pending AP ${state.nextActionPoints} | Physical ${state.physical} | Arcane ${state.arcane??0}`;
  if(state.played)$('stats').textContent+=` | Cards played: attack ${state.played.attack}, non-attack ${state.played.nonAttack}, Lightning ${state.played.lightning} | Earth created ${state.earthMade??0}`;
  if(state.roster)$('stats').textContent+=` | Cranks ${state.counters.crank} | Stealth attacks ${state.counters.stealth} | Draws ${state.drawn} | Six-power discarded ${state.discardedSix} | ${state.pendingAttack?'Reaction Step — attack pending':state.ending?'Pre-Finish boundary — Finish only':'Action window'}`;
+ if(state.valueProfile)$('stats').textContent+=` | Value ${score(state)} = damage ${totalDamage(state)} + generated tokens ${breakdown(state).tokenValue} (weights v0.1)`;
  $('actions').replaceChildren();
  for(const a of legalActions(state)){const button=text('button',actionLabel(a));button.dataset.action=JSON.stringify(a);button.onclick=()=>{state=step(state,a);render();};$('actions').append(button);}
  $('zones').replaceChildren();
@@ -55,7 +56,7 @@ function render(){
  $('history').replaceChildren(...state.history.map((h,i)=>{const el=document.createElement('details');el.append(text('summary',`${i+1}. ${actionLabel(h.action)}`),text('pre',JSON.stringify(h.events,null,2)));return el;}));
  $('solution').replaceChildren();$('result').textContent='';
  if(state.terminal){
-  const result=outcome(puzzle,state,certificate.maximum);$('result').textContent=`${result.success?'Objective met':'Objective not met'} — ${totalDamage(state)} damage. Verified maximum: ${certificate.maximum}.`;
+  const result=outcome(puzzle,state,certificate.maximum);$('result').textContent=`${result.success?'Objective met':'Objective not met'} — ${state.valueProfile?score(state)+' value ('+totalDamage(state)+' damage + '+breakdown(state).tokenValue+' generated-token value)':totalDamage(state)+' damage'}. Verified maximum: ${certificate.maximum}.`;
   $('solution').append(text('h2','Reference solution'),text('p',puzzle.quality.explanation),text('p',`${certificate.solutions.length} saved reference traces; ${certificate.states} explored states.`),text('ol',''));
   const list=$('solution').querySelector('ol');for(const a of certificate.solutions[0])list.append(text('li',actionLabel(a)));
   const button=text('button','Replay reference solution');button.id='reference';button.onclick=()=>{state=replay(puzzle,certificate.solutions[0]);render();};$('solution').append(button);

@@ -573,3 +573,87 @@ buff/on-hit handling; and the finite-bound/exact-equivalence proof.
 PO next: freeze this local commit; coordinate the four independent Level A inputs and Stage I
 review, then decide content/roster quality and publication. No push, PR, review request, merge or
 deploy was performed. Supporting independent work was not authored by the implementation agent.
+
+## Optional MAXIMUM_VALUE experiment (after Stage I)
+
+This is an additional, bounded owner-authorized experiment on base **47a0620**, not a master
+prompt Phase III requirement or a replacement for damage objectives. Same worktree/branch:
+`/tmp/rathe-perfect-turn-3`, `research/perfect-turn-phase-3-hero-expansion`.
+Before changes the Stage I-inclusive full suite reproduced **110/110** tests. All 68 previous
+inputs/certificates and their source fingerprints are preserved; no old proof is reissued.
+
+### A genuine competing line, not a current-turn Might buff
+
+Exactly one new canonical input is certified: `value-terra-69-damage-or-might`.
+
+- Hand: Lead the Charge red, Brutal Assault red, Mighty Windup yellow, Earthlore Surge blue.
+- Arsenal: Wounding Blow yellow. Empty ordered deck; Redwood Hammer equipped. Standard AP1,
+  RP0, no initial tokens, and the existing explicit Terra pre-Finish assumption.
+- **Damage optimum 10:** Lead → Brutal Assault (pitch Windup's two RP) → Hammer (pitch Earth
+  for three RP, granting its actual +1 bonus). Damage is 6+4; no generated tokens.
+- **Value optimum 11:** discard Windup via its registered Instant to create Might → Lead →
+  Brutal Assault (pitch Earth, float one RP) → Wounding Blow from arsenal → Terra spends the
+  final RP at the pre-Finish boundary to create another Might → Finish. Damage is 6+3 = 9;
+  generated tokens are two Might, giving **9+2 = 11 value**.
+
+Windup is a real card cost/ability, not an invented discard button. The one-RP reservation and
+choice of attack compete with the stronger Hammer line. Giving up one damage wins one total
+value, rather than merely selecting a free token after an already optimal damage line. A
+separate complete tree enumeration (internal test, not independent review) confirms the
+terminal frontier: zero tokens → max10 damage; one token → max9; two tokens → max9. The same
+initial state is compared in memory under damage-only scoring, not added as a second puzzle.
+
+### Formula, implementation and limits
+
+`value-weights-0.1`: damage1, Might1, Gold1, Golden Cog1. Each token's explicit registry entry
+is ACTIVE; equal weights are an adjustable **product assumption**, not a FAB rules claim.
+Only Terra is enabled for MAXIMUM_VALUE. Gold/Cog are weight entries, not a rollout to other
+heroes. No own-life state was found; life gain is not implemented. No Inertia, Bloodroot Pox,
+resource/AP/steam balance value, other new cards, mechanics or actions are added.
+
+No indirect damage is forecast from a token. Actual damage is counted once. Credits are for
+**gross generation**: initial tokens do not count; generated tokens retain their credit even
+if consumed. Thus a future Gold/Cog extension might reward creation/consumption activity as
+well as actual enabled damage. The formula is not residual board value. Differentiated future
+versus immediate-use weights or net surviving tokens are documented alternatives, not changes
+made here. All weights are centralized and versioned; modifications invalidate the value proof.
+
+The implementation is isolated in `value/` (schema5, rules `pt-value-0.1`): a narrow facade over
+the exact physical executor, an explicit bounded generation ledger, the existing exact-state
+search structure with terminal value evaluation, certificate validator, combined schema entry
+point and the single input. Existing engine/solver/registry/schema/validator source files are
+unchanged, avoiding another source archive or recertifying old content. CLI and prototype use
+the new facade; old profiles delegate unchanged. The CLI's `certify` writes only `value/` and
+reuses all saved damage proofs. `check` re-solves/checks them without replacing certificates.
+
+`valueGenerated` is included in exact-state equivalence, so ignoring reporting history cannot
+lose score-relevant generation. No new actions or action-producing effects exist; the proved
+40N+80 termination cap remains valid. Cutoffs still return UNKNOWN-INCOMPLETE/null maximum,
+invalid inputs fail closed, and unreachable MINIMUM_DAMAGE still returns UNSOLVABLE. The
+new maximum has explicit unit `value` and damage/token reference breakdowns; UI distinguishes
+11 value from 9 actual damage. This is not a redefinition of MAXIMUM_DAMAGE/MINIMUM_DAMAGE.
+
+### Verification and handoff
+
+- Full Phase I–III suites including Mission C, M and Stage I plus new tests: **118/118 pass**.
+- Combined CLI `check`: **69/69 VERIFIED**; the 68 old maxima, counts, traces, input/source
+  fingerprints and saved JSON bytes remain unchanged. No old certificate was regenerated.
+- New certificate: **11 value**, **9 damage + 2 Might**, **550 exact states**, 181 terminal
+  states, depth cap280; two exhaustive searches agree and all saved solutions replay identically.
+- An internal full-tree traversal independently from solver memoization checks the frontier,
+  ledger/real creation events and optimum. Tests also cover no physical/action change, weights,
+  malformed/other-hero/version inputs, incomplete search, forged proofs and all 68 frozen files.
+- Browser smoke: **138/138** cases (69 inputs at 390px and 1280px), actual action buttons,
+  explicit value-versus-damage result, reference replay, Restart/reset and no horizontal
+  overflow. Evidence and exact command outputs are retained under `value/`; prototype startup
+  serves 69 current certificates. No runtime search or production integration is added.
+
+See `value/comparison.json`, `value/certificates.json`, `value/check-summary.json`, `tests.txt`
+and `browser.json` for evidence. Current combined schema/authoring instructions are documented
+in AUTHORING.md and the reusable prompt. To play locally:
+`PORT=4231 node research/perfect-turn/serve.mjs`, then http://127.0.0.1:4231.
+
+Conclusion: a real Terra tradeoff is demonstrated under the owner's simple weights. Calibration,
+residual versus gross credit, life/other-token semantics and any expansion to other heroes are
+future product decisions. Quality/independent review remains pending with the PO. No publication,
+review request, merge or deploy was performed; this is one additional local experimental commit.

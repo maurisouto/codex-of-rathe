@@ -83,3 +83,15 @@ Remember effective Kayo discard power, real Gold/item UIDs, per-weapon use, Migh
 boundary, Terra's explicit pre-Finish assumption and Uzuri's isolated real reaction/replacement
 window. Do not invent free discard or current-turn Might bonuses. Independent review and
 quality approval belong to the PO; a technical certificate is not approval or production GO.
+
+## Optional MAXIMUM_VALUE scope
+
+If explicitly assigned value content, read RULES.md's `pt-value-0.1` section and use
+`value/puzzle.schema.json` and `VALUE_VERSIONS`. Only Terra and the existing actions are
+supported. Score actual damage once plus versioned gross-generated Might/Gold/Cog credits;
+never estimate future damage, treat pitch as discard, credit initial tokens or add own-life/RP
+valuation. No Inertia or Bloodroot Pox. Explain a genuine decision with a same-state damage-only
+comparison. Certify only authorized new content using the combined CLI; never edit or
+recertify the 68 damage inputs. Report value and damage separately with token counts. Any
+weight/profile change or new family requires PO scope and new value certification. The current
+experiment deliberately contains exactly one canonical Terra case.
