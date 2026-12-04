@@ -10,7 +10,7 @@ import {CARDS,HEROES,ROSTER_WEAPONS,INFECT_VERSIONS,requiredMechanics} from './r
 import {stable} from '../phase-2-baseline/engine';
 const keys=(v: unknown,ks: string[])=>v&&typeof v==='object'&&!Array.isArray(v)&&stable(Object.keys(v).sort())===stable([...ks].sort());
 const known=(id: unknown)=>typeof id==='string'&&Object.hasOwn(CARDS,id)?CARDS[id]:null;
-export const compatible=(c: CatalogCard | null | undefined,h: HeroDefinition)=>c&&c.legalFormats.includes('Open')&&c.legalHeroes.includes(h.family)&&c.classes.some((x)=>['Generic','NotClassed',...h.classes].includes(x))&&c.talents.every((t)=>h.talents.includes(t));
+export const compatible=(c: CatalogCard | null | undefined,h: HeroDefinition)=>c&&c.legalFormats.includes('Open')&&c.legalHeroes.includes(h.family)&&c.classes.some((x)=>['Generic','NotClassed',...h.classes!].includes(x))&&c.talents.every((t)=>h.talents!.includes(t));
 export function validate(p: RuntimePuzzle){
  const errors=[];
  if(!keys(p,['id','version','versions','hero','setup','cards','initial','objective','requiredMechanics','quality']))return ['Invalid schema-6 fields.'];
@@ -24,7 +24,7 @@ export function validate(p: RuntimePuzzle){
  if(tokens.some((id)=>known(id)?.status!=='SUPPORTED'))errors.push('Unknown relevant token text.');
  const i=p.initial;
  if(!keys(i,['hand','deck','arsenal','graveyard','arena','resources','actionPoints','weapons','heroUsed','heroTapped','tokens']))return [...errors,'Invalid initial state.'];
- if(['hand','deck','arsenal','graveyard','arena','weapons','tokens'].some((z)=>!Array.isArray(i[z])))return [...errors,'Invalid zones.'];
+ if(['hand','deck','arsenal','graveyard','arena','weapons','tokens'].some((z)=>!Array.isArray(i[z as keyof typeof i])))return [...errors,'Invalid zones.'];
  if(i.hand.length>4||i.arsenal.length>1||i.resources!==0||i.actionPoints!==1||i.heroUsed!==false||i.heroTapped!==false)errors.push('Invalid phase start.');
  if(!p.cards||typeof p.cards!=='object'||Array.isArray(p.cards))return [...errors,'Invalid instance map.'];
  const refs=[...i.hand,...i.deck,...i.arsenal,...i.graveyard,...i.arena.map((x)=>x?.uid)];
@@ -42,7 +42,7 @@ export function validate(p: RuntimePuzzle){
  if(stable(i.weapons.map((w)=>w?.id))!==stable(ROSTER_WEAPONS[p.hero])||new Set(i.weapons.map((w)=>w?.uid)).size!==i.weapons.length)errors.push('Weapon set/identity mismatch.');
  for(const w of i.weapons){const c=known(w?.id);if(!keys(w,['uid','id','steam','used'])||typeof w.uid!=='string'||!c||c.status!=='SUPPORTED'||!compatible(c,h)||w.used!==false||!Number.isInteger(w.steam)||w.steam<0||w.steam>(w.id==='teklo-plasma-pistol'?1:0))errors.push('Invalid equipped weapon.');}
  if(p.hero==='kayo'&&(i.weapons.length!==1||known(i.weapons[0]?.id)?.subtypes.includes('2H')))errors.push('Kayo has one weapon zone.');
- for(const a of i.arena){const c=known(p.cards[a?.uid]);if(!keys(a,['uid','steam'])||!c?.effects.item||!Number.isInteger(a.steam)||a.steam<0||a.steam>c.effects.steam)errors.push('Invalid registered item arena state.');}
+ for(const a of i.arena){const c=known(p.cards[a?.uid]);if(!keys(a,['uid','steam'])||!c?.effects.item||!Number.isInteger(a.steam)||a.steam<0||a.steam>c.effects.steam!)errors.push('Invalid registered item arena state.');}
  if(new Set([...Object.keys(p.cards),...i.weapons.map((w)=>w?.uid),...i.tokens.map((t)=>t?.uid)]).size!==Object.keys(p.cards).length+i.weapons.length+i.tokens.length)errors.push('Global instance identities must be distinct.');
  if(i.tokens.length>2||(!['puffin','kassai'].includes(p.hero)&&i.tokens.length))errors.push('Only explicit Gold may persist into this initial turn.');
  if(new Set(i.tokens.map((t)=>t?.uid)).size!==i.tokens.length)errors.push('Duplicate token identity.');

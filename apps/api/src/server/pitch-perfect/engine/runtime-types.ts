@@ -9,4 +9,7 @@ export type RuntimeAction = Required<PitchPerfectAction>;
 export type RuntimeState<B = number | FilteredBuff> = Required<Omit<PitchPerfectState,"buffs" | "weapon" | "weapons">> & {
  buffs: B[]; weapon: WeaponInstance & {uid:string}; weapons: (WeaponInstance & {uid:string})[];
 };
+/** Schemas 1–3 keep numeric buffs; roster profiles (schemas 4, 6, 7) keep filtered buffs. Facades dispatch on the profile flag. */
+export type BaselineState = RuntimeState<number>;
+export type RosterState = RuntimeState<FilteredBuff>;
 export type PlayableCard = CatalogCard & {cost: number; pitch: number; power: number};

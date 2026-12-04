@@ -2,32 +2,32 @@
   {
     "source": "research/perfect-turn/engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/initial-tokens/engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/initial-tokens/engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/initial-tokens/initial-tokens.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/initial-tokens/initial-tokens.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/initial-tokens/registry.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/initial-tokens/registry.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/kano-engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/kano-engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/phase-1/catalog-data.mjs",
@@ -37,17 +37,17 @@
   {
     "source": "research/perfect-turn/phase-2-baseline/phase-1/engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/phase-1/engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/phase-1/kano-engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/phase-1/kano-engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/phase-1/registry.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/phase-1/registry.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/phase-2/catalog-data.mjs",
@@ -57,27 +57,27 @@
   {
     "source": "research/perfect-turn/phase-2-baseline/phase-2/engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/phase-2/engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/phase-2/primitives.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/phase-2/primitives.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/phase-2/validation.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/phase-2/validation.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2-baseline/registry.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2-baseline/registry.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-2/primitives.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-2/primitives.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-3/catalog-data.mjs",
@@ -87,22 +87,22 @@
   {
     "source": "research/perfect-turn/phase-3/engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-3/engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-3/permissions.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-3/permissions.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/phase-3/validation.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/phase-3/validation.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/registry.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/registry.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/value-infect/catalog-data.mjs",
@@ -112,37 +112,37 @@
   {
     "source": "research/perfect-turn/value-infect/engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/value-infect/engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/value-infect/physical.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/value-infect/physical.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/value-infect/primitives.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/value-infect/primitives.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/value-infect/registry.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/value-infect/registry.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/value-infect/validation.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/value-infect/validation.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/value/engine.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/value/engine.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/value/registry.mjs",
     "destination": "apps/api/src/server/pitch-perfect/engine/value/registry.ts",
-    "role": "runtime mechanical port, TypeScript work pending"
+    "role": "runtime mechanical port (type annotations only)"
   },
   {
     "source": "research/perfect-turn/catalog-data.mjs",

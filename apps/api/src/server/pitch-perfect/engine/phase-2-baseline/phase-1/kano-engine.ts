@@ -64,7 +64,7 @@ export function stepKano(state: State, action: RuntimeAction) {
     if (layer.kind==='kano') {
       emit('look',{card:s.deck[0]??null});
       if (action.banish) {
-        const uid=s.deck.shift();s.banish.push(uid);s.instantPermissions.push(uid);
+        const uid=s.deck.shift()!;s.banish.push(uid);s.instantPermissions.push(uid);
         emit('banish-permission',{card:uid});
       }
     } else {

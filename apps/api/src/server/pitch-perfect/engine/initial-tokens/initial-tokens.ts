@@ -7,7 +7,7 @@ type Emit = (type: string, data?: Record<string, JsonValue | undefined>) => void
 type Payments = (s: State, cost: number, excluded: (string|null)[]) => string[][];
 type Permission = {class?:string;subtype?:string;minimumCost?:number;maximumCost?:number;surcharge?:number;zone?:string;asInstant?:boolean};
 import {INITIAL_TOKEN_TYPES,MAX_INITIAL_TOKENS,CARDS} from './registry';
-export function validateInitialTokens(entries: InitialTokenDeclaration[]){
+export function validateInitialTokens(entries: InitialTokenDeclaration[] | undefined){
  if(!Array.isArray(entries))return ['initialTokens must be an array.'];
  const errors=[],seen=new Set();let total=0;
  for(const entry of entries){

@@ -1,6 +1,6 @@
 // Mechanical TypeScript port of research/perfect-turn/phase-2-baseline/phase-1/engine.mjs; profile behavior is frozen.
 import type { RuntimePuzzle, RuntimeAction, RuntimeState, PlayableCard } from '../../runtime-types';
-import type { CatalogCard, HeroDefinition, WeaponDefinition, MechanicDefinition, FilteredBuff, PitchPerfectAction, EngineEvent, JsonValue, InitialTokenDeclaration } from '../../types';
+import type { PitchPerfectOutcome, CatalogCard, HeroDefinition, WeaponDefinition, MechanicDefinition, FilteredBuff, PitchPerfectAction, EngineEvent, JsonValue, InitialTokenDeclaration } from '../../types';
 type State = RuntimeState<number>;
 type CardZone = 'hand'|'deck'|'arsenal'|'pitch'|'chain'|'graveyard'|'banish';
 type Emit = (type: string, data?: Record<string, JsonValue | undefined>) => void;
@@ -74,11 +74,11 @@ export function legalActions(s: State): PitchPerfectAction[] {
   return actions;
 }
 const remove=(s: State,zone: CardZone,uid: string)=>{s[zone].splice(s[zone].indexOf(uid),1);};
-const draw=(s: State)=>{if(s.deck.length)s.hand.push(s.deck.shift());};
+const draw=(s: State)=>{if(s.deck.length)s.hand.push(s.deck.shift()!);};
 export function step(state: State,action: RuntimeAction) {
   if(!legalActions(state).some((a)=>stable(a)===stable(action))) throw new Error('Illegal action.');
   if(isKano(state)) return stepKano(state,action);
-  const s=structuredClone(state), events=[];
+  const s=structuredClone(state), events: EngineEvent[]=[];
   const emit=(type: string,data={})=>events.push({type,...data});
   if(action.kind==='finish') {
     s.graveyard.push(...s.chain);s.chain=[];s.terminal=true;
@@ -94,7 +94,7 @@ export function step(state: State,action: RuntimeAction) {
     if(action.bottom) {remove(s,'hand',action.bottom);s.deck.push(action.bottom);emit('bottom',{card:action.bottom});}
     let goAgain=Boolean(fx.goAgain || action.mode==='go-again');
     if(action.boost) {
-      const fuel=s.deck.shift();s.banish.push(fuel);s.boosts++;
+      const fuel=s.deck.shift()!;s.banish.push(fuel);s.boosts++;
       const success=card(s,fuel).classes.includes('Mechanologist');goAgain ||= success;
       emit('boost',{card:fuel,success,count:s.boosts});
     }
@@ -118,8 +118,8 @@ export function step(state: State,action: RuntimeAction) {
   s.history.push({action:structuredClone(action),events});return s;
 }
 export function replay(p: RuntimePuzzle,actions: RuntimeAction[]) {return actions.reduce(step,load(p));}
-export const totalDamage = (s: State)=> s.physical+(s.arcane??0);
-export function outcome(p: RuntimePuzzle,s: State,maximum: number) {
+export const totalDamage = (s: Pick<State,'physical'|'arcane'>)=> s.physical+(s.arcane??0);
+export function outcome(p: RuntimePuzzle,s: Pick<State,'terminal'|'physical'|'arcane'>,maximum: number): PitchPerfectOutcome {
   if(!s.terminal)return {complete:false,success:false};
   return {complete:true,damage:totalDamage(s),success:p.objective.type==='MINIMUM_DAMAGE'?totalDamage(s)>=p.objective.threshold!:totalDamage(s)===maximum};
 }

@@ -18,6 +18,8 @@ export type CatalogCard = {
 export type CatalogSnapshot = { catalogVersion: string; scope?: string; counts: Record<string, number>; entries: CatalogCard[] };
 export type HeroDefinition = {family: string; class: string; classes?: string[]; talents?: string[]; text: string; mechanic: string; classification: Classification; semantics: string};
 export type WeaponDefinition = {cost: number; power?: number; once: boolean; attack?: boolean; goAgain?: boolean; steam?: boolean; draconicGoAgain?: boolean; lightningBonus?: boolean; mixedArcane?: number; instant?: boolean; amplifier?: number; neutralDefense?: boolean; sword?: boolean; earthPayment?: boolean; discardGoAgain?: boolean};
+/** Card effects or a weapon definition read by the shared attack code; `steam` is a count on items and a flag on weapons. */
+export type AttackEffects = Omit<CardEffects,"steam"> & Omit<Partial<WeaponDefinition>,"steam"> & {steam?: number | boolean};
 export type MechanicDefinition = [Classification, string[], string];
 export type WeaponInstance = {id: string; steam: number; used: boolean; uid?: string};
 export type TokenInstance = {uid: string; card: string; steam?: number; controller?: "player" | "opponent"};
@@ -48,7 +50,7 @@ export type PendingAttack = {uid: string; bonus: number; goAgain: boolean; posit
 export type PitchPerfectState = {
   hero: string; cards: Record<string,string>; hand: string[]; deck: string[]; arsenal: string[];
   pitch: string[]; chain: string[]; graveyard: string[]; banish: string[]; resources: number; actionPoints: number;
-  physical: number; attacks: number; boosts: number; buffs: (number | FilteredBuff)[]; nextActionPoints: number;
+  physical: number; attacks: number; weaponAttacks?: number; boosts: number; buffs: (number | FilteredBuff)[]; nextActionPoints: number;
   history: HistoryEntry[]; terminal: boolean;
   expanded?: boolean; roster?: boolean; valueProfile?: boolean; infectProfile?: boolean; initialTokensProfile?: boolean;
   arcane?: number; weapon?: WeaponInstance; weapons?: WeaponInstance[]; arena?: ItemInstance[]; tokens?: TokenInstance[];

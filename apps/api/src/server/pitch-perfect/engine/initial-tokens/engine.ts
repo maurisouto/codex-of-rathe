@@ -29,7 +29,7 @@ export function validate(p: RuntimePuzzle){
 export function load(p: RuntimePuzzle){
  if(!isInitialTokens(p))return prior.load(p);
  const errors=validate(p);if(errors.length)throw new Error(errors.join('\n'));
- const s=physical.load(physicalInput(p));s.initialTokensProfile=true;s.tokens=expandInitialTokens(p.initialTokens,[...Object.keys(s.cards),...s.weapons.map((w)=>w.uid!)]);return s;
+ const s=physical.load(physicalInput(p));s.initialTokensProfile=true;s.tokens=expandInitialTokens(p.initialTokens!,[...Object.keys(s.cards),...s.weapons.map((w)=>w.uid!)]);return s;
 }
 export const legalActions=(s: State): PitchPerfectAction[]=>s.initialTokensProfile?physical.legalActions(s):prior.legalActions(s);
 export const step=(s: State,a: RuntimeAction)=>s.initialTokensProfile?physical.step(s,a):prior.step(s,a);

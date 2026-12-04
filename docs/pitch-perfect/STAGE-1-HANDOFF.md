@@ -1,20 +1,13 @@
-# Pitch Perfect Stage 1 — WIP checkpoint, not ready for review
+# Pitch Perfect Stage 1 — production engine port
 
-## Location and authorization
+## Location
 
-- Worktree: `/tmp/rathe-pitch-perfect-engine` (physical path may display `/private/tmp/...`).
-- Branch: `feat/pitch-perfect-engine`.
-- Base: **a909d2c55d1ec66776eec45dc24cc080efb85e93**. `git fetch origin
-  refs/heads/main:refs/remotes/origin/main` and `git ls-remote --heads origin main` agreed before
-  the branch was created. Main/shared working files were not switched or edited.
-- The shared checkout had an unrelated untracked `profile-empty.png`; it was not touched.
-- Contract was read from the main checkout's local, unversioned file:
-  `/Users/Mauri/Documents/mauri/repos/codex-of-rathe/docs/local/pitch-perfect/stage-0-contract.md`.
-  That file may NOT exist in the new worktree. Owner decisions include all71, both value cases.
-- The user explicitly requested stopping TypeScript debugging and committing this incomplete
-  state for transfer. No more fixes should be inferred from this checkpoint.
-- No push, PR, merge, deploy, routes, UI, Prisma/session/persistence work or review request.
-  When eventually ready, open the Stage1 PR and state **pending PO review, not rathe-revision**.
+- Branch `feat/pitch-perfect-engine`, based on main **a909d2c55d1ec66776eec45dc24cc080efb85e93**.
+- The product contract is the main checkout's local, unversioned file
+  `docs/local/pitch-perfect/stage-0-contract.md`. Owner decisions include all 71 puzzles and both value cases.
+- Commit 64d9bfd was the WIP checkpoint (Codex) with 167 TypeScript diagnostics. The following
+  commit resolves them with type-only changes and records the verification below.
+- Out of scope: routes, UI, Prisma/session/persistence (Stages 2–3), and any solver in production.
 
 ## Saved implementation
 
@@ -24,22 +17,21 @@ The 29-module actual runtime import graph has been mechanically copied/annotated
 
 | Destination group | Frozen source group | Purpose |
 |---|---|---|
-| `engine.ts`, `registry.ts`, `phase-2/primitives.ts` | same relative paths in research | schema4 dispatch/registry, shared payment |
-| `phase-2-baseline/engine.ts`, `registry.ts`, `kano-engine.ts` | exact frozen baseline paths | schemas1–3 dispatch and schema3 Kano |
-| `phase-2-baseline/phase-1/{engine,kano-engine,registry,catalog-data}.ts` | nested frozen Phase I | actual schemas1/2 executor, not top-level phase-1 |
-| `phase-2-baseline/phase-2/{engine,validation,primitives,catalog-data}.ts` | nested frozen Phase II | actual schema3 physical executor |
-| `phase-3/{engine,validation,permissions,catalog-data}.ts` | same paths | schema4 roster |
-| `value/{engine,registry}.ts` | same paths | schema5 Terra MAXIMUM_VALUE |
-| `value-infect/{engine,physical,validation,primitives,registry,catalog-data}.ts` | same paths | schema6 Arakni MAXIMUM_VALUE |
-| `initial-tokens/{engine,registry,initial-tokens}.ts` | same paths | schema7 normalization/initial assets |
+| `engine.ts`, `registry.ts`, `phase-2/primitives.ts` | same relative paths in research | schema 4 dispatch/registry, shared payment |
+| `phase-2-baseline/engine.ts`, `registry.ts`, `kano-engine.ts` | exact frozen baseline paths | schemas 1–3 dispatch and schema 3 Kano |
+| `phase-2-baseline/phase-1/{engine,kano-engine,registry,catalog-data}.ts` | nested frozen Phase I | actual schemas 1/2 executor, not top-level phase-1 |
+| `phase-2-baseline/phase-2/{engine,validation,primitives,catalog-data}.ts` | nested frozen Phase II | actual schema 3 physical executor |
+| `phase-3/{engine,validation,permissions,catalog-data}.ts` | same paths | schema 4 roster |
+| `value/{engine,registry}.ts` | same paths | schema 5 Terra MAXIMUM_VALUE |
+| `value-infect/{engine,physical,validation,primitives,registry,catalog-data}.ts` | same paths | schema 6 Arakni MAXIMUM_VALUE |
+| `initial-tokens/{engine,registry,initial-tokens}.ts` | same paths | schema 7 normalization/initial assets |
 
 The public `index.ts` exposes only `validate`, `load`, `legalActions`, `step`, `outcome`, plus
-TypeScript-only types. This public facade exists but **does not compile cleanly yet**.
-`types.ts` holds domain/public shapes; `runtime-types.ts` is an **unfinished** internal
-compatibility type scaffold, not a final approved state contract.
+TypeScript-only types. `types.ts` holds domain/public shapes; `runtime-types.ts` holds internal
+compatibility types (see Known limitations).
 
-Four generated TS snapshots retain all fields exactly: frozen Phase I61, Phase II36, Phase III53,
-Infect4. Root `catalog-data.ts` aliases the identical Phase I snapshot. Root `kano-engine.ts`
+Four generated TS snapshots retain all fields exactly: frozen Phase I 61, Phase II 36, Phase III 53,
+Infect 4. Root `catalog-data.ts` aliases the identical Phase I snapshot. Root `kano-engine.ts`
 aliases the byte-identical frozen baseline Kano implementation.
 
 `apps/api/scripts/pitch-perfect/catalog-build.ts` ports the root generation-time builder.
@@ -55,107 +47,68 @@ modules and is copied along the actual dispatch graph. No solver file was copied
 ## Non-negotiable fidelity decisions
 
 1. The actual final entry is `initial-tokens/engine`, which delegates through Infect/value/root
-   to the frozen baselines. Root `engine` alone misses schemas5–7.
+   to the frozen baselines. Root `engine` alone misses schemas 5–7.
 2. Do not flatten registries. Baseline spreads expanded then legacy (legacy wins); root spreads
-   baseline then PhaseIII; Infect overlays its four records. Schema7 reexports Infect metadata
-   but validates/executes its physical state against root schema4, attaching initial tokens after.
+   baseline then Phase III; Infect overlays its four records. Schema 7 reexports Infect metadata
+   but validates/executes its physical state against root schema 4, attaching initial tokens after.
 3. Do not add defaults or normalize action keys. Missing, null and false differ; source legality
    uses stable JSON equality. Do not inject optional fields into historical state snapshots.
-4. `outcome` preserves source shapes: schemas1–4/7 return complete/success (and terminal damage);
-   schemas5/6 return success/score/breakdown without complete. MINIMUM_DAMAGE uses threshold
+4. `outcome` preserves source shapes: schemas 1–4/7 return complete/success (and terminal damage);
+   schemas 5/6 return success/score/breakdown without complete. MINIMUM_DAMAGE uses threshold
    after Finish in this source. Do NOT implement new badge/automatic-completion semantics here.
 5. The certified maximum is supplied by the caller. No runtime search, proof regeneration or
    certificate filesystem dependency belongs in the production entry graph.
 6. Research is frozen and unchanged. No source under `research/perfect-turn/` was modified.
 
-## Verification actually performed
+## Verification
 
-- `npm ci` completed in this worktree. It reported existing dependency audit/install-script
-  notices; no dependency files were intentionally changed.
-- `npm run db:generate` completed successfully (Prisma Client7.6.0, local generated types).
-  It did not migrate or connect to a database. No Prisma source/schema was changed.
-- Catalog worker ran a **focused strict tsc** on the builder and four catalog modules: passed.
-- Exact JSON data comparison: all four snapshots match their research sources field-for-field.
-- The TS root catalog builder was run to a temporary production snapshot; its61 entries/counts
-  exactly matched the frozen original. Temporary output was removed by its owner.
-- Last full API `npx tsc --noEmit -p apps/api/tsconfig.json`: **FAILED, 167 diagnostics**.
-  Full exact file/line/column/messages are committed in `STAGE-1-TSC-ERRORS.txt` (353 lines).
-- **No equivalence Vitest run has happened. Zero of71 claimed passed.**
-- **No full API Vitest suite has been run.** Runtime equivalence and clean build are unproven.
+- `npx tsc --noEmit -p apps/api/tsconfig.json`: **0 errors** (was 167). `apps/web` tsc: 0 errors.
+- `equivalence.test.ts`: **71 of 71 puzzles** pass against the frozen `research/perfect-turn/initial-tokens/engine.mjs`
+  oracle. That covers all 7 schemas, 187 certified traces and 1,515 actions (counted from the six
+  certificate files). Every step compares the exact ordered legal-action list, the raw state and
+  history, the pre-action and final outcome, and immutability. Each trace's final score equals the
+  certified maximum. The malformed-input and illegal / omitted-versus-null action cases also pass.
+- `runtime-boundary.test.ts`: passes. Exactly five exports; no solver, research, fs, generation,
+  certification, `require` or dynamic import is reachable from `index.ts`.
+- `npx vitest run --project api`: 60 files, 493 tests pass. Root `npm test`: 90 files, 676 tests pass.
+- Type-erasure check, run once as a throwaway script and not committed: each ported `.ts` was
+  transpiled with `ts.transpileModule` and its AST compared with the frozen `.mjs` source. The
+  comparison ignores parentheses, formatting, comments and `.mjs` import suffixes, and looks at
+  node kinds plus identifier and literal text. **All 25 runtime modules are structurally identical
+  to their sources.** The other files differ only as intended:
+  - The 4 catalog snapshots wrap the same object in `const catalog`; deep-equal to the research
+    data, as is the root catalog alias.
+  - The 2 aliases reexport byte-identical frozen sources.
+  - The 4 validators are reexports.
+  - The offline builder is not runtime code.
+- `git diff a909d2c -- research/` is empty: the oracle is untouched.
 
-## Equivalence tests already saved, NOT RUN
+## How the 167 diagnostics were resolved (type-only)
 
-`equivalence.test.ts` loads the six frozen collections: 15+28+25+1+1+1 =71 puzzles, all7 schemas,
-**187 saved reference traces / 1,515 actions** (counts verified by read-only inspection).
-It uses the actual frozen `initial-tokens/engine.mjs` as test-only oracle, checks input hashes,
-validates both engines, compares exact ordered legal-action arrays and each raw state/history,
-checks input/state immutability, exact intermediate/final outcomes, terminal and certified
-final damage/value. It also includes malformed-input and strict illegal/omit-vs-null cases.
+| Cause | Fix | Files |
+|---|---|---|
+| `payments` collected into `PitchPerfectAction[]`; it returns `string[][]` (cascaded into every TS2740) | `out: string[][]`; `pay(..., emit: Emit)` | the three `primitives.ts` |
+| Facades passed the mixed-buff `RuntimeState` to profiles that hold numeric (schemas 1–3) or filtered (roster) buffs | `BaselineState` / `RosterState` aliases; facades assert them under the same profile flag they dispatch on | `engine.ts`, `value-infect/engine.ts` |
+| `totalDamage` / legacy `outcome` required a full numeric-buff state but read only `physical`, `arcane`, `terminal` | parameters narrowed to `Pick<...>`; outcomes annotated `PitchPerfectOutcome` (fixes the `complete: boolean` widening in `index.ts`) | `phase-1/engine.ts`, `value/engine.ts`, `value-infect/engine.ts` |
+| Attack code reads card effects or a weapon definition; `steam` is a count on items and a flag on weapons | new `AttackEffects` type (`steam?: number \| boolean`) instead of the impossible intersection | `types.ts`, `phase-2/engine.ts`, `phase-3/engine.ts`, `value-infect/physical.ts` |
+| `deck.shift()`, `.find()`, `stack.pop()`, `pendingAttack`, item `steam`/`grenade` typed as possibly absent where the guard or strict action legality guarantees them | non-null assertions `!` (erased at compile time, no fallback values) | engines, Kano engines, validations |
+| Implicit `any`: `let uid`, `events`, `emit`, permission `card` | explicit annotations; `nth` key typed `keyof State['counters']` | roster engines, `phase-1/engine.ts`, `permissions.ts` |
+| `weaponAttacks` written by roster profiles but missing from the state type | optional `weaponAttacks?: number` on `PitchPerfectState` | `types.ts` |
+| Event payload `card` is a JSON union | `e.card as string` inside the `create-token` branch | `value/engine.ts` |
+| Literal widening: `objective.type`, token `controller` | `'MAXIMUM_DAMAGE' as const`, `satisfies TokenInstance` | `value/engine.ts`, `value-infect/physical.ts` |
+| Untrusted `initialTokens` may be absent | validator accepts `\| undefined` (it already checks `Array.isArray`); `load` asserts after validation | `initial-tokens/*` |
+| Zone and hero lookups by string key | `z as keyof typeof i`; roster heroes always define `classes`/`talents` (`h.classes!`) | `phase-3/validation.ts`, `value-infect/validation.ts` |
 
-`runtime-boundary.test.ts` asserts exactly five public function exports and traverses live
-static import/reexport edges to reject solver/search, fs/generation/certification/research
-imports, require or dynamic-import escape paths. These two files are saved, not executed.
+No `@ts-nocheck`, `any`, strictness change, default value, normalization or rule change. No
+discrepancy against the oracle was found, so no port logic changed.
 
-Suggested first functional test after type fixes:
+## Known limitations
 
-```sh
-npx vitest run --project api apps/api/src/server/pitch-perfect/engine/equivalence.test.ts apps/api/src/server/pitch-perfect/engine/runtime-boundary.test.ts
-npx vitest run --project api
-npx tsc --noEmit -p apps/api/tsconfig.json
-```
-
-Do not report completion until the71 fixture comparisons and full API tests/tsc really pass.
-
-## Exact current TypeScript issues and next debugging targets
-
-The attached diagnostic file is authoritative and complete. Main clusters, with exact examples:
-
-- `engine.ts:16:90`, `:16:115`, `:17:69`, `:17:88`: TS2345 State not assignable to State;
-  facade's mixed `buffs` type conflicts with numeric frozen profiles vs filtered PhaseIII buffs.
-  Similar errors exist in value/initial-tokens/Infect facade calls. Narrow/cast by validated
-  profile without adding runtime fields/defaults.
-- `index.ts:21:3`: TS2322 inferred `complete:boolean` return is not the declared discriminated
-  `PitchPerfectOutcome`. Preserve exact returned objects; fix annotations, not semantics.
-- `initial-tokens/engine.ts:24:39`, `:32:99`: optional `initialTokens` passed to typed helper.
-- `phase-2-baseline/phase-2/primitives.ts:13:82`, `phase-2/primitives.ts:13:82`,
-  `value-infect/primitives.ts:13:82`: **bootstrap annotation error**: `payments`'s `out` was
-  incorrectly typed `PitchPerfectAction[]`; original returns `string[][]`. This causes many
-  downstream TS2740 "PitchPerfectAction missing array fields" errors. Fix type only.
-- Same primitives `:16:59`: untyped `emit` parameter. Legacy engine `:81:35`/`:118:50`: events
-  array inference; annotate without changing event data.
-- `phase-2-baseline/phase-1/engine.ts:77:54`, `:97:47`, `:98:28` and Kano `:71:48`/`:71:79`:
-  array `.shift()`/layer fields may be undefined to TS; action legality guarantees applicable
-  data. Keep runtime failure behavior, avoid inserting fallback cards/defaults.
-- `phase-2-baseline/phase-2/engine.ts:85:63`, `:100:76`: effects parameter intersection is
-  wrong: card steam is numeric, weapon steam is boolean. Correct the type model; no coercion.
-- `phase-3/engine.ts:55:51` and Infect `physical.ts:56:51`: `let uid` lacks string annotation.
-- `phase-3/engine.ts:56:*` and Infect `physical.ts:57:*`: nth-event key should be constrained
-  to counter keys (stealth/crank), not arbitrary string.
-- `phase-3/engine.ts:58:*`, `:65:269`, validation `:44:151` (and matching Infect offsets):
-  optional steam/grenade metadata after supported-item guard needs precise narrowing.
-- PhaseIII `engine.ts:86–97` and Infect `physical.ts:87–98`: `.find()` results and cloned
-  `pendingAttack` appear optional/null; these follow strict enumerated-action validation.
-- `phase-3/engine.ts:97:64`, `:108:68` (see exact log; line offsets may vary) and matching
-  Infect `physical.ts`: `weaponAttacks` exists in source runtime but is missing from state type.
-- `value/engine.ts:29–31`: event.card is too broad a JSON union for token-registry indexing;
-  history event types/narrowing need work, no event payload changes.
-- Validator `.initial[z]`, `.quality[k]`, nullable thresholds/metadata and return-expression
-  inference have remaining indexed/narrowing diagnostics; see the full log.
-
-Do NOT solve this by `@ts-nocheck`, blanket `any`, disabling strict, broad defaults or rewriting
-rules. Some compatibility annotations are intentionally provisional and over-broad (Required
-RuntimeState/RuntimeAction, load `as unknown as State`); the next agent should improve them
-before review rather than treating them as an approved production contract. No checks were
-suppressed. Source statements/dispatch order remain mechanical copies; casts are TS-only.
-
-A local bootstrap helper `/tmp/pitch-port.cjs` generated the initial annotated copies. It is
-NOT a durable production generator and should not be blindly re-run: it overwrites manual
-annotations and contains the `payments.out` annotation bug above. Work from committed TS.
-
-## Remaining delivery
-
-Finish types/readability and exact semantic proof; inspect/run the saved tests; resolve any
-actual equivalence discrepancy against the oracle without touching it; full API tests/tsc;
-confirm runtime import boundary and frozen research diff; document exact results. Then commit,
-push only the assigned branch and open its PR against main with scope/limitations/checks and
-**pending PO review, not rathe-revision**. Do not merge/deploy or start Stage2/3.
+- `RuntimeState` is still `Required<PitchPerfectState>`: the internal type claims every profile's
+  fields on every state, and each `load` returns `as unknown as State`. The runtime never adds those
+  fields (the equivalence test compares raw shapes), but per-profile state types would be more
+  precise. That is a typing refactor beyond this port and is left for review to decide.
+- Non-null assertions rely on frozen validation and strict action legality. Through the public
+  `step`, an action outside `legalActions` is rejected before any of them is reached.
+- `PitchPerfectOutcome` keeps the source shapes: schemas 5/6 have no `complete` field.
+- The type-erasure check is not a committed test; it can be added if review wants it enforced in CI.

@@ -1,6 +1,6 @@
 // Mechanical TypeScript port of research/perfect-turn/phase-2-baseline/phase-2/engine.mjs; profile behavior is frozen.
 import type { RuntimePuzzle, RuntimeAction, RuntimeState, PlayableCard } from '../../runtime-types';
-import type { CatalogCard, HeroDefinition, WeaponDefinition, MechanicDefinition, FilteredBuff, PitchPerfectAction, EngineEvent, JsonValue, InitialTokenDeclaration } from '../../types';
+import type { AttackEffects, CatalogCard, HeroDefinition, WeaponDefinition, MechanicDefinition, FilteredBuff, PitchPerfectAction, EngineEvent, JsonValue, InitialTokenDeclaration } from '../../types';
 type State = RuntimeState<number>;
 type CardZone = 'hand'|'deck'|'arsenal'|'pitch'|'chain'|'graveyard'|'banish';
 type Emit = (type: string, data?: Record<string, JsonValue | undefined>) => void;
@@ -48,16 +48,16 @@ export function step(state: State,action: RuntimeAction){
  if(state.hero==='kano-dracai-of-aether')return stepKano(state,action);
  const s=structuredClone(state),events: EngineEvent[] = [],emit=(type: string,data={})=>events.push({type,...data});
  const remove=(zone: CardZone,uid: string)=>s[zone].splice(s[zone].indexOf(uid),1);
- const draw=()=>{if(s.deck.length){const uid=s.deck.shift();s.hand.push(uid);emit('draw',{card:uid});}};
+ const draw=()=>{if(s.deck.length){const uid=s.deck.shift()!;s.hand.push(uid);emit('draw',{card:uid});}};
  const close=()=>{s.graveyard.push(...s.chain);s.chain=[];s.chainLinks=[];emit('close-chain');};
  const token=(type: string)=>{const instance={uid:`token-${++s.tokenSerial}`,card:type};s.tokens.push(instance);emit('create-token',instance);if(type==='embodiment-of-earth')emit('neutralized',{ability:'earth-defense'});};
  const earth=()=>{if(s.hero==='briar-warden-of-thorns'&&!s.earthMade){s.earthMade=true;token('embodiment-of-earth');}};
- function attack(c: CatalogCard,uid: string,weapon: boolean,fx: CatalogCard["effects"] & Partial<WeaponDefinition>,goAgain: boolean,mode: string|null){
+ function attack(c: CatalogCard,uid: string,weapon: boolean,fx: AttackEffects,goAgain: boolean,mode: string|null){
   s.attacks++;s.chainLinks.push({source:weapon?'weapon':'card',card:c.id,uid,controller:'player',talents:[...c.talents]});if(!weapon)s.chain.push(uid);
   let power=c.power??0;
   if(mode==='power')power+=2;
   if(s.hero==='ira-crimson-haze'&&s.attacks===2){power++;emit('ira-second');}
-  if(!weapon&&c.cost<=1){power+=s.buffs.reduce((a,b)=>a+b,0);s.buffs=[];}
+  if(!weapon&&c.cost!<=1){power+=s.buffs.reduce((a,b)=>a+b,0);s.buffs=[];}
   if(fx.rupture&&s.chainLinks.length>=4)power+=3;
   if(fx.flame&&draconicLinks(s)>=2)power++;
   if(fx.draconicGoAgain&&draconicLinks(s)>=2)goAgain=true;
@@ -96,7 +96,7 @@ export function step(state: State,action: RuntimeAction){
   if(isAttack){
    const consumed=s.tokens.filter((t)=>t.card==='embodiment-of-lightning');if(consumed.length){goAgain=true;s.tokens=s.tokens.filter((t)=>t.card!=='embodiment-of-lightning');for(const t of consumed)emit('consume-token',t);}
   }
-  if(action.boost){const fuel=s.deck.shift();s.banish.push(fuel);s.boosts++;const success=card(s,fuel).classes.includes('Mechanologist');goAgain ||=success;emit('boost',{card:fuel,success,count:s.boosts});}
+  if(action.boost){const fuel=s.deck.shift()!;s.banish.push(fuel);s.boosts++;const success=card(s,fuel).classes.includes('Mechanologist');goAgain ||=success;emit('boost',{card:fuel,success,count:s.boosts});}
   if(isAttack)attack({...c,power:(c.power??0)+(action.burn?2:0)},uid,false,fx,goAgain,action.mode);
   else{
    s.graveyard.push(uid);if(fx.nextActionPoint)s.nextActionPoints++;if(fx.nextBuff){s.buffs.push(3);emit('next-power',{amount:3});}if(fx.nextHit)s.nextHit.push(fx.nextHit);if(fx.arsenalDraw&&fromArsenal)draw();

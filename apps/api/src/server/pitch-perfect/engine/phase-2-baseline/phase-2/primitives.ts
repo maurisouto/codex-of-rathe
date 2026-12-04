@@ -9,11 +9,11 @@ type Permission = {class?:string;subtype?:string;minimumCost?:number;maximumCost
 import {CARDS} from '../registry';
 export const card=(s: State,uid: string)=>CARDS[s.cards[uid]] as PlayableCard;
 export function payments(s: State,cost: number,excluded: (string|null)[]=[]){
- const out: PitchPerfectAction[] = [];
+ const out: string[][] = [];
  function visit(ids: string[],rp: number,chosen: string[]){if(rp>=cost){out.push(chosen);return;}for(const uid of ids)visit(ids.filter((x)=>x!==uid),rp+card(s,uid).pitch,[...chosen,uid]);}
  visit(s.hand.filter((x)=>!excluded.includes(x)),s.resources,[]);return out;
 }
-export function pay(s: State,pitch: string[],cost: number,emit){
+export function pay(s: State,pitch: string[],cost: number,emit: Emit){
  for(const uid of pitch){s.hand.splice(s.hand.indexOf(uid),1);s.pitch.push(uid);s.resources+=card(s,uid).pitch;emit('pitch',{card:uid,resources:s.resources});}
  s.resources-=cost;emit('pay',{cost,resources:s.resources});
 }
