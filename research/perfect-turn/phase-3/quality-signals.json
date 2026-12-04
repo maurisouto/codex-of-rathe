@@ -113,6 +113,12 @@
       "b": "iii-kassai-51-next-weapon-hit",
       "cardIdentityJaccard": 0.8333333333333334,
       "review": "Human quality review required; overlap is not proof of duplication."
+    },
+    {
+      "a": "iii-kassai-51-next-weapon-hit",
+      "b": "iii-kassai-67-complete-the-grave-cost",
+      "cardIdentityJaccard": 0.7142857142857143,
+      "review": "Human quality review required; overlap is not proof of duplication."
     }
   ]
 }

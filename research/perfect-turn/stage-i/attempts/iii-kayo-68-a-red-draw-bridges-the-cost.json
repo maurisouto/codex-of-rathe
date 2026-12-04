@@ -1,0 +1,77 @@
+{
+  "id": "iii-kayo-68-a-red-draw-bridges-the-cost",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "kayo",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "mighty-windup-yellow",
+    "c2": "lead-the-charge-red",
+    "c3": "riled-up-blue",
+    "c4": "wounding-blow-blue",
+    "c5": "wounding-blow-red",
+    "c6": "snatch-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [
+      "c6"
+    ],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "mandible-claw",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "discard",
+    "go-again",
+    "might",
+    "next-action-point",
+    "on-hit-draw",
+    "pitch-payment",
+    "weapons",
+    "zone-discard",
+    "zone-power",
+    "zones"
+  ],
+  "quality": {
+    "theme": "A one-resource draw completes the budget",
+    "explanation": "Discard Windup for the actual six-power history, preserve a blue pitch, and let Snatch draw the missing red resource before paying for the other attack. Might tokens supply no damage or resources now.",
+    "difficulty": "intermediate",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

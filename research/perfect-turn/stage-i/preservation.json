@@ -1,0 +1,834 @@
+{
+  "baseline": "4facbd1fc0de3a344696cd0999663188d157c023",
+  "unchangedTrackedFiles": 204,
+  "unchangedEarlierCertificateFiles": [
+    "evidence/certificates.json",
+    "phase-2/certificates.json"
+  ],
+  "preservedInputCount": 64,
+  "preservedPhaseThreeCertificates": 21,
+  "phaseThreeDifference": "Only elapsedMs refreshed for the original 21 certificates; every other field is unchanged.",
+  "allowedChangedFiles": [
+    "phase-3/puzzles.mjs",
+    "phase-3/certificates.json",
+    "phase-3/quality-signals.json"
+  ],
+  "files": [
+    {
+      "file": "AUTHORING-PROMPT.md",
+      "sha256": "a7e99310accb42733e1675836437e9414826c8f49aeeab0d3aa65f84d451ba53"
+    },
+    {
+      "file": "AUTHORING.md",
+      "sha256": "67e667209542721931216d790f09d89870d0bf7a7c22db8ee2464e1b5a3835d4"
+    },
+    {
+      "file": "CORRECTIONS.md",
+      "sha256": "df0d545cd1798841883d8b06a08518e9503e00d6306747b01858d3ddb2e8b220"
+    },
+    {
+      "file": "README.md",
+      "sha256": "3b00fde3f5ca359df65860ef8bf8c936348551d2aec8a6170f53135025f5442f"
+    },
+    {
+      "file": "REPORT.md",
+      "sha256": "b3b1042fa89e56c909036496ed731aefaa87a7e6cef9be6e068b9a10e4a901ec"
+    },
+    {
+      "file": "RULES.md",
+      "sha256": "70a9f86495eebcace00120e6aa7a9a1a36cf89028f2e6ce3452742af9cb9a9ad"
+    },
+    {
+      "file": "benchmark.mjs",
+      "sha256": "2192bda27a23263864b7b8916b36c5695e188ee80b1ea4be045af1b6720de930"
+    },
+    {
+      "file": "browser-smoke.mjs",
+      "sha256": "20873765da709d98600c0417699da29fbd27b405170164d1fb0584ea1b67f6a4"
+    },
+    {
+      "file": "catalog-build.mjs",
+      "sha256": "88d0620b6866e98396b533db46d6ccbab87f5675f09a1002f92d56b71246f45d"
+    },
+    {
+      "file": "catalog-data.mjs",
+      "sha256": "0a4ad1412d57d6a6f339653c3f4de3c07aa661f6dda3d9e1b1504e4193e6446e"
+    },
+    {
+      "file": "cli.mjs",
+      "sha256": "be00093ffa40c24fa750d29105f2f9d846f6ffa30b142cc7668bca319fd82e1c"
+    },
+    {
+      "file": "engine.mjs",
+      "sha256": "2a4516b136c198ce0d8e34a180bf5693b3c07c74bf221df83fc7beeb61f310f6"
+    },
+    {
+      "file": "engine.test.mjs",
+      "sha256": "2a58f7fe69ae117c3bc331b9483fcb1857212d5c7134ff6e947fd8705fe4bf8d"
+    },
+    {
+      "file": "evidence/benchmark.json",
+      "sha256": "9a5d468584a179b28c9dcb840d2035a99103556c172a20ec80d7b64566f140fe"
+    },
+    {
+      "file": "evidence/browser.json",
+      "sha256": "95249f76529f0587550ab4c2cc56aa5bd9266efe75e0c299bec2a797e1712331"
+    },
+    {
+      "file": "evidence/certificates.json",
+      "sha256": "ac83f46ec4cd4b29c66996b35baaa2bde0b83c758047e9367a0a070204df957f"
+    },
+    {
+      "file": "evidence/correction-independent.json",
+      "sha256": "cc1ce144372d4e19747f2c60189d6d3d9bcb5591757524e080f3e0437d648a6b"
+    },
+    {
+      "file": "evidence/correction-summary.json",
+      "sha256": "211f28031ed456437198e1345094090c38cc4269fcef403efa25dfbb29911fe3"
+    },
+    {
+      "file": "evidence/correction-tests.txt",
+      "sha256": "5b618c8c29a37e2eaf67dc8580014ee4cf59376175d404bbe0ddccfd4321ec5b"
+    },
+    {
+      "file": "evidence/kano-benchmark.json",
+      "sha256": "7b5ecddb1c8fa7d6f3b5a7ec51aa1715bc34241281a105968e20ebd9cc21bbfa"
+    },
+    {
+      "file": "evidence/kano-browser.json",
+      "sha256": "e063e24bd99712234887ee199e73b776bb1af3aa7c1984dae155dd77f5f3d018"
+    },
+    {
+      "file": "evidence/kano-independent.json",
+      "sha256": "cc1ce144372d4e19747f2c60189d6d3d9bcb5591757524e080f3e0437d648a6b"
+    },
+    {
+      "file": "evidence/kano-summary.json",
+      "sha256": "69a6f3845e5d1245c8c4c3a13f174f0f7ca757266c5094622f857573be56efda"
+    },
+    {
+      "file": "evidence/kano-tests.txt",
+      "sha256": "5be2d66ccc92f098d5145d4e46d63e7ff9202d183f19ae577754222a0886efb9"
+    },
+    {
+      "file": "evidence/quality-signals.json",
+      "sha256": "35adc11c9aba16a0be96e838d4a0395cc10b4a57e44cf282c27ac92d4adde3b4"
+    },
+    {
+      "file": "evidence/tests.txt",
+      "sha256": "8d1299ff74da99cd9d027699aa97c5e37bcb68ebfbaf2d9303681277d6b2e4a4"
+    },
+    {
+      "file": "kano-engine.mjs",
+      "sha256": "242c60a0cf86efa2ced646734772cecf965dbfa18780311edf61b4627175a90f"
+    },
+    {
+      "file": "kano.test.mjs",
+      "sha256": "c3d716d01b372a6be50d932aa629f794303eabda495bd638997fce75b80120f5"
+    },
+    {
+      "file": "mission-c/REPORT.md",
+      "sha256": "11c7dc5635b423ce25523911641395591a78d23aa17a6e3b6d26c7e43ed0aa8a"
+    },
+    {
+      "file": "mission-c/attempts/dash-10-arsenal-or-draw.json",
+      "sha256": "0792de48edae913d9379d1da187040d91419ce634da5316481e64c763b572be0"
+    },
+    {
+      "file": "mission-c/attempts/dash-11-clear-the-draw.json",
+      "sha256": "34babdf711cc2852d197454210976e16cc0ba78dbd555a234fee72faa69f2bc9"
+    },
+    {
+      "file": "mission-c/attempts/ira-09-empty-library-refund.json",
+      "sha256": "0f3dc2971278723d9e3b95fc35ed4dcd1d9f5f59d0459d2a08c661017b5661b5"
+    },
+    {
+      "file": "mission-c/attempts/ira-10-buff-beyond-the-toll.json",
+      "sha256": "c8fe780a419d2e35d4b8defcb1b5b273ea077ac9e1315e2389b0897c159029da"
+    },
+    {
+      "file": "mission-c/attempts/ira-12-draw-fuel-late.json",
+      "sha256": "88345ec87fabd76bda19948d7eb9acb3342271101fa4db233535515fc064ce6f"
+    },
+    {
+      "file": "mission-c/attempts/log.json",
+      "sha256": "95cd8dfdf7dd89f8904b3a896aafbd4ac466db75fe81ff1204b937071cf5de8c"
+    },
+    {
+      "file": "mission-c/attempts/rejected-missing-third-boost.json",
+      "sha256": "d017a504949abb886b0a94f8ac035a17553f2acf6b24e32892a6fc57654c9115"
+    },
+    {
+      "file": "mission-c/attempts/results.json",
+      "sha256": "2310bfc0b21d759bf859a953472238125245775d7222f09ecde4d42595e07d0f"
+    },
+    {
+      "file": "mission-c/authoring-tests.tap",
+      "sha256": "2e16dd245a74d46a59a1d846c91e7bc6143adff6e57e7124771c24e05e37604e"
+    },
+    {
+      "file": "mission-c/authoring.test.mjs",
+      "sha256": "4c88fc64c629c27dea5c5d34011c828f6e9f2e18578370d4c28b3e8891a75798"
+    },
+    {
+      "file": "mission-c/baseline-check.json",
+      "sha256": "81ea3c7baebc63b151b6cd2524d469c1267e2d83e6a87bf82989362d2ced9feb"
+    },
+    {
+      "file": "mission-c/baseline-tests.tap",
+      "sha256": "60367eda5afff64edf0c31242303f102ee205efb40ccf124fa38385463dd45e3"
+    },
+    {
+      "file": "mission-c/boundary-probes.json",
+      "sha256": "21e9c5f2396d4a91ff3ddcd10520e612a5dca2ff28a7ef5dc43cc3be7f80ab08"
+    },
+    {
+      "file": "mission-c/browser-check.mjs",
+      "sha256": "98a368026309f2bcf05102f8d2d06a769f55a7879a6c165f581eeebc6a655c1f"
+    },
+    {
+      "file": "mission-c/browser.json",
+      "sha256": "95249f76529f0587550ab4c2cc56aa5bd9266efe75e0c299bec2a797e1712331"
+    },
+    {
+      "file": "mission-c/collection-check.json",
+      "sha256": "19454ce212fa5cf63eeae6a5ba5bb6ff406fae9eb6607b8c67cdefc67fc072ec"
+    },
+    {
+      "file": "mission-c/collection-tests.tap",
+      "sha256": "5c3f13eef5c4e9f1e8ef3ee43ad866c4b7abc6b9f194b78b724f75533b7e85ba"
+    },
+    {
+      "file": "mission-c/freeze-check.json",
+      "sha256": "5ac836a2b5295a6d8f9894e08c4d80e2f1de7c13a50d156a640a0e8013e4ace2"
+    },
+    {
+      "file": "mission-c/independent-check.json",
+      "sha256": "cc1ce144372d4e19747f2c60189d6d3d9bcb5591757524e080f3e0437d648a6b"
+    },
+    {
+      "file": "mission-c/independent-check.mjs",
+      "sha256": "5dcaba9690a44b2cad42356ee45082afa92e9200656c7d61c51f8941adf2858d"
+    },
+    {
+      "file": "mission-m/REPORT.md",
+      "sha256": "b51d06a9beefb3ebe90b60e83d6e762c6a72750ae66b5fe2f557c87278ae956b"
+    },
+    {
+      "file": "mission-m/attempts/ii-aurora-41-bank-or-embody.json",
+      "sha256": "8fe5cc6ddf579287c51f15db346b69333423a0a6a8830ee121f6db14e2a3c28e"
+    },
+    {
+      "file": "mission-m/attempts/ii-briar-42-third-spell-budget.json",
+      "sha256": "cba3a8cdf5b9f72169bdbf3f12e238a62ce91ae4b2d9ea6d0a39fed5d6ce932c"
+    },
+    {
+      "file": "mission-m/attempts/ii-fai-40-draw-the-rupture.json",
+      "sha256": "8612c8143b9d883a7c04d626983d31d9f3815a22c31e3190ec3243a280f64e93"
+    },
+    {
+      "file": "mission-m/attempts/ii-fai-43-rupture-before-burning.json",
+      "sha256": "dce34a412489ffa3f97cce829126f186d17cc98ba2438db1a48a219466c8e7b2"
+    },
+    {
+      "file": "mission-m/attempts/log.json",
+      "sha256": "69e5e0000d6f3e759591e0046d579199f4bc350d0b6f0adbe1b4a863b448ded2"
+    },
+    {
+      "file": "mission-m/attempts/results.json",
+      "sha256": "c70f3848b6d63ad89d67dd0c8e39dd3ffd43132ef7523dbad83e0a9491e05136"
+    },
+    {
+      "file": "mission-m/benchmark.json",
+      "sha256": "65a77f5e6ab8909b2664e7ddb9df260d1af6fc3cdd74144bfb49092917d3a021"
+    },
+    {
+      "file": "mission-m/browser.json",
+      "sha256": "a8e2ead31cdb99e0ad8e0a3f5ea90d3e84093c3498b21c7382f6067a54c696ca"
+    },
+    {
+      "file": "mission-m/certification-timing.json",
+      "sha256": "4a815d3695e254c6a72876b45d2692dd9b20543ee4548f1b67de424112e66564"
+    },
+    {
+      "file": "mission-m/check-summary.json",
+      "sha256": "4b850edf2525da6d4bb4a20f7f70263c165d035def3ae77aa18f3175121fdc67"
+    },
+    {
+      "file": "mission-m/freeze-check.json",
+      "sha256": "06846cf70d0765dc2cefce9da32582690d62b3e94c633c484c84a06f6afe1e04"
+    },
+    {
+      "file": "mission-m/independent-derivations.json",
+      "sha256": "9ac4fffcaf4cf869f8db58d6c30ca5d3be6ed7aacc4ece6c1cbb5a8cd2c29890"
+    },
+    {
+      "file": "mission-m/independent-derivations.mjs",
+      "sha256": "280531164d3ee904128b7cb7814f163c18c879f3b456690ab7042feaba441501"
+    },
+    {
+      "file": "mission-m/review.test.mjs",
+      "sha256": "e32691ab8d5c3ea01e09429073ee03150f38c56c05c8f7eb412c5428e499cef1"
+    },
+    {
+      "file": "mission-m/tests.txt",
+      "sha256": "4903af76e15b3bd9635ab0047a096c0af10ee25cfd410592e414512ec093177a"
+    },
+    {
+      "file": "phase-1/catalog-data.mjs",
+      "sha256": "0a4ad1412d57d6a6f339653c3f4de3c07aa661f6dda3d9e1b1504e4193e6446e"
+    },
+    {
+      "file": "phase-1/engine.mjs",
+      "sha256": "d33619172b35b3bc1fe8f85ef4d4ea0d12e67ec0629387e8d154dca5c4dbdc77"
+    },
+    {
+      "file": "phase-1/kano-engine.mjs",
+      "sha256": "e95530d272b175eaf1142f84de455b05fffa5b0a9282c6ccd37f3b426969db9a"
+    },
+    {
+      "file": "phase-1/puzzle.schema.json",
+      "sha256": "69f9934389b7fc01dc04f1e7e556bad5c932990e6ff787b2905dfebbd91ded9c"
+    },
+    {
+      "file": "phase-1/registry.mjs",
+      "sha256": "5a40bafe10d33aa0dcc76f442c79b6eb251c07f78e90b3f21fe1a6c953572182"
+    },
+    {
+      "file": "phase-1/solver.mjs",
+      "sha256": "b2305d9a4bb5d2c1aaadcdd529806cfb604a860567d859560a0b0e1e77e38fc7"
+    },
+    {
+      "file": "phase-1/validator.mjs",
+      "sha256": "81e7349269ea8bf4284f9900c6cef9db7d54266f6f208c5810b214cd24204be7"
+    },
+    {
+      "file": "phase-2-baseline/engine.mjs",
+      "sha256": "be8ec0faf66efa65926c5ed01785efd086ecc3861ed72867c8fc12126ae2de09"
+    },
+    {
+      "file": "phase-2-baseline/kano-engine.mjs",
+      "sha256": "242c60a0cf86efa2ced646734772cecf965dbfa18780311edf61b4627175a90f"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/catalog-data.mjs",
+      "sha256": "0a4ad1412d57d6a6f339653c3f4de3c07aa661f6dda3d9e1b1504e4193e6446e"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/engine.mjs",
+      "sha256": "d33619172b35b3bc1fe8f85ef4d4ea0d12e67ec0629387e8d154dca5c4dbdc77"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/kano-engine.mjs",
+      "sha256": "e95530d272b175eaf1142f84de455b05fffa5b0a9282c6ccd37f3b426969db9a"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/puzzle.schema.json",
+      "sha256": "69f9934389b7fc01dc04f1e7e556bad5c932990e6ff787b2905dfebbd91ded9c"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/registry.mjs",
+      "sha256": "5a40bafe10d33aa0dcc76f442c79b6eb251c07f78e90b3f21fe1a6c953572182"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/solver.mjs",
+      "sha256": "b2305d9a4bb5d2c1aaadcdd529806cfb604a860567d859560a0b0e1e77e38fc7"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/validator.mjs",
+      "sha256": "81e7349269ea8bf4284f9900c6cef9db7d54266f6f208c5810b214cd24204be7"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/card-specs.mjs",
+      "sha256": "0f36640c09ef52931e89d2e257d8787f09d65dbd9a3691d6c9ad1ee5c2146f8f"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/catalog-data.mjs",
+      "sha256": "d5553b916f1d0c1df50a330a0d666046e11bf24fd1fdf18beab64280d9cd4154"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/engine.mjs",
+      "sha256": "afc2ca9a788173f67cbc03cdd571f90e17e40fcb3e7347aebb8c75453168002e"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/level-b-card.mjs",
+      "sha256": "0d02451500740c8c12c2fde6e53fcc80c08f5d74491e63d2be0ed6fc092c2132"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/primitives.mjs",
+      "sha256": "5ea76f4620a01675492e13c410408d77505d67ab3fb4848245e2c94552ef0d01"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/validation.mjs",
+      "sha256": "4ac1c208a1dec97e137734242a0b7e59cfba536782cf7842b04b620b3c427462"
+    },
+    {
+      "file": "phase-2-baseline/puzzle.schema.json",
+      "sha256": "d1a608aaf50f988400561ddf61e7ab8295df16b464caed349943115b153a3917"
+    },
+    {
+      "file": "phase-2-baseline/registry.mjs",
+      "sha256": "c603cc6dd378272bb00c8d1f2c970fcfefada171fd16c2f6c9800b2c06c5c61d"
+    },
+    {
+      "file": "phase-2-baseline/solver.mjs",
+      "sha256": "44ad5d1b26f37666d293931cbbdacb8b2c051dab9a426eadb09049731b341561"
+    },
+    {
+      "file": "phase-2-baseline/validator.mjs",
+      "sha256": "d730d8cdd65ecb101ad17ba84d7a64092a605f3a11b61f211e676297d23ac4dd"
+    },
+    {
+      "file": "phase-2/baseline-tests.txt",
+      "sha256": "f8cb25692f936e784645eec3e0c2cc7d12769f7893244ce40f22ee542b2572df"
+    },
+    {
+      "file": "phase-2/benchmark.json",
+      "sha256": "19d8e5a62a80e1b3204e00e76422d8c44a951e5493f19c32b519cee9207392b6"
+    },
+    {
+      "file": "phase-2/browser.json",
+      "sha256": "37ed09f47705007179482798282cb055da6f32aa12de454430494d9dd7d35215"
+    },
+    {
+      "file": "phase-2/card-specs.mjs",
+      "sha256": "0f36640c09ef52931e89d2e257d8787f09d65dbd9a3691d6c9ad1ee5c2146f8f"
+    },
+    {
+      "file": "phase-2/catalog-build.mjs",
+      "sha256": "08e24bc7f201886d0ef06248186e08b0dea6c48e64378e68ab82aa5698b04700"
+    },
+    {
+      "file": "phase-2/catalog-data.mjs",
+      "sha256": "d5553b916f1d0c1df50a330a0d666046e11bf24fd1fdf18beab64280d9cd4154"
+    },
+    {
+      "file": "phase-2/certificates.json",
+      "sha256": "62b9d4dd91f1d61a53c7728c59c4a87e4ab6541b88927e5b0508aea9c980f0c3"
+    },
+    {
+      "file": "phase-2/check-summary.json",
+      "sha256": "e88db99e323be9559fe07d03698e902b015034c78d1a150fcef722bb6a7e70f7"
+    },
+    {
+      "file": "phase-2/engine.mjs",
+      "sha256": "afc2ca9a788173f67cbc03cdd571f90e17e40fcb3e7347aebb8c75453168002e"
+    },
+    {
+      "file": "phase-2/engine.test.mjs",
+      "sha256": "7f9d146877636f4838fd805d14e720b2704401b3e68de5378aed604334715187"
+    },
+    {
+      "file": "phase-2/independent-baseline.json",
+      "sha256": "cc1ce144372d4e19747f2c60189d6d3d9bcb5591757524e080f3e0437d648a6b"
+    },
+    {
+      "file": "phase-2/level-b-card.mjs",
+      "sha256": "0d02451500740c8c12c2fde6e53fcc80c08f5d74491e63d2be0ed6fc092c2132"
+    },
+    {
+      "file": "phase-2/level-b.json",
+      "sha256": "67e27e1fede19278d881ea88849aa808450d5af2a89f108a9672373dbdf08576"
+    },
+    {
+      "file": "phase-2/new-tests.txt",
+      "sha256": "3cfa2f1e39619d06817c11be514787e8968ba85b1f320fbffb2ec6629ccbdc09"
+    },
+    {
+      "file": "phase-2/preservation.json",
+      "sha256": "c0c77273ffc9a8834dafa693809b8f528552fde20f68e58a71cea6ba7ee98d0c"
+    },
+    {
+      "file": "phase-2/primitives.mjs",
+      "sha256": "5ea76f4620a01675492e13c410408d77505d67ab3fb4848245e2c94552ef0d01"
+    },
+    {
+      "file": "phase-2/puzzles.mjs",
+      "sha256": "0a2cb8ce6387e3606228167a1ec0642820676711d4be5ab1a8aaf151a0db0cc9"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-29-arsenal-start.json",
+      "sha256": "652ed1c2a3bb07e5e96f4311fa157ef817d4b16992161aceb04ec7b945696673"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-30-pay-hero-or-card.json",
+      "sha256": "9222083936e976c0c5d44a9fd9b82fc5707bb84f4a8932033c73777904f4a01a"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-31-charged-draw.json",
+      "sha256": "a504603a2a36e8291486d7e92388fdb8ef1032738b9a5eb59ccdd70e1c721a28"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-32-one-token-two-finishers.json",
+      "sha256": "5d46452f251231b4dcb2906b182038a56518c2316ed0e3d2a0c487a3955f2742"
+    },
+    {
+      "file": "phase-2/puzzles/ii-aurora-41-bank-or-embody.json",
+      "sha256": "8fe5cc6ddf579287c51f15db346b69333423a0a6a8830ee121f6db14e2a3c28e"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-33-second-non-attack.json",
+      "sha256": "4e0433f3a8c8e8781e117164062e72a311fd45894f1606b26003fc3335972a93"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-34-history-before-thorn.json",
+      "sha256": "bea84fe297813847fa9f1e443ccba73ded6e0092e4433a42aab9df46d559f2b5"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-35-earth-is-observable.json",
+      "sha256": "68cd266f4786123f93f6e459aa066f25e7d7bf9e3577ea1bb6e2ab648e3fe675"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-36-play-not-pitch.json",
+      "sha256": "97d3430619deda7430229150728d6794328cef1c35ca8eb86f8d86ff5b3bec75"
+    },
+    {
+      "file": "phase-2/puzzles/ii-briar-42-third-spell-budget.json",
+      "sha256": "3128d391dc557a1a844923afab55d45ecce09e16501763aa5b5c0db43152ec84"
+    },
+    {
+      "file": "phase-2/puzzles/ii-dash-20-load-boost-fire.json",
+      "sha256": "00eca9852476bb11aaff448d8797d9fa5470492293a10ed96af618d569697e1f"
+    },
+    {
+      "file": "phase-2/puzzles/ii-dash-21-loaded-budget.json",
+      "sha256": "64f6a83c142b761f418762ab0ee95b1eac05da7a741a77ca0e699dab3724ef48"
+    },
+    {
+      "file": "phase-2/puzzles/ii-dash-22-velocity-or-pistol.json",
+      "sha256": "29f96c1f7f6152c8257de32fcc39b5d63eee89cfbba42f42ff5a8d705e3e42bd"
+    },
+    {
+      "file": "phase-2/puzzles/ii-dash-23-bank-extra-actions.json",
+      "sha256": "f297126e13a2c67e9b3ed1df740f68360c4cc3c9f57ac5725c8738f280f76b9e"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-24-retrieve-at-two.json",
+      "sha256": "d872bedefd1d72a9f954bfa99885489e5d9621631c02363a4a07cb92fd9b3fc8"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-25-free-at-three.json",
+      "sha256": "6bfbb5b5835981ba196c1c5cb48b2ecc4c0aa87c199415982478d135b727302b"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-26-burn-or-retrieve.json",
+      "sha256": "bdb9c1335f08acfd187962eeead5e497a442ce46a0f5178b31a4a678c5371a93"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-27-rupture-link.json",
+      "sha256": "4ec8d376cad5426c9611360efe8638596f70ca65f8626f2fa371e93184bb7c4f"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-28-flame-before-sword.json",
+      "sha256": "b2b0788dcdf3a0d520b8b4543503f94d17635a9284f382eb0395d4395a70f232"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-40-draw-the-rupture.json",
+      "sha256": "8612c8143b9d883a7c04d626983d31d9f3815a22c31e3190ec3243a280f64e93"
+    },
+    {
+      "file": "phase-2/puzzles/ii-fai-43-rupture-before-burning.json",
+      "sha256": "dce34a412489ffa3f97cce829126f186d17cc98ba2438db1a48a219466c8e7b2"
+    },
+    {
+      "file": "phase-2/puzzles/ii-ira-16-weapon-before-finisher.json",
+      "sha256": "4a719022b40b1b87f54fb33489db0175f514828d9c7c5636ae2d88a4fb566787"
+    },
+    {
+      "file": "phase-2/puzzles/ii-ira-17-leave-the-sword.json",
+      "sha256": "80b8ddb04aede36aeae5aa6985528df8e259d8d83fb35d95e1f4070cbd323636"
+    },
+    {
+      "file": "phase-2/puzzles/ii-ira-18-borrow-after-snatch.json",
+      "sha256": "e3ec83c266a6a5ad0b9508374a2978d1d041218c3be2209bb67452a1da0ac93c"
+    },
+    {
+      "file": "phase-2/puzzles/ii-ira-19-heavy-option.json",
+      "sha256": "76e0f04308fad008c26140905307393b2d50dfa34f1c79422433d6a376f10ddc"
+    },
+    {
+      "file": "phase-2/puzzles/ii-kano-37-crucible-or-look.json",
+      "sha256": "8c4022ffe12a55b690ccf5a8e4f7141c754c71699cee84763fdac9580595bc2f"
+    },
+    {
+      "file": "phase-2/puzzles/ii-kano-38-amplify-flare.json",
+      "sha256": "3bfc0618f949e31bf0be3970939049c87855ff7cb9a916b46f10b574973744c6"
+    },
+    {
+      "file": "phase-2/puzzles/ii-kano-39-stack-before-amplify.json",
+      "sha256": "c9c48c99fc4eb685cb2a99e5b4a3c1a5d521020c112c1b7b1654e926a526d256"
+    },
+    {
+      "file": "phase-2/quality-signals.json",
+      "sha256": "04d15a8fedf9e49ac29a11b60745c0145a591ece91bbfe0fa52011dac52d9594"
+    },
+    {
+      "file": "phase-2/quality.json",
+      "sha256": "639fcb4142366cdeaa1d5ca058cb1d59685f5ffb586df98f06f4eb22deabe02a"
+    },
+    {
+      "file": "phase-2/quality.mjs",
+      "sha256": "5bc5ccefc4086b36e6399ab019e6e3cf083213bf834ae2e3d301835a032b966b"
+    },
+    {
+      "file": "phase-2/tests.txt",
+      "sha256": "f8e2f9fda90e32089d153ab890d97d2a27c90647efe19f8c8b0b4ce21c1443bc"
+    },
+    {
+      "file": "phase-2/validation.mjs",
+      "sha256": "4ac1c208a1dec97e137734242a0b7e59cfba536782cf7842b04b620b3c427462"
+    },
+    {
+      "file": "phase-3/CAPABILITIES.md",
+      "sha256": "5b2c2f163a865fab3f5e7c2129ed38f895da382131b722c889e3edfb241da372"
+    },
+    {
+      "file": "phase-3/baseline-check-summary.json",
+      "sha256": "93825b2530cc13d327d84addd4f6a21ce87ebb11cab946bd2654aa1224fa71a2"
+    },
+    {
+      "file": "phase-3/baseline-source-manifest.json",
+      "sha256": "f7946ef156a15d14932a19c22c2e43fe17401cc9c2d7c2ad52473042afc1c264"
+    },
+    {
+      "file": "phase-3/baseline-tests.txt",
+      "sha256": "f05499be29abe553f05f8e3c61b676d1e88a955fef2705c5238d30332c387794"
+    },
+    {
+      "file": "phase-3/benchmark.json",
+      "sha256": "ae48c1c5ed9945e7401b90ca997412f9a42c4c49015a26037b066639eabf50a4"
+    },
+    {
+      "file": "phase-3/browser.json",
+      "sha256": "d5259d530fa80f688e8a14ce0e81f44808d929fc4e18d3aff1358dcc62fef4f2"
+    },
+    {
+      "file": "phase-3/catalog-build.mjs",
+      "sha256": "69bfdbc97ccaa63da24d257f72cf100a42a8ec794047f101fd92cc57fbbaa1eb"
+    },
+    {
+      "file": "phase-3/catalog-data.mjs",
+      "sha256": "5ac494efb8f5cf2440b362965ef80ea664cdb829ec7f7446fd6d7e6a2a61bed8"
+    },
+    {
+      "file": "phase-3/check-summary.json",
+      "sha256": "a5b4cc66d6e703b732a21e03ee4db44a373e01ee8e4f25af59b8801a138196f6"
+    },
+    {
+      "file": "phase-3/engine.mjs",
+      "sha256": "70d57f891aab7098da39e6d558a0199fd51f6dc4c31e3ca419bde726805dd106"
+    },
+    {
+      "file": "phase-3/engine.test.mjs",
+      "sha256": "b17a0af7a7b59ab7cc38df285659b2480bfdacc0df6b1f95d3341e80e8db471f"
+    },
+    {
+      "file": "phase-3/level-b.json",
+      "sha256": "585d0734533fb96912daef9bce9ecd0701720fa15655e1d9347b43a56fff9665"
+    },
+    {
+      "file": "phase-3/level-b.mjs",
+      "sha256": "b0e485d57b06c750ce67b61bb1ff1864b5938d9c6a54d9060b335177c142614b"
+    },
+    {
+      "file": "phase-3/permissions.mjs",
+      "sha256": "26d6312400a11f6624fa7877e9f47e0e936455715adb2532192ba2c90f49831c"
+    },
+    {
+      "file": "phase-3/puzzles/iii-arakni-44-first-stealth.json",
+      "sha256": "91d1c8e8ef87022c08d1746ffdfee0f56b4d56cad4356aa2410831926df63c8e"
+    },
+    {
+      "file": "phase-3/puzzles/iii-arakni-45-preserve-prowl.json",
+      "sha256": "35d782cbd54659768dc32ac4135d445ddc8de8056d7efeed763d35924b97323c"
+    },
+    {
+      "file": "phase-3/puzzles/iii-arakni-46-yellow-window.json",
+      "sha256": "930ba2b47d111bebfc82da9057e45092059de8abc04de7de5bd95728d8fe4c58"
+    },
+    {
+      "file": "phase-3/puzzles/iii-io-56-permission-and-crank.json",
+      "sha256": "bc60afeb8b14f43163baf199a3ae180bdbc5a80569aeec3a874edfa0b7d4fc60"
+    },
+    {
+      "file": "phase-3/puzzles/iii-io-57-item-or-fuel.json",
+      "sha256": "27ad4ce48697feda89280530dfd25d027f059f8919289d822a3711b5a8cfa3ba"
+    },
+    {
+      "file": "phase-3/puzzles/iii-io-58-recovered-blue.json",
+      "sha256": "f15cd67c1fe359009b75f974b9f9a8961fa0cabeef1331e7140754ddab27a730"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kassai-50-draw-discount.json",
+      "sha256": "8501c9c348c699cd6abecf9006697d97e743daf18d3e11ec0ecfc1885bb0d3d2"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kassai-51-next-weapon-hit.json",
+      "sha256": "2018303564eed9c8718bcb5882eadf86ec86ff72cb06bf14bdf9c6b051c55f6a"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kassai-52-keep-the-blue-action.json",
+      "sha256": "5e709fb250ef69f61bbe680209ebdc0edeb6f0d74d45567c31e7543b79f0d42f"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kayo-59-five-is-six-off-chain.json",
+      "sha256": "c08a32b4350ddec326128be0af645c77271e041a1f54ee75d6ea29c7580be929"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kayo-60-save-the-blue.json",
+      "sha256": "6b463b1df3853841bb132b85023930fde521fc7298399e8cc1354a2dcc6056c9"
+    },
+    {
+      "file": "phase-3/puzzles/iii-kayo-61-do-not-chase-might.json",
+      "sha256": "01bf529bb16892f75cd8338b6df5b5d32311c4c53e3f51e5bbac5a9d43c3575d"
+    },
+    {
+      "file": "phase-3/puzzles/iii-puffin-47-second-crank.json",
+      "sha256": "67413c05815cae29bb64ff74de7dad34245d2050c0f7211f5b7ead166610c5e6"
+    },
+    {
+      "file": "phase-3/puzzles/iii-puffin-48-retrieve-or-play.json",
+      "sha256": "be420c4cc3bb9e6ebf374a392e67bd8fb02a62511f983c7c1ba655899d46204d"
+    },
+    {
+      "file": "phase-3/puzzles/iii-puffin-49-clear-the-fuel.json",
+      "sha256": "004a315c84396336ee39b6f07beae7571538fd3b9736b59a48eeee1320e7e1db"
+    },
+    {
+      "file": "phase-3/puzzles/iii-terra-53-earth-at-finish.json",
+      "sha256": "4872782454d5d2ac03ae36390ac415ffedd0cf07164464ae5996b1cba663ceba"
+    },
+    {
+      "file": "phase-3/puzzles/iii-terra-54-pay-earth-to-hammer.json",
+      "sha256": "4949cf67a02387ba0a8e33b9d3b2cd44f3b315725da7d473ce878df83e4ba997"
+    },
+    {
+      "file": "phase-3/puzzles/iii-terra-55-draw-then-buff.json",
+      "sha256": "8e48722a4776951d3b360b632b76f554f7c1f806b676f128e8181a023a32d303"
+    },
+    {
+      "file": "phase-3/puzzles/iii-uzuri-62-save-the-resource-cost.json",
+      "sha256": "2bca5e301d4d75b9c1ac126ab03ccd3371a9cf8af6d6d97e6604754a00f71844"
+    },
+    {
+      "file": "phase-3/puzzles/iii-uzuri-63-buff-is-not-inherited.json",
+      "sha256": "6938d8db1e92822d79c5bf3811bdda808f8af22962ffeba4d5766d25e37023a3"
+    },
+    {
+      "file": "phase-3/puzzles/iii-uzuri-64-draw-the-original.json",
+      "sha256": "ede03618783026267d99f08e4dd0845344fadcb7976554886bf8acac8e86da14"
+    },
+    {
+      "file": "phase-3/quality.json",
+      "sha256": "fd2bc89e8edca43db1c6b6e610a304f58121ba9021b8414254dacebfe01553eb"
+    },
+    {
+      "file": "phase-3/quality.mjs",
+      "sha256": "45913a877a6d0210437fe0120d0f91868a3a6df8607b6f4c7e7eb96ec4969719"
+    },
+    {
+      "file": "phase-3/specs.mjs",
+      "sha256": "58d3fb1feb24e701c71f9e4c3429ea9c1cb7329c84ef7ff2bc5952faddbce820"
+    },
+    {
+      "file": "phase-3/tests.txt",
+      "sha256": "921830970e8799b5d800c7f15a010806e1ef1db1359a6e7e016c6c75e1050f36"
+    },
+    {
+      "file": "phase-3/validation.mjs",
+      "sha256": "8e0f629c482f0af8efbe319a17ab86501c0cdd1a8d011c08dd00878cb409e4a5"
+    },
+    {
+      "file": "prototype.html",
+      "sha256": "83b0e96fcc424a43c8eb107b006e0c783c9ecd6ae61a7bea948e71cc1a0d71df"
+    },
+    {
+      "file": "prototype.mjs",
+      "sha256": "3d2b5083ede654f819a304f63b1d2208a7cc8d16e236edd5c8b39fda4c7e96cc"
+    },
+    {
+      "file": "puzzle.schema.json",
+      "sha256": "a4d579977711e24c48575cf5084608caebb179334db726af926a6d64eb988b12"
+    },
+    {
+      "file": "puzzles.mjs",
+      "sha256": "dba86196635da975e8922de062fd653317dbcb1672ca9ce00b682f56b0da5b8a"
+    },
+    {
+      "file": "puzzles/dash-05-mixed-fuel.json",
+      "sha256": "560bb04d01bd3efecf8a39c8909e515185e7a096a7bb0e1d4de771379127e47c"
+    },
+    {
+      "file": "puzzles/dash-06-velocity-gate.json",
+      "sha256": "7989f954627b5813f1bba8fb277f070e54e3fc42b14d54b5499036d7f53c8453"
+    },
+    {
+      "file": "puzzles/dash-07-draw-or-burn.json",
+      "sha256": "1bbebce43b404a94f6dcfa1a4a167a6ef3fc563d6ce1a19e2aa2117db76502d5"
+    },
+    {
+      "file": "puzzles/dash-08-neutralized-pressure.json",
+      "sha256": "ada9de678e21ff0259cb8842a117c49ef86a0e2622c1b9cd6fe5e0dc5ead88e3"
+    },
+    {
+      "file": "puzzles/dash-11-clear-the-draw.json",
+      "sha256": "34babdf711cc2852d197454210976e16cc0ba78dbd555a234fee72faa69f2bc9"
+    },
+    {
+      "file": "puzzles/ira-01-finish-last.json",
+      "sha256": "0917c8714093d3d25d25ffc52f19c32b6cd6154d1e65e38b75ea1a40727e883a"
+    },
+    {
+      "file": "puzzles/ira-02-blue-budget.json",
+      "sha256": "b54e15ca6a23b631d63655229e8258ee328b39e0e578bb7b4b50162eafa8301e"
+    },
+    {
+      "file": "puzzles/ira-03-borrowed-tempo.json",
+      "sha256": "c1a918eecd52de8a589995691dd02eccbefe66514db15c565d442792823deca2"
+    },
+    {
+      "file": "puzzles/ira-04-strike-fork.json",
+      "sha256": "1d5f2864b66f779d81bf1c5c3ed4693f5f3ee701c51e2e3b0d0c820c860c1c70"
+    },
+    {
+      "file": "puzzles/ira-09-empty-library-refund.json",
+      "sha256": "a65f79bc1424281576d3298c097f696535f8be906a4e13acae8b5968a1f33273"
+    },
+    {
+      "file": "puzzles/ira-10-buff-beyond-the-toll.json",
+      "sha256": "dd34cb2610c918d41c8b2cef2ae1cd1f0a6aa14b18a1777f53f44902ed81b2bc"
+    },
+    {
+      "file": "puzzles/ira-12-draw-fuel-late.json",
+      "sha256": "88345ec87fabd76bda19948d7eb9acb3342271101fa4db233535515fc064ce6f"
+    },
+    {
+      "file": "puzzles/kano-13-beyond-one-action.json",
+      "sha256": "d2a419da5b2c0e8ad885d95c17c7a887002ce71fe7182c88f07fbf0eb6cf99de"
+    },
+    {
+      "file": "puzzles/kano-14-flare-cascade.json",
+      "sha256": "e25a303e9ddb435e62118fa8dd3a9d1821de457e813d04ba2a9ede2c41ff353b"
+    },
+    {
+      "file": "puzzles/kano-15-bank-the-permission.json",
+      "sha256": "bfbb4f503fe6b5da607b7d60249f037181a8c215a7b5dcccddd34f8fdcd15dd5"
+    },
+    {
+      "file": "registry.mjs",
+      "sha256": "6a8c7e8a2b16fe224f1026f9fea9c276c2041328183883c3336487d6a013e660"
+    },
+    {
+      "file": "serve.mjs",
+      "sha256": "11618dc2e36e448586e2eb4e082791e14e4ad45ae1476ad54f5021ae3b02b9c5"
+    },
+    {
+      "file": "solver.mjs",
+      "sha256": "fd2c901ff345f757bd741c475bb4d7d0165270d028e922b87efb80101f4683b4"
+    },
+    {
+      "file": "validator.mjs",
+      "sha256": "22de1f07ee1137bc2f133c080977c70cab83c01a7d86f0421cea9824e9642b9a"
+    }
+  ]
+}
