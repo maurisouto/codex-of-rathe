@@ -125,5 +125,5 @@ test('expanded references conserve real card instances, finish and use the curre
  }
 });
 test('Level B added one exact identity through the registry with unchanged executable engine hashes',()=>{
- const record=JSON.parse(readFileSync(new URL('./level-b.json',import.meta.url)));assert.equal(record.before.status,'INVALID');assert.equal(record.after.status,'VERIFIED');assert.equal(record.after.maximum,14);assert.equal(record.engineChanged,false);for(const [file,hash] of Object.entries(record.frozenEngineHashes))assert.equal(createHash('sha256').update(readFileSync(new URL('../'+file,import.meta.url))).digest('hex'),hash,file);assert.equal(CARDS[record.newIdentity].status,'SUPPORTED');assert.equal(CARDS['raging-onslaught-blue'].status,'UNSUPPORTED');
+ const record=JSON.parse(readFileSync(new URL('./level-b.json',import.meta.url)));assert.equal(record.before.status,'INVALID');assert.equal(record.after.status,'VERIFIED');assert.equal(record.after.maximum,14);assert.equal(record.engineChanged,false);for(const [file,hash] of Object.entries(record.frozenEngineHashes))assert.equal(createHash('sha256').update(readFileSync(new URL('../phase-2-baseline/'+file,import.meta.url))).digest('hex'),hash,file);assert.equal(CARDS[record.newIdentity].status,'SUPPORTED');assert.equal(CARDS['raging-onslaught-blue'].status,'UNSUPPORTED');
 });

@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "iii-arakni-44-first-stealth",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "First qualifying attack, not first action",
+    "provisionalDifficulty": "introductory",
+    "maximum": 9,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 15,
+    "suboptimalWitness": {
+      "damage": 7,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-arakni-45-preserve-prowl",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "A non-attack closes Prowl's chain",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 13,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 38,
+    "suboptimalWitness": {
+      "damage": 10,
+      "loss": 3,
+      "actions": [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1",
+            "c4"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-arakni-46-yellow-window",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "A yellow stealth attack shares existing mechanics",
+    "provisionalDifficulty": "advanced",
+    "maximum": 13,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 24,
+    "suboptimalWitness": {
+      "damage": 11,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-puffin-47-second-crank",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Two Cranks turn Gold into a draw",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 15,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [
+      "golden-cog"
+    ],
+    "attemptedDeviationWitnesses": 40,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 9,
+      "actions": [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-puffin-48-retrieve-or-play",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "The drawn attack can become payment",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 10,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [
+      "golden-cog"
+    ],
+    "attemptedDeviationWitnesses": 45,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 4,
+      "actions": [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c1"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-puffin-49-clear-the-fuel",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Crank draw clears non-Mechanologist fuel",
+    "provisionalDifficulty": "advanced",
+    "maximum": 14,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [
+      "golden-cog"
+    ],
+    "attemptedDeviationWitnesses": 49,
+    "suboptimalWitness": {
+      "damage": 10,
+      "loss": 4,
+      "actions": [
+        {
+          "kind": "puffin",
+          "token": "gold-1",
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": true
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c5"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-kassai-50-draw-discount",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "An actual draw discounts both swords",
+    "provisionalDifficulty": "introductory",
+    "maximum": 10,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 27,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 4,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c1",
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-kassai-51-next-weapon-hit",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Grave colors fund delayed Gold",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 10,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [
+      "gold"
+    ],
+    "attemptedDeviationWitnesses": 40,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 4,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c1",
+            "c2"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-kassai-52-keep-the-blue-action",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Keep a blue action rather than pitch it",
+    "provisionalDifficulty": "advanced",
+    "maximum": 12,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 21,
+    "suboptimalWitness": {
+      "damage": 7,
+      "loss": 5,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w2",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-terra-53-earth-at-finish",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Earth payment enables the owner's boundary action",
+    "provisionalDifficulty": "introductory",
+    "maximum": 12,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 26,
+    "suboptimalWitness": {
+      "damage": 7,
+      "loss": 5,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c1",
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "terra-finish",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-terra-54-pay-earth-to-hammer",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Earth must be pitched for this attack",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 10,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 29,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 4,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c1",
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "terra-finish",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-terra-55-draw-then-buff",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "A drawn Earth card funds the final sequence",
+    "provisionalDifficulty": "advanced",
+    "maximum": 15,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 48,
+    "suboptimalWitness": {
+      "damage": 10,
+      "loss": 5,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [
+            "c3",
+            "c4"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "terra-finish",
+          "pitch": []
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-io-56-permission-and-crank",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Instant item play supplies an AP",
+    "provisionalDifficulty": "introductory",
+    "maximum": 8,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 12,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-io-57-item-or-fuel",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Item permission competes with attack resources",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 14,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 45,
+    "suboptimalWitness": {
+      "damage": 12,
+      "loss": 2,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c3"
+          ],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c4"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-io-58-recovered-blue",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Retrieve a blue attack for repeated weapon payment",
+    "provisionalDifficulty": "advanced",
+    "maximum": 10,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 19,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 4,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c1",
+          "pitch": [],
+          "boost": true,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c2"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": [
+            "c3"
+          ]
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "load",
+          "pitch": []
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": []
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-kayo-59-five-is-six-off-chain",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Effective discard power unlocks Claw tempo",
+    "provisionalDifficulty": "introductory",
+    "maximum": 9,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [
+      "might",
+      "might"
+    ],
+    "attemptedDeviationWitnesses": 25,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 3,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c1"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-kayo-60-save-the-blue",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Discard a stronger card to preserve pitch",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 15,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [
+      "might",
+      "might"
+    ],
+    "attemptedDeviationWitnesses": 31,
+    "suboptimalWitness": {
+      "damage": 9,
+      "loss": 6,
+      "actions": [
+        {
+          "kind": "discard",
+          "card": "c2"
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c3",
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c6",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-kayo-61-do-not-chase-might",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "More tokens need not mean more current damage",
+    "provisionalDifficulty": "advanced",
+    "maximum": 13,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [
+      "might",
+      "might"
+    ],
+    "attemptedDeviationWitnesses": 31,
+    "suboptimalWitness": {
+      "damage": 8,
+      "loss": 5,
+      "actions": [
+        {
+          "kind": "discard",
+          "card": "c2"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [
+            "c1"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-uzuri-62-save-the-resource-cost",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "Replace the actual attacker after costs",
+    "provisionalDifficulty": "introductory",
+    "maximum": 10,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": true,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 31,
+    "suboptimalWitness": {
+      "damage": 6,
+      "loss": 4,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [
+            "c1",
+            "c3"
+          ],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-uzuri-63-buff-is-not-inherited",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "A card-specific buff is not a power number to transfer",
+    "provisionalDifficulty": "intermediate",
+    "maximum": 13,
+    "referenceUsesWeapon": false,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 31,
+    "suboptimalWitness": {
+      "damage": 8,
+      "loss": 5,
+      "actions": [
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c3",
+            "c1"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c2",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c4",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  },
+  {
+    "id": "iii-uzuri-64-draw-the-original",
+    "technical": "VERIFIED",
+    "quality": "PENDING_PO",
+    "theme": "The bottomed attacker is a real future draw",
+    "provisionalDifficulty": "advanced",
+    "maximum": 11,
+    "referenceUsesWeapon": true,
+    "referenceUsesHeroActivation": false,
+    "createdTokens": [],
+    "attemptedDeviationWitnesses": 21,
+    "suboptimalWitness": {
+      "damage": 8,
+      "loss": 3,
+      "actions": [
+        {
+          "kind": "play",
+          "card": "c5",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "weapon",
+          "weapon": "w1",
+          "ability": "attack",
+          "pitch": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "play",
+          "card": "c3",
+          "pitch": [],
+          "boost": false,
+          "crank": false
+        },
+        {
+          "kind": "resolve-attack"
+        },
+        {
+          "kind": "close-chain"
+        },
+        {
+          "kind": "finish"
+        }
+      ]
+    },
+    "scope": "Witness is a whole losing line, not proof that its first deviation alone forces the loss."
+  }
+]

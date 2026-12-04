@@ -1,0 +1,996 @@
+{
+  "total": 43,
+  "verified": 43,
+  "solveElapsedMsSum": 15692.217,
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "states": 30,
+      "leaves": 15,
+      "optimalCount": 4,
+      "inputHash": "6eb1ef465b0f1a7780986c90b1bb5e9e609b3a1366298817ca877d9dd5337d0f",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 5
+      }
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 64,
+      "leaves": 32,
+      "optimalCount": 2,
+      "inputHash": "07909d614654e1d525ceaeea6dd9eb6bce9fc8542e093cef81369de426c7d0ce",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 5
+      }
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "states": 70,
+      "leaves": 35,
+      "optimalCount": 4,
+      "inputHash": "892abc7e62d05218aa826faf188192c6b92e00651ba9bce20fc391c66619a139",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      }
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 102,
+      "leaves": 51,
+      "optimalCount": 2,
+      "inputHash": "20ea1035f4ba4bbcfff07afb935aa2affd98ed78f819d245599bcdcfb92066c5",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      }
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "states": 86,
+      "leaves": 43,
+      "optimalCount": 10,
+      "inputHash": "25c73e327937bded899c3655b1d31ed235ec60aaa842ccc1fde02e83f5407f14",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 7
+      }
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "states": 266,
+      "leaves": 133,
+      "optimalCount": 6,
+      "inputHash": "afcab711caa6fe85e9978ccc62a7d154a30db82eaaae1e9230ade66a5617fd67",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 9
+      }
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 114,
+      "leaves": 57,
+      "optimalCount": 2,
+      "inputHash": "004c4da5af43580714343ae6ce6cbbc0f29329c7a5ebf647b2297aa4b150e59e",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 7
+      }
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 80,
+      "leaves": 40,
+      "optimalCount": 1,
+      "inputHash": "9471babc58eac86a30d7cf1b4a9c94cfe24692d9dc167ca659a61665cc2eaff9",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      }
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 412,
+      "leaves": 206,
+      "optimalCount": 14,
+      "inputHash": "6c82bb7dcf6bd3f163782be4d7b7de7d8138f31f84979144d0f25310ac3d66f2",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      }
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 442,
+      "leaves": 221,
+      "optimalCount": 15,
+      "inputHash": "60ec37ed5ec2b760346617eef7016be8c81e34d9613029ff15d8a347f2256083",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 7
+      }
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "states": 514,
+      "leaves": 257,
+      "optimalCount": 16,
+      "inputHash": "b8e0b7c39c1e15e2cb11c54cf95c5d8374e3540ab2685f509451d663383446e1",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 10
+      }
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 896,
+      "leaves": 448,
+      "optimalCount": 48,
+      "inputHash": "61d51b0cb9a19a95ddca6537f0756c4d1e5e27b3b7d0ad51db1fb5be0f767ff7",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 8
+      }
+    },
+    {
+      "id": "kano-13-beyond-one-action",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "states": 2759,
+      "leaves": 846,
+      "optimalCount": 258,
+      "inputHash": "004da53432de627f49122cf0339a7865bedb90bf0c55ffcfe765614f4cd6c5f8",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "2",
+        "rules": "pt-offense-kano-0.2",
+        "engine": "0.2.0",
+        "registry": "0.2.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 21
+      }
+    },
+    {
+      "id": "kano-14-flare-cascade",
+      "status": "VERIFIED",
+      "maximum": 18,
+      "states": 47021,
+      "leaves": 14088,
+      "optimalCount": 162,
+      "inputHash": "d2b30bb0db98e7b45786f22250dc433e7cce2ba11b9c1d2a76584f336d6ffcaa",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "2",
+        "rules": "pt-offense-kano-0.2",
+        "engine": "0.2.0",
+        "registry": "0.2.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 25
+      }
+    },
+    {
+      "id": "kano-15-bank-the-permission",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 29303,
+      "leaves": 9322,
+      "optimalCount": 12,
+      "inputHash": "cde4bcf4c3a99b05761b629ac9c2123735ba62bafb34781d77cd49014ef6291b",
+      "implementationHash": "4c641135989e9aced1741b90058152f97d5ff38db273d93bbdd57d89ec31012b",
+      "versions": {
+        "schema": "2",
+        "rules": "pt-offense-kano-0.2",
+        "engine": "0.2.0",
+        "registry": "0.2.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 25
+      }
+    },
+    {
+      "id": "ii-ira-16-weapon-before-finisher",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 432,
+      "leaves": 73,
+      "optimalCount": 2,
+      "inputHash": "a12390c408806392659013f80ae67fbd82e96dec7c8c9a2e496444a449e095eb",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 100
+      }
+    },
+    {
+      "id": "ii-ira-17-leave-the-sword",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 344,
+      "leaves": 66,
+      "optimalCount": 2,
+      "inputHash": "4fe70d5eeab44a71cef1c26f6c637f701f9cf7a6eb8d4a9199499d4c407d3d1b",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 100
+      }
+    },
+    {
+      "id": "ii-ira-18-borrow-after-snatch",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 251,
+      "leaves": 52,
+      "optimalCount": 1,
+      "inputHash": "b6e3ab6ca5cd0295f191e72572424a4fdcebab24a96b53b37e5d28bf6d4cf4fe",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-ira-19-heavy-option",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 299,
+      "leaves": 68,
+      "optimalCount": 1,
+      "inputHash": "184030654415ca7d481ae35bfd87489a4c8466fbcf1b963c5841c7876a5a2f10",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 100
+      }
+    },
+    {
+      "id": "ii-dash-20-load-boost-fire",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 2033,
+      "leaves": 660,
+      "optimalCount": 4,
+      "inputHash": "0158459bb91e079377cf40d3e70d373a38c25d7979544ed0c750118312407502",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-dash-21-loaded-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 2024,
+      "leaves": 654,
+      "optimalCount": 4,
+      "inputHash": "bf93dd049025058be2011c4e6965db3857bd83054558b38f3b29d544e7ea0aa9",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-dash-22-velocity-or-pistol",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "states": 4979,
+      "leaves": 1298,
+      "optimalCount": 6,
+      "inputHash": "f89fb9f607fcd2de54d46824708decda17687fc808689b089f15d4125f4bc193",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 180
+      }
+    },
+    {
+      "id": "ii-dash-23-bank-extra-actions",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "states": 2705,
+      "leaves": 909,
+      "optimalCount": 4,
+      "inputHash": "7dba935821853b65520f8262a3035488f1966b32e91a585ac0109b9ffff8abe6",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-fai-24-retrieve-at-two",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 2056,
+      "leaves": 604,
+      "optimalCount": 3,
+      "inputHash": "5e52fa268ae801be08616e115e0a722f90d75dcaef4f084429d4dca9efa11987",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-fai-25-free-at-three",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "states": 5431,
+      "leaves": 1488,
+      "optimalCount": 36,
+      "inputHash": "34c6ac7c7590975ed1c0e8905346d00a2f3a0246dd5dca71850733877167d3dd",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-fai-26-burn-or-retrieve",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "states": 2024,
+      "leaves": 581,
+      "optimalCount": 1,
+      "inputHash": "3d57aa551bdce285381ef1bd99146d762b8ced4dfffac7a2e41a3fb286f5d0ca",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-fai-27-rupture-link",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 3808,
+      "leaves": 1050,
+      "optimalCount": 6,
+      "inputHash": "4fb57187bdcc5b1448736981c30e26c4faaceca56f787b47b77c909ef31e6fe6",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-fai-28-flame-before-sword",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "states": 2482,
+      "leaves": 691,
+      "optimalCount": 3,
+      "inputHash": "110511c4867c9e2bea59ac6ef7fdf221f40e6625bd2ebc6512989a35d15db8ef",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-aurora-29-arsenal-start",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 1078,
+      "leaves": 254,
+      "optimalCount": 6,
+      "inputHash": "b0aecdf8250eecad628cf5e51b1f90453f3f9efffcaaf5a2b3547b70606b81c2",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-aurora-30-pay-hero-or-card",
+      "status": "VERIFIED",
+      "maximum": 10,
+      "states": 179,
+      "leaves": 58,
+      "optimalCount": 2,
+      "inputHash": "63a85660bf2be4eb3b241f4761fd4f25b02178223771d56810359b3ccaceb79d",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 100
+      }
+    },
+    {
+      "id": "ii-aurora-31-charged-draw",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 4040,
+      "leaves": 1016,
+      "optimalCount": 36,
+      "inputHash": "52199d008302b27e38e5fc9a8e55a5d5c2f9d722f243723918ab3240aff2cccd",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-aurora-32-one-token-two-finishers",
+      "status": "VERIFIED",
+      "maximum": 12,
+      "states": 1098,
+      "leaves": 261,
+      "optimalCount": 12,
+      "inputHash": "fdbf06c62b1677cf8409d25e81d64c30fae16e200da4629833a2fa2c25f2f2d6",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-briar-33-second-non-attack",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "states": 465,
+      "leaves": 118,
+      "optimalCount": 6,
+      "inputHash": "263c9c8a1ada012379ca459d214f9a67819c3ae629e8b4d8f26caa0640ee4a9d",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-briar-34-history-before-thorn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 521,
+      "leaves": 138,
+      "optimalCount": 8,
+      "inputHash": "37ef5b4f9352e05eb3a643a482fd80fd6489f17f64f6021c70a8690c90849c88",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-briar-35-earth-is-observable",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 465,
+      "leaves": 118,
+      "optimalCount": 12,
+      "inputHash": "97c2b9fd9f5d666e6651043d0b598dcda0309f3dfecc257ab82967e2f8da2a76",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-briar-36-play-not-pitch",
+      "status": "VERIFIED",
+      "maximum": 15,
+      "states": 194,
+      "leaves": 63,
+      "optimalCount": 6,
+      "inputHash": "4281053f770e7a2289f14663fd0d72e1c22d471d53a4541e78fee6ac1a716c25",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-kano-37-crucible-or-look",
+      "status": "VERIFIED",
+      "maximum": 8,
+      "states": 1230,
+      "leaves": 245,
+      "optimalCount": 12,
+      "inputHash": "76481bcc6a83e5fa6bb5dd6a4c9623120dfe0b12705bb10cf3af517bab407ae3",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-kano-38-amplify-flare",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "states": 7107,
+      "leaves": 939,
+      "optimalCount": 12,
+      "inputHash": "fb842c2cc08d8ebbe422955ec4a2e47808f591504db9948725ab42bfd8772ad9",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 120
+      }
+    },
+    {
+      "id": "ii-kano-39-stack-before-amplify",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 12269,
+      "leaves": 2278,
+      "optimalCount": 24,
+      "inputHash": "3e8e657abd8818459635dec5b7a591d322e904878be92948e1b723d523a03ef8",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-fai-40-draw-the-rupture",
+      "status": "VERIFIED",
+      "maximum": 19,
+      "states": 12634,
+      "leaves": 3478,
+      "optimalCount": 12,
+      "inputHash": "81ec7f02f6be7537f2c8a1f5d1cef8370dd757a2ef65df1255e90f12455812f5",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 160
+      }
+    },
+    {
+      "id": "ii-aurora-41-bank-or-embody",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 3105,
+      "leaves": 720,
+      "optimalCount": 12,
+      "inputHash": "b43fff24c592f37ba55ff8f1a07ac87eb49478e7f665a58b8a085d49f928a30a",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-briar-42-third-spell-budget",
+      "status": "VERIFIED",
+      "maximum": 19,
+      "states": 1985,
+      "leaves": 564,
+      "optimalCount": 24,
+      "inputHash": "d66bf9bf61fe6b10b8e8bb9a8da9247e2de88e271930f20fba3eb770227647be",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    },
+    {
+      "id": "ii-fai-43-rupture-before-burning",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 11073,
+      "leaves": 3107,
+      "optimalCount": 1,
+      "inputHash": "25ad02ce3154bac09830193ad6e7da1bf1a4991a3d5ffd2a54256830444b8222",
+      "implementationHash": "562ff25e7f21dfe5d05b673c4f46d96a9ea1e1efa193a322ae4e0ab1592c85a4",
+      "versions": {
+        "schema": "3",
+        "rules": "pt-expanded-0.3",
+        "engine": "0.3.0",
+        "registry": "0.3.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-2"
+      },
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 140
+      }
+    }
+  ]
+}

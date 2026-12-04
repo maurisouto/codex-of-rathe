@@ -251,3 +251,162 @@ fields remain in the key. It does not merge different damage totals or use heuri
 An active-path repeat returns UNKNOWN-INCOMPLETE with `cycle-detected`; time/state/depth cutoffs
 also never establish a maximum. Optimal/terminal counts now count distinct states, not every
 permutation of action traces. Up to three deterministic representative traces are saved.
+
+## Phase III — pt-roster-0.4 (schema 4)
+
+This section extends, rather than changes, the historical profiles above. The implementation
+uses the supplied Phase III Stage A–B report and the PO's fixed roster/variant decisions.
+Catalog 3.6.239 `functionalText` is matched in full by `phase-3/catalog-build.mjs`;
+`phase-3/catalog-data.mjs` records 33 names, 53 identities (48 supported), 299 printings.
+These are targeted named families, not whole-catalog or whole-hero support.
+
+### Stage C shared-mechanic matrix and roster decisions
+
+| Family | Existing origin | Phase III consumers | Classification / actual extension |
+|---|---|---|---|
+| Nth qualifying event in a turn | Ira's second attack | Arakni first stealth; Puffin second Crank | ACTIVE; separate turn counters, never reset by closing a chain |
+| Steam counter removal | Teklo Plasma Pistol | Crank items and Golden Cog | ACTIVE; common `takeSteam`, optional entering choice only |
+| AP-free play permission | Kano's as-instant permission | Dash I/O | ACTIVE; generalized class/subtype/cost predicate; once-only deck permission with +1 RP |
+| Deferred next matching event | Crucible next arcane damage | Kassai next weapon hit | ACTIVE; one consumable event flag, not a generic rules language |
+| Real token instances | Embodiments | Gold for Puffin/Kassai; Might for Terra/Kayo | ACTIVE creation; next-turn clauses explicitly scoped below |
+| Scoped next-attack modifiers | Nimblism / Crucible | Prowl, Warrior/weapon/Earth buffs | ACTIVE; matching filter and chain duration |
+| Stealth | Pure tag | Arakni / Uzuri | ACTIVE marker; no invented intrinsic resolution |
+| Self reaction window | No atomic Phase II equivalent | Uzuri only | ACTIVE isolated Level C extension, not general reaction support |
+
+| Exact hero ID | Equipped weapon(s) | Decision and relevant abilities |
+|---|---|---|
+| `arakni-solitary-confinement` | One Spider's Bite | GO; ACTIVE first stealth attack gets Go Again per turn; weapon attacks do not consume it |
+| `puffin` | Teklo Plasma Pistol | GO; ACTIVE tap + destroy real Gold as an action; create Cog and choose Crank; second Crank draws |
+| `kassai` | Two independently used Cintari Sabers | GO; ACTIVE successful-draw sword cost reduction, floor zero; banish two red/two yellow grave cards, next weapon hit Gold |
+| `terra` | Redwood Hammer | GO mechanically; ASSUMED owner-authorized pre-Finish end-phase mapping; ACTIVE Earth payment bonus on Hammer |
+| `dash-io` | Teklo Plasma Pistol | GO for a restricted three-item pool; ACTIVE top-deck play permission, printed cost +1, once per turn |
+| `kayo` | One Mandible Claw (1H) | GO; ACTIVE one weapon zone, +1 attack power in every non-chain zone, first real effective-six-power discard creates Might |
+| `uzuri` | One Spider's Bite | GO technical optional experiment; ACTIVE own Attack Reaction and genuine attacker substitution; isolated pool |
+| `oldhim` | None | DEFER / UNSUPPORTED: defensive reaction cannot occur in this opponent-free profile |
+
+The PO explicitly confirmed **effective**, not printed, power for Kayo's discard threshold.
+Mighty Windup blue is printed five, effective six in hand, and printed five when attacking on
+the chain. The card's own Instant self-discard is the only new discard action. It moves the
+real hand instance to graveyard; pitch is not discard. Windup creates Might and Kayo can create
+one additional Might once. Riled Up and Claw read actual effective-six discard history.
+Mighty Windup is Brute/Guardian multi-class: class membership is OR, while every printed talent
+must be supported. Catalog hero-family and Open compatibility are still required. This is
+partial-state legality, not proof of legal deck construction or reachable complete game state.
+
+### Classification of relevant text and timing
+
+**ACTIVE:** printed costs and real payment choices, separate AP/RP, two Sword instance usages,
+Crank steam removal on entry, successful draws, Gold cost two + destroy + draw + Go Again,
+Puffin tapping, real item arena/grave transitions, color-specific Backup retrieval, Boost,
+Boom Grenade hit damage, first stealth/second Crank counters, Kayo zone power/discard flags,
+all registered offensive modifiers and Uzuri's scoped window. Full exact text and per-ability
+classifications are retained in the generated card entries.
+
+**ASSUMED:** the existing public ordered partial-state turn and unopposed damage projection;
+commuting atomic windows for the small physical/item pool; token/item start-of-next-turn
+clauses are recorded but not executed because this objective ends before that turn.
+**Might does not grant power now.** Golden Cog and Crank item upkeep happens next turn, not
+immediately at zero steam. No unrestricted remove-counter action exists.
+Terra's official beginning-of-end-phase optional Earth-in-pitch/pay-one/create-Might trigger
+is mapped, by explicit owner decision, to one optional `terra-finish` action immediately before
+Finish. That action checks Earth in pitch, pays one RP, creates a real observable Might and
+locks the state to Finish. No attack, pitch-for-something-else or additional ability can follow.
+This simplification does not pretend a created Might improves current-turn offense.
+
+**NEUTRALIZED:** Isolate's Dominate, Spider's Bite Piercing and opponent defensive debuff,
+Cintari Saber's defended-by-attack-card bonus (never granted), Mini Forcefield Ward and absent
+opponent blocking/prevention. The supported pool deals no damage to its owner. These clauses
+are explicitly reported rather than silently applied as bonuses. Existing Kano arcane defense
+classification remains unchanged in the frozen profile.
+
+**UNSUPPORTED:** every Reprise card, including graveyard/pitch material for Kassai; Oldhim;
+Kayo Berserker Runt/random die and Strong-arm/crowd; Kassai Cintari Sellsword end-phase variant;
+Induction Chamber and general attack-reaction cards; broader item rules, Fusion, multi-turn
+objectives, opponent simulation, unregistered abilities and text drift. Dash I/O specifically
+excludes Boom Grenade: playing it during an attack could change that pending hit and would
+require another window. It is supported for Puffin's normal Action play only. Uzuri excludes
+Prowl and unresolved on-attack/modal/item effects, not merely their keywords.
+
+Dash I/O's clean cost-0/1 Mechanologist Item pool is Backup Protocol RED, Backup Protocol BLU,
+and Mini Forcefield. `Item` is a **subtype**, not the main card type. RED/BLU cost two to
+activate as an Instant, destroy their actual arena instance, and retrieve the stated red/blue
+Mechanologist attack action from graveyard, never from pitch or an unresolved chain link.
+An item played from the deck costs its printed RP plus one and no AP; it enters on a separate
+resolve action with optional Crank. Once-use is consumed on announcement. AP can be zero.
+The permission descriptor generalizes Kano's established source/type restriction and AP-free
+semantics; the byte-frozen historical Kano executor is deliberately not migrated.
+
+Targeted rules confirmation only, rather than repeating Stage A–B research:
+[CR 8.1.1d](https://rules.fabtcg.com/en/cr/08-keywords/) retains Action type when played as
+an instant and removes the AP cost; [CR 7.0.1a](https://rules.fabtcg.com/en/cr/07-combat/)
+allows this during combat without closing the chain. The selected item operations commute
+with resolved attacks; no selected effect modifies an unresolved attack. Consequently IO does
+not gain a general mid-attack window, and the Grenade exclusion is important.
+[Official Bright Lights notes](https://legacy.fabtcg.com/en/resources/rules-and-policy-center/release-notes/bright-lights-round-the-table/)
+and [Dash priority clarification](https://legacy.fabtcg.com/en/articles/back-alley-oracle-12-tokens-triggers-and-tardiness/)
+place top-card visibility at priority, not halfway through payment. No extra decisions are
+exposed during payment or an unresolved item layer.
+
+### Uzuri isolated experiment
+
+The attack card is announced, its AP/RP costs paid and on-play counters updated before the
+Reaction Step opens. Damage/on-hit/Go Again wait for `resolve-attack`. While pending, normal
+plays, weapon abilities, Finish and chain closure are unavailable. Uzuri may once banish a
+real hand card face down and reveal it. If it is an attack action costing at most two, move the
+original stealth attacker to deck bottom and move the banished instance onto the SAME chain
+link as the attacker. Otherwise the revealed card stays banished and the once allowance is
+still spent. This is real zone replacement, not copying its power or playing another card.
+It does not charge the replacement's printed cost, count a new card play/attack, or run new
+on-play effects. Original card-bound bonuses are dropped. The replacement's own on-hit text
+works: Snatch can draw the bottomed original when it is the next card. Once-use remains spent
+if that original is played again. These transitions and card conservation have dedicated tests.
+
+[CR 8.1.2a](https://rules.fabtcg.com/en/cr/08-keywords/) permits the attacking player's own
+reaction; [CR 7.4](https://rules.fabtcg.com/en/cr/07-combat/) places it after attack costs and
+before damage. This corrects the supplied A–B report's suggestion of a pre-cost window; no
+opponent or generic priority/reaction stack was added. Generic replacement interactions,
+reactions responding to reactions and unknown attack-triggered cards remain UNSUPPORTED.
+
+### State, termination and version preservation
+
+Schema 4 / rules `pt-roster-0.4` / engine and registry `0.4.0` add real weapon arrays, arena
+item instances/steam, Gold/Might/Cog instances, tap/once flags, successful draw and discard
+history, separate event counters, filtered modifiers, delayed Gold, item stack and pending
+attacker/link identity. The exact-state solver retains **all** those fields, damage, zones,
+ordered deck and counters; it removes only the append-only reporting history from the key.
+No supported rule reads that log. A repeated active state, depth/state/time limit returns
+UNKNOWN-INCOMPLETE with maximum null, never a VERIFIED bound. Default budgets remain
+100,000 states and 10 seconds; optimum/counts are exact states, not counts of every permutation.
+
+The old `20N+20` bound is NOT assumed for schema 4. For this exact allowlist let N be the number
+of unique real card instances (Gold/other token instances are separately bounded):
+
+- No effect retrieves from pitch. Each real card can be pitched at most once, so pitch supplies
+  at most 3N RP; no effect creates RP. Pistol loads therefore number at most 3N.
+- Backup items each destroy once and retrieve only attack cards, never other items. Across
+  at most N retrievals and Uzuri's one return of an original to deck, there are at most 2N+1
+  card plays. Draw changes location, not this bound. Items cannot loop through retrieval.
+- Crank removes a counter only on entering a real item, plus Puffin's one Cog: at most N+1.
+  Kayo discards remove real cards; generated Might has no current-turn activation.
+- Initial AP, Go Again, Lead, Crank and loading conservatively generate at most 8N+10 AP.
+  There are at most two once-only equipped weapons except repeatable Pistol, whose shots spend
+  AP and a bounded loaded counter. Extra loads while already loaded consume RP, not create it.
+- Gold starts at at most two and Kassai adds at most one. Each Gold is consumed once. Puffin
+  taps once; Kassai, IO, Terra and Uzuri once-use never reset. IO adds at most one resolve step;
+  Uzuri adds at most one reaction plus one explicit resolve per attack-card announcement.
+- Explicit closes require a nonempty chain, so number at most the attack announcements. Finish
+  occurs once. Counting card plays, payments folded into actions, loads/shots, discards,
+  token/hero/item activations, reaction resolves and closures stays below 40N+80. This deliberately
+  loose additive cap has slack for all constants above; it is not inferred from observed depth.
+
+The cap is valid only for these finite registries, no free pitching and no recurrent card or
+resource generators. Level C changes must re-prove it. State budgets may exhaust first.
+
+`phase-2-baseline/` is a byte-frozen executable archive of the baseline's sources (including
+its nested Phase I dependencies). Schemas 1–3 dispatch there. All 43 original input JSON files,
+both certificate files, maxima, search counts, traces and implementation fingerprints are
+unchanged. The original 74 tests still run through their preserved behaviors; the historical
+Level B hash test now points to that archive. This avoids recertifying old content against a
+new engine. Root schema uses an explicit old-schema reference plus schema 4. New source/input
+fingerprints cover the archive hash, solver, registry, schema, permission and payment helpers;
+only `phase-3/` certificates are regenerated by the current CLI.

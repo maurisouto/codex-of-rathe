@@ -68,3 +68,18 @@ new generic equipment, Fusion, Induction Chamber or broader card pools. Use the 
 four-file test command, read-only all-profile `cli check`, quality witness tool and prototype.
 Record attempts/rejections, concrete losing lines, originality concerns and ambiguities. Do not
 claim independent approval by passing the author's tests. No push, PR, merge or deploy.
+
+## Phase III addendum for the next author
+
+Use `pt-roster-0.4` schema 4 and read RULES.md's Phase III section, `ROSTER_WEAPONS`,
+`phase-3/catalog-data.mjs`, and a complete `phase-3/puzzles/*.json` before authoring. Preserve all
+43 frozen baseline fixtures and certificates. Use only the exact selected hero variants;
+Oldhim and Reprise are excluded. Stay within the assigned Level A/B/C scope. For a Level A
+assignment do not modify engines, registries, schema, validators or certificates of existing
+puzzles. Return complete new JSON inputs, reproducible `cli.mjs validate path.json` evidence,
+solver-derived maxima and traces, an explained competing line, classification coverage and
+known limitations. Stop if a needed ability is unsupported; do not approximate it silently.
+Remember effective Kayo discard power, real Gold/item UIDs, per-weapon use, Might's next-turn
+boundary, Terra's explicit pre-Finish assumption and Uzuri's isolated real reaction/replacement
+window. Do not invent free discard or current-turn Might bonuses. Independent review and
+quality approval belong to the PO; a technical certificate is not approval or production GO.

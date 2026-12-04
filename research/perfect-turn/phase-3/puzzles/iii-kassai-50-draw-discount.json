@@ -1,0 +1,83 @@
+{
+  "id": "iii-kassai-50-draw-discount",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "kassai",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "hit-and-run-red",
+    "c2": "brutal-assault-red",
+    "c3": "wounding-blow-blue",
+    "c4": "lead-the-charge-red",
+    "c5": "wounding-blow-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "cintari-saber",
+        "steam": 0,
+        "used": false
+      },
+      {
+        "uid": "w2",
+        "id": "cintari-saber",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": [
+      {
+        "uid": "gold-1",
+        "card": "gold",
+        "steam": 0
+      }
+    ]
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "go-again",
+    "next-action-point",
+    "pitch-payment",
+    "sword-gold",
+    "weapon-buff",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "An actual draw discounts both swords",
+    "explanation": "Gold draw costs resources, but makes the two separate sword activations cheaper. Keep enough AP and payment for the card finisher.",
+    "difficulty": "introductory",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

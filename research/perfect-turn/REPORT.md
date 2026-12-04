@@ -434,3 +434,142 @@ routes, leaderboards, generic equipment and broader simulations remain separate 
 No push, PR creation, merge, deploy or review request was performed in this task. The PO records
 the delivered local SHA, freezes this source and coordinates Mission M; no independent cases
 were silently counted toward the delivered 24.
+
+
+## Phase III — Hero expansion
+
+### Scope, baseline and frozen compatibility
+
+Implemented Stages C–H locally in `/tmp/rathe-perfect-turn-3`, branch
+`research/perfect-turn-phase-3-hero-expansion`, based on exact commit
+`01fa00e18fb69035383b28fda0a2bfe0bc13d081`. The supplied Phase III master brief and A–B
+report were read before implementation. No broad catalog audit or repeat rules investigation
+was performed; only the new Dash item pool and specific timing clauses were checked.
+The PO had already fixed Stage D's ordering/variants and authorized the Terra assumption.
+The later clarification uses effective Kayo power, not printed power, for discard thresholds.
+
+Before editing: **74/74 tests and 43/43 certificates reproduced**. Those 43 include 15 Phase I
+regressions, 24 Phase II development cases and Mission M's four independent cases. Their input
+JSON and certificate files remain **byte-identical**, with original maxima, search evidence and
+implementation fingerprints. `phase-2-baseline/` contains exact archived executable sources,
+including nested dependencies; `phase-3/baseline-source-manifest.json` proves each copied file
+against the base commit. Schemas 1–3 dispatch there, rather than being recertified on a changed
+runtime. Historical Level B hash assertions point to their archived source.
+
+The new version is schema 4 / `pt-roster-0.4` / engine-registry `0.4.0`. Production apps,
+shared packages, DB, other minigames and the shared checkout were not changed. The CLI checks
+all 64 inputs, regenerates only the new 21, and accepts standalone author JSON. Prototype
+startup checks the saved certificates and gameplay never imports the solver.
+
+### Demonstrated roster and results
+
+Seven heroes have three certified development puzzles each, following the PO's priority:
+Arakni, Puffin, base Kassai, Terra, Dash I/O, base Kayo and optional isolated Uzuri. Oldhim is
+DEFER/UNSUPPORTED, not an implemented empty hero. Exact weapons, classifications and reuse
+are in RULES.md and [the Stage C impact matrix](./phase-3/CAPABILITIES.md).
+
+| Hero / signature weapon | Puzzle suffixes (in order) | Exhaustively verified maximum damage |
+|---|---|---|
+| Arakni, Solitary Confinement / Spider's Bite | 44, 45, 46 | 9, 13, 13 |
+| Puffin / Teklo Plasma Pistol | 47, 48, 49 | 15, 10, 14 |
+| Kassai / two independent Cintari Sabers | 50, 51, 52 | 10, 10, 12 |
+| Terra / Redwood Hammer | 53, 54, 55 | 12, 10, 15 |
+| Dash I/O / Teklo Plasma Pistol | 56, 57, 58 | 8, 14, 10 |
+| Kayo / one Mandible Claw | 59, 60, 61 | 9, 15, 13 |
+| Uzuri (isolated experiment) / Spider's Bite | 62, 63, 64 | 10, 13, 11 |
+
+Every new certificate includes two agreeing exhaustive solves, source/input/version hashes,
+complete legal reference traces, exact state counts and replay checks. Definitions are complete
+`phase-3/puzzles/*.json` inputs. The three per hero exercise introductory mechanics, competing
+payment/sequencing choices and advanced shared interactions. Weapons are useful across each
+collection, not required in every optimum. Every equally scoring legal line is accepted.
+Some saved optima intentionally omit an optional hero/weapon activation; Kassai50's third
+saved trace uses both discounted swords, Uzuri63 and 64's second traces use substitution while
+other saved optima do not. These are alternate optima, not a prescribed single solution.
+
+`phase-3/quality.json` records **21/21 legal losing-line witnesses**, reference weapon/activation
+use and created tokens. A whole losing line does not prove its first choice alone forces a loss.
+`quality-signals.json` flags high card-identity overlap across the combined library; overlap is
+not proof of duplication. Difficulty, fun, perceived diversity and content approval stay
+**PENDING_PO**. Terra is the most important quality caveat: its end-boundary Might is faithfully
+observable but has no current-turn payoff, so optimal traces may simply Finish. This does not
+justify inventing a current-turn buff or claiming rich Earth hero identity from three cases.
+
+### Actual engine and solver impact
+
+New shared primitives/state are nth-event counters; entering steam choices; Gold/Cog instances
+and a tap flag; per-Sword usages, draw-conditioned costs and deferred next-hit Gold; filtered
+modifiers; effective zone power and actual self-discard; a typed/class/cost-limited item instant
+permission; and an isolated pending attacker/replacement window. Existing AP/RP payment,
+Boost, zones, on-hit draw, weapon steam and exhaustive state-search conventions are reused.
+No generic equipment, item rules language, opponent model or universal reaction stack was added.
+
+The targeted catalog pass records **33 names / 53 identities / 48 supported / 299 printings**.
+The Dash I/O conditional gate is met by Backup Protocol RED, BLU and Mini Forcefield (Item is
+a subtype). These give Crank, typed retrieval and deck-vs-Boost decisions. Boom Grenade is
+supported only for Puffin's normal play, explicitly rejected for IO because a mid-attack
+permission could alter the pending hit and require another window. Mini Ward and opponent
+weapon/Isolate clauses are NEUTRALIZED; next-turn upkeep/Might and the public offensive
+projection are ASSUMED. Reprise, defensive/random/crowd variants, Oldhim, Induction Chamber,
+unknown effects and wider reaction/item pools remain UNSUPPORTED. See RULES.md for all text.
+
+Uzuri is the only non-atomic attack: costs precede Reaction Step; a real hand card is banished,
+revealed and, if eligible, replaces the actual stealth attacker in the same link. The old UID
+goes to deck bottom; the replacement is not played or paid for, old card-specific modifiers
+do not transfer, and its own on-hit works. Snatch can draw the bottomed old card. Failed
+eligibility still spends the once allowance. No opponent or generic reaction engine is needed.
+The A–B report's suggestion of a pre-cost window is corrected using the actual combat timing.
+
+The exact-state solver retains every relevant counter, ordered zone, usage/tap flag, token,
+modifier, item layer, pending attacker and boundary state. Only reporting history is omitted.
+The previous 20N+20 cap is not reused: RULES.md derives a conservative **40N+80** finite bound
+from once-only pitch, destroy-once retrieval/items/tokens, bounded AP/loads/shots, and Uzuri's
+one return plus explicit resolves. Active cycles and any resource/time/depth cutoff return
+UNKNOWN-INCOMPLETE with no certified maximum. No heuristic or best-found result is called
+optimal; statuses INVALID / UNSOLVABLE / UNKNOWN-INCOMPLETE / VERIFIED remain separate.
+
+### Level B and verification
+
+Yellow Isolate was deliberately unsupported first: the candidate returned INVALID. Adding
+only its exact Stealth/Dominate registry definition and a new complete puzzle made it VERIFIED,
+maximum **13**, **845 states**. Engine, solver, validation, payment and permission hashes
+remained byte-identical. `phase-3/level-b.json` records the before/after evidence, and a live
+test rechecks those hashes. This is the requested internal Level B experiment, not independent
+authoring. The independent four Level A cases across three new heroes remain with the PO.
+
+Final local evidence:
+
+- Full Phase I/II/III suites, including Mission C and Mission M: **103/103 tests pass**;
+  `phase-3/tests.txt`. Baseline-before-edit evidence: `baseline-tests.txt`.
+- `node research/perfect-turn/cli.mjs check`: **64/64 VERIFIED**, all 43 previous maxima and
+  traces/counts/fingerprints reproduced; `phase-3/check-summary.json`. Each new certificate
+  performs two exhaustive searches and deterministic replays.
+- Dynamic Chrome smoke: **128/128** cases (64 puzzles at 390px and 1280px), actual UI action
+  buttons, objective result, reference replay, Restart/reset and no horizontal overflow;
+  `phase-3/browser.json`. New multi-weapon flags, tokens, counter and reaction controls render.
+- Prototype starts on loopback, serves all 64 certified inputs and their browser dependencies,
+  refuses stale certificates, and uses no authentication/database. Syntax and `git diff --check`
+  pass. No production test/build is needed for these isolated Node/browser research files.
+- Benchmark: **68,053** new exact states across 21 inputs, **11,888.833 ms** total solve time,
+  **13.370–3,400.486 ms** per new input, replay **0.0632–0.1236 ms/action**. All 64 workloads
+  return VERIFIED. Node v24.22.1, darwin x64, OS25.6.0; process RSS high-water **277,156 KiB**
+  includes runtime and all workloads, not isolated solver allocation. Machine-specific evidence,
+  not a production SLA. Full records: `phase-3/benchmark.json`.
+
+Reproduce from the worktree with the commands in README.md. Run
+`PORT=4213 node research/perfect-turn/serve.mjs` and open **http://127.0.0.1:4213**.
+No runtime optimum search occurs. Exact source and limitations are in the versioned artifacts.
+
+### Handoff and limits
+
+Stages C–H engineering is complete locally. There is no claim of final project GO, tournament
+simulation, full game-state reachability or quality approval. The historical 43 cases and their
+independent evidence are preserved, not relabeled as independent proof of these new mechanics.
+The main independent targets are IO as-instant commutation/pool exclusions; Crank entering and
+second-event timing; Kayo effective power vs pitch; actual Sword/draw/grave costs; Terra's
+explicit owner assumption and limited offense; Uzuri costs-before-window, real zone replacement,
+buff/on-hit handling; and the finite-bound/exact-equivalence proof.
+
+PO next: freeze this local commit; coordinate the four independent Level A inputs and Stage I
+review, then decide content/roster quality and publication. No push, PR, review request, merge or
+deploy was performed. Supporting independent work was not authored by the implementation agent.

@@ -1,0 +1,75 @@
+{
+  "id": "iii-io-57-item-or-fuel",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "dash-io",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "zero-to-sixty-red",
+    "c2": "throttle-red",
+    "c3": "zipper-hit-blue",
+    "c4": "lead-the-charge-red",
+    "c5": "backup-protocol-red-red",
+    "c6": "zero-to-sixty-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6"
+    ],
+    "arsenal": [],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "teklo-plasma-pistol",
+        "steam": 1,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "boost",
+    "crank",
+    "go-again",
+    "item-permission",
+    "items",
+    "next-action-point",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Item permission competes with attack resources",
+    "explanation": "Playing the top item preserves it but costs a real resource. Retrieval is optional and can cost more damage than it adds.",
+    "difficulty": "intermediate",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

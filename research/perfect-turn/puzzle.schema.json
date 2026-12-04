@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "perfect-turn-puzzle-profiles-1-2-3",
+  "$id": "perfect-turn-profiles-1-2-3-4",
   "oneOf": [
     {
-      "$ref": "./phase-1/puzzle.schema.json"
+      "$ref": "./phase-2-baseline/puzzle.schema.json"
     },
     {
-      "title": "Phase II equipped-weapon puzzle, schema 3",
+      "title": "Phase III schema 4",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -43,44 +43,49 @@
           ],
           "properties": {
             "schema": {
-              "const": "3"
+              "const": "4"
             },
             "rules": {
-              "const": "pt-expanded-0.3"
+              "const": "pt-roster-0.4"
             },
             "engine": {
-              "const": "0.3.0"
+              "const": "0.4.0"
             },
             "registry": {
-              "const": "0.3.0"
+              "const": "0.4.0"
             },
             "catalog": {
               "const": "3.6.239"
             },
             "legality": {
-              "const": "catalog-open-partial-2"
+              "const": "catalog-open-partial-3"
             }
           }
         },
         "hero": {
           "enum": [
-            "ira-crimson-haze",
-            "dash-inventor-extraordinaire",
-            "kano-dracai-of-aether",
-            "fai-rising-rebellion",
-            "aurora-shooting-star",
-            "briar-warden-of-thorns"
+            "arakni-solitary-confinement",
+            "puffin",
+            "kassai",
+            "terra",
+            "dash-io",
+            "kayo",
+            "uzuri"
           ]
         },
         "setup": {
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "dashItem"
+            "assumptions"
           ],
           "properties": {
-            "dashItem": {
-              "const": "declined"
+            "assumptions": {
+              "type": "array",
+              "maxItems": 1,
+              "items": {
+                "const": "terra-prefinish"
+              }
             }
           }
         },
@@ -100,11 +105,13 @@
             "hand",
             "deck",
             "arsenal",
+            "graveyard",
+            "arena",
             "resources",
             "actionPoints",
-            "graveyard",
-            "weapon",
+            "weapons",
             "heroUsed",
+            "heroTapped",
             "tokens"
           ],
           "properties": {
@@ -149,36 +156,88 @@
             },
             "tokens": {
               "type": "array",
-              "maxItems": 0
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "uid",
+                  "card",
+                  "steam"
+                ],
+                "properties": {
+                  "uid": {
+                    "type": "string"
+                  },
+                  "card": {
+                    "const": "gold"
+                  },
+                  "steam": {
+                    "const": 0
+                  }
+                }
+              },
+              "maxItems": 2
             },
-            "weapon": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "id",
-                "steam",
-                "used"
-              ],
-              "properties": {
-                "id": {
-                  "enum": [
-                    "edge-of-autumn",
-                    "teklo-plasma-pistol",
-                    "searing-emberblade",
-                    "star-fall",
-                    "rosetta-thorn",
-                    "crucible-of-aetherweave"
-                  ]
-                },
-                "steam": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 1
-                },
-                "used": {
-                  "const": false
+            "heroTapped": {
+              "const": false
+            },
+            "arena": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "uid",
+                  "steam"
+                ],
+                "properties": {
+                  "uid": {
+                    "type": "string"
+                  },
+                  "steam": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
                 }
               }
+            },
+            "weapons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "uid",
+                  "id",
+                  "steam",
+                  "used"
+                ],
+                "properties": {
+                  "uid": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "enum": [
+                      "spiders-bite",
+                      "teklo-plasma-pistol",
+                      "cintari-saber",
+                      "redwood-hammer",
+                      "mandible-claw"
+                    ]
+                  },
+                  "steam": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "used": {
+                    "const": false
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 2
             }
           }
         },

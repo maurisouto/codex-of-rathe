@@ -1,0 +1,77 @@
+{
+  "id": "iii-kayo-61-do-not-chase-might",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "kayo",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "mighty-windup-blue",
+    "c2": "mighty-windup-yellow",
+    "c3": "riled-up-red",
+    "c4": "lead-the-charge-red",
+    "c5": "brutal-assault-red",
+    "c6": "snatch-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [
+      "c6"
+    ],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "mandible-claw",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "discard",
+    "go-again",
+    "might",
+    "next-action-point",
+    "on-hit-draw",
+    "pitch-payment",
+    "weapons",
+    "zone-discard",
+    "zone-power",
+    "zones"
+  ],
+  "quality": {
+    "theme": "More tokens need not mean more current damage",
+    "explanation": "Discarding every eligible card loses payment. Preserve a blue and use the drawn finisher; Might is a future-turn effect.",
+    "difficulty": "advanced",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

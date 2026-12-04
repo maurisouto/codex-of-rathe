@@ -1,0 +1,101 @@
+{
+  "base": "01fa00e18fb69035383b28fda0a2bfe0bc13d081",
+  "files": [
+    {
+      "file": "phase-2-baseline/engine.mjs",
+      "original": "research/perfect-turn/engine.mjs",
+      "sha256": "be8ec0faf66efa65926c5ed01785efd086ecc3861ed72867c8fc12126ae2de09"
+    },
+    {
+      "file": "phase-2-baseline/kano-engine.mjs",
+      "original": "research/perfect-turn/kano-engine.mjs",
+      "sha256": "242c60a0cf86efa2ced646734772cecf965dbfa18780311edf61b4627175a90f"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/catalog-data.mjs",
+      "original": "research/perfect-turn/phase-1/catalog-data.mjs",
+      "sha256": "0a4ad1412d57d6a6f339653c3f4de3c07aa661f6dda3d9e1b1504e4193e6446e"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/engine.mjs",
+      "original": "research/perfect-turn/phase-1/engine.mjs",
+      "sha256": "d33619172b35b3bc1fe8f85ef4d4ea0d12e67ec0629387e8d154dca5c4dbdc77"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/kano-engine.mjs",
+      "original": "research/perfect-turn/phase-1/kano-engine.mjs",
+      "sha256": "e95530d272b175eaf1142f84de455b05fffa5b0a9282c6ccd37f3b426969db9a"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/puzzle.schema.json",
+      "original": "research/perfect-turn/phase-1/puzzle.schema.json",
+      "sha256": "69f9934389b7fc01dc04f1e7e556bad5c932990e6ff787b2905dfebbd91ded9c"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/registry.mjs",
+      "original": "research/perfect-turn/phase-1/registry.mjs",
+      "sha256": "5a40bafe10d33aa0dcc76f442c79b6eb251c07f78e90b3f21fe1a6c953572182"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/solver.mjs",
+      "original": "research/perfect-turn/phase-1/solver.mjs",
+      "sha256": "b2305d9a4bb5d2c1aaadcdd529806cfb604a860567d859560a0b0e1e77e38fc7"
+    },
+    {
+      "file": "phase-2-baseline/phase-1/validator.mjs",
+      "original": "research/perfect-turn/phase-1/validator.mjs",
+      "sha256": "81e7349269ea8bf4284f9900c6cef9db7d54266f6f208c5810b214cd24204be7"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/card-specs.mjs",
+      "original": "research/perfect-turn/phase-2/card-specs.mjs",
+      "sha256": "0f36640c09ef52931e89d2e257d8787f09d65dbd9a3691d6c9ad1ee5c2146f8f"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/catalog-data.mjs",
+      "original": "research/perfect-turn/phase-2/catalog-data.mjs",
+      "sha256": "d5553b916f1d0c1df50a330a0d666046e11bf24fd1fdf18beab64280d9cd4154"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/engine.mjs",
+      "original": "research/perfect-turn/phase-2/engine.mjs",
+      "sha256": "afc2ca9a788173f67cbc03cdd571f90e17e40fcb3e7347aebb8c75453168002e"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/level-b-card.mjs",
+      "original": "research/perfect-turn/phase-2/level-b-card.mjs",
+      "sha256": "0d02451500740c8c12c2fde6e53fcc80c08f5d74491e63d2be0ed6fc092c2132"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/primitives.mjs",
+      "original": "research/perfect-turn/phase-2/primitives.mjs",
+      "sha256": "5ea76f4620a01675492e13c410408d77505d67ab3fb4848245e2c94552ef0d01"
+    },
+    {
+      "file": "phase-2-baseline/phase-2/validation.mjs",
+      "original": "research/perfect-turn/phase-2/validation.mjs",
+      "sha256": "4ac1c208a1dec97e137734242a0b7e59cfba536782cf7842b04b620b3c427462"
+    },
+    {
+      "file": "phase-2-baseline/puzzle.schema.json",
+      "original": "research/perfect-turn/puzzle.schema.json",
+      "sha256": "d1a608aaf50f988400561ddf61e7ab8295df16b464caed349943115b153a3917"
+    },
+    {
+      "file": "phase-2-baseline/registry.mjs",
+      "original": "research/perfect-turn/registry.mjs",
+      "sha256": "c603cc6dd378272bb00c8d1f2c970fcfefada171fd16c2f6c9800b2c06c5c61d"
+    },
+    {
+      "file": "phase-2-baseline/solver.mjs",
+      "original": "research/perfect-turn/solver.mjs",
+      "sha256": "44ad5d1b26f37666d293931cbbdacb8b2c051dab9a426eadb09049731b341561"
+    },
+    {
+      "file": "phase-2-baseline/validator.mjs",
+      "original": "research/perfect-turn/validator.mjs",
+      "sha256": "d730d8cdd65ecb101ad17ba84d7a64092a605f3a11b61f211e676297d23ac4dd"
+    }
+  ],
+  "allByteIdentical": true
+}

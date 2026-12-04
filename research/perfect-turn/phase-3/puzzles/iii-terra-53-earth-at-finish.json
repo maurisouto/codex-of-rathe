@@ -1,0 +1,69 @@
+{
+  "id": "iii-terra-53-earth-at-finish",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "terra",
+  "setup": {
+    "assumptions": [
+      "terra-prefinish"
+    ]
+  },
+  "cards": {
+    "c1": "earthlore-surge-red",
+    "c2": "autumns-touch-red",
+    "c3": "autumns-touch-blue",
+    "c4": "wounding-blow-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "redwood-hammer",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "card-buff",
+    "earth-finish",
+    "go-again",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Earth payment enables the owner's boundary action",
+    "explanation": "Budget the Earth buff and attack, then optionally pay the remaining resource before Finish. Created Might grants no damage this turn.",
+    "difficulty": "introductory",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

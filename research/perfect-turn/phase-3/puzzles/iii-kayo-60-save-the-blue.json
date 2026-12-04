@@ -1,0 +1,77 @@
+{
+  "id": "iii-kayo-60-save-the-blue",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "kayo",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "mighty-windup-blue",
+    "c2": "mighty-windup-red",
+    "c3": "riled-up-red",
+    "c4": "lead-the-charge-red",
+    "c5": "wounding-blow-blue",
+    "c6": "snatch-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [
+      "c6"
+    ],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "mandible-claw",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "discard",
+    "go-again",
+    "might",
+    "next-action-point",
+    "on-hit-draw",
+    "pitch-payment",
+    "weapons",
+    "zone-discard",
+    "zone-power",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Discard a stronger card to preserve pitch",
+    "explanation": "Choosing which Windup to discard changes the resource budget. Riled Up and Claw read discard history, never pitch history.",
+    "difficulty": "intermediate",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

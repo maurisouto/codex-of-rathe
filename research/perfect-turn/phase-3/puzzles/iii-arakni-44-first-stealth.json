@@ -1,0 +1,65 @@
+{
+  "id": "iii-arakni-44-first-stealth",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "arakni-solitary-confinement",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "isolate-red",
+    "c2": "brutal-assault-red",
+    "c3": "wounding-blow-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "deck": [],
+    "arsenal": [],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "spiders-bite",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "first-stealth",
+    "opponent-dominate",
+    "pitch-payment",
+    "stealth",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "First qualifying attack, not first action",
+    "explanation": "A stealth opener supplies the AP needed for a stronger finisher; a weapon does not spend the first-stealth allowance.",
+    "difficulty": "introductory",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

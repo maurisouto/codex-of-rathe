@@ -1,0 +1,11 @@
+import * as legacy from './phase-1/engine.mjs';
+import {isExpanded} from './registry.mjs';
+import * as expanded from './phase-2/engine.mjs';
+export const stable=legacy.stable;
+export const totalDamage=legacy.totalDamage;
+export const validate=p=>isExpanded(p)?expanded.validate(p):legacy.validate(p);
+export const load=p=>isExpanded(p)?expanded.load(p):legacy.load(p);
+export const legalActions=s=>s.expanded?expanded.legalActions(s):legacy.legalActions(s);
+export const step=(s,a)=>s.expanded?expanded.step(s,a):legacy.step(s,a);
+export const replay=(p,actions)=>actions.reduce(step,load(p));
+export const outcome=legacy.outcome;

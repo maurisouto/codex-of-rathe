@@ -1,35 +1,57 @@
 import { load, legalActions, step, replay, outcome, totalDamage } from './engine.mjs';
+import {powerInZone} from './phase-3/engine.mjs';
 import { CARDS, HEROES, WEAPONS } from './registry.mjs';
 const {puzzles,certificates}=await fetch('/data.json').then(r=>r.json());
-puzzles.sort((a,b)=>Number(b.versions.schema==='3')-Number(a.versions.schema==='3'));
+puzzles.sort((a,b)=>Number(b.versions.schema)-Number(a.versions.schema));
 const $=id=>document.getElementById(id);
 let puzzle=puzzles[0],state=load(puzzle),certificate=certificates.find(c=>c.id===puzzle.id);
 const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;return el;};
 const label=uid=>uid?`${CARDS[state.cards[uid]].name} [pitch ${CARDS[state.cards[uid]].pitch}; ${uid}]`:'';
-const actionLabel=a=>a.kind==='finish'?'Finish puzzle':a.kind==='close-chain'?'Close combat chain':a.kind==='hero'?`${state.hero==='fai-rising-rebellion'?'Retrieve '+label(a.card)+' (cost '+Math.max(0,3-state.chainLinks.filter(l=>l.talents.includes('Draconic')).length)+' resources)':'Create Embodiment of Lightning (cost 2 resources)'}${a.pitch.length?' • pitch '+a.pitch.map(label).join(', '):''}`:a.kind==='weapon'?`${a.ability==='attack'?'Attack with':a.ability==='load'?'Load':'Activate'} ${CARDS[state.weapon.id].name} (cost ${a.ability==='load'?1:WEAPONS[state.weapon.id].cost} resources)${a.pitch.length?' • pitch '+a.pitch.map(label).join(', '):''}`:a.kind==='kano'?`Activate Kano (3 resources)${a.pitch.length?' • pitch '+a.pitch.map(label).join(', '):''}`:a.kind==='resolve'?`Resolve top layer${a.banish?' • banish top card and gain instant permission':' • no banish'}`:`Play ${label(a.card)}${a.pitch.length?' • pitch '+a.pitch.map(label).join(', '):''}${a.bottom?' • bottom '+label(a.bottom):''}${a.mode?' • mode '+a.mode:''}${a.boost?' • BOOST':''}${a.burn?' • banish graveyard '+label(a.burn):''}`;
-for(const p of puzzles){const option=text('option',`${p.versions.schema==='3'?'[Phase II]':'[Regression]'} ${p.id} — ${p.quality.theme}`);option.value=p.id;$('puzzle').append(option);}
+function actionLabel(a){
+ const pitch=a.pitch?.length?' • pitch '+a.pitch.map(label).join(', '):'';
+ if(a.kind==='finish')return 'Finish puzzle';
+ if(a.kind==='close-chain')return 'Close combat chain';
+ if(a.kind==='resolve-attack')return 'Pass reactions and resolve attack';
+ if(a.kind==='uzuri')return 'Uzuri: banish and reveal '+label(a.card);
+ if(a.kind==='discard')return 'Mighty Windup: discard '+label(a.card)+' to create Might';
+ if(a.kind==='terra-finish')return 'Terra: pay 1 at the assumed pre-Finish boundary (no further attacks)'+pitch;
+ if(a.kind==='puffin')return 'Puffin: tap and destroy Gold → Golden Cog'+(a.crank?' • Crank':' • retain steam');
+ if(a.kind==='kassai')return 'Kassai: banish '+a.cards.map(label).join(', ')+' → next weapon hit creates Gold';
+ if(a.kind==='gold')return 'Gold: pay 2, destroy and draw (go again)'+pitch;
+ if(a.kind==='item')return 'Backup Protocol: pay 2 and destroy '+label(a.item)+' → retrieve '+label(a.card)+pitch;
+ if(a.kind==='io-play')return 'Dash I/O: play '+label(a.card)+' as instant (printed cost + 1 resource)'+pitch;
+ if(a.kind==='hero')return (state.hero==='fai-rising-rebellion'?'Retrieve '+label(a.card)+' (cost '+Math.max(0,3-state.chainLinks.filter(l=>l.talents.includes('Draconic')).length)+' resources)':'Create Embodiment of Lightning (cost 2 resources)')+pitch;
+ if(a.kind==='weapon'){const w=state.weapons?.find(w=>w.uid===a.weapon)??state.weapon;return (a.ability==='load'?'Load ':a.ability==='attack'?'Attack with ':'Activate ')+CARDS[w.id].name+' ['+(a.weapon??'weapon')+']'+pitch;}
+ if(a.kind==='kano')return 'Activate Kano (3 resources)'+pitch;
+ if(a.kind==='resolve')return state.roster?'Resolve item'+(a.crank?' • Crank':' • retain steam'):'Resolve top layer'+(a.banish?' • banish top card and gain instant permission':' • no banish');
+ return 'Play '+label(a.card)+pitch+(a.bottom?' • bottom '+label(a.bottom):'')+(a.mode?' • mode '+a.mode:'')+(a.boost?' • BOOST':'')+(a.burn?' • banish graveyard '+label(a.burn):'')+(state.roster&&CARDS[state.cards[a.card]]?.effects.item?(a.crank?' • Crank':' • retain steam'):'');
+}
+for(const p of puzzles){const option=text('option',`${p.versions.schema==='4'?'[Phase III]':p.versions.schema==='3'?'[Phase II]':'[Regression]'} ${p.id} — ${p.quality.theme}`);option.value=p.id;$('puzzle').append(option);}
 function reset(){puzzle=puzzles.find(p=>p.id===$('puzzle').value);certificate=certificates.find(c=>c.id===puzzle.id);state=load(puzzle);render();}
 $('puzzle').onchange=reset;$('restart').onclick=reset;
-function cardView(uid){
+function cardView(uid,zone){
  const c=CARDS[state.cards[uid]],el=document.createElement('article');
  if(c.art){const img=document.createElement('img');img.src=c.art;img.alt=c.name;img.loading='lazy';img.onerror=()=>img.remove();el.append(img);}
- el.append(text('strong',`${label(uid)} · Cost ${c.cost} · Power ${c.power??'—'}`),text('p',c.text||'No functional abilities.'),text('small',`${c.classes.join(', ')} · ${c.types.join(', ')} · ${c.abilities.map(a=>`${a.id}: ${a.classification}`).join('; ')||'Blank text'}`));return el;
+ el.append(text('strong',`${label(uid)} · Cost ${c.cost} · Power ${c.power??'—'}${state.roster&&c.power!==null?' · effective in '+zone+': '+powerInZone(state,uid,zone):''}`),text('p',c.text||'No functional abilities.'),text('small',`${c.classes.join(', ')} · ${c.types.join(', ')} · ${c.abilities.map(a=>`${a.id}: ${a.classification}`).join('; ')||'Blank text'}`));return el;
 }
 function render(){
- $('brief').replaceChildren(text('h2',CARDS[puzzle.hero].name),text('p',HEROES[puzzle.hero].text),text('p',`${HEROES[puzzle.hero].classification}: ${HEROES[puzzle.hero].semantics}`),text('p',`Objective: ${puzzle.objective.type==='MAXIMUM_DAMAGE'?'maximize total damage':`deal at least ${puzzle.objective.threshold} damage`}. ${puzzle.quality.difficulty} (provisional). All remaining deck cards are known. ${state.weapon?'Signature weapon equipped; no other equipment or items.':'Weaponless Phase I regression fixture.'} ${puzzle.versions.rules}; catalog ${puzzle.versions.catalog}; Open partial-state compatibility only.`));
+ $('brief').replaceChildren(text('h2',CARDS[puzzle.hero].name),text('p',HEROES[puzzle.hero].text),text('p',`${HEROES[puzzle.hero].classification}: ${HEROES[puzzle.hero].semantics}`),text('p',`Objective: ${puzzle.objective.type==='MAXIMUM_DAMAGE'?'maximize total damage':`deal at least ${puzzle.objective.threshold} damage`}. ${puzzle.quality.difficulty} (provisional). All remaining deck cards are known. ${state.roster?'Signature weapon(s) and scoped items only.':state.weapon?'Signature weapon equipped; no other equipment or items.':'Weaponless Phase I regression fixture.'} ${puzzle.versions.rules}; catalog ${puzzle.versions.catalog}; Open partial-state compatibility only.`));
  if(state.weapon){const weapon=CARDS[state.weapon.id];$('brief').append(text('h3',weapon.name),text('p',weapon.text),text('p',`Steam ${state.weapon.steam} · Once-per-turn weapon spent ${state.weapon.used} · Hero activation spent ${state.heroUsed}`));}
+ for(const w of state.weapons??[])$('brief').append(text('h3',CARDS[w.id].name+' ['+w.uid+']'),text('p',CARDS[w.id].text),text('p',`Steam ${w.steam} · Once-per-turn weapon spent ${w.used} · Hero activation spent ${state.heroUsed} · Hero tapped ${state.heroTapped}`));
  const initial=document.createElement('details');initial.append(text('summary','Inspect complete initial state'),text('pre',JSON.stringify(puzzle.initial,null,2)));$('brief').append(initial);
- $('stats').textContent=`Damage ${totalDamage(state)} | AP ${state.actionPoints} | Resources ${state.resources} | Attacks ${state.attacks} | Boosts ${state.boosts} | Next eligible attack +${state.buffs.reduce((a,b)=>a+b,0)} | Pending AP ${state.nextActionPoints} | Physical ${state.physical} | Arcane ${state.arcane??0}`;
- if(state.played)$('stats').textContent+=` | Cards played: attack ${state.played.attack}, non-attack ${state.played.nonAttack}, Lightning ${state.played.lightning} | Earth created ${state.earthMade}`;
+ $('stats').textContent=`Damage ${totalDamage(state)} | AP ${state.actionPoints} | Resources ${state.resources} | Attacks ${state.attacks} | Boosts ${state.boosts} | Next eligible attack +${state.buffs.reduce((a,b)=>a+(typeof b==='number'?b:b.power??0),0)} | Pending AP ${state.nextActionPoints} | Physical ${state.physical} | Arcane ${state.arcane??0}`;
+ if(state.played)$('stats').textContent+=` | Cards played: attack ${state.played.attack}, non-attack ${state.played.nonAttack}, Lightning ${state.played.lightning} | Earth created ${state.earthMade??0}`;
+ if(state.roster)$('stats').textContent+=` | Cranks ${state.counters.crank} | Stealth attacks ${state.counters.stealth} | Draws ${state.drawn} | Six-power discarded ${state.discardedSix} | ${state.pendingAttack?'Reaction Step — attack pending':state.ending?'Pre-Finish boundary — Finish only':'Action window'}`;
  $('actions').replaceChildren();
  for(const a of legalActions(state)){const button=text('button',actionLabel(a));button.dataset.action=JSON.stringify(a);button.onclick=()=>{state=step(state,a);render();};$('actions').append(button);}
  $('zones').replaceChildren();
  for(const zone of ['hand','arsenal','deck','pitch','chain','graveyard','banish']){
   const el=document.createElement('details');el.open=['hand','arsenal'].includes(zone);el.append(text('summary',`${zone} (${state[zone].length})`));
-  for(const uid of state[zone])el.append(cardView(uid));$('zones').append(el);
+  for(const uid of state[zone])el.append(cardView(uid,zone));$('zones').append(el);
  }
- if(state.stack){const stack=document.createElement('details');stack.open=true;stack.append(text('summary','Stack (top last), instant permissions and next-arcane bonuses'),text('pre',JSON.stringify({stack:state.stack,permissions:state.instantPermissions.map(label),nextArcane:state.arcaneBuffs},null,2)));$('zones').append(stack);}
- if(state.chainLinks){const panel=document.createElement('details');panel.open=true;panel.append(text('summary',`Current combat chain: ${state.chainLinks.length} links (${state.chainLinks.filter(l=>l.talents.includes('Draconic')).length} Draconic)`),text('pre',JSON.stringify(state.chainLinks,null,2)));$('zones').append(panel);const tokens=document.createElement('details');tokens.open=true;tokens.append(text('summary',`Tokens (${state.tokens.length})`));for(const t of state.tokens)tokens.append(text('p',`${t.uid}: ${CARDS[t.card].name} — ${CARDS[t.card].text}`));$('zones').append(tokens);}
+ if(state.stack){const stack=document.createElement('details');stack.open=true;stack.append(text('summary','Stack (top last), instant permissions and next-arcane bonuses'),text('pre',JSON.stringify({stack:state.stack,permissions:(state.instantPermissions??[]).map(label),nextArcane:state.arcaneBuffs,pendingAttack:state.pendingAttack},null,2)));$('zones').append(stack);}
+ if(state.chainLinks){const panel=document.createElement('details');panel.open=true;panel.append(text('summary',`Current combat chain: ${state.chainLinks.length} links (${state.chainLinks.filter(l=>l.talents.includes('Draconic')).length} Draconic)`),text('pre',JSON.stringify(state.chainLinks,null,2)));$('zones').append(panel);const tokens=document.createElement('details');tokens.open=true;tokens.append(text('summary',`Tokens (${state.tokens.length})`));for(const t of state.tokens)tokens.append(text('p',`${t.uid}: ${CARDS[t.card].name} — ${CARDS[t.card].text} · Steam ${t.steam??0}`));$('zones').append(tokens);}
+ if(state.roster){const arena=document.createElement('details');arena.open=true;arena.append(text('summary',`Arena items (${state.arena.length})`));for(const item of state.arena)arena.append(text('p',`Steam ${item.steam}`),cardView(item.uid,'arena'));$('zones').append(arena);const modifiers=document.createElement('details');modifiers.append(text('summary','Pending modifiers and delayed effects'),text('pre',JSON.stringify({buffs:state.buffs,goldPending:state.goldPending},null,2)));$('zones').append(modifiers);}
  $('history').replaceChildren(...state.history.map((h,i)=>{const el=document.createElement('details');el.append(text('summary',`${i+1}. ${actionLabel(h.action)}`),text('pre',JSON.stringify(h.events,null,2)));return el;}));
  $('solution').replaceChildren();$('result').textContent='';
  if(state.terminal){

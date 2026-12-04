@@ -147,3 +147,45 @@ resource engine, retrieval loop or rule reading omitted history invalidates curr
 Do not raise limits or drop state fields just to turn UNKNOWN-INCOMPLETE into VERIFIED.
 Mission M's independent Level A authors must work against the delivered frozen Phase II SHA,
 cover at least two new hero/mechanics families, preserve current inputs and record any assistance.
+
+## Phase III authoring (schema 4)
+
+Start from `phase-3/puzzles/` or its `puzzle()` factory, not a legacy regression. Do not edit
+schema-1/2/3 inputs, certificates or `phase-2-baseline/`. Full frozen baselines are executable,
+not candidates for automatic migration. `cli.mjs certify` writes only schema-4 development
+artifacts; `validate path.json` certifies standalone author content without adding it to the
+collection. `check` reproduces all certificates. A complete solve is mandatory: no budgets or
+best-found values may be renamed VERIFIED.
+
+Use exact `ROSTER_WEAPONS` sets (Kassai two distinct Sword UIDs, Kayo one 1H). Assign each real
+card UID once to hand/ordered deck/arsenal/graveyard/arena. Explicitly seed Gold or item steam
+only when the puzzle needs it; the validator limits initial Gold to two, steam to the printed
+entry amount and starting usage/tap flags to false. Start with AP1/RP0. Never seed hidden
+prior-turn offensive effects. Explain the partial-game scenario rather than inventing cards.
+Terra requires `setup.assumptions: ['terra-prefinish']`; all others require `[]`.
+
+Check full catalog text/status, class membership, talents, Open/hero-family metadata and the
+profile-specific exclusions. Multi-class membership is OR, not requiring every class of a
+card to match. Do not add Reprise even as pitch/grave material. Dash I/O's allowed pool is
+Backup RED/BLU and Mini Forcefield; no Grenade. Uzuri's isolated pool excludes Prowl, modal,
+item and unresolved on-attack text. Might created this turn never buffs current damage.
+Kayo uses effective non-chain power for a real Windup discard; a pitch is not a discard.
+
+Level A: change only complete puzzle content using the current registered pool and mechanics;
+include explanatory difficulty/theme, a real sequencing/resource tradeoff and an observable
+losing line. Reproduce CLI certificate and trace in the UI. Level B: add an exact full-text
+identity using existing primitives; prove INVALID before / VERIFIED after with engine/solver/
+validation/permission hashes unchanged, as in `phase-3/level-b.json` (yellow Isolate).
+Level C: any new timing, zone, recurring-resource or replacement behavior requires tests,
+finite-bound analysis, version/fingerprint update and separate review. Do not generalize Uzuri
+or item logic just to admit an unneeded card.
+
+Run `node --test research/perfect-turn/phase-3/engine.test.mjs` plus all earlier suites;
+`node research/perfect-turn/cli.mjs check` and the dynamic browser smoke. The server refuses
+stale certificates. `phase-3/quality.mjs` records whole legal losing-line witnesses; they do not
+prove the first alternative alone forces a loss. Near-duplicate signals require human review.
+Technical status is separate from `PENDING_PO` quality and independent review.
+
+The independent Stage H authoring experiment (four Level A puzzles across at least three new
+heroes and more than one new mechanic family) is intentionally NOT performed by the author.
+The PO coordinates it and Stage I after this handoff. No such cases are counted among the 21.

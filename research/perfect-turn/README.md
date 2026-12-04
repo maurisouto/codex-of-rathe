@@ -4,9 +4,13 @@
 accounts, database tables or existing minigames are changed. Mission C evidence and its bounded correction are recorded in
 [CORRECTIONS.md](./CORRECTIONS.md); PO quality approval remains pending; technical certification is not independent approval or a launch recommendation.
 
-Current Phase II status and engineering report: [REPORT.md#phase-ii-expanded-mechanics](./REPORT.md#phase-ii-expanded-mechanics).
-The collection now contains **24 equipped puzzles plus 15 frozen Phase I regressions**.
-Original certificates and runtime are preserved; `certify` writes only `phase-2/` outputs.
+Current status: [Phase III report](./REPORT.md#phase-iii-hero-expansion),
+[Phase III rules](./RULES.md#phase-iii--pt-roster-04-schema-4). **64 certified inputs**:
+43 frozen Phase I/II cases (including Mission M's four independent cases) plus 21 Phase III
+cases, three each for Arakni, Puffin, Kassai, Terra, Dash I/O, Kayo and isolated Uzuri.
+Oldhim is deferred. Research results are not production approval; the PO coordinates the
+independent Phase III authoring/review separately. No production imports or services are added.
+`certify` writes only `phase-3/`; schemas 1–3 run their byte-frozen `phase-2-baseline/` runtime.
 
 ## Run locally
 
@@ -14,13 +18,13 @@ Requires Node **22.4+** (measured on 24.22.1), repository dependencies from `npm
 From the repository root:
 
 ```sh
-node research/perfect-turn/phase-2/catalog-build.mjs
+node research/perfect-turn/phase-3/catalog-build.mjs
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs
-PORT=4191 node research/perfect-turn/serve.mjs
+node --test research/perfect-turn/engine.test.mjs research/perfect-turn/kano.test.mjs research/perfect-turn/mission-c/authoring.test.mjs research/perfect-turn/phase-2/engine.test.mjs research/perfect-turn/mission-m/review.test.mjs research/perfect-turn/phase-3/engine.test.mjs
+PORT=4213 node research/perfect-turn/serve.mjs
 ```
 
-Open **http://127.0.0.1:4191**. `PORT` changes the loopback-only port. Select the Phase II library (24 cases) or the preserved regression fixtures (15 cases)
+Open **http://127.0.0.1:4213**. `PORT` changes the loopback-only port. Select Phase III (21), Phase II (28) or Phase I regression (15)
 puzzles, inspect cards/ordered deck and choose play/payment buttons. Finish to evaluate the
 objective and reveal a reference trace; Restart restores the initial state. Card art is remote
 TCGplayer imagery selected from catalog printing metadata; readable text remains if it fails.
@@ -31,7 +35,7 @@ To regenerate technical certificates after intentional content/implementation ch
 ```sh
 node research/perfect-turn/cli.mjs certify > /tmp/perfect-turn-certification.json
 node research/perfect-turn/cli.mjs check > /tmp/perfect-turn-check.json
-node research/perfect-turn/benchmark.mjs > research/perfect-turn/phase-2/benchmark.json
+node research/perfect-turn/benchmark.mjs > research/perfect-turn/phase-3/benchmark.json
 ```
 
 Both solver runs, every saved reference replay and certificate fingerprints must pass. Source
@@ -42,7 +46,7 @@ The startup server rejects stale certificates; restart after changing research f
 Optional browser regression, with a local Chrome remote-debugging endpoint (default 9337):
 
 ```sh
-PERFECT_TURN_URL=http://127.0.0.1:4191 node research/perfect-turn/browser-smoke.mjs > /tmp/perfect-turn-browser.json
+PERFECT_TURN_URL=http://127.0.0.1:4213 node research/perfect-turn/browser-smoke.mjs > /tmp/perfect-turn-browser.json
 ```
 
 Override `PERFECT_TURN_URL` / `PERFECT_TURN_CDP` as needed. This plays all saved reference
@@ -65,7 +69,7 @@ to `/tmp/perfect-turn-prototype.png`. It opens and disposes only its own browser
 - `evidence/quality-signals.json`: near-duplicate indicators, not quality approval.
 - `evidence/benchmark.json` / `browser.json`: measured performance and UI results.
 
-## Phase I ownership and delivery (historical)
+## Earlier ownership and delivery (historical)
 
 Assigned worktree `/tmp/rathe-perfect-turn`, branch `research/perfect-turn-feasibility`, base
 `6dc8c59a105b80ef12f67ca31bfb9d35317581f5`. Implementation did not invoke a reviewer; the PO coordinated Mission C separately. No push, PR, merge or deploy. Mission C independently authored four Level A puzzles, now integrated with the original
@@ -94,3 +98,12 @@ puzzles are intentionally pending; 24 + 4 would make 28 equipped cases, within t
 Current worktree: `/tmp/rathe-perfect-turn-2`; branch `research/perfect-turn-expanded-mechanics`,
 base `7874c339487ce7479366847589299ae925ff34dd`. Engineering D–L is local only; independent
 Phase II review/authoring and publication remain PO-controlled.
+
+## Phase III local handoff
+
+Worktree `/tmp/rathe-perfect-turn-3`; branch `research/perfect-turn-phase-3-hero-expansion`,
+base `01fa00e18fb69035383b28fda0a2bfe0bc13d081`. See `phase-3/` for exact certificates,
+materialized inputs, baseline source manifest, Level B proof, test/browser/benchmark and quality
+records. The report and rules explain the narrowed item pool, real replacement window,
+effective Kayo discard power and Might's next-turn limit. All verification is local; publication,
+independent Stage H authoring, Stage I review and merge/deploy remain with the PO.

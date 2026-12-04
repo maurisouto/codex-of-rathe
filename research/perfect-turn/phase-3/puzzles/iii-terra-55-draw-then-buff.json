@@ -1,0 +1,77 @@
+{
+  "id": "iii-terra-55-draw-then-buff",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "terra",
+  "setup": {
+    "assumptions": [
+      "terra-prefinish"
+    ]
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "snatch-red",
+    "c3": "earthlore-surge-red",
+    "c4": "earthlore-surge-blue",
+    "c5": "autumns-touch-blue",
+    "c6": "brutal-assault-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [
+      "c6"
+    ],
+    "graveyard": [],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "redwood-hammer",
+        "steam": 0,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": []
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "card-buff",
+    "earth-finish",
+    "go-again",
+    "next-action-point",
+    "on-hit-draw",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "A drawn Earth card funds the final sequence",
+    "explanation": "Bank AP for Snatch, then allocate the draw between payment and attack buffs. The end-boundary Might remains observable, not a next-turn objective.",
+    "difficulty": "advanced",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}

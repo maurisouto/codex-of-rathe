@@ -1,0 +1,80 @@
+{
+  "id": "iii-puffin-48-retrieve-or-play",
+  "version": 1,
+  "versions": {
+    "schema": "4",
+    "rules": "pt-roster-0.4",
+    "engine": "0.4.0",
+    "registry": "0.4.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-3"
+  },
+  "hero": "puffin",
+  "setup": {
+    "assumptions": []
+  },
+  "cards": {
+    "c1": "backup-protocol-red-red",
+    "c2": "zero-to-sixty-red",
+    "c3": "zipper-hit-blue",
+    "c4": "zero-to-sixty-red",
+    "c5": "zipper-hit-red",
+    "c6": "throttle-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "deck": [
+      "c4",
+      "c5"
+    ],
+    "arsenal": [],
+    "graveyard": [
+      "c6"
+    ],
+    "arena": [],
+    "resources": 0,
+    "actionPoints": 1,
+    "weapons": [
+      {
+        "uid": "w1",
+        "id": "teklo-plasma-pistol",
+        "steam": 1,
+        "used": false
+      }
+    ],
+    "heroUsed": false,
+    "heroTapped": false,
+    "tokens": [
+      {
+        "uid": "gold-1",
+        "card": "gold",
+        "steam": 0
+      }
+    ]
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "boost",
+    "crank",
+    "crank-second",
+    "items",
+    "pitch-payment",
+    "weapons",
+    "zones"
+  ],
+  "quality": {
+    "theme": "The drawn attack can become payment",
+    "explanation": "Backup Protocol moves a real red attack from graveyard; compare paying for that larger attack with playing the card drawn by the second Crank.",
+    "difficulty": "intermediate",
+    "risk": "A legal but mistimed payment, card play or activation can lose a later attack. Token creation alone is not damage.",
+    "approval": "PENDING_PO"
+  }
+}
