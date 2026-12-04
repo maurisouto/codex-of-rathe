@@ -1,0 +1,405 @@
+{
+  "base": "3d708b5f4a10491374db7225e05facec50b7f2aa",
+  "scope": "Read-only audit and complete terminal frontiers, not new puzzles or certificates.",
+  "terraBug": false,
+  "kassaiOnceBug": false,
+  "weightsUnchanged": {
+    "might": {
+      "classification": "ACTIVE",
+      "weight": 1
+    },
+    "gold": {
+      "classification": "ACTIVE",
+      "weight": 1
+    },
+    "golden-cog": {
+      "classification": "ACTIVE",
+      "weight": 1
+    }
+  },
+  "pools": {
+    "kassai": [
+      {
+        "id": "raging-onslaught-red",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "command-and-conquer-red",
+        "effects": {},
+        "text": "Defense reaction cards can't be played this chain link. When this hits a hero, destroy all cards in their arsenal."
+      },
+      {
+        "id": "lead-the-charge-red",
+        "effects": {
+          "goAgain": true,
+          "nextActionPoint": true
+        },
+        "text": "The next time you play an action card with cost 0 or greater this turn, gain 1 action point.\n\n**Go again**"
+      },
+      {
+        "id": "nimblism-red",
+        "effects": {
+          "goAgain": true,
+          "nextBuff": true
+        },
+        "text": "The next attack action card with cost 1 or less you play this turn gains +3{p}.\n\n**Go again**"
+      },
+      {
+        "id": "snatch-blue",
+        "effects": {
+          "drawOnHit": true
+        },
+        "text": "When this hits, draw a card."
+      },
+      {
+        "id": "snatch-red",
+        "effects": {
+          "drawOnHit": true
+        },
+        "text": "When this hits, draw a card."
+      },
+      {
+        "id": "snatch-yellow",
+        "effects": {
+          "drawOnHit": true
+        },
+        "text": "When this hits, draw a card."
+      },
+      {
+        "id": "wounding-blow-blue",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "wounding-blow-red",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "wounding-blow-yellow",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "brutal-assault-blue",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "brutal-assault-red",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "brutal-assault-yellow",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "draw-swords-blue",
+        "effects": {
+          "warriorBuff": 1,
+          "draw": true,
+          "goAgain": true
+        },
+        "text": "Your next Warrior attack this turn gets +1{p}.\n\nDraw a card.\n\n**Go again**"
+      },
+      {
+        "id": "draw-swords-red",
+        "effects": {
+          "warriorBuff": 3,
+          "draw": true,
+          "goAgain": true
+        },
+        "text": "Your next Warrior attack this turn gets +3{p}.\n\nDraw a card.\n\n**Go again**"
+      },
+      {
+        "id": "draw-swords-yellow",
+        "effects": {
+          "warriorBuff": 2,
+          "draw": true,
+          "goAgain": true
+        },
+        "text": "Your next Warrior attack this turn gets +2{p}.\n\nDraw a card.\n\n**Go again**"
+      },
+      {
+        "id": "driving-blade-blue",
+        "effects": {
+          "driving": 1,
+          "goAgain": true
+        },
+        "text": "Your next weapon attack this turn gains +1{p} and **go again**.\n\n**Go again**"
+      },
+      {
+        "id": "driving-blade-red",
+        "effects": {
+          "driving": 3,
+          "goAgain": true
+        },
+        "text": "Your next weapon attack this turn gains +3{p} and **go again**.\n\n**Go again**"
+      },
+      {
+        "id": "driving-blade-yellow",
+        "effects": {
+          "driving": 2,
+          "goAgain": true
+        },
+        "text": "Your next weapon attack this turn gains +2{p} and **go again**.\n\n**Go again**"
+      },
+      {
+        "id": "hit-and-run-blue",
+        "effects": {
+          "hitRun": 1,
+          "goAgain": true
+        },
+        "text": "Your next weapon attack this turn gains **go again**.\n\nIf you have attacked with a weapon this turn, your next attack this turn gains +1{p}.\n\n**Go again**"
+      },
+      {
+        "id": "hit-and-run-red",
+        "effects": {
+          "hitRun": 3,
+          "goAgain": true
+        },
+        "text": "Your next weapon attack this turn gains **go again**.\n\nIf you have attacked with a weapon this turn, your next attack this turn gains +3{p}.\n\n**Go again**"
+      },
+      {
+        "id": "hit-and-run-yellow",
+        "effects": {
+          "hitRun": 2,
+          "goAgain": true
+        },
+        "text": "Your next weapon attack this turn gains **go again**.\n\nIf you have attacked with a weapon this turn, your next attack this turn gains +2{p}.\n\n**Go again**"
+      }
+    ],
+    "arakni": [
+      {
+        "id": "raging-onslaught-red",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "command-and-conquer-red",
+        "effects": {},
+        "text": "Defense reaction cards can't be played this chain link. When this hits a hero, destroy all cards in their arsenal."
+      },
+      {
+        "id": "lead-the-charge-red",
+        "effects": {
+          "goAgain": true,
+          "nextActionPoint": true
+        },
+        "text": "The next time you play an action card with cost 0 or greater this turn, gain 1 action point.\n\n**Go again**"
+      },
+      {
+        "id": "nimblism-red",
+        "effects": {
+          "goAgain": true,
+          "nextBuff": true
+        },
+        "text": "The next attack action card with cost 1 or less you play this turn gains +3{p}.\n\n**Go again**"
+      },
+      {
+        "id": "snatch-blue",
+        "effects": {
+          "drawOnHit": true
+        },
+        "text": "When this hits, draw a card."
+      },
+      {
+        "id": "snatch-red",
+        "effects": {
+          "drawOnHit": true
+        },
+        "text": "When this hits, draw a card."
+      },
+      {
+        "id": "snatch-yellow",
+        "effects": {
+          "drawOnHit": true
+        },
+        "text": "When this hits, draw a card."
+      },
+      {
+        "id": "wounding-blow-blue",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "wounding-blow-red",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "wounding-blow-yellow",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "brutal-assault-blue",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "brutal-assault-red",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "brutal-assault-yellow",
+        "effects": {},
+        "text": ""
+      },
+      {
+        "id": "isolate-blue",
+        "effects": {
+          "stealth": true
+        },
+        "text": "**Stealth**\n\n**Dominate**"
+      },
+      {
+        "id": "isolate-red",
+        "effects": {
+          "stealth": true
+        },
+        "text": "**Stealth**\n\n**Dominate**"
+      },
+      {
+        "id": "isolate-yellow",
+        "effects": {
+          "stealth": true
+        },
+        "text": "**Stealth**\n\n**Dominate**"
+      },
+      {
+        "id": "prowl-blue",
+        "effects": {
+          "stealth": true,
+          "prowl": true
+        },
+        "text": "**Stealth**\n\nThe next attack with **stealth** you play this combat chain gains +1{p}."
+      },
+      {
+        "id": "prowl-red",
+        "effects": {
+          "stealth": true,
+          "prowl": true
+        },
+        "text": "**Stealth**\n\nThe next attack with **stealth** you play this combat chain gains +1{p}."
+      },
+      {
+        "id": "prowl-yellow",
+        "effects": {
+          "stealth": true,
+          "prowl": true
+        },
+        "text": "**Stealth**\n\nThe next attack with **stealth** you play this combat chain gains +1{p}."
+      }
+    ]
+  },
+  "frontiers": [
+    {
+      "id": "iii-kassai-50-draw-discount",
+      "states": 1300,
+      "frontier": [
+        {
+          "generatedTokens": 0,
+          "maximumDamage": 10,
+          "valueAtUnitWeights": 10
+        }
+      ]
+    },
+    {
+      "id": "iii-kassai-51-next-weapon-hit",
+      "states": 2762,
+      "frontier": [
+        {
+          "generatedTokens": 0,
+          "maximumDamage": 8,
+          "valueAtUnitWeights": 8
+        },
+        {
+          "generatedTokens": 1,
+          "maximumDamage": 10,
+          "valueAtUnitWeights": 11
+        }
+      ]
+    },
+    {
+      "id": "iii-kassai-52-keep-the-blue-action",
+      "states": 833,
+      "frontier": [
+        {
+          "generatedTokens": 0,
+          "maximumDamage": 12,
+          "valueAtUnitWeights": 12
+        }
+      ]
+    },
+    {
+      "id": "iii-terra-53-earth-at-finish",
+      "states": 193,
+      "frontier": [
+        {
+          "generatedTokens": 0,
+          "maximumDamage": 12,
+          "valueAtUnitWeights": 12
+        },
+        {
+          "generatedTokens": 1,
+          "maximumDamage": 12,
+          "valueAtUnitWeights": 13
+        }
+      ]
+    },
+    {
+      "id": "iii-terra-54-pay-earth-to-hammer",
+      "states": 205,
+      "frontier": [
+        {
+          "generatedTokens": 0,
+          "maximumDamage": 10,
+          "valueAtUnitWeights": 10
+        },
+        {
+          "generatedTokens": 1,
+          "maximumDamage": 10,
+          "valueAtUnitWeights": 11
+        }
+      ]
+    },
+    {
+      "id": "iii-terra-55-draw-then-buff",
+      "states": 613,
+      "frontier": [
+        {
+          "generatedTokens": 0,
+          "maximumDamage": 15,
+          "valueAtUnitWeights": 15
+        },
+        {
+          "generatedTokens": 1,
+          "maximumDamage": 15,
+          "valueAtUnitWeights": 16
+        }
+      ]
+    },
+    {
+      "id": "iii-kassai-67-complete-the-grave-cost",
+      "states": 1183,
+      "frontier": [
+        {
+          "generatedTokens": 0,
+          "maximumDamage": 8,
+          "valueAtUnitWeights": 8
+        },
+        {
+          "generatedTokens": 1,
+          "maximumDamage": 10,
+          "valueAtUnitWeights": 11
+        }
+      ]
+    }
+  ],
+  "conclusion": "No new Kassai/Arakni value input. At most one generated Gold of weight1 cannot strictly outweigh an integer damage sacrifice. Arakni has no legal card/hero token source."
+}

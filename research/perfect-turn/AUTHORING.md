@@ -218,3 +218,11 @@ the gross-generation assumption and possible residual-value alternatives. A weig
 must bump the value profile/weight version and invalidate only value certificates. New actions
 or token families are Level C and outside this experiment. Run every earlier test suite plus
 `value/value.test.mjs`, CLI check and the prototype smoke. Independent review remains PO-led.
+
+Follow-up feasibility note: [Terra/Kassai/Arakni audit](./value/FOLLOW-UP-AUDIT.md) confirms the
+one-RP/one-Might Terra hero boundary separately from Windup tokens. Do not interpret pitch
+payment alternatives as repeated trigger resolutions. With Gold weight1 and at most one Gold,
+Kassai cannot strictly prefer a damage-sacrificing line over its integer damage maximum; at
+best it ties. Arakni has no supported token source. Do not force either hero into schema5 or
+change weights/tie-breaks to manufacture a case. The canonical value library still has one
+Terra puzzle; these negative findings do not authorize new mechanics or content.

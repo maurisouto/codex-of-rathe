@@ -657,3 +657,26 @@ Conclusion: a real Terra tradeoff is demonstrated under the owner's simple weigh
 residual versus gross credit, life/other-token semantics and any expansion to other heroes are
 future product decisions. Quality/independent review remains pending with the PO. No publication,
 review request, merge or deploy was performed; this is one additional local experimental commit.
+
+## Follow-up: Terra rules limit and Kassai / Arakni value feasibility
+
+Audited on base `3d708b5`; [full evidence and source/test references](./value/FOLLOW-UP-AUDIT.md).
+Terra was already limited to one hero trigger, exactly one RP and one Might, followed only by
+Finish. Alternative pitch choices do not repeat resolution. Windup creation remains independent.
+Kassai also already limits both its action and its next-weapon-hit Gold to once. No engine bug,
+material correction, recertification or changed maximum was found.
+
+No Kassai value puzzle was forced: its only generated value token is one Gold worth1. With
+integer damage and M the damage maximum, any sacrificed-damage line has D<=M-1 and D+Gold<=M;
+it can at best tie, not strictly beat, the damage optimum. The existing cases 51/67 already gain
+both damage and Gold; they do not satisfy the requested sacrifice tradeoff. The legal 22-card
+Action pool has no extra token source. Weights and Terra-only value permissions stay unchanged.
+Arakni's legal 19-card Action pool and hero/weapon have no compatible token source; draw/AP/Go
+Again are not separate value contributions under v0.1. No Arakni content or mechanism is added.
+
+Only audit documentation, tests and evidence are added. All 69 existing inputs/proofs stay
+byte-identical; Terra53/54/55 remain12/10/15 damage and value69 remains11 (9 damage +2 Might,
+exactly one from Terra). The full suite and CLI verification are recorded under `value/follow-up/`.
+
+Follow-up final checks: **124/124 tests**, **69/69 CLI VERIFIED**. All existing puzzle bytes,
+certificate bytes, maxima, search counts and traces remain unchanged.
