@@ -120,3 +120,13 @@ rathe-revision ran its own HTTP checks on `/puzzles`: 71 briefs, `progress` null
 - `next build`: passes.
 - The full browser playtest above passes again at 390 and 1280.
 - `git diff c36b14a -- research/perfect-turn/` is empty.
+
+### Round 2 — `08c76f0`, accumulated diff `a909d2c..08c76f0`: READY TO MERGE
+
+rathe-revision reproduced both scenarios on the fixed component.
+
+- A retry after a network failure resends the original request.
+- After a restart, the new run accepts moves with its own run ID and revision 0.
+- A 503 on the restore GET offers to retry that same GET and recovers the result without starting another run.
+
+Its checks also passed: 18/18 focused web tests and 76/76 engine equivalence and runtime-boundary tests, including the 71 puzzle cases. It found no new blockers in the accumulated diff. The commit recording this verdict changes only this document.
