@@ -1,0 +1,58 @@
+{
+  "id": "kano-14-flare-cascade",
+  "version": 1,
+  "versions": {
+    "schema": "2",
+    "rules": "pt-offense-kano-0.2",
+    "engine": "0.2.0",
+    "registry": "0.2.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "kano-dracai-of-aether",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "aether-flare-red",
+    "c2": "zap-blue",
+    "c3": "scalding-rain-blue",
+    "c4": "voltic-bolt-blue",
+    "c5": "aether-flare-red",
+    "c6": "zap-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6"
+    ],
+    "arsenal": [],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "arcane",
+    "kano-instant",
+    "next-arcane",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Amplification attaches to the next played card",
+    "difficulty": "advanced",
+    "explanation": "Resolve the first Flare before announcing the second, then resolve that Flare before announcing Zap.",
+    "risk": "Losing tempo or pitching a key attack lowers damage.",
+    "approval": "PENDING_PO"
+  }
+}

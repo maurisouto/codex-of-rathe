@@ -1,0 +1,54 @@
+{
+  "id": "ira-01-finish-last",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "ira-crimson-haze",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "head-jab-red",
+    "c2": "head-jab-blue",
+    "c3": "snatch-red",
+    "c4": "wounding-blow-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [],
+    "arsenal": [],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "go-again",
+    "ira-second",
+    "on-hit-draw",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Preserve the action chain",
+    "difficulty": "introductory",
+    "explanation": "Use both go-again attacks before a finisher. Ira counts attacks, not the cards remaining in hand.",
+    "risk": "Losing tempo or pitching a key attack lowers damage.",
+    "approval": "PENDING_PO"
+  }
+}

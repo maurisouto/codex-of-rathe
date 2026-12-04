@@ -1,0 +1,116 @@
+{
+  "boundaryProbes": [
+    {
+      "name": "numeric-id",
+      "status": "INVALID",
+      "errors": [
+        "Invalid identity/version."
+      ]
+    },
+    {
+      "name": "inherited-hero",
+      "status": "INVALID",
+      "errors": [
+        "Unsupported/changed hero or legality."
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "ira-01-finish-last",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "states": 30,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "6eb1ef465b0f1a7780986c90b1bb5e9e609b3a1366298817ca877d9dd5337d0f"
+    },
+    {
+      "id": "ira-02-blue-budget",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 64,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "07909d614654e1d525ceaeea6dd9eb6bce9fc8542e093cef81369de426c7d0ce"
+    },
+    {
+      "id": "ira-03-borrowed-tempo",
+      "status": "VERIFIED",
+      "maximum": 11,
+      "states": 70,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "892abc7e62d05218aa826faf188192c6b92e00651ba9bce20fc391c66619a139"
+    },
+    {
+      "id": "ira-04-strike-fork",
+      "status": "VERIFIED",
+      "maximum": 14,
+      "states": 102,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "20ea1035f4ba4bbcfff07afb935aa2affd98ed78f819d245599bcdcfb92066c5"
+    },
+    {
+      "id": "dash-05-mixed-fuel",
+      "status": "VERIFIED",
+      "maximum": 9,
+      "states": 86,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "25c73e327937bded899c3655b1d31ed235ec60aaa842ccc1fde02e83f5407f14"
+    },
+    {
+      "id": "dash-06-velocity-gate",
+      "status": "VERIFIED",
+      "maximum": 22,
+      "states": 266,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "afcab711caa6fe85e9978ccc62a7d154a30db82eaaae1e9230ade66a5617fd67"
+    },
+    {
+      "id": "dash-07-draw-or-burn",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 114,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "004c4da5af43580714343ae6ce6cbbc0f29329c7a5ebf647b2297aa4b150e59e"
+    },
+    {
+      "id": "dash-08-neutralized-pressure",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 80,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "9471babc58eac86a30d7cf1b4a9c94cfe24692d9dc167ca659a61665cc2eaff9"
+    },
+    {
+      "id": "ira-09-empty-library-refund",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 412,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "6c82bb7dcf6bd3f163782be4d7b7de7d8138f31f84979144d0f25310ac3d66f2"
+    },
+    {
+      "id": "ira-10-buff-beyond-the-toll",
+      "status": "VERIFIED",
+      "maximum": 16,
+      "states": 442,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "60ec37ed5ec2b760346617eef7016be8c81e34d9613029ff15d8a347f2256083"
+    },
+    {
+      "id": "dash-11-clear-the-draw",
+      "status": "VERIFIED",
+      "maximum": 17,
+      "states": 514,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "b8e0b7c39c1e15e2cb11c54cf95c5d8374e3540ab2685f509451d663383446e1"
+    },
+    {
+      "id": "ira-12-draw-fuel-late",
+      "status": "VERIFIED",
+      "maximum": 13,
+      "states": 896,
+      "implementationHash": "ace2588a950f9214b9c2e572ae73c8a0b68e56546593e1c906a2b60811e882e4",
+      "inputHash": "61d51b0cb9a19a95ddca6537f0756c4d1e5e27b3b7d0ad51db1fb5be0f767ff7"
+    }
+  ]
+}

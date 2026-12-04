@@ -1,0 +1,1255 @@
+[
+  {
+    "puzzle": {
+      "id": "ira-09-empty-library-refund",
+      "version": 1,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "hero": "ira-crimson-haze",
+      "setup": {
+        "dashItem": "declined"
+      },
+      "cards": {
+        "c1": "lead-the-charge-red",
+        "c2": "enlightened-strike-red",
+        "c3": "nimblism-red",
+        "c4": "head-jab-red",
+        "c5": "wounding-blow-red"
+      },
+      "initial": {
+        "hand": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "deck": [],
+        "arsenal": [
+          "c5"
+        ],
+        "resources": 0,
+        "actionPoints": 1
+      },
+      "objective": {
+        "type": "MAXIMUM_DAMAGE",
+        "threshold": null
+      },
+      "requiredMechanics": [
+        "action-points",
+        "attack",
+        "attack-draw",
+        "bottom-cost",
+        "go-again",
+        "ira-second",
+        "modal",
+        "next-action-point",
+        "next-power",
+        "pitch-payment",
+        "zones"
+      ],
+      "quality": {
+        "theme": "Recover the additional cost as a live attack",
+        "difficulty": "advanced",
+        "explanation": "With an empty library, Enlightened Strike can draw back its bottomed card. Lead the Charge makes that draw usable; compare draw mode against the tempting power mode.",
+        "risk": "Choosing power rather than refunding Head Jab can lose one damage; omitting tempo strands the recovered attack.",
+        "approval": "PENDING_PO"
+      }
+    },
+    "certificate": {
+      "id": "ira-09-empty-library-refund",
+      "inputHash": "b35490276cfff23b72af64f522b7321d6fb0cb2f1b7af8ab3a121c99284763b1",
+      "implementationHash": "529762b2e276ea628bd3a30233c4567f1c8888ed9352fe50104e5008828bfd4a",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "status": "VERIFIED",
+      "complete": true,
+      "reason": null,
+      "maximum": 16,
+      "bestFound": 16,
+      "solutions": [
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": "draw",
+            "bottom": "c3",
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": "draw",
+            "bottom": "c3",
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": "draw",
+            "bottom": "c4",
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      ],
+      "optimalCount": 14,
+      "states": 412,
+      "leaves": 206,
+      "terminalScores": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "elapsedMs": 35.191,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 6
+      },
+      "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+      "technical": "CERTIFIED",
+      "approval": "PENDING_PO",
+      "quality": {
+        "theme": "Recover the additional cost as a live attack",
+        "difficulty": "advanced",
+        "explanation": "With an empty library, Enlightened Strike can draw back its bottomed card. Lead the Charge makes that draw usable; compare draw mode against the tempting power mode.",
+        "risk": "Choosing power rather than refunding Head Jab can lose one damage; omitting tempo strands the recovered attack.",
+        "approval": "PENDING_PO",
+        "distinctTerminalScores": 15,
+        "bestSuboptimalDamage": 15
+      }
+    },
+    "overlaps": []
+  },
+  {
+    "puzzle": {
+      "id": "dash-10-arsenal-or-draw",
+      "version": 1,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "hero": "dash-inventor-extraordinaire",
+      "setup": {
+        "dashItem": "declined"
+      },
+      "cards": {
+        "c1": "lead-the-charge-red",
+        "c2": "zero-to-sixty-red",
+        "c3": "snatch-red",
+        "c4": "throttle-blue",
+        "c5": "zipper-hit-red",
+        "c6": "zero-to-sixty-blue",
+        "c7": "throttle-red"
+      },
+      "initial": {
+        "hand": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "deck": [
+          "c5",
+          "c6"
+        ],
+        "arsenal": [
+          "c7"
+        ],
+        "resources": 0,
+        "actionPoints": 1
+      },
+      "objective": {
+        "type": "MAXIMUM_DAMAGE",
+        "threshold": null
+      },
+      "requiredMechanics": [
+        "action-points",
+        "attack",
+        "boost",
+        "dash-setup",
+        "go-again",
+        "next-action-point",
+        "on-hit-draw",
+        "pitch-payment",
+        "zones"
+      ],
+      "quality": {
+        "theme": "A tempting draw competes with the arsenal finisher",
+        "difficulty": "advanced",
+        "explanation": "The powerful card on top need not be drawn. Compare spending the banked action point on Snatch against preserving resources and two successful boosts for the arsenal attack.",
+        "risk": "Drawing the red Zipper Hit can crowd out the six-power arsenal attack or exhaust tempo.",
+        "approval": "PENDING_PO"
+      }
+    },
+    "certificate": {
+      "id": "dash-10-arsenal-or-draw",
+      "inputHash": "299214e8acdf37e9fe5b43a38d0077c72809c801b37bf9417f177b42513f37a0",
+      "implementationHash": "529762b2e276ea628bd3a30233c4567f1c8888ed9352fe50104e5008828bfd4a",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "status": "VERIFIED",
+      "complete": true,
+      "reason": null,
+      "maximum": 15,
+      "bestFound": 15,
+      "solutions": [
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [
+              "c2"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c7",
+            "pitch": [
+              "c4"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [
+              "c4"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c7",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c7",
+            "pitch": [
+              "c2",
+              "c4"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c5",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      ],
+      "optimalCount": 4,
+      "states": 390,
+      "leaves": 195,
+      "terminalScores": [
+        0,
+        4,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "elapsedMs": 25.194,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 8
+      },
+      "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+      "technical": "CERTIFIED",
+      "approval": "PENDING_PO",
+      "quality": {
+        "theme": "A tempting draw competes with the arsenal finisher",
+        "difficulty": "advanced",
+        "explanation": "The powerful card on top need not be drawn. Compare spending the banked action point on Snatch against preserving resources and two successful boosts for the arsenal attack.",
+        "risk": "Drawing the red Zipper Hit can crowd out the six-power arsenal attack or exhaust tempo.",
+        "approval": "PENDING_PO",
+        "distinctTerminalScores": 10,
+        "bestSuboptimalDamage": 14
+      }
+    },
+    "overlaps": [
+      {
+        "id": "dash-07-draw-or-burn",
+        "value": 0.8571428571428571
+      }
+    ]
+  },
+  {
+    "puzzle": {
+      "id": "dash-11-clear-the-draw",
+      "version": 1,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "hero": "dash-inventor-extraordinaire",
+      "setup": {
+        "dashItem": "declined"
+      },
+      "cards": {
+        "c1": "lead-the-charge-red",
+        "c2": "snatch-red",
+        "c3": "zero-to-sixty-red",
+        "c4": "throttle-blue",
+        "c5": "zero-to-sixty-yellow",
+        "c6": "zipper-hit-red",
+        "c7": "zero-to-sixty-blue",
+        "c8": "throttle-red",
+        "c9": "zipper-hit-yellow"
+      },
+      "initial": {
+        "hand": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "deck": [
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "arsenal": [
+          "c9"
+        ],
+        "resources": 0,
+        "actionPoints": 1
+      },
+      "objective": {
+        "type": "MINIMUM_DAMAGE",
+        "threshold": 16
+      },
+      "requiredMechanics": [
+        "action-points",
+        "attack",
+        "boost",
+        "dash-setup",
+        "go-again",
+        "next-action-point",
+        "on-hit-draw",
+        "pitch-payment",
+        "zones"
+      ],
+      "quality": {
+        "theme": "Choose what Snatch draws by boosting first",
+        "difficulty": "advanced",
+        "explanation": "Boost away the weaker top attack before drawing the stronger one with Snatch. The blue pitch can fund both Zipper Hits.",
+        "risk": "Drawing the yellow Zero to Sixty first produces a weaker attacking hand.",
+        "approval": "PENDING_PO"
+      }
+    },
+    "certificate": {
+      "id": "dash-11-clear-the-draw",
+      "inputHash": "b8e0b7c39c1e15e2cb11c54cf95c5d8374e3540ab2685f509451d663383446e1",
+      "implementationHash": "529762b2e276ea628bd3a30233c4567f1c8888ed9352fe50104e5008828bfd4a",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "status": "VERIFIED",
+      "complete": true,
+      "reason": null,
+      "maximum": 17,
+      "bestFound": 17,
+      "solutions": [
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [
+              "c4"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c9",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [
+              "c4"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c9",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c9",
+            "pitch": [
+              "c4"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      ],
+      "optimalCount": 16,
+      "states": 514,
+      "leaves": 257,
+      "terminalScores": [
+        0,
+        4,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "elapsedMs": 27.842,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 10
+      },
+      "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+      "technical": "CERTIFIED",
+      "approval": "PENDING_PO",
+      "quality": {
+        "theme": "Choose what Snatch draws by boosting first",
+        "difficulty": "advanced",
+        "explanation": "Boost away the weaker top attack before drawing the stronger one with Snatch. The blue pitch can fund both Zipper Hits.",
+        "risk": "Drawing the yellow Zero to Sixty first produces a weaker attacking hand.",
+        "approval": "PENDING_PO",
+        "distinctTerminalScores": 10,
+        "bestSuboptimalDamage": 15
+      }
+    },
+    "overlaps": []
+  },
+  {
+    "puzzle": {
+      "id": "ira-12-draw-fuel-late",
+      "version": 1,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "hero": "ira-crimson-haze",
+      "setup": {
+        "dashItem": "declined"
+      },
+      "cards": {
+        "c1": "lead-the-charge-red",
+        "c2": "lead-the-charge-red",
+        "c3": "snatch-blue",
+        "c4": "snatch-red",
+        "c5": "head-jab-red",
+        "c6": "leg-tap-red",
+        "c7": "head-jab-yellow"
+      },
+      "initial": {
+        "hand": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "deck": [
+          "c5",
+          "c6"
+        ],
+        "arsenal": [
+          "c7"
+        ],
+        "resources": 0,
+        "actionPoints": 1
+      },
+      "objective": {
+        "type": "MAXIMUM_DAMAGE",
+        "threshold": null
+      },
+      "requiredMechanics": [
+        "action-points",
+        "attack",
+        "go-again",
+        "ira-second",
+        "next-action-point",
+        "on-hit-draw",
+        "pitch-payment",
+        "zones"
+      ],
+      "quality": {
+        "theme": "An on-hit draw may be payment rather than damage",
+        "difficulty": "advanced",
+        "explanation": "Bank action points with two Lead the Charges. Snatch supplies a hand card that can be pitched later to fund the next draw, while the arsenal cannot pay that resource cost.",
+        "risk": "Attacking with every free drawn card leaves no hand card to pay for the final Leg Tap.",
+        "approval": "PENDING_PO"
+      }
+    },
+    "certificate": {
+      "id": "ira-12-draw-fuel-late",
+      "inputHash": "61d51b0cb9a19a95ddca6537f0756c4d1e5e27b3b7d0ad51db1fb5be0f767ff7",
+      "implementationHash": "529762b2e276ea628bd3a30233c4567f1c8888ed9352fe50104e5008828bfd4a",
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "status": "VERIFIED",
+      "complete": true,
+      "reason": null,
+      "maximum": 13,
+      "bestFound": 13,
+      "solutions": [
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [
+              "c5"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c7",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c7",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [
+              "c5"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c1",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c3",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c7",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "play",
+            "card": "c6",
+            "pitch": [
+              "c5"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      ],
+      "optimalCount": 48,
+      "states": 896,
+      "leaves": 448,
+      "terminalScores": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "elapsedMs": 47.336,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 8
+      },
+      "determinism": "Two exhaustive searches agree; all saved reference traces replay identically.",
+      "technical": "CERTIFIED",
+      "approval": "PENDING_PO",
+      "quality": {
+        "theme": "An on-hit draw may be payment rather than damage",
+        "difficulty": "advanced",
+        "explanation": "Bank action points with two Lead the Charges. Snatch supplies a hand card that can be pitched later to fund the next draw, while the arsenal cannot pay that resource cost.",
+        "risk": "Attacking with every free drawn card leaves no hand card to pay for the final Leg Tap.",
+        "approval": "PENDING_PO",
+        "distinctTerminalScores": 12,
+        "bestSuboptimalDamage": 12
+      }
+    },
+    "overlaps": []
+  },
+  {
+    "puzzle": {
+      "id": "rejected-missing-third-boost",
+      "version": 1,
+      "versions": {
+        "schema": "1",
+        "rules": "pt-offense-0.1",
+        "engine": "0.1.0",
+        "registry": "0.1.0",
+        "catalog": "3.6.239",
+        "legality": "catalog-open-partial-1"
+      },
+      "hero": "dash-inventor-extraordinaire",
+      "setup": {
+        "dashItem": "declined"
+      },
+      "cards": {
+        "c1": "lead-the-charge-red",
+        "c2": "zero-to-sixty-red",
+        "c3": "maximum-velocity-red",
+        "c4": "throttle-blue",
+        "c5": "zero-to-sixty-blue",
+        "c6": "zipper-hit-blue",
+        "c7": "throttle-red",
+        "c8": "zero-to-sixty-yellow"
+      },
+      "initial": {
+        "hand": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "deck": [
+          "c5",
+          "c6",
+          "c7"
+        ],
+        "arsenal": [
+          "c8"
+        ],
+        "resources": 0,
+        "actionPoints": 1
+      },
+      "objective": {
+        "type": "MINIMUM_DAMAGE",
+        "threshold": 20
+      },
+      "requiredMechanics": [
+        "action-points",
+        "attack",
+        "boost",
+        "boost-gate",
+        "dash-setup",
+        "go-again",
+        "next-action-point",
+        "pitch-payment",
+        "zones"
+      ],
+      "quality": {
+        "theme": "Rejected gate candidate",
+        "difficulty": "advanced",
+        "explanation": "Attempt to unlock Maximum Velocity with only two cheap boosts; throttling requires sacrificing the wrong resource or payoff.",
+        "risk": "Insufficient boost and resource access.",
+        "approval": "PENDING_PO"
+      }
+    },
+    "certificate": {
+      "id": "rejected-missing-third-boost",
+      "inputHash": "ed4cef6c117c5be9f6df47c8fabec0b5f4533703c576e1c9ecda86e5688d4d54",
+      "status": "UNSOLVABLE",
+      "complete": true,
+      "reason": null,
+      "maximum": 11,
+      "bestFound": 11,
+      "solutions": [
+        [
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [
+              "c1",
+              "c3"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c8",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [
+              "c1",
+              "c3"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c8",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "finish"
+          }
+        ],
+        [
+          {
+            "kind": "play",
+            "card": "c2",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c4",
+            "pitch": [
+              "c3",
+              "c1"
+            ],
+            "mode": null,
+            "bottom": null,
+            "boost": true
+          },
+          {
+            "kind": "play",
+            "card": "c8",
+            "pitch": [],
+            "mode": null,
+            "bottom": null,
+            "boost": false
+          },
+          {
+            "kind": "finish"
+          }
+        ]
+      ],
+      "optimalCount": 24,
+      "states": 264,
+      "leaves": 132,
+      "terminalScores": [
+        0,
+        3,
+        4,
+        7,
+        8,
+        11
+      ],
+      "elapsedMs": 14.22,
+      "limits": {
+        "maxStates": 100000,
+        "maxMs": 10000,
+        "maxDepth": 9
+      },
+      "technical": "NOT_CERTIFIED",
+      "approval": "PENDING_PO"
+    },
+    "overlaps": [
+      {
+        "id": "dash-06-velocity-gate",
+        "value": 0.7777777777777778
+      }
+    ]
+  }
+]

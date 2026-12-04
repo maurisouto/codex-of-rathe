@@ -1,0 +1,61 @@
+{
+  "id": "ira-04-strike-fork",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "ira-crimson-haze",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "enlightened-strike-red",
+    "c2": "nimblism-red",
+    "c3": "head-jab-red",
+    "c4": "wounding-blow-blue",
+    "c5": "snatch-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "attack-draw",
+    "bottom-cost",
+    "go-again",
+    "ira-second",
+    "modal",
+    "next-power",
+    "on-hit-draw",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Additional cost and modal payoff",
+    "difficulty": "intermediate",
+    "explanation": "Choose which hand card to bottom and when to spend Nimblism. Compare all three Enlightened Strike modes.",
+    "risk": "Losing tempo or pitching a key attack lowers damage.",
+    "approval": "PENDING_PO"
+  }
+}

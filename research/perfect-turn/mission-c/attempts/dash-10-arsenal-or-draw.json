@@ -1,0 +1,64 @@
+{
+  "id": "dash-10-arsenal-or-draw",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "dash-inventor-extraordinaire",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "zero-to-sixty-red",
+    "c3": "snatch-red",
+    "c4": "throttle-blue",
+    "c5": "zipper-hit-red",
+    "c6": "zero-to-sixty-blue",
+    "c7": "throttle-red"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6"
+    ],
+    "arsenal": [
+      "c7"
+    ],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MAXIMUM_DAMAGE",
+    "threshold": null
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "boost",
+    "dash-setup",
+    "go-again",
+    "next-action-point",
+    "on-hit-draw",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "A tempting draw competes with the arsenal finisher",
+    "difficulty": "advanced",
+    "explanation": "The powerful card on top need not be drawn. Compare spending the banked action point on Snatch against preserving resources and two successful boosts for the arsenal attack.",
+    "risk": "Drawing the red Zipper Hit can crowd out the six-power arsenal attack or exhaust tempo.",
+    "approval": "PENDING_PO"
+  }
+}

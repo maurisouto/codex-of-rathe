@@ -1,0 +1,13 @@
+✔ ira-09-empty-library-refund: distinct decision has an attainable payoff and a losing alternative (18.550827ms)
+✔ ira-10-buff-beyond-the-toll: distinct decision has an attainable payoff and a losing alternative (5.820865ms)
+✔ dash-11-clear-the-draw: distinct decision has an attainable payoff and a losing alternative (3.973451ms)
+✔ ira-12-draw-fuel-late: distinct decision has an attainable payoff and a losing alternative (3.82508ms)
+✔ the original eight input hashes and maxima remain unchanged (31.408444ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.304425

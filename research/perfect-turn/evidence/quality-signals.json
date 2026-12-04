@@ -1,0 +1,10 @@
+{
+  "nearDuplicates": [
+    {
+      "a": "kano-14-flare-cascade",
+      "b": "kano-15-bank-the-permission",
+      "cardIdentityJaccard": 0.8333333333333334,
+      "review": "Human quality review required; overlap is not proof of duplication."
+    }
+  ]
+}

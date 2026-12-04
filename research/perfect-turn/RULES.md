@@ -1,0 +1,166 @@
+# Rules profile pt-offense-0.1
+
+This is the executable offensive projection established from Mission A, not the whole FAB
+ruleset. The supplied Mission A report cites Comprehensive Rules **2.15.1 (2026-11-05)**:
+[game structure](https://rules.fabtcg.com/en/cr/04-game-structure/),
+[combat](https://rules.fabtcg.com/en/cr/07-combat/),
+[keywords](https://rules.fabtcg.com/en/cr/08-keywords/),
+[effects](https://rules.fabtcg.com/en/cr/06-effects/),
+[glossary](https://rules.fabtcg.com/en/cr/glossary/).
+No new external rules investigation was performed in Mission B. Exact supported text comes
+from pinned catalog 3.6.239 `functionalText`; regenerated definitions fail closed on text drift.
+
+## Complete relevant state and timing
+
+A puzzle begins at the start of an action phase with one AP, zero resource points, zero attacks,
+zero boosts, no pending effects, and up to four cards in hand plus one in arsenal. The entire
+remaining deck is ordered, public and specified, top first. No card is invented when it empties;
+draw performs as much as possible. There are no weapons, equipment, items or other permanents.
+This is a partial late-game projection: cards outside the hand/remaining deck/arsenal may have
+left play in prior turns. That prior history is omitted because supported effects cannot read it;
+tracked pitch/chain/graveyard/banish begin empty **for this puzzle**, not a claim that this is a
+complete physical game/deck record. Unknown prior-turn effects are not permitted.
+
+No opponent entity exists. Damage is physical only, `max(0, power)` against an abstract
+destination. Positive damage produces a hit; zero damage does not. Opponent blocking,
+prevention and priority are absent by explicit **ASSUMED** profile semantics (CR 7.5.2/7.5.5).
+
+Each button is one complete announcement/payment/resolution transaction. All supported cards
+are actions. Announce the card from hand or arsenal, mode, additional-cost card and optional
+Boost. Spend one AP. Pitch other hand cards as necessary, never a card already committed to an
+additional cost and never once resources suffice. Printed resource costs and AP are separate.
+Pay bottom/banish costs, apply on-play/attack triggers, resolve damage and on-hit draw, then
+Go Again. No supported effect can intervene inside this transaction. The engine enumerates
+pitch orders and choices; it does not expose free pitching. Relevant zone movements/events
+remain visible in history. Attack cards stay in the combat chain until a non-attack action
+closes it or Finish moves them to the tracked graveyard. Pitch remains unavailable in its zone. Voluntary chain closure between attacks is omitted
+under an explicit ASSUMED canonical-chain convention: no supported ability reads chain length,
+previous-chain hits or graveyard contents. Ira and Maximum Velocity use turn counters. A card
+that makes free closure relevant requires new action enumeration and cannot use this shortcut.
+
+Finish is a terminal **end-of-action-phase evaluation boundary**, not an implementation of
+end-phase pitch ordering, arsenal placement, hand refill or a next turn. A player may finish
+with legal actions remaining; doing so can miss the objective. Neither success nor the UI
+requires the saved reference solution. MAXIMUM_DAMAGE accepts any trace reaching the exhaustive
+maximum; MINIMUM_DAMAGE accepts any trace meeting its positive integer threshold. Both use
+the same engine, and every development puzzle also has an exhaustively established maximum.
+
+## Ability classifications
+
+Full reusable definitions/dependencies are in `registry.mjs`; every card's relevant text is
+mapped to `abilities` in `catalog-data.mjs`. Unknown text is UNSUPPORTED, including cards used
+only for pitch or deck fuel. A card cannot be certified by ignoring an inconvenient ability.
+
+| Classification | Implemented meaning |
+| --- | --- |
+| ACTIVE | AP/RP payment, pitch, zones, attack counters, Go Again, Snatch hit/draw, Enlightened Strike bottom/modes/attack-draw, Nimblism next-eligible +3, Lead the Charge next-action AP, Boost and Maximum Velocity gate |
+| ACTIVE | Ira's **second attack each turn** gets +1, independent of non-attack actions and chain closures |
+| ASSUMED | Unopposed attack resolution; no opponent priority. Explicit transaction boundaries have no unsupported reaction windows |
+| ASSUMED | Dash's optional start-of-game item choice is explicitly **declined** in setup. No relevant item ability is silently disabled; choosing an item would require extension |
+| NEUTRALIZED | Command and Conquer's defense-reaction restriction and opposing-arsenal destruction have no offensive effect with no opponent. Each emits an explicit neutralization event |
+| NEUTRALIZED (excluded card) | Demolition Crew's Dominate is understood as a defense restriction; its separate reveal cost is not implemented, so the whole card remains PARTIAL and cannot certify |
+| UNSUPPORTED | Scar for a Scar: opponent-life comparison changes go again; Pummel: own attack-reaction windows are Level C; Overblast: chain-scoped boost count is not the turn counter; Demolition Crew: reveal cost; all unknown text |
+
+Boost pays an optional additional cost by banishing the top remaining deck card. Paying it
+increments the **turn** boost counter even if the fuel is Generic. Only Mechanologist fuel
+grants Go Again; no deck card means the cost cannot be paid. Maximum Velocity checks three
+boosts **before** announcement. Multiple Go Again grants on one card do not stack.
+
+Nimblism applies to the next attack action with printed cost <=1; an ineligible attack leaves
+it pending. Multiple buffs add and are consumed once by the next eligible attack. No cost
+modifier is implemented. Lead the Charge's pending AP triggers on the next action, including
+another non-attack, before the new card installs its own delayed effect. Enlightened Strike's
+draw mode occurs on attack (not hit); its bottom additional cost is already paid then.
+
+Intimidate and Arcane Barrier are recognized in Mission A but are **not supported card grants
+in this spike**. No intimidated flag or arcane pool is implemented, because no selected puzzle
+needs either. An ability referencing intimidation, or any arcane card, fails the allowlist.
+
+## Legality profile catalog-open-partial-1
+
+Validate the exact name/pitch identity, hero class, absent talent restrictions, catalog
+`legalHeroes` membership and `legalFormats` containing **Open**. No specialization can bypass
+hero membership. Cap any identity at two copies across all tracked zones (conservative
+research subset). Equipment/weapons/items are not authorable; unknown fields are rejected.
+The selected generic/class cards and these caps have no incompatible deck-construction
+permissions in this subset. Remaining-deck states are projected from a compatible partial
+pool, not a claim of a complete constructed deck or a proven prior-game trajectory.
+
+Both heroes currently have Open metadata; Ira is young and Dash IE is listed in Living Legend/
+Open and banned in Classic Constructed in this package snapshot. We do **not** use a historical
+CC profile or describe these puzzles as currently tournament legal. This is a catalog-based
+research compatibility check, not full Open tournament/deck validation. Production legality
+and format selection would need a separate PO decision and focused validation before launch.
+
+## Preserved open questions / boundaries
+
+Mission A did not settle every modal-declaration versus cost-payment timing detail. The three
+static Enlightened Strike choices commute with payment legality here: mode/cost are declared
+atomically, the bottom card must exist and no choice depends on a cost outcome. No generalized
+timing claim is made. Draconic/multi-chain counting, own attack reactions and all instant-speed
+responses remain unsupported Level C work. Kano/arcane are outside the legacy profile (the optional extension below is separately scoped).
+Real opponent state, randomness, defense, survival, exact-damage and next-turn goals remain
+outside the experiment.
+
+## Optional Kano profile — pt-offense-kano-0.2 (schema 2)
+
+This separately versioned Level C experiment is not a replacement for the Ira/Dash profile.
+Legacy input version tuples remain accepted unchanged. Kano inputs use `versionsFor(hero)`:
+`schema:2`, `rules:pt-offense-kano-0.2`, `engine:0.2.0`, `registry:0.2.0`. Certificates bind each
+input's tuple and the complete new implementation hash. All twelve legacy inputs remain byte-
+identical; they are recertified against the new implementation without migrating their inputs.
+
+The shared `setup.dashItem:'declined'` field is retained as the no-starting-item placeholder;
+it does not grant Kano a Dash ability.
+
+Only Kano, Dracai of Aether and the registered variants of Zap, Scalding Rain, Voltic Bolt and
+Aether Flare are enabled here. This is the player's own action phase, AP1/RP0, the same known
+ordered remaining deck/hand/arsenal projection and no equipment. The package lists Kano in
+Open/Living Legend; no sanctioned-CC legality is claimed. Physical combat, generic utility
+cards, actual instant cards, reactions, prevention, opponent turns, and other Wizard text are
+UNSUPPORTED **in this optional profile**, even if another hero can use some of those cards.
+No ability from an accepted card is disabled: all four spell families have their complete
+`functionalText` mapped to the implemented effects. Only this narrow pool can certify.
+
+### Timing and targeting evidence
+
+Two focused search queries and the two official CR pages below supplemented Mission A, not a
+new general rules investigation. CR 8.1.1d and 8.1.6a distinguish instant play permission from
+card type and AP cost: a permitted action retains its type and printed resource payment, but
+needs no AP and can be played while a layer is pending. CR 5.1.2a attaches next-card effects
+when the card is announced. CR 5.2 and 5.3 establish activated layers and top-first resolution.
+
+- [Official type keywords, CR 8.1](https://rules.fabtcg.com/en/cr/08-keywords/)
+- [Official layers, announcement and resolution, CR 5.1–5.3](https://rules.fabtcg.com/en/cr/05-layers-cards-abilities/)
+
+With no opposing responses, the prototype's Resolve button represents passing priority to
+resolve one top layer. The player may instead activate Kano or play an already-permitted
+banished spell in response. Normal actions from hand/arsenal require AP and an empty stack.
+The model does not auto-resolve pending spells or retroactively apply a newly resolved buff to
+an older announced spell. No intermediate decision is permitted *inside* a layer's resolution.
+
+### Classification and execution
+
+| Ability/profile element | Classification | Semantics |
+| --- | --- | --- |
+| Kano instant activated ability | ACTIVE | Pay 3 RP, adding an ability layer without spending AP; no once-per-turn limit |
+| Look and optional banish | ACTIVE | On resolution inspect the then-current top, not the top at activation. Declining/empty/invalid top grants no permission; paid costs remain spent |
+| Play banished card as instant this turn | ACTIVE | Track permission by physical instance. Playing removes it from banish and consumes permission; printed RP cost still applies, AP does not |
+| Zap / Scalding Rain / Voltic Bolt | ACTIVE | Exactly one arcane damage event per resolving spell; no hit or Snatch-style trigger |
+| Aether Flare | ACTIVE | Deal its printed amount plus previously attached bonuses, then create a next-card bonus equal to the actual damage dealt. Capture/consume bonuses on the next qualifying card's announcement; multiple pending bonuses add |
+| Damage destination and known deck | ASSUMED | Every spell targets the same abstract opposing-hero destination; no hidden/random information or separate life state. No self-target optimization |
+| Opposing Arcane Barrier / prevention | NEUTRALIZED | No opposing defensive choice/equipment or prevention is present; no prevention payment is simulated. None of the selected spells checks whether prevention occurred |
+| Aether Wildfire, unregistered Wizard text | UNSUPPORTED | Opposing-turn/turn-wide effects are not this own-turn, next-card subset. Unknown effects fail closed even on pitch/fuel cards |
+
+Arcane damage is stored separately from physical damage; both objectives and certificate
+replays compare their **sum**. Arcane damage never implies an attack hit. The player can finish
+only with an empty stack; unused permissions/bonuses cannot be carried into another puzzle.
+A reset/replay creates fresh state. The ending remains a terminal evaluation boundary, not a
+simulated next turn or a full end phase.
+
+The optional solver depth bound is **4N+1**: at most N spells are played, and at most N Kano
+activations can be funded because every hand pitch is permanent, yields <=3 RP, and each
+activation consumes 3 RP from an initial zero. Each announcement adds exactly one layer that
+can resolve at most once. Thus at most 2N announcements + 2N resolutions + Finish occur.
+This proof is specific to the allowlist: no resource-generation, draw, retrieval, duplication
+or free-activation loop is supported. Legacy search bounds and semantics remain N+1.

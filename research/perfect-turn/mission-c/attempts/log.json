@@ -1,0 +1,51 @@
+{
+  "attempted": 6,
+  "acceptedTechnically": 4,
+  "rejected": 2,
+  "assistanceRequired": false,
+  "engineOrRegistryChanges": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "id": "ira-09-empty-library-refund",
+      "outcome": "ACCEPTED",
+      "maximum": 16,
+      "notes": "Explanation refined after inspecting equivalent optimal bottom-card choices; mechanical input unchanged."
+    },
+    {
+      "attempt": 2,
+      "id": "dash-10-arsenal-or-draw",
+      "outcome": "QUALITY_REJECTED",
+      "technical": "VERIFIED",
+      "maximum": 15,
+      "notes": "6/7 identity overlap with development dash-07 and overly similar draw/burn decision."
+    },
+    {
+      "attempt": 3,
+      "id": "dash-11-clear-the-draw",
+      "outcome": "ACCEPTED",
+      "maximum": 17,
+      "threshold": 16
+    },
+    {
+      "attempt": 4,
+      "id": "ira-12-draw-fuel-late",
+      "outcome": "ACCEPTED",
+      "maximum": 13
+    },
+    {
+      "attempt": 5,
+      "id": "rejected-missing-third-boost",
+      "outcome": "UNSOLVABLE",
+      "maximum": 11,
+      "threshold": 20,
+      "notes": "Insufficient boost/payment access; no engine expansion attempted."
+    },
+    {
+      "attempt": 6,
+      "id": "ira-10-buff-beyond-the-toll",
+      "outcome": "ACCEPTED",
+      "maximum": 16
+    }
+  ]
+}

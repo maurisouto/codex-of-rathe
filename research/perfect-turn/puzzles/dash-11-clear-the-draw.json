@@ -1,0 +1,68 @@
+{
+  "id": "dash-11-clear-the-draw",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "dash-inventor-extraordinaire",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "lead-the-charge-red",
+    "c2": "snatch-red",
+    "c3": "zero-to-sixty-red",
+    "c4": "throttle-blue",
+    "c5": "zero-to-sixty-yellow",
+    "c6": "zipper-hit-red",
+    "c7": "zero-to-sixty-blue",
+    "c8": "throttle-red",
+    "c9": "zipper-hit-yellow"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "arsenal": [
+      "c9"
+    ],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MINIMUM_DAMAGE",
+    "threshold": 16
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "boost",
+    "dash-setup",
+    "go-again",
+    "next-action-point",
+    "on-hit-draw",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Choose what Snatch draws by boosting first",
+    "difficulty": "advanced",
+    "explanation": "Boost away the weaker top attack before drawing the stronger one with Snatch. The blue pitch can fund both Zipper Hits.",
+    "risk": "Drawing the yellow Zero to Sixty first produces a weaker attacking hand.",
+    "approval": "PENDING_PO"
+  }
+}

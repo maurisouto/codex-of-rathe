@@ -1,0 +1,60 @@
+{
+  "id": "dash-08-neutralized-pressure",
+  "version": 1,
+  "versions": {
+    "schema": "1",
+    "rules": "pt-offense-0.1",
+    "engine": "0.1.0",
+    "registry": "0.1.0",
+    "catalog": "3.6.239",
+    "legality": "catalog-open-partial-1"
+  },
+  "hero": "dash-inventor-extraordinaire",
+  "setup": {
+    "dashItem": "declined"
+  },
+  "cards": {
+    "c1": "nimblism-red",
+    "c2": "zero-to-sixty-red",
+    "c3": "command-and-conquer-red",
+    "c4": "throttle-blue",
+    "c5": "zero-to-sixty-blue"
+  },
+  "initial": {
+    "hand": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "deck": [
+      "c5"
+    ],
+    "arsenal": [],
+    "resources": 0,
+    "actionPoints": 1
+  },
+  "objective": {
+    "type": "MINIMUM_DAMAGE",
+    "threshold": 10
+  },
+  "requiredMechanics": [
+    "action-points",
+    "attack",
+    "boost",
+    "dash-setup",
+    "go-again",
+    "next-power",
+    "opponent-arsenal",
+    "opponent-defense-restriction",
+    "pitch-payment",
+    "zones"
+  ],
+  "quality": {
+    "theme": "Threshold and neutralized text",
+    "difficulty": "intermediate",
+    "explanation": "Use existing offensive effects to meet the threshold. Opponent defense and arsenal text cannot modify the player state.",
+    "risk": "Losing tempo or pitching a key attack lowers damage.",
+    "approval": "PENDING_PO"
+  }
+}

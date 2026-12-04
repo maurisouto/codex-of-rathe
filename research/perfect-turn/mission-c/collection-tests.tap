@@ -1,0 +1,52 @@
+✔ hand-derived two attacks: 3 then (4+Ira1) = 8; reverse order stops at 4 (14.088177ms)
+✔ AP and RP are independent; blue pitch leaves change and removes the pitched card (0.747037ms)
+✔ reject free pitch, insufficient resources, duplicate payment and overpitch (1.439011ms)
+✔ arsenal is playable but cannot pay resource or additional hand costs (0.623228ms)
+✔ pitch ordering enumerated only until funded (0.324518ms)
+✔ Snatch draws on hit; draw does not restore an AP by itself (0.415026ms)
+✔ zero power does not hit or fire on-hit draw (synthetic primitive boundary) (0.367371ms)
+✔ Lead the Charge triggers on the next action including a non-attack (0.856522ms)
+✔ ES bottom is paid before attack-draw; bottom can be drawn from empty deck (0.656504ms)
+✔ ES supports exactly three modes; power and go again do not combine (1.46272ms)
+✔ Nimblism persists past ineligible attacks, stacks and consumes once (0.753527ms)
+✔ Boost counts failed Generic fuel, grants go again only for Mechanologist (0.41299ms)
+✔ Maximum Velocity gate and arsenal support resolve three boosts before payoff (17.083608ms)
+✔ neutralized effects are explicit events and have no offensive side effects (0.327727ms)
+✔ combat cards stay on chain until non-attack or finish; graveyard transitions conserve instances (0.641612ms)
+✔ schema rejects unknown, incompatible, unresolved or inconsistent data in every zone (1.125534ms)
+✔ solver differentiates invalid, unreachable and truncated from complete verification (2.102736ms)
+✔ minimum accepts any qualifying sequence, not only a saved optimum (0.326065ms)
+✔ development minimum puzzle accepts a legal non-optimal ten-damage route (0.377129ms)
+✖ all eight certificates replay deterministically and match fresh exhaustive searches (171.244007ms)
+✔ behavior or puzzle changes invalidate certificates; copied claims cannot certify (9.180846ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 354.770175
+
+✖ failing tests:
+
+test at research/perfect-turn/engine.test.mjs:114:1
+✖ all eight certificates replay deterministically and match fresh exhaustive searches (171.244007ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  16 !== undefined
+  
+      at TestContext.<anonymous> (file:///private/tmp/rathe-perfect-turn/research/perfect-turn/engine.test.mjs:118:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 16,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
