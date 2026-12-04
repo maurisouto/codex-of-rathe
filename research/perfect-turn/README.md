@@ -150,3 +150,17 @@ all supported schema7 heroes; only Gold is initially eligible and counts are cap
 Starting Might/Cog are rejected until their startup effects are implemented. Existing schemas
 and all70 old inputs/proofs remain frozen. CLI certify writes only `initial-tokens/`.
 Current prototype: `PORT=4251 node research/perfect-turn/serve.mjs`, http://127.0.0.1:4251.
+
+## Latest prototype presentation: face-down deck
+
+The human UI now hides remaining deck identities until real draw/public movement or an allowed
+look; engine/solver ordered data and all71 certificates are unchanged. Hand/arsenal remain
+visible. Initial inspector and reference hints do not bypass the hidden presentation. Dash I/O
+shows only the permitted top; Kano has a view-only look control before its banish decision.
+Restart hides unseen cards again. Selection uses puzzle number and hero.
+
+Run `PORT=4261 node research/perfect-turn/serve.mjs` and open http://127.0.0.1:4261.
+Try Puzzle71/Kassai, Puzzle03/Ira, Puzzle56/Dash I/O or Puzzle13/Kano.
+[Presentation evidence and screenshots](./ui-deck/README.md) records143 tests,71 exact proofs,
+142 full browser playthroughs and14 focused deck scenarios, plus reproducible commands for
+`browser-deck-smoke.mjs`. No engine, solver, validator, CLI or certification file changed.

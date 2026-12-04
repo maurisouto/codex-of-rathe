@@ -25,7 +25,14 @@ try {
    await evaluate(`document.getElementById('puzzle').value=${JSON.stringify(p.id)}; document.getElementById('puzzle').dispatchEvent(new Event('change'));`);
    assert.ok(await evaluate("document.getElementById('stats').textContent.includes('Damage 0 | AP 1 | Resources 0')"));
    assert.equal(await evaluate("document.getElementById('reference')===null"),true);
+   const visibleTop=p.hero==='dash-io'&&p.initial.deck.length?1:0;
+   assert.equal(await evaluate("document.querySelectorAll('[data-zone=deck] article[data-face-down]').length"),p.initial.deck.length-visibleTop);
+   assert.equal(await evaluate("document.querySelectorAll('[data-zone=deck] article[data-card-uid]').length"),visibleTop);
+   assert.equal(await evaluate("document.querySelectorAll('[data-zone=deck] [data-face-down] img').length"),0);
+   assert.equal(await evaluate("JSON.parse(document.querySelector('[data-initial-setup] pre').textContent).deck.count"),p.initial.deck.length);
+
    for(const action of cert.solutions[0]) {
+    await evaluate("document.querySelector('[data-look=\"kano\"]')?.click()");
     const found=await evaluate(`(()=>{const b=[...document.querySelectorAll('#actions button')].find(b=>b.dataset.action===${JSON.stringify(JSON.stringify(action))});if(!b)return false;b.click();return true;})()`);
     assert.ok(found,`${p.id}: reference action not selectable`);
    }

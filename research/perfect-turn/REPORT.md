@@ -850,3 +850,38 @@ Initial-token final evidence: **143/143 tests**, **71/71 CLI VERIFIED**, **142/1
 cases (71 at390px and1280px), action/reference replay/objective/reset/no horizontal overflow.
 All70 old inputs and five certificate files are byte-identical, with original maxima/counts/
 traces/fingerprints. New proof, explicit input, traces and manifests are under `initial-tokens/`.
+
+## Prototype-only face-down deck presentation
+
+Owner-authorized UI change on base `ae7b72d4e781003fc2805e00921df5be8ea0e2a8`. No rule,
+solver information, deterministic deck order or certification behavior is changed. Only the
+prototype renderer/styles and browser verification change, with evidence under `ui-deck/`.
+All71 definitions/certificates and **273 protected baseline files** remain byte-identical,
+including every engine, solver, validator, CLI, registry and schema.
+
+Deck slots now show count/position and face-down placeholders without advance identities or
+art. Hand/arsenal and actual public destinations render normally. Initial setup, reference
+labels and authored hints are handled so they cannot reveal future deck identities through
+an alternate visible panel. Selection uses puzzle number/hero. Draw/Boost/public moves reveal
+only the actual cards moved; Restart clears presentation memory. No model state is mutated by
+visibility handling and full complete-information data remains internal to engine/solver.
+
+Dash I/O legitimately shows its current top at priority, hiding deeper cards and the next top
+during unresolved item entry. Kano gets a view-only look step during its pending look/banish
+decision, without changing history, AP, RP or the existing atomic resolve. A subsequent card
+stays hidden until another real permission. Reference replay executes the existing certified
+trace and derives knowledge from its real moves/look events; it does not expose an unplayed
+deck by printing the reference input or authored prose.
+
+Final checks: **143/143 tests**, **71/71 CLI VERIFIED** with identical old scores/search evidence,
+**142/142** full browser reference playthroughs (71 puzzles, mobile/desktop), plus **14/14**
+focused deck scenarios. The focused playtest covers initial hidden backs, real Gold/on-hit/
+attack draws, Boost-only fuel exposure, hidden setup/reference text, restart, Dash I/O timing
+and Kano look without engine counter/history changes. Captures: `ui-deck/gold-before-draw.png`
+and `gold-after-draw.png`. Full reproducible commands and an initial test-script expectation
+correction (the draw mode also bottoms a card) are recorded in `ui-deck/README.md`.
+
+Local prototype: `PORT=4261 node research/perfect-turn/serve.mjs`, http://127.0.0.1:4261.
+Try Puzzle71/Kassai (Gold draw), Puzzle03/Ira (on-hit), Puzzle04/Ira (draw mode), Puzzle56/Dash
+I/O (permitted top look), Puzzle13/Kano (explicit look). No publication, merge, deploy or
+review request was made.
