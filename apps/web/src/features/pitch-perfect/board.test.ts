@@ -33,7 +33,20 @@ describe("Pitch Perfect board", () => {
     expect(html).toContain("Dash I/O");
     expect(html).toContain("Teklo Plasma Pistol");
     expect(html).toContain("Steam counters: 1");
-    expect(html).toContain("2 resources");
+  });
+
+  it("lays every playmat zone out once, with the engine's missing equipment as labelled empty positions", () => {
+    const html = renderToStaticMarkup(createElement(Board, { run: dashIoRun }));
+    const zones = [...html.matchAll(/data-zone="([^"]+)"/g)].map((match) => match[1]);
+    expect(zones).toEqual(["chain", "head", "chest", "arms", "legs", "arena", "weaponLeft", "hero", "weaponRight", "arsenal", "pitch", "graveyard", "deck", "banish", "hand"]);
+    for (const slot of ["Head", "Chest", "Arms", "Legs"]) expect(html).toContain(`aria-label="${slot}: empty"`);
+    expect(html).toContain('aria-label="Weapon: empty"');
+  });
+
+  it("mounts a revealed top card on the deck pile instead of a separate slot", () => {
+    const html = renderToStaticMarkup(createElement(Deck, { run: dashIoRun }));
+    expect(html).toMatch(/data-revealed-top="true"><figure[^>]*data-card-id="mini-forcefield-red"/);
+    expect(html).toContain("Pitch 1 (Red)");
   });
 });
 

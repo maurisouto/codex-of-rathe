@@ -1,9 +1,9 @@
-import { useState, type Ref } from "react";
+import { useState, type ReactNode, type Ref } from "react";
 import type { PitchPerfectJson, PitchPerfectRun, PitchPerfectRunAction } from "@gac/shared/pitch-perfect";
 import {
   cardName, cardOf, describeAction, groupActions, instanceName, objectiveLabel, variantLabel, type ActionGroup, type DescribedAction,
 } from "./format";
-import { CardBack, CardView } from "./parts";
+import { BoardCard, CardBack, EmptySlot, PreviewProvider } from "./parts";
 import styles from "./pitch-perfect.module.css";
 
 type Weapon = { uid?: string; id: string; steam?: number; used?: boolean };
@@ -33,35 +33,59 @@ export function RunStats({ run }: { run: PitchPerfectRun }) {
   </ul>;
 }
 
-function Zone({ title, count, open = false, children }: { title: string; count: number; open?: boolean; children: React.ReactNode }) {
-  return <details className={`${styles.panel} ${styles.zone}`} open={open}>
-    <summary>{title} ({count})</summary>
-    {count === 0 ? <p className={styles.empty}>Empty.</p> : children}
-  </details>;
+/** A stack of face-up cards (graveyard, banished, pitched): every card stays reachable, newest on top. */
+function Pile({ run, uids, label, area }: { run: PitchPerfectRun; uids: (string | null)[]; label: string; area: string }) {
+  return <section className={styles.zoneSlot} data-zone={area} style={{ gridArea: area }} aria-label={`${label}: ${uids.length} ${uids.length === 1 ? "card" : "cards"}`}>
+    {uids.length === 0 ? <EmptySlot label={label} /> : <>
+      <p className={styles.zoneLabel} aria-hidden="true">{label} · {uids.length}</p>
+      <ol className={styles.pile}>{uids.map((uid, index) => {
+        const card = cardOf(run, uid);
+        return <li key={uid ?? `hidden-${index}`}>{card ? <BoardCard card={card} label={label} /> : <CardBack position={index + 1} />}</li>;
+      })}</ol>
+    </>}
+  </section>;
 }
 
-function Cards({ run, uids, note }: { run: PitchPerfectRun; uids: (string | null)[]; note?: (uid: string) => string | undefined }) {
-  return <ul className={styles.cards}>{uids.map((uid, index) => {
-    const card = cardOf(run, uid);
-    return <li key={uid ?? `hidden-${index}`}>{card ? <CardView card={card} note={uid ? note?.(uid) : undefined} /> : <CardBack position={index + 1} />}</li>;
-  })}</ul>;
+/** A single playmat position that holds at most one card (hero, a weapon slot), or its printed label when empty. */
+function Slot({ area, label, children }: { area: string; label: string; children?: ReactNode }) {
+  return <section className={styles.zoneSlot} data-zone={area} style={{ gridArea: area }} aria-label={children ? label : `${label}: empty`}>
+    {children ?? <EmptySlot label={label} />}
+  </section>;
 }
 
-/** Deck top first. A null position is face down: the server sent no identity, and none is guessed. */
+/**
+ * Deck: a face-down pile, top first. A null position is face down: the server sent no identity, and none is guessed.
+ * A revealed top card (Dash I/O's top, or Kano's look) is mounted on the pile, peeking out as if about to be drawn;
+ * any other revealed position is listed under the pile. Screen readers get every position in order.
+ */
 export function Deck({ run }: { run: PitchPerfectRun }) {
   const { deck } = run.state;
   const hidden = deck.filter((uid) => uid === null).length;
-  return <Zone title="Deck" count={deck.length} open>
-    <p className={styles.muted}>Top card first. {hidden === deck.length ? "Every card is face down until you draw it." : `${deck.length - hidden} revealed, ${hidden} face down.`}</p>
-    <ol className={styles.deckList} aria-label="Deck, top first">{deck.map((uid, index) => {
+  const top = cardOf(run, deck[0]);
+  const deeper = deck.slice(1).map((uid, index) => ({ card: cardOf(run, uid), position: index + 2 })).filter((entry) => entry.card);
+  return <section className={styles.zoneSlot} data-zone="deck" style={{ gridArea: "deck" }} aria-labelledby="pitch-perfect-deck">
+    <p id="pitch-perfect-deck" className={styles.zoneLabel}>Deck · {deck.length}</p>
+    <p className={styles.srOnly}>Top card first. {hidden === deck.length ? "Every card is face down until you draw it." : `${deck.length - hidden} revealed, ${hidden} face down.`}</p>
+    <ol className={styles.srOnly} aria-label="Deck, top first">{deck.map((uid, index) => {
       const card = cardOf(run, uid);
-      return <li key={uid ?? `face-down-${index}`} aria-label={card ? `Position ${index + 1}: ${cardName(card)}, revealed` : `Position ${index + 1}: face down`}>
-        {card ? <CardView card={card} note={`Position ${index + 1} · revealed`} /> : <CardBack position={index + 1} />}
-      </li>;
+      return <li key={uid ?? `face-down-${index}`} aria-label={card ? `Position ${index + 1}: ${cardName(card)}, revealed` : `Position ${index + 1}: face down`} />;
     })}</ol>
-  </Zone>;
+    {deck.length === 0 ? <EmptySlot label="Deck" /> : <div className={styles.deckPile} data-depth={Math.min(deck.length, 4)}>
+      {/* The topmost face-down positions, drawn bottom-up so the top one is painted last. */}
+      {deck.map((uid, index) => (uid === null ? <CardBack key={`back-${index}`} position={index + 1} /> : null)).filter(Boolean).slice(0, 4).reverse()}
+      {deck.every((uid) => uid !== null) && <div className={styles.pileBase} aria-hidden="true" />}
+      {top && <div className={styles.deckTop} data-revealed-top="true"><BoardCard card={top} label="Top of the deck, revealed" note="Top of the deck · revealed" /></div>}
+    </div>}
+    {deeper.length > 0 && <ul className={styles.deckKnown}>{deeper.map(({ card, position }) =>
+      <li key={position}><BoardCard card={card!} label={`Deck position ${position}, revealed`} note={`Deck position ${position} · revealed`} /></li>)}</ul>}
+  </section>;
 }
 
+/**
+ * The playmat: combat chain across the top; equipment on the left (Pitch Perfect has no equipment, so its four
+ * positions stay empty); arena items and tokens between the equipment and the left weapon; hero between the weapon
+ * slots with the arsenal below; pitch, then graveyard / deck / banished on the right; the hand fanned at the bottom.
+ */
 export function Board({ run }: { run: PitchPerfectRun }) {
   const { state, catalog } = run;
   const hero = catalog[state.hero];
@@ -69,52 +93,73 @@ export function Board({ run }: { run: PitchPerfectRun }) {
   const items = list<Item>(state.arena);
   const tokens = list<Token>(state.tokens);
   const chain = (list<{ uid: string | null }>(state.chainLinks).length ? list<{ uid: string | null }>(state.chainLinks).map((link) => link.uid) : state.chain);
-  return <div className={styles.column}>
-    {hero && <section className={styles.panel} aria-labelledby="pitch-perfect-hero"><h2 id="pitch-perfect-hero" className={styles.srOnly}>Hero</h2>
-      <CardView card={hero} wide note={state.heroUsed === true ? "Ability used this turn" : undefined} />
-    </section>}
-    {weapons.length > 0 && <section className={styles.panel} aria-labelledby="pitch-perfect-weapons"><h2 id="pitch-perfect-weapons">Weapons</h2>
-      <ul className={styles.cards}>{weapons.map((weapon, index) => {
-        const card = catalog[weapon.id];
-        const note = [weapon.used ? "Used this turn" : "Ready", weapon.steam ? `Steam counters: ${weapon.steam}` : ""].filter(Boolean).join(" · ");
-        return <li key={weapon.uid ?? index}>{card ? <CardView card={card} note={note} /> : null}</li>;
-      })}</ul>
-    </section>}
-    {(items.length > 0 || tokens.length > 0) && <section className={styles.panel} aria-labelledby="pitch-perfect-arena"><h2 id="pitch-perfect-arena">Items and tokens</h2>
-      <ul className={styles.cards}>
-        {items.map((item, index) => {
-          const card = cardOf(run, item.uid);
-          return <li key={item.uid ?? `item-${index}`}>{card ? <CardView card={card} note={`Item · Steam counters: ${item.steam ?? 0}`} /> : null}</li>;
-        })}
-        {tokens.map((token) => {
-          const card = catalog[token.card];
-          return <li key={token.uid}>{card ? <CardView card={card} note={["Token", token.steam ? `Steam counters: ${token.steam}` : "", token.controller === "opponent" ? "Opponent controls it" : ""].filter(Boolean).join(" · ")} /> : null}</li>;
-        })}
-      </ul>
-    </section>}
-    <Zone title="Combat chain" count={chain.length} open={chain.length > 0}><Cards run={run} uids={chain} /></Zone>
-    <Deck run={run} />
-    <Zone title="Pitched this turn" count={state.pitch.length}><Cards run={run} uids={state.pitch} /></Zone>
-    <Zone title="Graveyard" count={state.graveyard.length}><Cards run={run} uids={state.graveyard} /></Zone>
-    <Zone title="Banished" count={state.banish.length}><Cards run={run} uids={state.banish} /></Zone>
-    <Zone title="Actions so far" count={state.history.length}>
-      <ol className={styles.history}>{state.history.map((entry, index) => {
-        const described = describeAction(run, entry.action as PitchPerfectRunAction);
-        return <li key={index}>{described.title}{described.details.length ? ` (${variantLabel(described)})` : ""}</li>;
-      })}</ol>
-    </Zone>
-  </div>;
+  const weapon = (slot: number) => {
+    const entry = weapons[slot];
+    const card = entry ? catalog[entry.id] : null;
+    if (!entry || !card) return undefined;
+    return <BoardCard card={card} label="Weapon" note={[entry.used ? "Used this turn" : "Ready", entry.steam ? `Steam counters: ${entry.steam}` : ""].filter(Boolean).join(" · ")} />;
+  };
+  const arena = [
+    ...items.map((item, index) => ({ key: item.uid ?? `item-${index}`, card: cardOf(run, item.uid), note: `Item · Steam counters: ${item.steam ?? 0}` })),
+    ...tokens.map((token) => ({ key: token.uid, card: catalog[token.card] ?? null, note: ["Token", token.steam ? `Steam counters: ${token.steam}` : "", token.controller === "opponent" ? "Opponent controls it" : ""].filter(Boolean).join(" · ") })),
+  ];
+  return <PreviewProvider>
+    <div className={styles.playmat} role="region" aria-label="Board">
+      <section className={styles.chainStrip} data-zone="chain" style={{ gridArea: "chain" }} aria-label={`Combat chain: ${chain.length} ${chain.length === 1 ? "link" : "links"}`}>
+        <p className={styles.zoneLabel} aria-hidden="true">Combat chain</p>
+        {chain.length === 0 ? <p className={styles.chainEmpty}>No attacks on the chain.</p> :
+          <ol className={styles.chainLinks}>{chain.map((uid, index) => {
+            const card = cardOf(run, uid);
+            return <li key={uid ?? `link-${index}`}>{card ? <BoardCard card={card} label={`Chain link ${index + 1}`} note={`Chain link ${index + 1}`} /> : <CardBack position={index + 1} />}</li>;
+          })}</ol>}
+      </section>
+      {(["head", "chest", "arms", "legs"] as const).map((slot) => <Slot key={slot} area={slot} label={titleCase(slot)} />)}
+      <section className={styles.zoneSlot} data-zone="arena" style={{ gridArea: "arena" }} aria-label={`Items and tokens: ${arena.length}`}>
+        {arena.length === 0 ? <EmptySlot label="Items and tokens" /> : <>
+          <p className={styles.zoneLabel} aria-hidden="true">Items and tokens · {arena.length}</p>
+          <ul className={styles.arenaCards}>{arena.map((entry) => <li key={entry.key}>{entry.card ? <BoardCard card={entry.card} note={entry.note} /> : null}</li>)}</ul>
+        </>}
+      </section>
+      <Slot area="weaponLeft" label="Weapon">{weapon(0)}</Slot>
+      <Slot area="hero" label="Hero">{hero ? <BoardCard card={hero} label="Hero" note={state.heroUsed === true ? "Ability used this turn" : undefined} /> : undefined}</Slot>
+      <Slot area="weaponRight" label="Weapon">{weapon(1)}</Slot>
+      <Slot area="arsenal" label="Arsenal">{run.state.arsenal.length ? <ul className={styles.arenaCards}>{run.state.arsenal.map((uid) => {
+        const card = cardOf(run, uid);
+        return <li key={uid}>{card ? <BoardCard card={card} label="Arsenal" /> : <CardBack position={1} />}</li>;
+      })}</ul> : undefined}</Slot>
+      <Pile run={run} uids={state.pitch} label="Pitch" area="pitch" />
+      <Pile run={run} uids={state.graveyard} label="Graveyard" area="graveyard" />
+      <Deck run={run} />
+      <Pile run={run} uids={state.banish} label="Banished" area="banish" />
+      <Hand run={run} />
+    </div>
+  </PreviewProvider>;
 }
 
+/** The hand, fanned along the bottom of the board. */
 export function Hand({ run }: { run: PitchPerfectRun }) {
-  return <>
-    <section className={styles.panel} aria-labelledby="pitch-perfect-hand"><h2 id="pitch-perfect-hand">Hand ({run.state.hand.length})</h2>
-      {run.state.hand.length ? <Cards run={run} uids={run.state.hand} /> : <p className={styles.empty}>Your hand is empty.</p>}
-    </section>
-    {run.state.arsenal.length > 0 && <section className={styles.panel} aria-labelledby="pitch-perfect-arsenal"><h2 id="pitch-perfect-arsenal">Arsenal</h2>
-      <Cards run={run} uids={run.state.arsenal} />
-    </section>}
-  </>;
+  const { hand } = run.state;
+  return <section className={styles.handZone} data-zone="hand" style={{ gridArea: "hand" }} aria-label={`Hand: ${hand.length} ${hand.length === 1 ? "card" : "cards"}`}>
+    {hand.length === 0 ? <p className={styles.chainEmpty}>Your hand is empty.</p> :
+      <ol className={styles.fan} style={{ ["--count" as string]: hand.length }}>{hand.map((uid, index) => {
+        const card = cardOf(run, uid);
+        const offset = index - (hand.length - 1) / 2;
+        return <li key={uid} style={{ ["--i" as string]: offset, ["--y" as string]: `${Math.abs(offset) * 6}px` }}>{card ? <BoardCard card={card} label="Hand" /> : <CardBack position={index + 1} />}</li>;
+      })}</ol>}
+  </section>;
+}
+
+/** Every action taken this run, in order. */
+export function ActionLog({ run }: { run: PitchPerfectRun }) {
+  const { history } = run.state;
+  return <section className={styles.panel} aria-labelledby="pitch-perfect-log">
+    <h2 id="pitch-perfect-log">Actions so far ({history.length})</h2>
+    {history.length === 0 ? <p className={styles.empty}>No actions yet.</p> :
+      <ol className={styles.history}>{history.map((entry, index) => {
+        const described = describeAction(run, entry.action as PitchPerfectRunAction);
+        return <li key={index}>{described.title}{described.details.length ? ` (${variantLabel(described)})` : ""}</li>;
+      })}</ol>}
+  </section>;
 }
 
 function ActionButton({ variant, label, disabled, onAct }: { variant: DescribedAction; label: string; disabled: boolean; onAct: (action: PitchPerfectRunAction) => void }) {

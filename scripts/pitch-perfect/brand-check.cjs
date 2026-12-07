@@ -114,7 +114,8 @@ async function main() {
       const item = await evaluate(`${PREPARE}(${JSON.stringify(check)})`);
       if (!item) { assert.ok(check.optional, `${where}: ${check.label} not rendered`); continue; }
       await sleep(120);
-      const { data } = await send("Page.captureScreenshot", { format: "png", clip: item.clip, captureBeyondViewport: false }, sessionId);
+      const { data } = await send("Page.captureScreenshot", { format: "png", clip: item.clip, captureBeyondViewport: false }, sessionId)
+        .catch((error) => { throw new Error(`${where} · ${check.label}: ${error.message} ${JSON.stringify(item.clip)}`); });
       await evaluate("document.querySelectorAll('[data-pp-measure]').forEach((e) => { e.removeAttribute('data-pp-measure'); ['transition', 'border-top-color', 'border-left-color'].forEach((p) => e.style.removeProperty(p)); })");
       const { data: pixels, info } = await sharp(Buffer.from(data, "base64")).removeAlpha().raw().toBuffer({ resolveWithObject: true });
       let worst = Infinity, lightest = 0, darkest = 1;
@@ -182,9 +183,10 @@ async function main() {
     await shot(`${name}-help-masthead`, false);
 
     // Play: a revealed top card and a face-down position, then a pitched card.
+    // A fresh guest and run per viewport: the tab would otherwise resume the previous viewport's run, already played.
+    await evaluate("sessionStorage.clear(); localStorage.removeItem('gac-guest-token')");
     await goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
     await waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
-    await evaluate("document.querySelectorAll('details').forEach((d) => d.open = true)");
     const before = await evaluate(`(() => {
       const backs = [...document.querySelectorAll('[data-face-down]')];
       return backs.map((back) => { const s = getComputedStyle(back), b = getComputedStyle(back, '::before');
@@ -197,17 +199,16 @@ async function main() {
       for (const value of [back.border, back.borderLeft, back.background, back.star, back.shadow]) assert.ok(!pitchColours.some((colour) => value.includes(colour)), `face-down back uses a pitch colour: ${value}`);
     }
     report.push(`${name} play: face-down back ${JSON.stringify(before[0])} — no pitch colour`);
-    const revealed = await evaluate("(() => { const li = [...document.querySelectorAll('ol[aria-label=\"Deck, top first\"] > li')][0]; const card = li.querySelector('article'); return { label: li.getAttribute('aria-label'), pitch: card.dataset.pitch, stripe: getComputedStyle(card).borderLeftColor, chip: card.querySelector('[data-pitch]')?.textContent }; })()");
+    const revealed = await evaluate("(() => { const li = [...document.querySelectorAll('ol[aria-label=\"Deck, top first\"] > li')][0]; const card = document.querySelector('[data-zone=deck] [data-revealed-top] figure'); return { label: li.getAttribute('aria-label'), pitch: card.dataset.pitch, stripe: getComputedStyle(card.querySelector('figcaption')).borderTopColor, chip: card.querySelector('[data-pitch]')?.textContent }; })()");
     assert.deepEqual(revealed, { label: "Position 1: Mini Forcefield (Red), revealed", pitch: "1", stripe: "rgb(210, 91, 85)", chip: "Pitch 1 (Red)" });
     report.push(`${name} play: revealed top ${JSON.stringify(revealed)}`);
     // Pitch a card by loading the pistol.
     await evaluate("document.querySelectorAll('[aria-expanded=false][aria-controls^=pitch-perfect-variants]').forEach((t) => t.click())");
     await sleep(200);
     await evaluate("[...document.querySelectorAll('[data-action]')].find((b) => { const a = JSON.parse(b.dataset.action); return a.kind === 'weapon' && a.ability === 'load' && a.pitch.length; }).click()");
-    await waitFor("/Pitched this turn \\(1\\)/i.test(document.body.innerText)", "pitched card");
-    await evaluate("document.querySelectorAll('details').forEach((d) => d.open = true)");
+    await waitFor("!!document.querySelector('[data-zone=pitch] figure')", "pitched card");
     await sleep(300);
-    const pitched = await evaluate("(() => { const zone = [...document.querySelectorAll('details')].find((d) => /Pitched this turn/i.test(d.querySelector('summary').textContent)); const card = zone.querySelector('article'); return { name: card.querySelector('strong').textContent, stripe: getComputedStyle(card).borderLeftColor, chip: card.querySelector('[data-pitch]').textContent }; })()");
+    const pitched = await evaluate("(() => { const card = document.querySelector('[data-zone=pitch] figure'); return { name: card.querySelector('strong').textContent, stripe: getComputedStyle(card.querySelector('figcaption')).borderTopColor, chip: card.querySelector('[data-pitch]').textContent }; })()");
     report.push(`${name} play: pitched ${JSON.stringify(pitched)}`);
     assert.equal(await overflow(), 0);
     await shot(`${name}-play-pitched-and-face-down`);
@@ -221,17 +222,41 @@ async function main() {
       { label: "action border (Gold 55%)", selector: "button[data-action]:not([data-kind=finish])", property: "borderTopColor", need: 3 },
       { label: "verb chip (Gold)", selector: "button[data-action]:not([data-kind=finish]) [class*=verb]" },
       { label: "Finish border (Ivory)", selector: "button[data-kind=finish]", property: "borderTopColor", need: 3 },
-      { label: "zone summary (Gold)", selector: "details > summary" },
-      { label: "card name (Ivory)", selector: "article[data-card-id] strong" },
-      { label: "card meta (Ivory-dim)", selector: "article[data-card-id] [class*=cardMeta]" },
+      { label: "zone label (Gold)", selector: "[data-zone] [class*=zoneLabel]" },
+      { label: "empty position label (Ivory-dim)", selector: "[data-zone=head] [class*=emptySlot] span" },
+      // Board cards are measured where they sit square (the pitch zone, a one-card hand): the revealed deck top is
+      // tilted and the fanned hand is rotated, so a pixel box around them would sample neighbouring art.
+      { label: "board card name (Ivory)", selector: "[data-zone=pitch] figure figcaption strong" },
+      { label: "board card note (Ivory-dim)", selector: "[data-zone=weaponLeft] figure figcaption small" },
       { label: "symbol (Gold)", selector: "[class*=symbol]" },
-      { label: "Red stripe", selector: "article[data-pitch='1']", property: "borderLeftColor", need: 3 },
-      { label: "Blue stripe", selector: "article[data-pitch='3']", property: "borderLeftColor", need: 3 },
-      { label: "Red dot", selector: "article [data-pitch='1']", pseudo: "::before", property: "backgroundColor", need: 3 },
-      { label: "Blue dot", selector: "article [data-pitch='3']", pseudo: "::before", property: "backgroundColor", need: 3 },
-      { label: "face-down label (Ivory)", selector: "[data-face-down] strong", optional: true },
-      { label: "face-down position (Ivory-dim)", selector: "[data-face-down] small", optional: true },
+      { label: "Red stripe", selector: "[data-zone=pitch] figure[data-pitch='1'] figcaption", property: "borderTopColor", need: 3 },
+      { label: "Blue stripe", selector: "[data-zone=hand] figure[data-pitch='3'] figcaption", property: "borderTopColor", need: 3 },
+      { label: "Red dot", selector: "[data-zone=pitch] figure [data-pitch='1']", pseudo: "::before", property: "backgroundColor", need: 3 },
+      { label: "Blue dot", selector: "[data-zone=hand] figure [data-pitch='3']", pseudo: "::before", property: "backgroundColor", need: 3 },
     ]);
+
+    // Enlarged card (hover or focus): the same identity, at reading size.
+    await evaluate("document.querySelector('figure[data-pitch=\"3\"]').focus()");
+    await waitFor("!!document.querySelector('#pitch-perfect-preview')", "card preview");
+    await contrast(`${name} card preview`, [
+      { label: "preview name (Gold)", selector: "#pitch-perfect-preview [class*=cardBody] strong" },
+      { label: "preview meta (Ivory-dim)", selector: "#pitch-perfect-preview [class*=cardMeta]" },
+      { label: "preview text (Ivory)", selector: "#pitch-perfect-preview [class*=cardText]" },
+      { label: "preview Blue dot", selector: "#pitch-perfect-preview span[data-pitch='3']", pseudo: "::before", property: "backgroundColor", need: 3 },
+    ]);
+    const cardRing = await evaluate("(() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.outlineOffset].join(' '); })()");
+    assert.equal(cardRing, "solid 3px rgb(242, 232, 213) 3px");
+    report.push(`${name} board card focus ring: ${cardRing}`);
+
+    // Face-down backs, on a deck with nothing revealed on top (Dash I/O's revealed top covers its back by design).
+    await goto("/pitch-perfect/play/ii-kano-37-crucible-or-look");
+    await waitFor("!!document.querySelector('[data-zone=deck] [data-face-down]')", "face-down deck");
+    await contrast(`${name} face-down deck`, [
+      { label: "face-down label (Ivory)", selector: "[data-zone=deck] [data-face-down]:last-child strong" },
+      { label: "face-down position (Ivory-dim)", selector: "[data-zone=deck] [data-face-down]:last-child small" },
+    ]);
+    await goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
+    await waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
 
     // Focus ring: Ivory, distinct from the Gold borders.
     await evaluate("document.querySelector('button[data-action]').focus()");

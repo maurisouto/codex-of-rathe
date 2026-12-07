@@ -1,3 +1,4 @@
+import { createContext, useContext, useState, type ReactNode } from "react";
 import type { PitchPerfectPublicCard } from "@gac/shared/pitch-perfect";
 import { cardName, pitchName, textSegments } from "./format";
 import styles from "./pitch-perfect.module.css";
@@ -50,4 +51,49 @@ export function CardBack({ position }: { position: number }) {
     <strong>Face down</strong>
     <small>Deck position {position}</small>
   </div>;
+}
+
+type Preview = { card: PitchPerfectPublicCard; note?: string; side: "left" | "right" };
+const PreviewContext = createContext<((preview: Preview | null) => void) | null>(null);
+
+/**
+ * Hover-to-enlarge for the board. One preview panel for the whole board, fixed to the side of the screen away from
+ * the card, so it never covers the card itself and never leaves the viewport. It also opens on keyboard focus.
+ */
+export function PreviewProvider({ children }: { children: ReactNode }) {
+  const [preview, setPreview] = useState<Preview | null>(null);
+  return <PreviewContext.Provider value={setPreview}>
+    {children}
+    {preview && <div className={styles.preview} data-side={preview.side} role="tooltip" id="pitch-perfect-preview">
+      <div className={styles.previewArt}><CardArt card={preview.card} /></div>
+      <CardView card={preview.card} wide note={preview.note} />
+    </div>}
+  </PreviewContext.Provider>;
+}
+
+/** A card on the board: its artwork with its name and pitch written beneath, enlarged on hover or focus. */
+export function BoardCard({ card, note, label }: { card: PitchPerfectPublicCard; note?: string; label?: string }) {
+  const setPreview = useContext(PreviewContext);
+  const show = (element: HTMLElement) => {
+    const box = element.getBoundingClientRect();
+    setPreview?.({ card, note, side: box.left + box.width / 2 > window.innerWidth / 2 ? "left" : "right" });
+  };
+  const hide = () => setPreview?.(null);
+  const name = cardName(card);
+  return <figure className={styles.boardCard} data-pitch={card.pitch ?? "none"} data-card-id={card.id} tabIndex={0}
+    aria-label={[label, name, card.pitch !== null ? `Pitch ${card.pitch} (${pitchName(card.pitch)})` : "", note].filter(Boolean).join(". ")}
+    onMouseEnter={(event) => show(event.currentTarget)} onMouseLeave={hide} onFocus={(event) => show(event.currentTarget)} onBlur={hide}
+    aria-describedby="pitch-perfect-preview" onKeyDown={(event) => { if (event.key === "Escape") hide(); }}>
+    <CardArt card={card} />
+    <figcaption aria-hidden="true">
+      <strong>{name}</strong>
+      {card.pitch !== null && <Pitch pitch={card.pitch} />}
+      {note && <small>{note}</small>}
+    </figcaption>
+  </figure>;
+}
+
+/** An empty playmat position, labelled like the printed mat. */
+export function EmptySlot({ label }: { label: string }) {
+  return <div className={styles.emptySlot}><span>{label}</span></div>;
 }

@@ -6,7 +6,7 @@ import type { PitchPerfectActionRequest, PitchPerfectRun, PitchPerfectRunAction 
 import { useAuth } from "@/components/auth/auth-context";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
 import { api, errorMessage, errorStatus } from "./api";
-import { Board, Decision, Hand, RunStats } from "./board";
+import { ActionLog, Board, Decision, RunStats } from "./board";
 import { describeAction, difficultyLabel, objectiveLabel, puzzleTitle } from "./format";
 import { CardText } from "./parts";
 import { ResultPanel, outcome } from "./result";
@@ -135,7 +135,7 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
   </div>;
 
   const finishing = confirm?.kind === "finish" ? confirm.action : null;
-  return <div className={styles.main}>
+  return <div className={`${styles.main} ${styles.playScreen}`}>
     <p className={styles.srOnly} role="status" aria-live="polite">{announcement}</p>
     <div className={styles.top}>
       <div>
@@ -154,8 +154,10 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     {error && <div className={styles.error} role="alert"><p>{error.message}</p>
       {error.retry && <button type="button" className={styles.toggle} onClick={error.retry}>Try again</button>}</div>}
-    <div className={styles.layout}>
-      <div className={styles.column}>
+    <div className={styles.table}>
+      <div className={styles.boardScroll}><Board run={run} /></div>
+      {/* Until the board takes actions directly (Stage B), the decision and the log sit beside it. */}
+      <aside className={styles.side} aria-label="Turn">
         {run.status === "active" && <Decision key={run.revision} run={run} disabled={busy} onAct={act} headingRef={heading} />}
         {run.status === "complete" && <>
           <ResultPanel result={run.result} headingRef={heading} />
@@ -170,9 +172,8 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
           <p>A newer run replaced this one, so it has no result.</p>
           <div className={styles.actions}><button type="button" className={styles.actionButton} style={{ width: "auto" }} aria-disabled={busy} onClick={() => !busy && void start(false)}>Continue the current run</button></div>
         </section>}
-        <Hand run={run} />
-      </div>
-      <Board run={run} />
+        <ActionLog run={run} />
+      </aside>
     </div>
     <ConfirmModal open={finishing !== null} title="Finish the turn?" destructive
       description={`This ends the puzzle and scores your turn as it stands. ${run.puzzle.objective.type === "MINIMUM_DAMAGE" ? `You need at least ${run.puzzle.objective.threshold} damage to complete it.` : "Any move left unplayed is lost."}`}
