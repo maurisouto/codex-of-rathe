@@ -5,7 +5,10 @@ Branch `feat/pitch-perfect-playmat`, based on `main` at `969817a` (PR #37 merged
 only: no new interaction. The engine, API, contract (`packages/shared/src/pitch-perfect/contract.ts`) and
 `research/perfect-turn/` are untouched; so are Guess, Fragments and every other minigame.
 
-PR: _pending_ · Review (rathe-revision): _pending_
+PR: not opened yet — this session could not create it (`gh` is not installed and the GitHub connector returned
+`403 Resource not accessible by integration`). The branch is pushed; open it from
+https://github.com/maurisouto/codex-of-rathe/compare/main...feat/pitch-perfect-playmat?expand=1 ·
+Review (rathe-revision): _pending_
 
 ## What changed
 
