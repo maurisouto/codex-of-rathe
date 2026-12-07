@@ -77,6 +77,20 @@ describe("Pitch Perfect board", () => {
     expect(html).not.toContain("Value so far");
   });
 
+  it("draws a card waiting to resolve on the board, apart from the combat chain", () => {
+    // A Kano spell or a Dash I/O item leaves the hand onto the stack and reaches the graveyard or arena only once
+    // resolved; in between it must still be on the board, and never as a chain link.
+    const run = { ...dashIoRun, state: { ...dashIoRun.state, hand: ["c2"], stack: [{ kind: "spell", card: "c1", bonus: 0 }, { kind: "kano" }] } };
+    const html = renderToStaticMarkup(createElement(Board, { run }));
+    const stack = html.slice(html.indexOf('data-zone="stack"'));
+    expect(html).toContain('aria-label="Waiting to resolve: 2 layers"');
+    expect(stack.slice(0, stack.indexOf("</section>"))).toContain("Zero to Sixty");
+    expect(stack.slice(0, stack.indexOf("</section>"))).toContain(">Kano<");
+    const chain = html.slice(html.indexOf('data-zone="chain"'));
+    expect(chain.slice(0, chain.indexOf("</section>"))).toContain("No attacks on the chain.");
+    expect(renderToStaticMarkup(createElement(Board, { run: dashIoRun }))).not.toContain('data-zone="stack"');
+  });
+
   it("renders the hero and weapons from the redacted view", () => {
     const html = renderToStaticMarkup(createElement(Board, { run: dashIoRun }));
     expect(html).toContain("Dash I/O");

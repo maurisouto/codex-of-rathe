@@ -13,6 +13,8 @@
 // - Turn actions (Stage D): its own menu beside the board, clear of every zone; Tab reaches its entries with a visible
 //   ring; Enter on Finish asks for confirmation (nothing sent until confirmed); its entries wait while a card is
 //   selected; Kano's look is sent from it by keyboard alone.
+// - Effects (Stage F1): a non-attack (Nimblism; a Kano spell; Dash I/O's item) never on the chain; drawn in Waiting
+//   to resolve while it waits, then in the graveyard or the arena; its effect visible in the Stage E counters.
 // - Information area (Stage E), before and after every action of every play-through: above the board and clear of it,
 //   progress equal to the server's damage (and the public threshold), the log as long as the history, and no
 //   certified maximum in the page or the run response until the run ends.
@@ -425,6 +427,82 @@ async function assertInfo(page, label, puzzleId) {
   return { damage, threshold, objective: info.objective.type, maximum: ORACLE[puzzleId].maximum, text: info.text.replace(/\s+/g, " ") };
 }
 
+/** What each zone shows: its card names, in order (null when the zone is not drawn). */
+const zones = (page) => page.evaluate(`(() => Object.fromEntries(["chain", "stack", "graveyard", "arena", "hand"].map((zone) => {
+  const e = document.querySelector('[data-zone=' + zone + ']');
+  return [zone, e ? [...e.querySelectorAll('figure')].map((f) => f.querySelector('figcaption strong, [class*=cardName], strong')?.textContent.trim() ?? f.textContent.trim().slice(0, 30)).concat([...e.querySelectorAll('[class*=stackAbility]')].map((p) => p.firstChild.textContent)) : null];
+})))()`);
+const damageSoFar = (page) => page.evaluate("document.querySelector('[aria-labelledby=pitch-perfect-info] [class*=progress]').getAttribute('aria-label')");
+
+/**
+ * Stage F1, on real lines: a non-attack never reaches the combat chain; it is in the graveyard (or the arena, for an
+ * item) once resolved, drawn in Waiting to resolve while it waits, and what it did shows in the Stage E counters.
+ */
+async function effects(page, label, report) {
+  const name = (state, uid) => state.catalog[state.state.cards[uid]].name;
+  // Nimblism (dash-08): a non-attack action that resolves at once; its +3 goes to the next attack.
+  await page.goto("/pitch-perfect/play/dash-08-neutralized-pressure");
+  await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+  const [nimblism, zero] = ORACLE["dash-08-neutralized-pressure"].trace;
+  await perform(page, nimblism);
+  let state = await run(page), seen = await zones(page);
+  const n = name(state, nimblism.card);
+  assert.ok(state.state.graveyard.includes(nimblism.card), `${label}: Nimblism in the server's graveyard`);
+  assert.equal(seen.chain.length, 0, `${label}: the chain draws nothing after a non-attack`);
+  assert.ok(seen.graveyard.some((text) => text.includes(n.split(" (")[0])), `${label}: Nimblism drawn in the graveyard: ${JSON.stringify(seen.graveyard)}`);
+  assert.equal(seen.stack, null);
+  const before = await damageSoFar(page);
+  await page.shot(`${label}-1-nimblism-graveyard`);
+  await perform(page, zero);
+  state = await run(page); seen = await zones(page);
+  const zeroCard = state.catalog[state.state.cards[zero.card]];
+  assert.ok(seen.chain.length === 1 && seen.graveyard.some((text) => text.includes(n.split(" (")[0])), `${label}: the attack on the chain, Nimblism still in the graveyard`);
+  const after = await damageSoFar(page);
+  assert.equal(after, `Damage so far: ${state.state.physical} of 10`);
+  report.push(`${label}: dash-08: ${n} (non-attack) -> graveyard ${JSON.stringify(seen.graveyard)}, chain empty, ${before}; then ${zeroCard.name} (power ${zeroCard.power}, boosted) on the chain -> ${after}: the counters include Nimblism's bonus, unattributed`);
+
+  // A Kano spell (ii-kano-37): it waits on the stack, drawn in Waiting to resolve, then Resolve sends it to the graveyard.
+  await page.goto("/pitch-perfect/play/ii-kano-37-crucible-or-look");
+  await page.waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
+  for (const action of ORACLE["ii-kano-37-crucible-or-look"].trace) {
+    const current = await run(page);
+    if (current.legalActions.length === 1 && current.legalActions[0].kind === "look") await perform(page, { kind: "look" });
+    await perform(page, action);
+    if (action.kind !== "play") continue;
+    state = await run(page); seen = await zones(page);
+    const spell = name(state, action.card);
+    assert.ok(seen.stack && seen.stack.some((text) => text.includes(spell.split(" (")[0])), `${label}: ${spell} drawn in Waiting to resolve: ${JSON.stringify(seen)}`);
+    assert.equal(seen.chain.length, 0, `${label}: a waiting spell is not a chain link`);
+    assert.ok(!state.state.graveyard.includes(action.card));
+    const waiting = await damageSoFar(page);
+    await page.shot(`${label}-2-kano-waiting`);
+    await perform(page, state.legalActions.find((a) => a.kind === "resolve" && a.banish === false) ?? state.legalActions.find((a) => a.kind === "resolve"));
+    const resolved = await run(page); seen = await zones(page);
+    assert.equal(seen.stack, null, `${label}: Waiting to resolve is gone once resolved`);
+    assert.ok(seen.graveyard.some((text) => text.includes(spell.split(" (")[0])), `${label}: ${spell} in the graveyard`);
+    assert.equal(seen.chain.length, 0);
+    const dealt = await damageSoFar(page);
+    assert.ok(resolved.state.arcane > state.state.arcane, `${label}: the spell dealt arcane damage`);
+    await page.shot(`${label}-3-kano-resolved`);
+    report.push(`${label}: ii-kano-37: ${spell} (non-attack) -> Waiting to resolve (chain empty, not in the graveyard, ${waiting}); Resolve from Turn actions -> graveyard, arcane ${state.state.arcane} -> ${resolved.state.arcane}, ${dealt}`);
+    break;
+  }
+
+  // Dash I/O's item (iii-io-56): it waits on the stack, then resolves into the arena.
+  await page.goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
+  await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+  const [item, crank] = ORACLE["iii-io-56-permission-and-crank"].trace;
+  await perform(page, item);
+  state = await run(page); seen = await zones(page);
+  const forcefield = name(state, item.card);
+  assert.ok(seen.stack && seen.stack.some((text) => text.includes(forcefield.split(" (")[0])) && seen.chain.length === 0, `${label}: the item waits in Waiting to resolve: ${JSON.stringify(seen)}`);
+  await perform(page, crank);
+  seen = await zones(page);
+  assert.equal(seen.stack, null);
+  assert.ok(seen.arena.some((text) => text.includes(forcefield.split(" (")[0])) && seen.chain.length === 0, `${label}: the item in the arena: ${JSON.stringify(seen)}`);
+  report.push(`${label}: iii-io-56: ${forcefield} (item, non-attack) -> Waiting to resolve, chain empty; Resolve -> arena ${JSON.stringify(seen.arena)}`);
+}
+
 async function playthrough(page, label, puzzleId, tally, report) {
   await page.goto(`/pitch-perfect/play/${puzzleId}`);
   await page.waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
@@ -458,7 +536,7 @@ async function main() {
   const report = [];
   for (const [width, height] of VIEWPORTS) {
     const tally = {};
-    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu]]) {
+    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu], ["effects", effects]]) {
       const page = await openPage(send, `${width}-${name}`, width, height);
       await step(page, `${width}-${name}`, report);
       await page.close();

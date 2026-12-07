@@ -110,11 +110,13 @@ const inside = (a, b) => a.left >= b.left - 1 && a.right <= b.right + 1 && a.top
 
 function checkLayout(view, label, report) {
   const { zones: z } = view;
-  assert.deepEqual(Object.keys(z).sort(), [...ZONES].sort(), `${label}: zones present`);
-  for (const name of ZONES) assert.ok(!z[name].duplicate, `${label}: ${name} rendered twice`);
+  // Stage F1: layers waiting to resolve get their own zone, drawn only while there are any.
+  const present = z.stack ? [...ZONES, "stack"] : ZONES;
+  assert.deepEqual(Object.keys(z).sort(), [...present].sort(), `${label}: zones present`);
+  for (const name of present) assert.ok(!z[name].duplicate, `${label}: ${name} rendered twice`);
   const overlaps = [];
-  for (let i = 0; i < ZONES.length; i++) for (let j = i + 1; j < ZONES.length; j++) {
-    const [a, b] = [ZONES[i], ZONES[j]];
+  for (let i = 0; i < present.length; i++) for (let j = i + 1; j < present.length; j++) {
+    const [a, b] = [present[i], present[j]];
     if (overlap(z[a].painted, z[b].painted)) overlaps.push(`${a}/${b} ${JSON.stringify([z[a].painted, z[b].painted])}`);
   }
   assert.deepEqual(overlaps, [], `${label}: painted zones overlap`);

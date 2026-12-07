@@ -142,6 +142,8 @@ export function Deck({ run, interact }: { run: PitchPerfectRun; interact?: Inter
  * The playmat: combat chain across the top; equipment on the left (Pitch Perfect has no equipment, so its four
  * positions stay empty); arena items and tokens between the equipment and the left weapon; hero between the weapon
  * slots with the arsenal below; pitch, then graveyard / deck / banished on the right; the hand fanned at the bottom.
+ * Layers waiting to resolve (a Kano spell, a Dash I/O item, a hero ability) are drawn above the hero while they wait,
+ * apart from the chain, which only ever holds attacks; once resolved the card is in the graveyard or the arena.
  */
 export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay }) {
   const { state, catalog } = run;
@@ -164,6 +166,7 @@ export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay })
   // A chain link names its card (a weapon's instance is not in state.cards); schemas without chainLinks list uids.
   const links = list<Link>(state.chainLinks);
   const chain: Link[] = links.length ? links : state.chain.map((uid) => ({ uid }));
+  const stack = list<Layer>(state.stack);
   const weapon = (slot: number) => {
     const entry = weapons[slot];
     const card = entry ? catalog[entry.id] : null;
@@ -185,6 +188,14 @@ export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay })
             return <li key={link.uid ?? `link-${index}`}>{card ? <BoardCard card={card} label={`Chain link ${index + 1}`} note={`Chain link ${index + 1}`} /> : <CardBack position={index + 1} />}</li>;
           })}</ol>}
       </section>
+      {stack.length > 0 && <section className={styles.zoneSlot} data-zone="stack" style={{ gridArea: "stack" }} aria-label={`Waiting to resolve: ${stack.length} ${stack.length === 1 ? "layer" : "layers"}`}>
+        <p className={styles.zoneLabel} aria-hidden="true">Waiting to resolve · {stack.length}</p>
+        <ol className={styles.stackLayers}>{stack.map((layer, index) => {
+          const card = layer.card ? cardOf(run, layer.card) : null;
+          return <li key={layer.card ?? `${layer.kind}-${index}`}>{card ? <BoardCard card={card} label="Waiting to resolve" note="Waiting to resolve" />
+            : <p className={styles.stackAbility}>{titleCase(layer.kind)}<small>Waiting to resolve</small></p>}</li>;
+        })}</ol>
+      </section>}
       {(["head", "chest", "arms", "legs"] as const).map((slot) => <Slot key={slot} area={slot} label={titleCase(slot)} />)}
       <section className={styles.zoneSlot} data-zone="arena" style={{ gridArea: "arena" }} aria-label={`Items and tokens: ${arena.length}`}>
         {arena.length === 0 ? <EmptySlot label="Items and tokens" /> : <>

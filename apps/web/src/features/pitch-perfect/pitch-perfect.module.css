@@ -151,7 +151,7 @@
   grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.4fr) repeat(2,minmax(0,1fr));
   grid-template-areas:
     "chain chain chain chain chain chain chain chain chain"
-    "head . arena . . . . . graveyard"
+    "head . arena stack stack stack . . graveyard"
     "chest arms arena weaponLeft hero weaponRight . pitch deck"
     "legs . arena . arsenal . . . banish"
     ". . hand hand hand hand hand hand .";
@@ -208,6 +208,10 @@
 .chainStrip{min-height:64px;padding-bottom:8px;border-bottom:1px solid rgb(217 188 122 / 40%)}
 .chainLinks{list-style:none;padding:0;margin:0;display:flex;gap:10px;overflow-x:auto}
 .chainLinks li{flex:none;width:clamp(76px,8.5%,124px)}
+.stackLayers{list-style:none;padding:0;margin:0;display:flex;gap:10px;justify-content:center}
+.stackLayers li{flex:none;width:clamp(76px,30%,124px)}
+.stackAbility{margin:0;padding:10px;border:1px dashed var(--pp-gold);border-radius:8px;color:var(--pp-ivory);text-align:center;font-weight:600}
+.stackAbility small{display:block;font-weight:400;color:var(--pp-ivory-dim);font-size:.75rem}
 .chainEmpty{margin:4px 0 0!important;color:var(--pp-ivory-dim);font-size:.85rem}
 
 .arenaCards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
