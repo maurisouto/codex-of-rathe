@@ -10,7 +10,10 @@ and every other minigame. Not in this stage: the choices dialog (C), the no-card
 effects (F), result placement (G).
 
 Review (rathe-revision): first pass on `94fea35` — **CHANGES REQUIRED** (one P2, fixed below in
-[Correction after cross-review](#correction-after-cross-review)); second pass: _pending_
+[Correction after cross-review](#correction-after-cross-review)); second pass on `3ffc4a0` — **READY TO MERGE**. The reviewer independently reproduced the restart: it clears the
+previewed payment, and pitching only `c2` sends exactly `[c2]` to the new run. Its focused tests passed 38/38, and so
+did its component and recovery reproduction (4/4). It found the protected diff and the diff check clean, and nothing
+new. It did not rerun the full browser and build checks; the results above are on the same SHA.
 
 ## How it plays
 
