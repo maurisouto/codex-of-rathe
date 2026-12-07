@@ -8,7 +8,14 @@ written proposal for the owner and is **not implemented**.
 Untouched, and checked as such below: `apps/api` (engine, `engine/types.ts`, presentation, routes),
 `packages/shared/src/pitch-perfect/contract.ts` and `research/perfect-turn/`. Stages G and H are not in this stage.
 
-Review (rathe-revision): _pending_
+Review (rathe-revision) on `3743467`, F1 only: **READY TO MERGE**, with no findings.
+- **Hard constraint.** The reviewer confirmed zero changes in the protected paths against `main` and against
+  `df2c2dc`, and no untracked files there.
+- **Its own checks.** 46/46 focused tests pass. The effects survey covers 20,090 plays with 0 failures. It confirmed
+  that the stack zone reads only the public `state.stack`, that the chain is unchanged, and that F2 stays a proposal.
+  It also inspected the multi-layer stacks in the Kano puzzles.
+
+The reviewer did not rerun the full browser and build checks; the results below are on the same SHA.
 
 ## F1 — the acceptable simplification, checked on the current layout
 
