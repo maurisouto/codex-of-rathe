@@ -11,7 +11,14 @@ Untouched: the engine, the API, the contract (`packages/shared/src/pitch-perfect
 
 Not in this stage: the no-card menu (D), the information area (E), effects (F), result placement (G).
 
-Review (rathe-revision): _pending_
+Review (rathe-revision) on `762f573`: **READY TO MERGE**, with no findings. The reviewer's own checks:
+- 40/40 focused tests pass.
+- Reachability: 95,307 actions, 0 failures.
+- The real `Choices` component, run alone in Chromium: initial focus, the Tab and Shift+Tab trap, Back and Cancel all
+  pass.
+- The protected diff and the diff check are clean.
+
+The reviewer did not rerun the full-stack browser and build checks; the results below are on the same SHA.
 
 ## How it plays
 
