@@ -34,19 +34,28 @@ export function RunInfo({ run }: { run: PitchPerfectRun }) {
   </section>;
 }
 
+/**
+ * Once the run is over (Stage G) the same figure is the final one, and the note defers to the result beside the board:
+ * whether a threshold was met is the server's `completed`, never re-derived from the damage shown here.
+ */
 function ObjectiveProgress({ run }: { run: PitchPerfectRun }) {
   const { objective } = run.puzzle;
   const damage = run.state.physical + (number(run.state.arcane) ?? 0);
   const threshold = objective.type === "MINIMUM_DAMAGE" ? objective.threshold : null;
-  const note = threshold !== null
+  const result = run.status === "complete" ? run.result : null;
+  const label = result ? "Final damage" : "Damage so far";
+  const note = result
+    ? threshold !== null ? result.completed ? "Threshold reached." : "Below the threshold: see the result."
+      : objective.type === "MAXIMUM_VALUE" ? "Final. The value is totalled in the result." : "Final. The result compares it with the certified maximum."
+    : threshold !== null
     ? damage >= threshold ? "Threshold reached." : `${threshold - damage} more to reach it.`
     : objective.type === "MAXIMUM_VALUE" ? "Value is this damage plus each token generated at its weight, totalled when you finish."
     : "The best possible total is shown when you finish.";
   return <div className={styles.objective} data-objective={objective.type}>
     <p className={styles.eyebrow}>Objective</p>
     <p className={styles.objectiveText}>{objectiveLabel(objective)}</p>
-    <p className={styles.progress} aria-label={`Damage so far: ${damage}${threshold !== null ? ` of ${threshold}` : ""}`}>
-      <span>Damage so far</span><strong>{damage}{threshold !== null && <small> of {threshold}</small>}</strong>
+    <p className={styles.progress} aria-label={`${label}: ${damage}${threshold !== null ? ` of ${threshold}` : ""}`}>
+      <span>{label}</span><strong>{damage}{threshold !== null && <small> of {threshold}</small>}</strong>
     </p>
     <p className={styles.muted}>{note}</p>
   </div>;
@@ -179,7 +188,7 @@ export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay })
     ...tokens.map((token) => ({ key: token.uid, object: `token:${token.uid}`, card: catalog[token.card] ?? null, note: ["Token", token.steam ? `Steam counters: ${token.steam}` : "", token.controller === "opponent" ? "Opponent controls it" : ""].filter(Boolean).join(" · ") })),
   ];
   return <PreviewProvider>
-    <div className={styles.playmat} role="region" aria-label="Board">
+    <div className={styles.playmat} role="region" aria-label={run.status === "complete" ? "Board, as the turn ended" : "Board"}>
       <section className={styles.chainStrip} data-zone="chain" style={{ gridArea: "chain" }} aria-label={`Combat chain: ${chain.length} ${chain.length === 1 ? "link" : "links"}`}>
         <p className={styles.zoneLabel} aria-hidden="true">Combat chain</p>
         {chain.length === 0 ? <p className={styles.chainEmpty}>No attacks on the chain.</p> :

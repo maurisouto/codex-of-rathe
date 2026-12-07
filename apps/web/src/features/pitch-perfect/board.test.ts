@@ -77,6 +77,23 @@ describe("Pitch Perfect board", () => {
     expect(html).not.toContain("Value so far");
   });
 
+  it("reads as final once the run is over, deferring the verdict to the server's result", () => {
+    const ended = (fields: object) => ({ ...dashIoRun, legalActions: undefined, status: "complete" as const, result: result(), ...fields });
+    const over = (objective: { type: "MAXIMUM_DAMAGE" | "MINIMUM_DAMAGE" | "MAXIMUM_VALUE"; threshold: number | null }, completed: boolean, physical: number) => {
+      return renderToStaticMarkup(createElement(RunInfo, { run: ended({ result: result({ objective, completed, perfect: false }),
+        puzzle: { ...dashIoRun.puzzle, objective }, state: { ...dashIoRun.state, physical } }) }));
+    };
+    const damage = over({ type: "MAXIMUM_DAMAGE", threshold: null }, true, 9);
+    expect(damage).toContain('aria-label="Final damage: 9"');
+    expect(damage).toContain("Final. The result compares it with the certified maximum.");
+    expect(damage).not.toContain("Damage so far");
+    // The note follows result.completed, not the damage shown: 12 of 10 with completed false says what the server said.
+    expect(over({ type: "MINIMUM_DAMAGE", threshold: 10 }, false, 12)).toContain("Below the threshold: see the result.");
+    expect(over({ type: "MINIMUM_DAMAGE", threshold: 10 }, true, 12)).toContain("Threshold reached.");
+    expect(over({ type: "MAXIMUM_VALUE", threshold: null }, true, 9)).toContain("Final. The value is totalled in the result.");
+    expect(renderToStaticMarkup(createElement(Board, { run: ended({}) }))).toContain('aria-label="Board, as the turn ended"');
+  });
+
   it("draws a card waiting to resolve on the board, apart from the combat chain", () => {
     // A Kano spell or a Dash I/O item leaves the hand onto the stack and reaches the graveyard or arena only once
     // resolved; in between it must still be on the board, and never as a chain link.

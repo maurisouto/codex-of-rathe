@@ -15,6 +15,9 @@
 //   selected; Kano's look is sent from it by keyboard alone.
 // - Effects (Stage F1): a non-attack (Nimblism; a Kano spell; Dash I/O's item) never on the chain; drawn in Waiting
 //   to resolve while it waits, then in the graveyard or the arena; its effect visible in the Stage E counters.
+// - Result (Stage G): at the end of every play-through and after finishing at once (all three verdicts), the badge
+//   is the server's perfect/completed, the band reads final with the result's damage, the final board has no marks
+//   or actions, and hovering one of its cards enlarges it.
 // - Information area (Stage E), before and after every action of every play-through: above the board and clear of it,
 //   progress equal to the server's damage (and the public threshold), the log as long as the history, and no
 //   certified maximum in the page or the run response until the run ends.
@@ -418,13 +421,47 @@ async function assertInfo(page, label, puzzleId) {
   assert.ok(info.above && !info.overlaps, `${label}: the information area sits above the board, clear of it`);
   const damage = info.physical + info.arcane;
   const threshold = info.objective.type === "MINIMUM_DAMAGE" ? info.objective.threshold : null;
-  assert.equal(info.progress, `Damage so far: ${damage}${threshold !== null ? ` of ${threshold}` : ""}`, `${label}: progress`);
+  assert.equal(info.progress, `${info.status === "complete" ? "Final damage" : "Damage so far"}: ${damage}${threshold !== null ? ` of ${threshold}` : ""}`, `${label}: progress`);
   assert.equal(info.log, info.history, `${label}: the log lists every action taken`);
   if (info.status === "active") {
     assert.ok(!info.responseHasMaximum, `${label}: the run response carries no maximum`);
     assert.ok(!/certified maximum|best possible total is \d/i.test(info.page), `${label}: the page names no maximum before the end`);
   }
   return { damage, threshold, objective: info.objective.type, maximum: ORACLE[puzzleId].maximum, text: info.text.replace(/\s+/g, " ") };
+}
+
+/**
+ * Stage G, on the screen that ends a run: the badge is the server's verdict (`perfect`, then `completed`) and nothing
+ * else; the information band reads final and its damage is the result's; the board left as the turn ended carries no
+ * marks and no actions, and the real mouse still enlarges its cards.
+ */
+async function assertResult(page, label) {
+  const shown = await page.evaluate(`(async () => { ${PAGE}
+    const run = await current();
+    const board = select('[role=region][aria-label^=Board]');
+    return { status: run.status, result: run.result, badge: select('[data-tone]')?.textContent.trim(), tone: select('[data-tone]')?.dataset.tone,
+      boardLabel: board.getAttribute('aria-label'), marks: document.querySelectorAll('[data-mark]').length, buttons: board.querySelectorAll('[role=button]').length,
+      decision: !!select('#pitch-perfect-decision'), menu: !!select('[aria-labelledby=pitch-perfect-actions]'),
+      progress: select('[aria-labelledby=pitch-perfect-info] [class*=progress]').getAttribute('aria-label'),
+      note: select('[aria-labelledby=pitch-perfect-info] [class*=objective] [class*=muted]').textContent,
+      sideResult: !!select('aside #pitch-perfect-result'), focused: document.activeElement?.id }; })()`);
+  assert.equal(shown.status, "complete");
+  const expected = shown.result.perfect ? ["perfect", "Pitch Perfect"] : shown.result.completed ? ["complete", "Turn complete"] : ["missed", "Objective not met"];
+  assert.equal(shown.tone, expected[0], `${label}: badge tone from the server's verdict`);
+  assert.ok(shown.badge.includes(expected[1]), `${label}: badge "${shown.badge}"`);
+  assert.ok(shown.sideResult && shown.focused === "pitch-perfect-result", `${label}: the result sits beside the board, focused`);
+  assert.equal(shown.boardLabel, "Board, as the turn ended");
+  assert.ok(!shown.marks && !shown.buttons && !shown.decision && !shown.menu, `${label}: the final board is not playable (${JSON.stringify(shown)})`);
+  assert.ok(shown.progress.startsWith(`Final damage: ${shown.result.damage}`), `${label}: final damage ${shown.progress} vs the result's ${shown.result.damage}`);
+  // Hover-to-enlarge on the final board, with the real mouse.
+  const target = await page.evaluate(`(() => { const f = [...document.querySelectorAll('[role=region][aria-label^=Board] figure[data-card-id]')].find((e) => e.getClientRects().length);
+    if (!f) return null; f.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = f.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, name: f.querySelector('figcaption strong').textContent }; })()`);
+  assert.ok(target, `${label}: a card on the final board`);
+  await page.mouse(target.x, target.y, 600);
+  const preview = await page.evaluate("document.querySelector('[role=tooltip][id=pitch-perfect-preview] strong')?.textContent ?? null");
+  assert.equal(preview, target.name, `${label}: hovering ${target.name} on the final board enlarges it`);
+  await page.mouse(2, 2, 400);
+  return { ...shown, hovered: target.name };
 }
 
 /** What each zone shows: its card names, in order (null when the zone is not drawn). */
@@ -503,6 +540,20 @@ async function effects(page, label, report) {
   report.push(`${label}: iii-io-56: ${forcefield} (item, non-attack) -> Waiting to resolve, chain empty; Resolve -> arena ${JSON.stringify(seen.arena)}`);
 }
 
+/** Stage G: the two other verdicts, by finishing at once (MAXIMUM_DAMAGE: Turn complete; MINIMUM_DAMAGE: not met). */
+async function verdicts(page, label, report) {
+  for (const puzzleId of ["ira-01-finish-last", "dash-08-neutralized-pressure", "value-arakni-70-pitch-or-infect"]) {
+    await page.goto(`/pitch-perfect/play/${puzzleId}`);
+    await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+    await perform(page, { kind: "finish" });
+    await page.waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
+    await sleep(400);
+    const shown = await assertResult(page, `${label} ${puzzleId}`);
+    await page.shot(`${label}-${puzzleId}`);
+    report.push(`${label}: ${puzzleId}, finished at once: badge "${shown.badge}" (perfect=${shown.result.perfect}, completed=${shown.result.completed}); band "${shown.progress}" / "${shown.note}"`);
+  }
+}
+
 async function playthrough(page, label, puzzleId, tally, report) {
   await page.goto(`/pitch-perfect/play/${puzzleId}`);
   await page.waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
@@ -526,6 +577,8 @@ async function playthrough(page, label, puzzleId, tally, report) {
   const badge = await page.evaluate("document.querySelector('[data-tone]')?.textContent.trim()");
   assert.match(badge, /Pitch Perfect/i, `${label}: the certified line ends in PITCH PERFECT`);
   const end = await assertInfo(page, `${label} end`, puzzleId);
+  const final = await assertResult(page, label);
+  report.push(`${label}: result: badge "${final.badge}" from perfect=${final.result.perfect}, completed=${final.result.completed}; band "${final.progress}" / "${final.note}"; board "${final.boardLabel}" with ${final.marks} marks and no actions; hover on ${final.hovered} enlarges it`);
   report.push(`${label}: ${ORACLE[puzzleId].trace.length} actions by direct play, marks equal the legal actions at all ${checks} steps -> ${badge}`);
   report.push(`${label}: information area (${end.objective}${end.threshold !== null ? `, threshold ${end.threshold}` : ""}): damage so far ${JSON.stringify(progress)} while active, ${end.damage} at the end; certified maximum ${end.maximum}, absent from every in-progress response and page`);
   await page.shot(`${label}-result`);
@@ -536,7 +589,7 @@ async function main() {
   const report = [];
   for (const [width, height] of VIEWPORTS) {
     const tally = {};
-    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu], ["effects", effects]]) {
+    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu], ["effects", effects], ["verdicts", verdicts]]) {
       const page = await openPage(send, `${width}-${name}`, width, height);
       await step(page, `${width}-${name}`, report);
       await page.close();
