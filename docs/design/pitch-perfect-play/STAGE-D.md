@@ -10,7 +10,14 @@ Guess, Fragments and every other minigame.
 
 Not in this stage: the information area (E), effects (F), result placement (G).
 
-Review (rathe-revision): _pending_
+Review (rathe-revision) on `79ce5c7`: **READY TO MERGE**, with no findings. The reviewer's own checks:
+- 42/42 focused tests pass.
+- 6/6 component checks pass. They include the guards on waiting entries and the focus returning to an off-board
+  selection's entry on Cancel; the browser checks below do not cover that focus return.
+- Reachability: 95,307 actions, 0 failures.
+- The protected diff and the diff check are clean.
+
+The reviewer did not rerun the full browser and build checks; the results below are on the same SHA.
 
 ## What changed for the player
 
