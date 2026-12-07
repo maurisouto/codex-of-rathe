@@ -9,14 +9,15 @@ PR: not opened yet — this session could not create it (`gh` is not installed a
 `403 Resource not accessible by integration`). The branch is pushed; open it from
 https://github.com/maurisouto/codex-of-rathe/compare/main...feat/pitch-perfect-playmat?expand=1 ·
 Review (rathe-revision): first pass on `df8e4ee` — **CHANGES REQUIRED** (three bugs, fixed below in
-[Correction after cross-review](#correction-after-cross-review)); second pass: _pending_
+[Correction after cross-review](#correction-after-cross-review)); second pass on `4a64f9f` — **CHANGES REQUIRED** (one
+P2, fixed in [Second correction](#second-correction-escape-during-a-pending-switch)); third pass: _pending_
 
 ## What changed
 
 | File | Change |
 |---|---|
 | `apps/web/src/features/pitch-perfect/board.tsx` | `Board` is now the playmat (a CSS grid with named areas). `Deck` is a face-down pile with the revealed top mounted on it. `Hand` is the fanned bottom row of the board. New `Pile`, `Slot` and `ActionLog` (the history, moved out of the board). `RunStats`, `Decision`, `Group` and `ActionButton` are unchanged. |
-| `apps/web/src/features/pitch-perfect/parts.tsx` | New `BoardCard` (artwork + name, pitch and note in text), `EmptySlot` (labelled empty position) and `PreviewProvider` (hover-to-enlarge), with the pure `previewReducer`, `placePreview` and `dismissOnEscape` it is built on. `CardView`, `CardBack`, `CardArt`, `CardText` and `Pitch` are unchanged. |
+| `apps/web/src/features/pitch-perfect/parts.tsx` | New `BoardCard` (artwork + name, pitch and note in text), `EmptySlot` (labelled empty position) and `PreviewProvider` (hover-to-enlarge), with the pure `previewReducer`, `createPreviewController` (timers), `placePreview` and `dismissOnEscape` it is built on. `CardView`, `CardBack`, `CardArt`, `CardText` and `Pitch` are unchanged. |
 | `apps/web/src/features/pitch-perfect/play.tsx` | The board sits left, the unchanged decision panel (or the result) and the action log right. Top block, counters, notices, modals and every session/request path are unchanged. |
 | `apps/web/src/app/(public)/pitch-perfect/play/[puzzleId]/page.tsx` | Adds `playRoot` so the play page can use more width than the site frame. |
 | `apps/web/src/features/pitch-perfect/pitch-perfect.module.css` | Playmat (`.playGrid` for the board + side column), board card, pile, deck, fan and preview styles in the Stage 4 palette and fonts; the leaderboard's `.table` is untouched; removes the now-unused `.layout`, `.column`, `.zone`, `.deckList`, `.chain` and `.cards` rules. |
@@ -82,7 +83,11 @@ It meets WCAG 2.2 SC 1.4.13 (content on hover or focus):
   close it while the pointer is still on the card or the preview, and mouse-leave does not close it while the card
   has focus. Each leave carries the card's key, so a late leave from one card never closes another card's preview.
 - **Dismissible**: while the preview is open, a `keydown` listener on the document closes it on Escape, wherever
-  focus is (including nothing focused, for mouse-only use).
+  focus is (including nothing focused, for mouse-only use). Escape also cancels every pending timer (a hover-intent
+  switch, a pointer leave), so nothing scheduled before it can reopen the preview afterwards.
+
+The timers live in `createPreviewController`, a plain function around the reducer (no React), so they are tested
+with fake timers; `PreviewProvider` creates one per board.
 
 ## Verification
 
@@ -94,7 +99,7 @@ Chrome over CDP, at the final state of the branch.
 | `cd apps/web && npx tsc --noEmit` | 0 errors |
 | `cd apps/api && npx tsc --noEmit` | 0 errors |
 | `npx eslint` on the Pitch Perfect feature and routes | clean |
-| Root `npm test` | 95 files, 778 tests, all passing (`board.test.ts`: one assertion replaced, eight tests added across Stage A and its correction) |
+| Root `npm test` | 95 files, 780 tests, all passing (`board.test.ts`: one assertion replaced, ten tests added across Stage A and its two corrections) |
 | `apps/web` production build | succeeds (one run returned exit 1 right after a previous build in the same `.next` with no error printed; two clean reruns exited 0 with no errors or warnings) |
 | `git diff origin/main -- research/perfect-turn/ packages/shared/src/pitch-perfect/contract.ts` | empty (also empty for all of `apps/api` and `packages`) |
 | `scripts/pitch-perfect/playmat-check.cjs` | pass, below |
@@ -220,6 +225,47 @@ Reverification after the correction, all green:
 - 778 tests pass.
 - The production build exits 0 with no errors or warnings.
 - `playmat-check`: 52 states, 17 hover cycles and 10 play-throughs.
+- `browser-playtest`, `fault-playtest` and `brand-check` all pass, `brand-check` with 83 measurements ok and 0
+  failing.
+- The protected diff (research, contract, api, packages) is empty.
+
+## Second correction: Escape during a pending switch
+
+rathe-revision reviewed the full diff `969817a..4a64f9f` and returned **CHANGES REQUIRED** with one P2. It was a real
+race. With a preview open on card A, moving onto card B schedules the hover-intent `switch` timer (200 ms). When it
+fired, it dispatched `enter` for B without checking whether the preview had been closed in the meantime.
+`dismissOnEscape` only dispatched `dismiss` and never cancelled a timer. So A open, then B, then Escape closed the
+preview, but about 200 ms later B opened by itself.
+
+Fix:
+
+- The timer logic moved out of the hook into `createPreviewController(dispatch)`, a plain function. It holds the
+  `card`/`preview`/`focus` leave timers and the `switch` timer.
+- Its `dismiss()` cancels every pending timer (`cancelAll`) and then dispatches `dismiss`.
+- `dismissOnEscape` now takes that `dismiss` callback instead of `dispatch`, and the document listener in
+  `PreviewProvider` passes `controller.dismiss`.
+- The provider tells the controller which card is open via `sync(key)` from an effect. That replaces a ref read,
+  which `react-hooks/refs` rejects.
+- Behaviour is otherwise unchanged.
+
+Regression tests (`board.test.ts`, `vi.useFakeTimers`, the reducer and controller wired as the provider wires them):
+
+- **The exact scenario.** Open A, leave A, enter B (switch pending), Escape. The preview is closed, still closed
+  after 250 ms, and still closed after another 1 s. With `cancelAll` removed from `dismiss` the test fails with
+  `expected 'b' to be null`, which reproduces the report.
+- **Hover intent.** Resting on B switches after 200 ms. Crossing B and reaching the preview keeps A, and leaving the
+  preview then closes it.
+
+`playmat-check.cjs` adds the same scenario in the browser, with the real mouse and keyboard on two adjacent hand
+cards in every puzzle at both sizes: hover the first, move onto the second, Escape at once. The preview is closed, and
+still closed 600 ms later (10 of 10).
+
+Reverification on the fix:
+
+- `tsc --noEmit` reports 0 errors in web and api; ESLint is clean.
+- 780 tests pass.
+- The production build exits 0 with no errors or warnings.
+- `playmat-check`: 52 layout states, 17 hover cycles, 10 Escape-during-switch checks, 10 play-throughs.
 - `browser-playtest`, `fault-playtest` and `brand-check` all pass, `brand-check` with 83 measurements ok and 0
   failing.
 - The protected diff (research, contract, api, packages) is empty.

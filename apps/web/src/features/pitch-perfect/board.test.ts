@@ -1,10 +1,10 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Board, Decision, Deck } from "./board";
 import { dashIoRun, result } from "./fixtures.test-data";
 import { ResultPanel, outcome } from "./result";
-import { dismissOnEscape, placePreview, previewReducer, type PreviewEvent, type PreviewState, type PreviewTarget } from "./parts";
+import { PREVIEW_GRACE_MS, createPreviewController, dismissOnEscape, placePreview, previewReducer, type PreviewEvent, type PreviewState, type PreviewTarget } from "./parts";
 
 const decode = (value: string) => value.replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
 
@@ -90,13 +90,59 @@ describe("Pitch Perfect card preview", () => {
   });
 
   it("closes on Escape whatever holds it open, without needing focus", () => {
-    const events: PreviewEvent[] = [];
-    const onKey = dismissOnEscape((event) => events.push(event));
+    let dismissed = 0;
+    const onKey = dismissOnEscape(() => dismissed++);
     onKey({ key: "Enter" });
     onKey({ key: "Escape" });
-    expect(events).toEqual([{ type: "dismiss" }]);
+    expect(dismissed).toBe(1);
     const open = run([{ type: "enter", source: "card", target: target("a") }, { type: "enter", source: "preview" }, { type: "enter", source: "focus", target: target("a") }]);
-    expect(previewReducer(open, events[0]!).target).toBeNull();
+    expect(previewReducer(open, { type: "dismiss" }).target).toBeNull();
+  });
+
+  describe("timing", () => {
+    afterEach(() => { vi.useRealTimers(); });
+    /** The provider's wiring without React: the reducer's state, synced back to the controller after each event. */
+    const board = () => {
+      let state: PreviewState = { target: null, sources: [] };
+      const controller = createPreviewController((event) => { state = previewReducer(state, event); controller.sync(state.target?.key ?? null); });
+      return { controller, open: () => state.target?.key ?? null };
+    };
+
+    it("does not reopen after Escape when a switch to another card was pending", () => {
+      vi.useFakeTimers();
+      const { controller, open } = board();
+      controller.enter("card", target("a"));
+      controller.leave("card", "a");
+      controller.enter("card", target("b")); // hover intent: the switch to B waits PREVIEW_GRACE_MS
+      dismissOnEscape(controller.dismiss)({ key: "Escape" });
+      expect(open()).toBeNull();
+      vi.advanceTimersByTime(PREVIEW_GRACE_MS + 50);
+      expect(open()).toBeNull();
+      vi.advanceTimersByTime(PREVIEW_GRACE_MS * 5);
+      expect(open()).toBeNull();
+    });
+
+    it("switches to a card the pointer rests on, but not to one it crosses on the way to the preview", () => {
+      vi.useFakeTimers();
+      const rested = board();
+      rested.controller.enter("card", target("a"));
+      rested.controller.leave("card", "a");
+      rested.controller.enter("card", target("b"));
+      expect(rested.open()).toBe("a");
+      vi.advanceTimersByTime(PREVIEW_GRACE_MS + 1);
+      expect(rested.open()).toBe("b");
+
+      const crossed = board();
+      crossed.controller.enter("card", target("a"));
+      crossed.controller.leave("card", "a");
+      crossed.controller.enter("card", target("b"));
+      crossed.controller.enterPreview();
+      vi.advanceTimersByTime(PREVIEW_GRACE_MS * 3);
+      expect(crossed.open()).toBe("a");
+      crossed.controller.leave("preview", "a");
+      vi.advanceTimersByTime(PREVIEW_GRACE_MS + 1);
+      expect(crossed.open()).toBeNull();
+    });
   });
 
   it("sits beside the card, inside the viewport, never over it", () => {

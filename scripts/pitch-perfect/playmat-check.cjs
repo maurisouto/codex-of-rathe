@@ -191,6 +191,23 @@ async function hover(page, selector, label, report) {
   report.push(`${label}: preview beside the card (${Math.round(preview.rect.left)}-${Math.round(preview.rect.right)} px vs card ${Math.round(target.rect.left)}-${Math.round(target.rect.right)}), stays open card -> preview, closes on leave, survives blur under the pointer, Escape closes it unfocused`);
 }
 
+/** Escape while hover intent is about to switch to a neighbouring card: nothing reopens afterwards. */
+async function escapeDuringSwitch(page, label, report) {
+  const cards = await page.evaluate(`[...document.querySelectorAll('[data-zone=hand] figure')].slice(0, 2).map((el) => {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 30 }; })`);
+  if (cards.length < 2) return;
+  const open = () => page.evaluate("document.querySelector('#pitch-perfect-preview strong')?.textContent ?? null");
+  await page.mouse(cards[0].x, cards[0].y);
+  const first = await open();
+  await page.mouse(cards[1].x, cards[1].y, 20);
+  await page.escape();
+  assert.equal(await open(), null, `${label}: Escape left the preview open`);
+  await sleep(600);
+  assert.equal(await open(), null, `${label}: a pending switch reopened the preview after Escape`);
+  report.push(`${label}: Escape during a pending switch from ${first} to the next card closes it, nothing reopens after 600 ms`);
+  await page.mouse(1, 1, 450);
+}
+
 async function main() {
   const send = await connect();
   const report = [];
@@ -204,6 +221,7 @@ async function main() {
       checkLayout(await layout(page), `${label} start`, report);
       await page.shot(`${label}-start`);
       await hover(page, "[data-zone=hand] figure", `${label} hand`, report);
+      await escapeDuringSwitch(page, `${label} hand`, report);
       if (width === 1280) await hover(page, "[data-zone=hero] figure", `${label} hero`, report);
       if (hero === "dash-io") await hover(page, "[data-revealed-top] figure", `${label} deck top`, report);
       for (const action of ORACLE[puzzleId].trace) {

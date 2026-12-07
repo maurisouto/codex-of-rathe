@@ -89,9 +89,60 @@ export function previewReducer(state: PreviewState, event: PreviewEvent): Previe
 }
 
 /** Escape closes the preview wherever focus is (the listener is on the document while the preview is open). */
-export const dismissOnEscape = (dispatch: (event: PreviewEvent) => void) => (event: Pick<KeyboardEvent, "key">) => {
-  if (event.key === "Escape") dispatch({ type: "dismiss" });
+export const dismissOnEscape = (dismiss: () => void) => (event: Pick<KeyboardEvent, "key">) => {
+  if (event.key === "Escape") dismiss();
 };
+
+export type PreviewController = {
+  enter: (source: "card" | "focus", target: PreviewTarget) => void;
+  leave: (source: PreviewSource, key: string) => void;
+  enterPreview: () => void;
+  /** Tells the controller which card's preview is open (after each render), for hover intent. */
+  sync: (openKey: string | null) => void;
+  /** Closes the preview and drops every pending timer, so nothing scheduled before can reopen or touch it. */
+  dismiss: () => void;
+  dispose: () => void;
+};
+
+/**
+ * The timing around the reducer: a grace period for pointer leaves, and hover intent between cards. With a preview
+ * open, the pointer crossing another card on its way to the preview (a fanned hand is contiguous) only takes over
+ * after it rests there; reaching the preview or leaving that card cancels the switch.
+ */
+export function createPreviewController(dispatch: (event: PreviewEvent) => void): PreviewController {
+  const timers: Partial<Record<PreviewSource | "switch", ReturnType<typeof setTimeout>>> = {};
+  let switching: string | null = null, open: string | null = null;
+  const cancel = (source: PreviewSource | "switch") => {
+    clearTimeout(timers[source]); delete timers[source];
+    if (source === "switch") switching = null;
+  };
+  const cancelAll = () => (Object.keys(timers) as (PreviewSource | "switch")[]).forEach(cancel);
+  return {
+    enter: (source, target) => {
+      if (source === "card" && open !== null && open !== target.key) {
+        cancel("switch");
+        switching = target.key;
+        // The open card's pending leave stays scheduled: it still closes the preview if the pointer goes nowhere.
+        timers.switch = setTimeout(() => { cancel("switch"); dispatch({ type: "enter", source, target }); }, PREVIEW_GRACE_MS);
+        return;
+      }
+      cancel(source);
+      cancel("switch");
+      dispatch({ type: "enter", source, target });
+    },
+    // The pointer gets a moment to cross from the card to the preview; focus leaves at once.
+    leave: (source, key) => {
+      if (source === "card" && switching === key) { cancel("switch"); return; }
+      cancel(source);
+      if (source === "focus") dispatch({ type: "leave", source, key });
+      else timers[source] = setTimeout(() => { delete timers[source]; dispatch({ type: "leave", source, key }); }, PREVIEW_GRACE_MS);
+    },
+    enterPreview: () => { cancel("preview"); cancel("switch"); dispatch({ type: "enter", source: "preview" }); },
+    sync: (openKey) => { open = openKey; },
+    dismiss: () => { cancelAll(); dispatch({ type: "dismiss" }); },
+    dispose: cancelAll,
+  };
+}
 
 /**
  * Beside the card, on the side with more room, so the pointer can travel straight from the card onto it; never over
@@ -105,54 +156,22 @@ export function placePreview(anchor: Box, viewport: { width: number; height: num
   return { side, width, left: side === "right" ? anchor.right + gap : anchor.left - gap - width, top } as const;
 }
 
-type PreviewApi = { enter: (source: "card" | "focus", target: PreviewTarget) => void; leave: (source: PreviewSource, key: string) => void };
-const PreviewContext = createContext<PreviewApi | null>(null);
+const PreviewContext = createContext<PreviewController | null>(null);
 
 /** Hover-to-enlarge for the board: one preview panel, opened by hover or focus on any board card. */
 export function PreviewProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(previewReducer, CLOSED);
-  const timers = useRef<Partial<Record<PreviewSource | "switch", ReturnType<typeof setTimeout>>>>({});
-  const openKey = useRef<string | null>(null);
-  const switching = useRef<string | null>(null);
   const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => { openKey.current = state.target?.key ?? null; }, [state.target]);
-  const api = useMemo<PreviewApi>(() => {
-    const cancel = (source: PreviewSource | "switch") => {
-      clearTimeout(timers.current[source]); delete timers.current[source];
-      if (source === "switch") switching.current = null;
-    };
-    return {
-      enter: (source, target) => {
-        // Hover intent: with a preview open, the pointer crossing another card on its way to the preview (a fanned hand
-        // is contiguous) only takes over after it rests there; reaching the preview or leaving that card cancels it.
-        if (source === "card" && openKey.current !== null && openKey.current !== target.key) {
-          cancel("switch");
-          switching.current = target.key;
-          // The open card's pending leave stays scheduled: it still closes the preview if the pointer goes nowhere.
-          timers.current.switch = setTimeout(() => { cancel("switch"); dispatch({ type: "enter", source, target }); }, PREVIEW_GRACE_MS);
-          return;
-        }
-        cancel(source);
-        cancel("switch");
-        dispatch({ type: "enter", source, target });
-      },
-      // The pointer gets a moment to cross from the card to the preview; focus leaves at once.
-      leave: (source, key) => {
-        if (source === "card" && switching.current === key) { cancel("switch"); return; }
-        cancel(source);
-        if (source === "focus") dispatch({ type: "leave", source, key });
-        else timers.current[source] = setTimeout(() => { delete timers.current[source]; dispatch({ type: "leave", source, key }); }, PREVIEW_GRACE_MS);
-      },
-    };
-  }, []);
+  const controller = useMemo(() => createPreviewController(dispatch), []);
+  useEffect(() => controller.sync(state.target?.key ?? null), [controller, state.target]);
   const target = state.target;
   useEffect(() => {
     if (!target) return;
-    const onKey = dismissOnEscape(dispatch);
+    const onKey = dismissOnEscape(controller.dismiss);
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [target]);
-  useEffect(() => () => Object.values(timers.current).forEach(clearTimeout), []);
+  }, [target, controller]);
+  useEffect(() => controller.dispose, [controller]);
   useLayoutEffect(() => {
     const element = panel.current;
     // Under 900 px the stylesheet docks the preview as a bottom sheet instead.
@@ -164,11 +183,10 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
     element.dataset.side = place.side;
   }, [target]);
   const key = target?.key ?? "";
-  return <PreviewContext.Provider value={api}>
+  return <PreviewContext.Provider value={controller}>
     {children}
     {target && <div ref={panel} className={styles.preview} role="tooltip" id="pitch-perfect-preview"
-      onMouseEnter={() => { clearTimeout(timers.current.preview); clearTimeout(timers.current.switch); switching.current = null; dispatch({ type: "enter", source: "preview" }); }}
-      onMouseLeave={() => api.leave("preview", key)}>
+      onMouseEnter={controller.enterPreview} onMouseLeave={() => controller.leave("preview", key)}>
       <div className={styles.previewArt}><CardArt card={target.card} /></div>
       <CardView card={target.card} wide note={target.note} />
     </div>}
