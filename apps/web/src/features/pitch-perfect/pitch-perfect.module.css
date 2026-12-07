@@ -264,6 +264,9 @@
 .ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--pp-gold))}
 .ornament::after{background:linear-gradient(90deg,var(--pp-gold),transparent)}
 .scoreGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;list-style:none;padding:0;margin:12px 0}
+/* Beside the board (Stage H) the score grid takes two columns, so the whole result fits a 900px-tall screen. */
+.side .scoreGrid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.boardCaption{margin:0 0 8px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pp-gold);text-align:center}
 
 /* Tables */
 .table{width:100%;border-collapse:collapse;font-size:.95rem}

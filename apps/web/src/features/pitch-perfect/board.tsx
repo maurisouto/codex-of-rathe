@@ -64,6 +64,7 @@ function ObjectiveProgress({ run }: { run: PitchPerfectRun }) {
 /** Numbers the player tracks every step. Each has a written label, never colour alone. */
 function RunStats({ run }: { run: PitchPerfectRun }) {
   const { state } = run;
+  const looks = Math.max(0, run.actionCount - state.history.length);
   const arcane = number(state.arcane);
   const value = state.valueProfile === true;
   const generated = Object.entries((state.valueGenerated ?? {}) as Record<string, number>);
@@ -75,7 +76,9 @@ function RunStats({ run }: { run: PitchPerfectRun }) {
     {value && <li className={styles.stat}><span>Tokens generated</span><strong>{generated.reduce((sum, [, count]) => sum + count, 0)}</strong>
       <small>{generated.map(([type, count]) => `${titleCase(type)} ×${count}`).join(", ") || "None yet"}</small></li>}
     <li className={styles.stat}><span>Deck</span><strong>{state.deck.length}</strong><small>{state.deck.length === 1 ? "card" : "cards"}</small></li>
-    <li className={styles.stat}><span>Actions taken</span><strong>{run.actionCount}</strong><small>of {run.maxActions} allowed</small></li>
+    <li className={styles.stat}><span>Actions taken</span><strong>{run.actionCount}</strong><small>of {run.maxActions} allowed</small>
+      {/* The server counts every accepted request, Kano's looks included; the log and the result count moves only. */}
+      {looks > 0 && <small data-note="looks">{looks === 1 ? "1 is a look" : `${looks} are looks`} at your deck, not in the log</small>}</li>
   </ul>;
 }
 
@@ -188,6 +191,7 @@ export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay })
     ...tokens.map((token) => ({ key: token.uid, object: `token:${token.uid}`, card: catalog[token.card] ?? null, note: ["Token", token.steam ? `Steam counters: ${token.steam}` : "", token.controller === "opponent" ? "Opponent controls it" : ""].filter(Boolean).join(" · ") })),
   ];
   return <PreviewProvider>
+    {run.status === "complete" && <p className={styles.boardCaption} aria-hidden="true">The board as the turn ended</p>}
     <div className={styles.playmat} role="region" aria-label={run.status === "complete" ? "Board, as the turn ended" : "Board"}>
       <section className={styles.chainStrip} data-zone="chain" style={{ gridArea: "chain" }} aria-label={`Combat chain: ${chain.length} ${chain.length === 1 ? "link" : "links"}`}>
         <p className={styles.zoneLabel} aria-hidden="true">Combat chain</p>

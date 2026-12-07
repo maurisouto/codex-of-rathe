@@ -94,6 +94,18 @@ describe("Pitch Perfect board", () => {
     expect(renderToStaticMarkup(createElement(Board, { run: ended({}) }))).toContain('aria-label="Board, as the turn ended"');
   });
 
+  it("says which counted actions are looks, and captions the final board", () => {
+    // The server counts Kano's looks in actionCount; the log lists only history. Without the note the two disagree.
+    const info = (actionCount: number) => renderToStaticMarkup(createElement(RunInfo, { run: { ...dashIoRun, actionCount } }));
+    const moves = dashIoRun.state.history.length;
+    expect(info(moves)).not.toContain('data-note="looks"');
+    expect(info(moves + 1)).toContain("1 is a look at your deck, not in the log");
+    expect(info(moves + 2)).toContain("2 are looks at your deck, not in the log");
+    const ended = { ...dashIoRun, legalActions: undefined, status: "complete" as const, result: result() };
+    expect(renderToStaticMarkup(createElement(Board, { run: ended }))).toContain("The board as the turn ended");
+    expect(renderToStaticMarkup(createElement(Board, { run: dashIoRun }))).not.toContain("The board as the turn ended");
+  });
+
   it("draws a card waiting to resolve on the board, apart from the combat chain", () => {
     // A Kano spell or a Dash I/O item leaves the hand onto the stack and reaches the graveyard or arena only once
     // resolved; in between it must still be on the board, and never as a chain link.

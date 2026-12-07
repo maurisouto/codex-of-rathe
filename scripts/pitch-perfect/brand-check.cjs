@@ -6,6 +6,9 @@
 //   text (3:1 for 24 px, or 18.66 px bold) and 3:1 for borders, pitch stripes and dots.
 // - Face-down deck positions carry no pitch colour; revealed and pitched cards carry the stripe and chip.
 // - Tab icons, logo alt text, and the Ivory focus ring.
+// - Stage H, at 390, 1280 and 1920: the leaderboard too; on desktop, the board's other states together: the choices
+//   dialog, a Turn actions entry waiting to resolve, the looks note, the waiting note during payment, and both
+//   finish-at-once results beside the final board (caption, final note, explanation, score, links).
 // - The PITCH PERFECT shine, paused across its sweep: it must never cover the letters, and the badge text must keep
 //   its contrast at every point. Reaching PITCH PERFECT uses ira-01's certified trace from the oracle file
 //   (see browser-playtest.cjs for how to write /tmp/pitch-perfect-oracle.json).
@@ -56,7 +59,8 @@ const PREPARE = `((check) => {
     rect = { x: box.x, y: box.y + (box.height - size) / 2, width: size, height: size };
   } else if (property === 'color') {
     // keepPseudo: hide only the letters, so a ::before/::after layer (the badge shine) stays in the measured backdrop.
-    fg = parse(style.color); mode = check.keepPseudo ? 'textOnly' : 'text';
+    // labelBefore: the element's ::before text (a stacked table's column label) is what is measured.
+    fg = parse(check.labelBefore ? getComputedStyle(element, '::before').color : style.color); mode = check.keepPseudo ? 'textOnly' : 'text';
     const range = document.createRange(); range.selectNodeContents(element); rect = range.getBoundingClientRect();
   } else {
     fg = parse(style[property]); mode = property;
@@ -131,7 +135,7 @@ async function main() {
     }
   };
 
-  for (const [name, width, height, mobile] of [["mobile", 390, 844, true], ["desktop", 1280, 900, false]]) {
+  for (const [name, width, height, mobile] of [["mobile", 390, 844, true], ["desktop", 1280, 900, false], ["wide", 1920, 1080, false]]) {
     await viewport(width, height, mobile);
     // Hub
     await goto("/");
@@ -183,6 +187,22 @@ async function main() {
     report.push(`${name} help: masthead ${JSON.stringify(masthead)}, overflow 0`);
     await shot(`${name}-help-masthead`, false);
 
+    // Leaderboard (Stage H): the route still reads and fits at every width.
+    await goto("/pitch-perfect/leaderboard");
+    await waitFor("!document.querySelector('[role=status]')", "leaderboard");
+    assert.equal(await overflow(), 0);
+    report.push(`${name} leaderboard: overflow 0`);
+    await shot(`${name}-leaderboard`, false);
+    await contrast(`${name} leaderboard`, [
+      { label: "eyebrow (Gold)", selector: "main [class*=eyebrow]" },
+      { label: "h1 (Gold)", selector: "main h1" },
+      { label: "note (Ivory-dim)", selector: "main p[class*=muted]" },
+      // Below 700px the header row is visually hidden and each cell carries its column as a ::before label.
+      mobile ? { label: "row label (Ivory-dim, ::before)", selector: "main td[data-label]", labelBefore: true, optional: true }
+        : { label: "column header (Ivory-dim)", selector: "main th", optional: true },
+      { label: "row text", selector: "main td", optional: true },
+    ]);
+
     // Play: a revealed top card and a face-down position, then a pitched card.
     // A fresh guest and run per viewport: the tab would otherwise resume the previous viewport's run, already played.
     await evaluate("sessionStorage.clear(); localStorage.removeItem('gac-guest-token')");
@@ -223,6 +243,7 @@ async function main() {
     await evaluate(`document.querySelector('[aria-labelledby=pitch-perfect-decision] [data-subject="weapon:${load.weapon}:load"]').click()`);
     await waitFor("!!document.querySelector('[data-mark=pay]')", "Can pay");
     await contrast(`${name} play: pay`, [
+      { label: "Turn actions waiting note (Ivory-dim)", selector: "#pitch-perfect-actions-note" },
       { label: "Can pay chip (Ivory)", selector: "[data-mark=pay] [class*=markChip]" },
       { label: "Can pay chip border (Gold)", selector: "[data-mark=pay] [class*=markChip]", property: "borderTopColor", need: 3 },
     ]);
@@ -292,29 +313,92 @@ async function main() {
     const ring = await evaluate("(() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.outlineOffset].join(' '); })()");
     assert.equal(ring, "solid 3px rgb(242, 232, 213) 3px");
     report.push(`${name} focus ring: ${ring}`);
+    if (mobile) continue;
+
+    // Stage H, the board's other states together. The choices dialog: dash-08's second move has a boost to choose.
+    await evaluate("sessionStorage.clear()");
+    const dash = JSON.parse(fs.readFileSync(process.env.PITCH_PERFECT_ORACLE ?? "/tmp/pitch-perfect-oracle.json", "utf8"))["dash-08-neutralized-pressure"].trace;
+    await goto("/pitch-perfect/play/dash-08-neutralized-pressure");
+    await perform({ evaluate }, dash[0]);
+    await evaluate(`document.querySelector('[data-object="card:${dash[1].card}"][data-mark=legal]').click()`);
+    await waitFor("!!document.querySelector('#pitch-perfect-choices')", "the choices dialog");
+    await sleep(300);
+    await shot(`${name}-play-choices`, false);
+    await contrast(`${name} choices dialog`, [
+      { label: "eyebrow (Gold)", selector: "#pitch-perfect-choices [class*=eyebrow]" },
+      { label: "title (Gold)", selector: "#pitch-perfect-choices h2" },
+      { label: "prompt (Ivory)", selector: "#pitch-perfect-choices [class*=choicesPrompt]" },
+      { label: "option text", selector: "#pitch-perfect-choices [data-option]" },
+      { label: "option border", selector: "#pitch-perfect-choices [data-option]", property: "borderTopColor", need: 3 },
+      { label: "Cancel", selector: "#pitch-perfect-choices-cancel" },
+    ]);
+    await evaluate("document.querySelector('#pitch-perfect-choices-cancel').click()");
+    // Kano: an ability waiting on the stack, then a look, which "Actions taken" counts and the log does not.
+    const kano = JSON.parse(fs.readFileSync(process.env.PITCH_PERFECT_ORACLE ?? "/tmp/pitch-perfect-oracle.json", "utf8"))["ii-kano-37-crucible-or-look"].trace;
+    await goto("/pitch-perfect/play/ii-kano-37-crucible-or-look");
+    await perform({ evaluate }, kano[0]);
+    await contrast(`${name} play: waiting to resolve`, [
+      { label: "stack zone label (Gold)", selector: "[data-zone=stack] [class*=zoneLabel]", optional: true },
+      { label: "Resolve entry (Ivory)", selector: "[aria-labelledby=pitch-perfect-actions] button[data-subject]" },
+    ]);
+    await perform({ evaluate }, { kind: "look" });
+    await waitFor("!!document.querySelector('[data-note=looks]')", "the looks note");
+    await contrast(`${name} play: looks`, [{ label: "looks note (Ivory-dim)", selector: "[data-note=looks]" }]);
+    report.push(`${name} play: after Kano's look, "Actions taken" reads ${JSON.stringify(await evaluate("document.querySelector('[data-note=looks]').closest('li').innerText.replace(/\\s+/g, ' ')"))}`);
+    await shot(`${name}-play-looks`, false);
+
+    // The finish confirmation: the shared Codex ConfirmModal (also Guess's), measured here because play goes through it.
+    await evaluate("sessionStorage.clear()");
+    await goto("/pitch-perfect/play/ira-04-strike-fork");
+    await waitFor("!!document.querySelector('[aria-labelledby=pitch-perfect-actions] [data-subject=finish]')", "Finish in Turn actions");
+    await evaluate("document.querySelector('[aria-labelledby=pitch-perfect-actions] [data-subject=finish]').click()");
+    await waitFor("[...document.querySelectorAll('[role=dialog] h2')].some((h) => h.textContent === 'Finish the turn?')", "the finish confirmation");
+    await sleep(300);
+    await contrast(`${name} finish confirmation (shared Codex modal)`, [
+      { label: "title", selector: "[role=dialog] h2" },
+      { label: "description", selector: "[role=dialog] p" },
+      { label: "Keep playing", selector: "[role=dialog] button" },
+      { label: "Finish the turn", selector: "[role=dialog] button:last-child" },
+    ]);
+    await shot(`${name}-finish-confirmation`, false);
+    await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Keep playing').click()");
+
+    // The result beside the board left as the turn ended, for the two verdicts reached by finishing at once.
+    for (const [puzzle, tone] of [["ira-04-strike-fork", "complete"], ["dash-08-neutralized-pressure", "missed"]]) {
+      await evaluate("sessionStorage.clear()");
+      await goto(`/pitch-perfect/play/${puzzle}`);
+      await perform({ evaluate }, { kind: "finish" });
+      await waitFor(`!!document.querySelector('[data-tone=${tone}]')`, tone);
+      await sleep(400);
+      await shot(`${name}-result-${tone}`, false);
+      await contrast(`${name} result ${tone}`, [
+        { label: "badge", selector: `[data-tone=${tone}]` },
+        { label: "board caption (Gold)", selector: "[class*=boardCaption]" },
+        { label: "final damage note (Ivory-dim)", selector: "[class*=objective] [class*=muted]" },
+        { label: "explanation (Ivory)", selector: "[data-result] > p:not([class])" },
+        { label: "score label (Ivory-dim)", selector: "[data-result] [class*=scoreGrid] span" },
+        { label: "score number (Ivory)", selector: "[data-result] [class*=scoreGrid] strong" },
+        { label: "guest note (Ivory-dim)", selector: "[data-result] > p[class*=muted]", optional: true },
+        { label: "Play again (Ivory)", selector: "aside [class*=actions] button" },
+        { label: "link (Gold)", selector: "aside [class*=actions] a" },
+      ]);
+    }
+    await evaluate("sessionStorage.clear()");
   }
 
-  // Result states on the final surfaces (the badge text over its own fill).
-  await goto("/pitch-perfect/play/ira-04-strike-fork");
-  await waitFor("!!document.querySelector('[data-subject=finish]')", "play");
-  await evaluate("document.querySelector('[data-subject=finish]').click()");
-  await waitFor("[...document.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Finish the turn').length > 0 && !!document.querySelector('[role=dialog]')", "dialog");
-  await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
-  await waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
-  await contrast("result Turn complete", [{ label: "badge (Ivory on Graphite)", selector: "[data-tone=complete]" }]);
-  await goto("/pitch-perfect/play/dash-08-neutralized-pressure");
-  await waitFor("!!document.querySelector('[data-subject=finish]')", "play");
-  await evaluate("document.querySelector('[data-subject=finish]').click()");
-  await waitFor("!!document.querySelector('[role=dialog]')", "dialog");
-  await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
-  await waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
-  await contrast("result Objective not met", [{ label: "badge (Ivory-dim, transparent)", selector: "[data-tone=missed]" }]);
-
-  // PITCH PERFECT: play the certified line, then pause the shine across its sweep.
+  // PITCH PERFECT at 1920 (the last viewport): the certified line, then the shine paused across its sweep.
   const trace = JSON.parse(fs.readFileSync(process.env.PITCH_PERFECT_ORACLE ?? "/tmp/pitch-perfect-oracle.json", "utf8"))["ira-01-finish-last"].trace;
   await goto("/pitch-perfect/play/ira-01-finish-last");
   for (const action of trace) await perform({ evaluate }, action);
   await waitFor("!!document.querySelector('[data-tone=perfect]')", "PITCH PERFECT");
+  await sleep(1200);
+  await contrast("wide result perfect", [
+    { label: "ornament (Gold)", selector: "[class*=ornament] span" },
+    { label: "explanation (Ivory)", selector: "[data-result] > p:not([class])" },
+    { label: "score label (Ivory-dim)", selector: "[data-result] [class*=scoreGrid] span" },
+    { label: "score number (Ivory)", selector: "[data-result] [class*=scoreGrid] strong" },
+    { label: "board caption (Gold)", selector: "[class*=boardCaption]" },
+  ]);
   await evaluate("document.querySelector('[data-tone=perfect]').scrollIntoView({ block: 'center', behavior: 'instant' })");
   const badgeClip = await evaluate("(() => { const r = document.querySelector('[data-tone=perfect]').getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height, scale: 1 }; })()");
   const raw = async () => { const { data } = await send("Page.captureScreenshot", { format: "png", clip: badgeClip }, sessionId); return sharp(Buffer.from(data, "base64")).removeAlpha().raw().toBuffer({ resolveWithObject: true }); };

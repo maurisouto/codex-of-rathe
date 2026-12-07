@@ -453,13 +453,16 @@ async function assertResult(page, label) {
   assert.equal(shown.boardLabel, "Board, as the turn ended");
   assert.ok(!shown.marks && !shown.buttons && !shown.decision && !shown.menu, `${label}: the final board is not playable (${JSON.stringify(shown)})`);
   assert.ok(shown.progress.startsWith(`Final damage: ${shown.result.damage}`), `${label}: final damage ${shown.progress} vs the result's ${shown.result.damage}`);
-  // Hover-to-enlarge on the final board, with the real mouse.
+  // Hover-to-enlarge on the final board, with the real mouse, once the lazy card art has loaded: art arriving between
+  // measuring the card and moving the pointer shifts the layout under it.
+  await page.waitFor("[...document.querySelectorAll('[data-zone] img')].every((img) => img.complete)", "card art", 10_000).catch(() => {});
   const target = await page.evaluate(`(() => { const f = [...document.querySelectorAll('[role=region][aria-label^=Board] figure[data-card-id]')].find((e) => e.getClientRects().length);
     if (!f) return null; f.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = f.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, name: f.querySelector('figcaption strong').textContent }; })()`);
   assert.ok(target, `${label}: a card on the final board`);
   await page.mouse(target.x, target.y, 600);
   const preview = await page.evaluate("document.querySelector('[role=tooltip][id=pitch-perfect-preview] strong')?.textContent ?? null");
-  assert.equal(preview, target.name, `${label}: hovering ${target.name} on the final board enlarges it`);
+  const under = await page.evaluate(`document.elementFromPoint(${target.x}, ${target.y})?.closest('figure')?.querySelector('figcaption strong')?.textContent ?? null`);
+  assert.equal(preview, target.name, `${label}: hovering ${target.name} on the final board enlarges it (under the pointer: ${under})`);
   await page.mouse(2, 2, 400);
   return { ...shown, hovered: target.name };
 }
@@ -540,6 +543,78 @@ async function effects(page, label, report) {
   report.push(`${label}: iii-io-56: ${forcefield} (item, non-attack) -> Waiting to resolve, chain empty; Resolve -> arena ${JSON.stringify(seen.arena)}`);
 }
 
+/**
+ * Stage H: takes `action` through the UI with the keyboard only (Tab, then Enter), the same steps `perform` clicks.
+ * Every control reached must show a visible focus ring. Returns the steps and the rings seen.
+ */
+async function byKeyboard(page, action, label) {
+  await page.waitFor("!!document.querySelector('#pitch-perfect-decision') && !document.querySelector('[aria-disabled=true]')", "the decision");
+  const before = (await run(page)).revision;
+  const { object, move } = await page.evaluate(`(() => { ${PAGE} const a = ${JSON.stringify(action)}; return { object: objectKey(a), move: moveKey(a) }; })()`);
+  const steps = [], rings = [];
+  const reach = async (test, what) => {
+    for (let i = 0; i < 150; i++) {
+      await page.key("Tab");
+      const hit = await page.evaluate(`(() => { ${PAGE} const e = document.activeElement; if (!e || e === document.body || !(${test})) return null;
+        const s = getComputedStyle(e); return { ring: s.outlineStyle + ' ' + s.outlineWidth, width: parseFloat(s.outlineWidth), style: s.outlineStyle }; })()`);
+      if (hit) {
+        assert.ok(hit.style !== "none" && hit.width >= 2, `${label}: no visible focus on ${what} (${hit.ring})`);
+        rings.push(hit.ring); steps.push(what); await page.key("Enter"); await sleep(150); return;
+      }
+    }
+    throw new Error(`${label}: Tab never reached ${what}`);
+  };
+  const board = object && await page.evaluate(`!!document.querySelector('[data-object="${object}"][data-mark=legal]')`);
+  if (board) await reach(`e.matches('[data-object="${object}"][data-mark=legal]')`, `board ${object}`);
+  else await reach(`e.matches('[aria-labelledby=pitch-perfect-actions] [data-subject="${move}"]')`, `menu ${move}`);
+  if (await page.evaluate(`!!document.querySelector('#pitch-perfect-selected') && !!document.querySelector('[aria-labelledby=pitch-perfect-decision] [data-subject="${move}"]')`))
+    await reach(`e.matches('[aria-labelledby=pitch-perfect-decision] [data-subject="${move}"]')`, `move ${move}`);
+  for (const uid of action.pitch ?? []) await reach(`e.matches('[data-object="card:${uid}"][data-mark=pay]')`, `pitch ${uid}`);
+  for (let asked = 0; await page.evaluate("!!document.querySelector('#pitch-perfect-choices')"); asked++) {
+    assert.ok(asked < 8, `${label}: the choices dialog does not end`);
+    await reach(`e.matches('#pitch-perfect-choices [data-option]') && JSON.parse(e.dataset.actions).some((a) => canonical(a) === canonical(${JSON.stringify(action)}))`, "dialog option");
+  }
+  if (action.kind === "finish" || action.kind === "terra-finish") {
+    await page.waitFor("[...document.querySelectorAll('[role=dialog] button')].some((b) => b.textContent.trim() === 'Finish the turn')", "the finish confirmation");
+    await reach("e.closest('[role=dialog]') && e.textContent.trim() === 'Finish the turn'", "confirm");
+  }
+  for (const end = Date.now() + 20_000; ; await sleep(150)) {
+    const after = await run(page);
+    if (after.revision > before || after.status !== "active") break;
+    assert.ok(Date.now() < end, `${label}: the server did not apply ${canonical(action)}`);
+  }
+  await page.waitFor("!document.querySelector('[aria-disabled=true]') || !!document.querySelector('#pitch-perfect-result')", "the screen to settle");
+  return { steps, rings };
+}
+
+/**
+ * Stage H: one certified line per objective type, keyboard only from start to result, with a visible focus ring on
+ * every control. At the end the result has focus, and the result panel and its links fit the viewport.
+ */
+async function keyboardPlay(page, label, report) {
+  for (const [kind, puzzleId] of PLAYTHROUGHS.slice(0, 3)) {
+    await page.goto(`/pitch-perfect/play/${puzzleId}`);
+    await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+    await page.evaluate("document.querySelector('#pitch-perfect-decision').focus()");
+    const shapes = [], rings = new Set();
+    for (const action of ORACLE[puzzleId].trace) {
+      const { steps, rings: seen } = await byKeyboard(page, action, `${label} ${kind}`);
+      shapes.push(steps.map((step) => step.split(" ")[0]).join("+")); seen.forEach((ring) => rings.add(ring));
+    }
+    await page.waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
+    await sleep(500);
+    const end = await page.evaluate(`(() => { const r = (e) => { const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; };
+      const panel = document.querySelector('#pitch-perfect-result').closest('section'), links = [...panel.parentElement.querySelectorAll('a, button')].filter((e) => !panel.contains(e));
+      return { focused: document.activeElement.id, badge: document.querySelector('[data-tone]').textContent.trim(), panel: r(panel), links: links.map((e) => [e.textContent.trim(), ...r(e)]), height: innerHeight }; })()`);
+    await page.shot(`${label}-${kind}`, false);
+    assert.equal(end.focused, "pitch-perfect-result", `${label} ${kind}: focus on the result`);
+    assert.match(end.badge, /Pitch Perfect/);
+    assert.ok([end.panel, ...end.links.map(([, top, bottom]) => [top, bottom])].every(([top, bottom]) => top >= 0 && bottom <= end.height),
+      `${label} ${kind}: the result panel and its links fit the viewport ${JSON.stringify(end)}`);
+    report.push(`${label}: ${puzzleId} by keyboard only: ${shapes.join(", ")} -> "${end.badge}", focus on the result; rings ${[...rings].join(" / ")}; result panel y ${end.panel.join("–")} of ${end.height}; ${end.links.map(([t, a, b]) => `${t} y ${a}–${b}`).join("; ")}`);
+  }
+}
+
 /** Stage G: the two other verdicts, by finishing at once (MAXIMUM_DAMAGE: Turn complete; MINIMUM_DAMAGE: not met). */
 async function verdicts(page, label, report) {
   for (const puzzleId of ["ira-01-finish-last", "dash-08-neutralized-pressure", "value-arakni-70-pitch-or-infect"]) {
@@ -589,16 +664,17 @@ async function main() {
   const report = [];
   for (const [width, height] of VIEWPORTS) {
     const tally = {};
-    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu], ["effects", effects], ["verdicts", verdicts]]) {
+    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu], ["effects", effects], ["verdicts", verdicts], ["keyboard-play", keyboardPlay]].filter(([name]) => !process.env.PITCH_PERFECT_ONLY || name === process.env.PITCH_PERFECT_ONLY)) {
       const page = await openPage(send, `${width}-${name}`, width, height);
       await step(page, `${width}-${name}`, report);
       await page.close();
     }
-    for (const [name, puzzleId] of PLAYTHROUGHS) {
+    for (const [name, puzzleId] of process.env.PITCH_PERFECT_ONLY ? [] : PLAYTHROUGHS) {
       const page = await openPage(send, `${width}-${name}`, width, height);
       await playthrough(page, `${width}-${name}`, puzzleId, tally, report);
       await page.close();
     }
+    if (process.env.PITCH_PERFECT_ONLY) continue;
     report.push(`${width}: how the actions were taken: ${JSON.stringify(tally)}`);
     assert.ok(tally.board, `${width}: no action was sent by one click on the board`);
     assert.ok(Object.keys(tally).some((shape) => shape.endsWith("dialog")), `${width}: no action went through the choices dialog`);

@@ -163,7 +163,13 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
     if (!view || lastView.current === view) return;
     const first = lastView.current === null;
     lastView.current = view;
-    if (!first) heading.current?.focus();
+    if (!first && run?.status === "complete" && heading.current) {
+      // The result and its links, together, into view: on a 900px-tall screen focusing the heading alone left the
+      // score and Play again below the fold. If they cannot all fit, the result heading comes first.
+      heading.current.focus({ preventScroll: true });
+      heading.current.closest("aside")?.lastElementChild?.scrollIntoView({ block: "nearest" });
+      if (heading.current.getBoundingClientRect().top < 0) heading.current.scrollIntoView({ block: "start" });
+    } else if (!first) heading.current?.focus();
   }, [run]);
 
   if (!run) return <div className={styles.main}>
