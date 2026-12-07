@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
 import type { PitchPerfectPublicCard } from "@gac/shared/pitch-perfect";
 import { cardName, pitchName, textSegments } from "./format";
+import type { Mark } from "./select";
 import styles from "./pitch-perfect.module.css";
 
 /** Pitch with its colour and its name, so it never depends on colour alone. */
@@ -88,9 +89,14 @@ export function previewReducer(state: PreviewState, event: PreviewEvent): Previe
   }
 }
 
-/** Escape closes the preview wherever focus is (the listener is on the document while the preview is open). */
-export const dismissOnEscape = (dismiss: () => void) => (event: Pick<KeyboardEvent, "key">) => {
-  if (event.key === "Escape") dismiss();
+/**
+ * Escape closes the preview wherever focus is (the listener is on the document while the preview is open). It marks
+ * the key as used, so the same press does not also cancel a selected action: that takes a second Escape.
+ */
+export const dismissOnEscape = (dismiss: () => void) => (event: Pick<KeyboardEvent, "key" | "preventDefault">) => {
+  if (event.key !== "Escape") return;
+  event.preventDefault();
+  dismiss();
 };
 
 export type PreviewController = {
@@ -168,8 +174,9 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!target) return;
     const onKey = dismissOnEscape(controller.dismiss);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // Capture runs before the selection's own Escape listener on the document.
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
   }, [target, controller]);
   useEffect(() => controller.dispose, [controller]);
   useLayoutEffect(() => {
@@ -193,8 +200,17 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
   </PreviewContext.Provider>;
 }
 
-/** A card on the board: its artwork with its name and pitch written beneath, enlarged on hover or focus. */
-export function BoardCard({ card, note, label }: { card: PitchPerfectPublicCard; note?: string; label?: string }) {
+/** What a marked card says in words, so a mark never depends on its colour. */
+export const MARK_LABELS: Record<Mark | "pitched", string> = { legal: "Playable", pay: "Can pay", selected: "Selected", pitched: "Pitched, not sent yet" };
+
+/** A board card's part in direct play: its object key, its mark and what activating it does. */
+export type Interaction = { object: string; mark?: Mark | "pitched"; onActivate?: () => void };
+
+/**
+ * A card on the board: its artwork with its name and pitch written beneath, enlarged on hover or focus. A marked card
+ * says so in its caption; one that can be activated is a button (click, Enter or Space).
+ */
+export function BoardCard({ card, note, label, interaction }: { card: PitchPerfectPublicCard; note?: string; label?: string; interaction?: Interaction }) {
   const preview = useContext(PreviewContext);
   const key = useId();
   const enter = (source: "card" | "focus", element: HTMLElement) => {
@@ -202,16 +218,28 @@ export function BoardCard({ card, note, label }: { card: PitchPerfectPublicCard;
     preview?.enter(source, { key, card, note, anchor: { left, top, right, bottom } });
   };
   const name = cardName(card);
+  const mark = interaction?.mark;
+  // Acting on a card closes its enlarged view, so the marks it changes (and the cards it covered) are in sight.
+  const activate = interaction?.onActivate && (() => { preview?.dismiss(); interaction.onActivate!(); });
   return <figure className={styles.boardCard} data-pitch={card.pitch ?? "none"} data-card-id={card.id} tabIndex={0}
-    aria-label={[label, name, card.pitch !== null ? `Pitch ${card.pitch} (${pitchName(card.pitch)})` : "", note].filter(Boolean).join(". ")}
+    data-object={interaction?.object} data-mark={mark} role={activate ? "button" : undefined}
+    aria-label={[label, name, card.pitch !== null ? `Pitch ${card.pitch} (${pitchName(card.pitch)})` : "", note, mark && MARK_LABELS[mark]].filter(Boolean).join(". ")}
     aria-describedby="pitch-perfect-preview"
+    onClick={activate}
+    onKeyDown={activate && ((event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      activate();
+    })}
     onMouseEnter={(event) => enter("card", event.currentTarget)} onMouseLeave={() => preview?.leave("card", key)}
-    onFocus={(event) => enter("focus", event.currentTarget)} onBlur={() => preview?.leave("focus", key)}>
+    // Keyboard focus opens the preview; the focus a mouse click gives does not, or it would stay open over the board.
+    onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) enter("focus", event.currentTarget); }} onBlur={() => preview?.leave("focus", key)}>
     <CardArt card={card} />
     <figcaption aria-hidden="true">
       <strong>{name}</strong>
       {card.pitch !== null && <Pitch pitch={card.pitch} />}
       {note && <small>{note}</small>}
+      {mark && <span className={styles.markChip} data-chip={mark}>{MARK_LABELS[mark]}</span>}
     </figcaption>
   </figure>;
 }

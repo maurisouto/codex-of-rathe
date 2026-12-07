@@ -7,6 +7,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { perform } = require("./direct-play.cjs");
 
 const CDP = process.env.PITCH_PERFECT_CDP_URL ?? "http://127.0.0.1:9333";
 const APP = process.env.PITCH_PERFECT_APP_URL ?? "http://localhost:3100";
@@ -85,24 +86,8 @@ const runState = (page) => page.evaluate(`(async () => {
   return (await fetch('/api/pitch-perfect/runs/' + sessionStorage.getItem(key), { headers })).json();
 })()`);
 
-/** Clicks the decision-panel button that sends exactly `action` (the Stage 3 panel, unchanged in Stage A). */
-async function choose(page, action) {
-  const target = canonical(action);
-  await page.waitFor("!!document.querySelector('#pitch-perfect-decision') && !document.querySelector('[data-action][aria-disabled=true]')", "decision ready");
-  const clicked = await page.evaluate(`(async () => {
-    const canonical = ${canonical.toString()};
-    const find = () => [...document.querySelectorAll('[data-action]')].find((button) => canonical(JSON.parse(button.dataset.action)) === ${JSON.stringify(target)});
-    if (!find()) { for (const toggle of document.querySelectorAll('[aria-expanded=false][aria-controls^=pitch-perfect-variants]')) toggle.click(); await new Promise((r) => setTimeout(r, 150)); }
-    const button = find(); if (!button) return false; button.click(); return true;
-  })()`);
-  assert.ok(clicked, `no button sends ${target}`);
-  if (action.kind === "finish" || action.kind === "terra-finish") {
-    await page.waitFor("[...document.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Finish the turn' && b.closest('[role=dialog],[role=alertdialog],div[role=presentation]'))", "finish confirmation");
-    await page.evaluate("[...document.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Finish the turn').at(-1).click()");
-  }
-  await page.waitFor("!document.querySelector('[data-action][aria-disabled=true]')", "action applied");
-  await sleep(250);
-}
+/** Takes `action` by direct play (Stage B): its board object or panel entry, its payment, its variant. */
+const choose = (page, action) => perform(page, action);
 
 /** Layout of the board as painted: each zone's box and the union of everything drawn inside it (transforms included). */
 const layout = (page) => page.evaluate(`(() => {

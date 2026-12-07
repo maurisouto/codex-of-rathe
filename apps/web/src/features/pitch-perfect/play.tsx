@@ -10,6 +10,7 @@ import { ActionLog, Board, Decision, RunStats } from "./board";
 import { describeAction, difficultyLabel, objectiveLabel, puzzleTitle } from "./format";
 import { CardText } from "./parts";
 import { ResultPanel, outcome } from "./result";
+import { stepOf, type Selection } from "./select";
 import styles from "./pitch-perfect.module.css";
 
 const storageKey = (actor: string, puzzleId: string) => `pitch-perfect-run:${actor}:${puzzleId}`;
@@ -33,6 +34,8 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [confirm, setConfirm] = useState<{ kind: "finish"; action: PitchPerfectRunAction } | { kind: "restart" } | null>(null);
+  // The decision being prepared on the board. Client-only until its exact legal action is sent.
+  const [selection, setSelection] = useState<Selection | null>(null);
   const startRequest = useRef<{ requestId: string; restart: boolean } | null>(null);
   const pending = useRef<PitchPerfectActionRequest | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -118,6 +121,37 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
     void send();
   }, [busy, run, send]);
 
+  /**
+   * Selects on the board or in the panel. A selection that leaves exactly one legal action sends it at once (no extra
+   * click); anything else waits for a payment or a choice. Cancel (null) only clears client state: nothing was sent.
+   */
+  const choose = useCallback((next: Selection | null) => {
+    if (!run || run.status !== "active" || busy || pending.current) return;
+    const step = next ? stepOf(run, next) : null;
+    if (step?.type === "send") { setSelection(null); act(step.action); return; }
+    setSelection(next);
+    if (!step) return;
+    // A pitched card leaves the hand, taking focus with it: keyboard play continues on the next card that can pay.
+    // A move or a choice to pick from the panel takes focus to it.
+    requestAnimationFrame(() => {
+      const focused = document.activeElement;
+      if (step.type === "pay") {
+        if (!focused || focused === document.body) document.querySelector<HTMLElement>("[data-mark=pay]")?.focus();
+      } else document.getElementById("pitch-perfect-selected")?.focus();
+    });
+  }, [act, busy, run]);
+
+  // Escape cancels the selection (a preview open on the board takes the first Escape).
+  const selecting = selection !== null && run?.status === "active" && selection.revision === run.revision;
+  useEffect(() => {
+    if (!selecting) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) setSelection(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [selecting]);
+
   // Move focus to the decision (or the result) after every server update, so keyboard play continues in place.
   useEffect(() => {
     const view = run ? `${run.runId}:${run.revision}` : null;
@@ -155,10 +189,11 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
     {error && <div className={styles.error} role="alert"><p>{error.message}</p>
       {error.retry && <button type="button" className={styles.toggle} onClick={error.retry}>Try again</button>}</div>}
     <div className={styles.playGrid}>
-      <div className={styles.boardScroll}><Board run={run} /></div>
-      {/* Until the board takes actions directly (Stage B), the decision and the log sit beside it. */}
+      <div className={styles.boardScroll}><Board run={run} play={run.status === "active" ? { selection, onSelect: choose } : undefined} /></div>
+      {/* Actions with no card on the board, the selection's next step and Cancel sit beside the board until Stage D's menu. */}
       <aside className={styles.side} aria-label="Turn">
-        {run.status === "active" && <Decision key={run.revision} run={run} disabled={busy} onAct={act} headingRef={heading} />}
+        {run.status === "active" && <Decision key={run.revision} run={run} disabled={busy} onAct={(action) => { setSelection(null); act(action); }} headingRef={heading}
+          selection={selection} onSelect={choose} />}
         {run.status === "complete" && <>
           <ResultPanel result={run.result} headingRef={heading} />
           <div className={styles.actions}>

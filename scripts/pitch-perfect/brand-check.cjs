@@ -12,6 +12,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { perform, PAGE } = require("./direct-play.cjs");
 
 const CDP = process.env.PITCH_PERFECT_CDP_URL ?? "http://127.0.0.1:9333";
 const APP = process.env.PITCH_PERFECT_APP_URL ?? "http://localhost:3100";
@@ -202,10 +203,31 @@ async function main() {
     const revealed = await evaluate("(() => { const li = [...document.querySelectorAll('ol[aria-label=\"Deck, top first\"] > li')][0]; const card = document.querySelector('[data-zone=deck] [data-revealed-top] figure'); return { label: li.getAttribute('aria-label'), pitch: card.dataset.pitch, stripe: getComputedStyle(card.querySelector('figcaption')).borderTopColor, chip: card.querySelector('[data-pitch]')?.textContent }; })()");
     assert.deepEqual(revealed, { label: "Position 1: Mini Forcefield (Red), revealed", pitch: "1", stripe: "rgb(210, 91, 85)", chip: "Pitch 1 (Red)" });
     report.push(`${name} play: revealed top ${JSON.stringify(revealed)}`);
-    // Pitch a card by loading the pistol.
-    await evaluate("document.querySelectorAll('[aria-expanded=false][aria-controls^=pitch-perfect-variants]').forEach((t) => t.click())");
-    await sleep(200);
-    await evaluate("[...document.querySelectorAll('[data-action]')].find((b) => { const a = JSON.parse(b.dataset.action); return a.kind === 'weapon' && a.ability === 'load' && a.pitch.length; }).click()");
+    // Direct play (play-screen Stage B): the board marks, then load the pistol: select it, pick Load, pitch the card.
+    await contrast(`${name} play: marks`, [
+      { label: "Playable chip (Ivory)", selector: "[data-zone=hand] [data-mark=legal] [class*=markChip]" },
+      { label: "Playable chip border (green)", selector: "[data-zone=hand] [data-mark=legal] [class*=markChip]", property: "borderTopColor", need: 3 },
+    ]);
+    const load = await evaluate(`(async () => { ${PAGE} return (await current()).legalActions.find((a) => a.kind === 'weapon' && a.ability === 'load' && a.pitch.length); })()`);
+    await evaluate(`document.querySelector('[data-object="weapon:${load.weapon}"]').click()`);
+    await waitFor("!!document.querySelector('[aria-labelledby=pitch-perfect-decision] [data-subject^=weapon]')", "the pistol's moves");
+    await contrast(`${name} play: pick a move`, [
+      { label: "selection heading", selector: "#pitch-perfect-selected" },
+      { label: "selection text (Ivory)", selector: "[class*=selection] > p" },
+      { label: "move text (Ivory)", selector: "[aria-labelledby=pitch-perfect-decision] button[data-subject]" },
+      { label: "move border (Gold 55%)", selector: "[aria-labelledby=pitch-perfect-decision] button[data-subject]", property: "borderTopColor", need: 3 },
+      { label: "verb chip (Gold)", selector: "[aria-labelledby=pitch-perfect-decision] button[data-subject] [class*=verb]" },
+      { label: "Cancel (Ivory)", selector: "#pitch-perfect-cancel" },
+      { label: "Selected chip (Obsidian on green)", selector: "[data-mark=selected] [class*=markChip]" },
+    ]);
+    await evaluate(`document.querySelector('[aria-labelledby=pitch-perfect-decision] [data-subject="weapon:${load.weapon}:load"]').click()`);
+    await waitFor("!!document.querySelector('[data-mark=pay]')", "Can pay");
+    await contrast(`${name} play: pay`, [
+      { label: "Can pay chip (Ivory)", selector: "[data-mark=pay] [class*=markChip]" },
+      { label: "Can pay chip border (Gold)", selector: "[data-mark=pay] [class*=markChip]", property: "borderTopColor", need: 3 },
+    ]);
+    await shot(`${name}-play-pay`);
+    await evaluate(`document.querySelector('[data-object="card:${load.pitch[0]}"][data-mark=pay]').click()`);
     await waitFor("!!document.querySelector('[data-zone=pitch] figure')", "pitched card");
     await sleep(300);
     const pitched = await evaluate("(() => { const card = document.querySelector('[data-zone=pitch] figure'); return { name: card.querySelector('strong').textContent, stripe: getComputedStyle(card.querySelector('figcaption')).borderTopColor, chip: card.querySelector('[data-pitch]').textContent }; })()");
@@ -218,10 +240,10 @@ async function main() {
       { label: "Resources number (Gold, mono)", selector: "[data-stat=resources] strong" },
       { label: "stat number (Ivory, mono)", selector: "[class*=stat]:not([data-stat]) strong" },
       { label: "decision h2 (Gold)", selector: "#pitch-perfect-decision" },
-      { label: "action text (Ivory)", selector: "button[data-action]" },
-      { label: "action border (Gold 55%)", selector: "button[data-action]:not([data-kind=finish])", property: "borderTopColor", need: 3 },
-      { label: "verb chip (Gold)", selector: "button[data-action]:not([data-kind=finish]) [class*=verb]" },
-      { label: "Finish border (Ivory)", selector: "button[data-kind=finish]", property: "borderTopColor", need: 3 },
+      { label: "panel action text (Ivory)", selector: "[aria-labelledby=pitch-perfect-decision] button[data-subject]" },
+      { label: "Finish border (Ivory)", selector: "button[data-subject][data-kind=finish]", property: "borderTopColor", need: 3 },
+      { label: "resource counter number (Ivory)", selector: "[data-zone=pitch] [class*=resourceCounter] strong" },
+      { label: "resource counter label (Ivory-dim)", selector: "[data-zone=pitch] [class*=resourceCounter] span" },
       { label: "zone label (Gold)", selector: "[data-zone] [class*=zoneLabel]" },
       { label: "empty position label (Ivory-dim)", selector: "[data-zone=head] [class*=emptySlot] span" },
       // Board cards are measured where they sit square (the pitch zone, a one-card hand): the revealed deck top is
@@ -259,7 +281,7 @@ async function main() {
     await waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
 
     // Focus ring: Ivory, distinct from the Gold borders.
-    await evaluate("document.querySelector('button[data-action]').focus()");
+    await evaluate("document.querySelector('button[data-subject]').focus()");
     const ring = await evaluate("(() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.outlineOffset].join(' '); })()");
     assert.equal(ring, "solid 3px rgb(242, 232, 213) 3px");
     report.push(`${name} focus ring: ${ring}`);
@@ -267,15 +289,15 @@ async function main() {
 
   // Result states on the final surfaces (the badge text over its own fill).
   await goto("/pitch-perfect/play/ira-04-strike-fork");
-  await waitFor("!!document.querySelector('[data-action][data-kind=finish]')", "play");
-  await evaluate("document.querySelector('[data-action][data-kind=finish]').click()");
+  await waitFor("!!document.querySelector('[data-subject=finish]')", "play");
+  await evaluate("document.querySelector('[data-subject=finish]').click()");
   await waitFor("[...document.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Finish the turn').length > 0 && !!document.querySelector('[role=dialog]')", "dialog");
   await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
   await waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
   await contrast("result Turn complete", [{ label: "badge (Ivory on Graphite)", selector: "[data-tone=complete]" }]);
   await goto("/pitch-perfect/play/dash-08-neutralized-pressure");
-  await waitFor("!!document.querySelector('[data-action][data-kind=finish]')", "play");
-  await evaluate("document.querySelector('[data-action][data-kind=finish]').click()");
+  await waitFor("!!document.querySelector('[data-subject=finish]')", "play");
+  await evaluate("document.querySelector('[data-subject=finish]').click()");
   await waitFor("!!document.querySelector('[role=dialog]')", "dialog");
   await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
   await waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
@@ -283,20 +305,8 @@ async function main() {
 
   // PITCH PERFECT: play the certified line, then pause the shine across its sweep.
   const trace = JSON.parse(fs.readFileSync(process.env.PITCH_PERFECT_ORACLE ?? "/tmp/pitch-perfect-oracle.json", "utf8"))["ira-01-finish-last"].trace;
-  const canonical = (value) => JSON.stringify(value, (_key, field) => field !== null && typeof field === "object" && !Array.isArray(field)
-    ? Object.fromEntries(Object.entries(field).sort(([a], [b]) => a.localeCompare(b))) : field);
   await goto("/pitch-perfect/play/ira-01-finish-last");
-  for (const [index, action] of trace.entries()) {
-    await waitFor("!!document.querySelector('[data-action]') && !document.querySelector('[data-action][aria-disabled=true]')", "decision");
-    await evaluate("document.querySelectorAll('[aria-expanded=false][aria-controls^=pitch-perfect-variants]').forEach((t) => t.click())");
-    await sleep(150);
-    const clicked = await evaluate(`(() => { const canonical = ${canonical.toString()}; const b = [...document.querySelectorAll('[data-action]')].find((e) => canonical(JSON.parse(e.dataset.action)) === ${JSON.stringify(canonical(action))}); if (!b) return false; b.click(); return true; })()`);
-    assert.ok(clicked, `no button for ${canonical(action)}`);
-    if (action.kind === "finish") {
-      await waitFor("!!document.querySelector('[role=dialog]')", "dialog");
-      await evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn').click()");
-    } else await waitFor(`/Actions taken\\s*${index + 1}/i.test(document.body.innerText)`, "action applied");
-  }
+  for (const action of trace) await perform({ evaluate }, action);
   await waitFor("!!document.querySelector('[data-tone=perfect]')", "PITCH PERFECT");
   await evaluate("document.querySelector('[data-tone=perfect]').scrollIntoView({ block: 'center', behavior: 'instant' })");
   const badgeClip = await evaluate("(() => { const r = document.querySelector('[data-tone=perfect]').getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height, scale: 1 }; })()");

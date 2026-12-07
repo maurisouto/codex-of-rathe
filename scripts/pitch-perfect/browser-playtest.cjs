@@ -12,6 +12,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { perform } = require("./direct-play.cjs");
 
 const CDP = process.env.PITCH_PERFECT_CDP_URL ?? "http://127.0.0.1:9333";
 const APP = process.env.PITCH_PERFECT_APP_URL ?? "http://localhost:3100";
@@ -94,28 +95,9 @@ const runState = (page) => page.evaluate(`(async () => {
   return { runId, headers, run: await (await fetch('/api/pitch-perfect/runs/' + runId, { headers })).json() };
 })()`);
 
-/** Clicks the button that sends exactly `action`, opening its decision first when it has several variants. */
+/** Takes `action` by direct play (play-screen Stage B): its board object or panel entry, its payment, its variant. */
 async function choose(page, action) {
-  const target = canonical(action);
-  await page.waitFor("!!document.querySelector('#pitch-perfect-decision') && !document.querySelector('[data-action][aria-disabled=true]')", "decision ready");
-  const found = await page.evaluate(`(() => {
-    const canonical = ${canonical.toString()};
-    const find = () => [...document.querySelectorAll('[data-action]')].find((button) => canonical(JSON.parse(button.dataset.action)) === ${JSON.stringify(target)});
-    if (find()) return 'ready';
-    for (const toggle of document.querySelectorAll('[aria-expanded=false][aria-controls^=pitch-perfect-variants]')) toggle.click();
-    return 'expanded';
-  })()`);
-  if (found === "expanded") await sleep(150);
-  const clicked = await page.evaluate(`(() => {
-    const canonical = ${canonical.toString()};
-    const button = [...document.querySelectorAll('[data-action]')].find((entry) => canonical(JSON.parse(entry.dataset.action)) === ${JSON.stringify(target)});
-    if (!button) return false; button.click(); return true;
-  })()`);
-  assert.ok(clicked, `${page.name}: no button sends ${target}`);
-  if (action.kind === "finish" || action.kind === "terra-finish") {
-    await page.waitFor("[...document.querySelectorAll('[role=dialog] button, div[role=presentation] button')].some((b) => b.textContent.trim() === 'Finish the turn')", "finish confirmation");
-    await page.evaluate("[...document.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Finish the turn').at(-1).click()");
-  }
+  await perform(page, action);
 }
 
 /** Plays a certified trace through the UI. Kano's look is offered alone first; take it, then continue. */
@@ -127,14 +109,11 @@ async function playTrace(page, puzzleId, report, label) {
       const hiddenTop = (await deckView(page))[0];
       await page.shot(`${label}-kano-look-offered`);
       await choose(page, { kind: "look" });
-      await page.waitFor("!document.querySelector('[data-action][data-kind=look]')", "look applied");
       report.push(`${label}: Kano look offered alone; top before look = ${hiddenTop}, after = ${(await deckView(page))[0]}`);
       await page.shot(`${label}-kano-after-look`);
     }
     const revision = (await runState(page)).run.revision;
     await choose(page, action);
-    await page.waitFor("!document.querySelector('[data-action][aria-disabled=true]')", "action applied");
-    await sleep(250);
     const after = (await runState(page)).run;
     assert.ok(after.revision > revision || after.status === "complete", `${label}: revision did not advance for ${canonical(action)}`);
   }
@@ -271,7 +250,7 @@ async function main() {
     const bumped = await guest.evaluate(`fetch('/api/pitch-perfect/runs/${runId}/actions', { method: 'POST', headers: { ...${JSON.stringify(headers)}, 'content-type': 'application/json' }, body: JSON.stringify({ requestId: crypto.randomUUID(), expectedRevision: ${run.revision}, action: ${JSON.stringify(elsewhere)} }) }).then((r) => r.status)`);
     assert.equal(bumped, 200);
     const stale = run.legalActions.find((action) => action.kind !== "finish" && canonical(action) !== canonical(elsewhere)) ?? elsewhere;
-    await choose(guest, stale);
+    await perform(guest, stale, { wait: false });
     await guest.waitFor("document.body.innerText.includes('The puzzle changed since this screen last updated')", "conflict notice");
     const refreshed = (await runState(guest)).run;
     assert.equal(refreshed.revision, run.revision + 1);

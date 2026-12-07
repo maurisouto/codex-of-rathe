@@ -4,6 +4,8 @@
 .root{
   --pp-obsidian:#14181E;--pp-graphite:#242B35;--pp-gold:#D9BC7A;--pp-ivory:#F2E8D5;--pp-ivory-dim:#BDB5A6;
   --pp-red:#D25B55;--pp-yellow:#E5BF57;--pp-blue:#568DCE;
+  /* Direct play (play-screen Stage B): green marks an object with a legal action, Gold a card that can pay. */
+  --pp-legal:#6FCF8E;
   color:var(--pp-ivory);line-height:1.5;min-width:0;padding:4px 20px 24px;border-radius:16px;
   background:
     radial-gradient(ellipse 60% 40% at 50% 0%,rgb(217 188 122 / 12%),transparent 70%),
@@ -151,6 +153,30 @@
 .boardCard figcaption small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.68rem}
 .boardCard .pitch{gap:4px}.boardCard .pitch::before{width:8px;height:8px}
 .boardCard:hover,.boardCard:focus-visible{transform:translateY(-3px)}
+
+/* Marks for direct play: a glow around the art, and always a written chip in the caption, never colour alone. */
+.boardCard[role=button]{cursor:pointer}
+.boardCard[data-mark=legal] .cardArt{box-shadow:0 0 0 2px var(--pp-legal),0 0 14px 3px rgb(111 207 142 / 55%)}
+.boardCard[data-mark=pay] .cardArt{box-shadow:0 0 0 2px var(--pp-gold),0 0 14px 3px rgb(217 188 122 / 60%)}
+.boardCard[data-mark=selected] .cardArt{box-shadow:0 0 0 3px var(--pp-legal),0 0 18px 5px rgb(111 207 142 / 70%)}
+.boardCard[data-mark=selected]{transform:translateY(-6px)}
+.boardCard[data-mark=pitched]{opacity:.9}
+.markChip{align-self:flex-start;margin-top:2px;padding:0 6px;border-radius:9px;border:1px solid var(--pp-legal);color:var(--pp-ivory);font-size:.66rem;font-weight:600;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.markChip[data-chip=pay]{border-color:var(--pp-gold)}
+.markChip[data-chip=selected]{background:var(--pp-legal);color:var(--pp-obsidian)}
+.markChip[data-chip=pitched]{border:1px dashed var(--pp-ivory-dim);color:var(--pp-ivory-dim)}
+
+/* Resources over the pitch zone, like a stat tile: Ivory on Graphite; Gold edge while pitched cards are a preview. */
+.resourceCounter{display:grid;gap:0;min-width:0;margin:0 0 6px!important;padding:3px 8px;border:1px solid rgb(217 188 122 / 20%);border-radius:8px;background:var(--pp-graphite);color:var(--pp-ivory)}
+.resourceCounter[data-preview=true]{border-color:var(--pp-gold)}
+.resourceCounter span{font-size:.62rem;color:var(--pp-ivory-dim);text-transform:uppercase;letter-spacing:.06em;overflow-wrap:anywhere}
+.resourceCounter strong{font-family:var(--font-mono),ui-monospace,monospace;font-size:1.1rem;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--pp-ivory)}
+
+/* The selected decision in the side panel: what it still needs, then Cancel. */
+.selection{margin-top:12px;padding:12px;border:1px solid var(--pp-gold);border-radius:10px;background:rgb(20 24 30 / 55%)}
+.selection h3{margin:0 0 4px}
+.selection > p{margin:0 0 10px}
+.selection > .toggle{margin-top:10px}
 
 .chainStrip{min-height:64px;padding-bottom:8px;border-bottom:1px solid rgb(217 188 122 / 40%)}
 .chainLinks{list-style:none;padding:0;margin:0;display:flex;gap:10px;overflow-x:auto}

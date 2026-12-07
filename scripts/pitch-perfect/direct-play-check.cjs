@@ -1,0 +1,303 @@
+// Pitch Perfect play-screen redesign, Stage B: direct play (select, pay, cancel), checked in a real browser.
+// Same prerequisites as browser-playtest.cjs, with the oracle JSON written for the puzzles in PLAYTHROUGHS below:
+//   (cd apps/api && npx tsx --tsconfig tsconfig.json ../../scripts/pitch-perfect/oracle.ts <the ten ids>) > /tmp/pitch-perfect-oracle.json
+// Then: node --experimental-websocket scripts/pitch-perfect/direct-play-check.cjs
+// At 1280 and 1920 px:
+// - Dash I/O's top card, with the real mouse: the cards marked Can pay are exactly the next pitches of the variants
+//   still possible (computed here from legalActions), a pitched card moves to the pitch zone with the resource pool,
+//   Cancel and Escape return it to the hand with no request sent, and the last pitch sends the exact action.
+// - A move with several variants that differ in something else ends in the provisional list; an object with several
+//   moves asks which first.
+// - Keyboard only: Tab to a marked card, Enter selects, Escape cancels (after closing the preview), Space pitches.
+// - Ten certified lines played to the end with direct play only (board, panel entries, provisional list), one per
+//   objective and the structurally special heroes; before every action the green marks equal the objects the legal
+//   actions name, and nothing in the panel sends an action by itself.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { perform, assertCoverage, PAGE } = require("./direct-play.cjs");
+
+const CDP = process.env.PITCH_PERFECT_CDP_URL ?? "http://127.0.0.1:9333";
+const APP = process.env.PITCH_PERFECT_APP_URL ?? "http://localhost:3100";
+const OUT = process.env.PITCH_PERFECT_SCREENSHOTS ?? "/tmp/pitch-perfect-direct-play";
+const ORACLE = JSON.parse(fs.readFileSync(process.env.PITCH_PERFECT_ORACLE ?? "/tmp/pitch-perfect-oracle.json", "utf8"));
+const VIEWPORTS = [[1280, 900], [1920, 1080]];
+const PLAYTHROUGHS = [
+  ["max-damage", "ira-01-finish-last"], ["min-damage", "dash-08-neutralized-pressure"], ["max-value", "value-arakni-70-pitch-or-infect"],
+  ["dash-io", "iii-io-56-permission-and-crank"], ["kano", "ii-kano-37-crucible-or-look"], ["puffin", "iii-puffin-48-retrieve-or-play"],
+  ["kassai", "iii-kassai-51-next-weapon-hit"], ["terra", "iii-terra-53-earth-at-finish"], ["kayo", "iii-kayo-59-five-is-six-off-chain"],
+  ["fai", "ii-fai-26-burn-or-retrieve"],
+];
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const canonical = (value) => JSON.stringify(value, (_key, field) => field !== null && typeof field === "object" && !Array.isArray(field)
+  ? Object.fromEntries(Object.entries(field).sort(([a], [b]) => a.localeCompare(b))) : field);
+fs.mkdirSync(OUT, { recursive: true });
+
+async function connect() {
+  const { webSocketDebuggerUrl } = await (await fetch(`${CDP}/json/version`)).json();
+  const ws = new WebSocket(webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+  let id = 0; const pending = new Map();
+  ws.onmessage = ({ data }) => {
+    const message = JSON.parse(data); const entry = message.id && pending.get(message.id);
+    if (!entry) return; pending.delete(message.id);
+    message.error ? entry.reject(new Error(`${entry.method}: ${message.error.message}`)) : entry.resolve(message.result);
+  };
+  return (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+    const next = ++id; pending.set(next, { resolve, reject, method }); ws.send(JSON.stringify({ id: next, method, params, ...(sessionId ? { sessionId } : {}) }));
+  });
+}
+
+async function openPage(send, name, width, height) {
+  const { browserContextId } = await send("Target.createBrowserContext");
+  const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
+  const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+  for (const domain of ["Page", "Runtime"]) await send(`${domain}.enable`, {}, sessionId);
+  // A background tab renders no frames, so lazy card art inserted after an action would never load.
+  await send("Page.bringToFront", {}, sessionId);
+  await send("Emulation.setFocusEmulationEnabled", { enabled: true }, sessionId);
+  await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
+  const evaluate = async (expression) => {
+    const result = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }, sessionId);
+    if (result.exceptionDetails) throw new Error(`${name}: ${result.exceptionDetails.exception?.description ?? expression}`);
+    return result.result.value;
+  };
+  const page = {
+    evaluate,
+    async waitFor(expression, label, timeoutMs = 30_000) {
+      for (const end = Date.now() + timeoutMs; Date.now() < end; await sleep(120)) if (await evaluate(expression).catch(() => false)) return;
+      throw new Error(`${name}: timed out waiting for ${label}. Page: ${await evaluate("document.querySelector('main')?.innerText.slice(0, 400)").catch(() => "?")}`);
+    },
+    async goto(url) {
+      await send("Page.navigate", { url: APP + url }, sessionId); await sleep(400);
+      await page.waitFor("document.readyState === 'complete'", `load ${url}`); await sleep(500);
+    },
+    async mouse(x, y, settle = 200) { await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y }, sessionId); await sleep(settle); },
+    /** A real click: the pointer moves there, presses and releases. */
+    async click(x, y) {
+      await page.mouse(x, y, 60);
+      for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, sessionId);
+      await sleep(250);
+    },
+    async key(key) {
+      const codes = { Tab: 9, Enter: 13, Escape: 27, " ": 32 };
+      for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code: key === " " ? "Space" : key, windowsVirtualKeyCode: codes[key], ...(type === "keyDown" && key === "Enter" ? { text: "\r" } : {}), ...(type === "keyDown" && key === " " ? { text: " " } : {}) }, sessionId);
+      await sleep(120);
+    },
+    async escape() {
+      for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 }, sessionId);
+      await sleep(150);
+    },
+    async shot(file, full = true) {
+      // Card art is lazy and remote: give it a moment so a capture right after an action is not blank.
+      await page.waitFor("[...document.querySelectorAll('[data-zone] img, #pitch-perfect-preview img')].every((img) => img.complete)", "card art", 10_000).catch(() => {});
+      const { data } = await send("Page.captureScreenshot", { format: "jpeg", quality: 85, captureBeyondViewport: full }, sessionId);
+      fs.writeFileSync(path.join(OUT, `${file}.jpg`), Buffer.from(data, "base64"));
+    },
+    close: () => send("Target.disposeBrowserContext", { browserContextId }),
+  };
+  return page;
+}
+
+
+const run = (page) => page.evaluate(`(async () => { ${PAGE} return current(); })()`);
+/** What the screen shows of a selection: marks, the hand, the pitch zone, its counter, the panel. */
+const view = (page) => page.evaluate(`(() => ({
+  pay: [...document.querySelectorAll('[data-mark=pay]')].map((e) => e.dataset.object).sort(),
+  selected: [...document.querySelectorAll('[data-mark=selected]')].map((e) => e.dataset.object),
+  legal: document.querySelectorAll('[data-mark=legal]').length,
+  hand: [...document.querySelectorAll('[data-zone=hand] figure')].map((e) => e.dataset.object),
+  pitched: [...document.querySelectorAll('[data-zone=pitch] figure[data-mark=pitched]')].map((e) => e.dataset.object + ' ' + e.querySelector('[class*=markChip]').textContent),
+  counter: document.querySelector('[data-zone=pitch] [class*=resourceCounter]')?.getAttribute('aria-label'),
+  cancel: !!document.querySelector('#pitch-perfect-cancel'),
+  panel: document.querySelector('[aria-labelledby=pitch-perfect-decision]')?.innerText.replace(/\\s+/g, ' ').slice(0, 200),
+  requests: window.__requests ?? null,
+}))()`);
+/** Records every request the page makes from now on. */
+const listen = (page) => page.evaluate("(() => { window.__requests = []; const original = window.__fetch = window.fetch; window.fetch = (...args) => { window.__requests.push(String(args[0])); return original(...args); }; })()");
+const center = (page, selector) => page.evaluate(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null;
+  e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + Math.min(r.height / 2, 40) }; })()`);
+async function click(page, selector) {
+  const point = await center(page, selector);
+  assert.ok(point, `${selector} not on screen`);
+  await page.click(point.x, point.y);
+}
+/** Moves the pointer off the board first, so an open card preview never sits over the panel being clicked. */
+async function clickPanel(page, selector) { await page.mouse(2, 2, 350); await click(page, selector); }
+
+/** Dash I/O's top card with real clicks: narrowing, preview pitch, Cancel and Escape without requests, then the send. */
+async function payment(page, label, report) {
+  await page.goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
+  await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+  await assertCoverage(page, `${label} start`);
+  await page.shot(`${label}-1-marks`);
+  const start = await run(page);
+  const top = start.state.deck[0];
+  const variants = start.legalActions.filter((a) => a.kind === "io-play" && a.card === top);
+  const next = (pitched) => [...new Set(variants.filter((a) => pitched.every((uid, i) => a.pitch[i] === uid) && a.pitch.length > pitched.length).map((a) => `card:${a.pitch[pitched.length]}`))].sort();
+  const first = variants.find((a) => a.pitch.length > 1).pitch[0];
+  const alone = variants.find((a) => a.pitch.length === 1).pitch[0];
+  await listen(page);
+
+  await click(page, `[data-object="card:${top}"]`);
+  let shown = await view(page);
+  assert.deepEqual(shown.pay, next([]), `${label}: Can pay marks at the start`);
+  assert.deepEqual(shown.selected, [`card:${top}`]);
+  assert.equal(shown.legal, 0, `${label}: other objects stay marked while paying`);
+  await page.mouse(2, 2, 350);
+  await page.shot(`${label}-2-pay`);
+  await click(page, `[data-object="card:${first}"]`);
+  shown = await view(page);
+  const pool = start.state.resources + start.catalog[start.state.cards[first]].pitch;
+  assert.deepEqual(shown.pay, next([first]), `${label}: Can pay marks after pitching ${first}`);
+  assert.ok(!shown.hand.includes(`card:${first}`) && shown.pitched.includes(`card:${first} Pitched, not sent yet`), `${label}: pitched card moves to the pitch zone`);
+  assert.equal(shown.counter, `${pool} resources in the pool, cost not paid yet`);
+  await page.mouse(2, 2, 350);
+  await page.shot(`${label}-3-pitched-preview`);
+  report.push(`${label}: Dash I/O top ${top}: ${variants.length} variants ${JSON.stringify(variants.map((a) => a.pitch))}; Can pay ${JSON.stringify(next([]))} -> after ${first}: ${JSON.stringify(shown.pay)}; pool ${pool}`);
+
+  await clickPanel(page, "#pitch-perfect-cancel");
+  shown = await view(page);
+  assert.ok(shown.hand.includes(`card:${first}`) && !shown.pitched.length && !shown.cancel, `${label}: Cancel returns the card and clears the selection`);
+  assert.deepEqual(shown.requests, [], `${label}: requests during select, pitch and Cancel`);
+  await assertCoverage(page, `${label} after Cancel`);
+  await page.shot(`${label}-4-cancelled`);
+
+  await click(page, `[data-object="card:${top}"]`);
+  await click(page, `[data-object="card:${first}"]`);
+  let escapes = 0;
+  while ((await view(page)).cancel && escapes < 3) { await page.key("Escape"); escapes++; }
+  shown = await view(page);
+  assert.ok(!shown.cancel && shown.hand.includes(`card:${first}`), `${label}: Escape cancels`);
+  assert.deepEqual(shown.requests, [], `${label}: requests during Escape`);
+  report.push(`${label}: Cancel and Escape (${escapes} press${escapes > 1 ? "es: the first closes the card preview" : ""}) return ${first} to the hand; requests sent: 0`);
+
+  await click(page, `[data-object="card:${top}"]`);
+  await click(page, `[data-object="card:${alone}"]`);
+  await page.waitFor(`!document.querySelector('#pitch-perfect-cancel') && !document.querySelector('[aria-disabled=true]')`, "sent");
+  await sleep(300);
+  const after = await run(page);
+  const sent = after.state.history.at(-1)?.action;
+  assert.equal(canonical(sent), canonical({ kind: "io-play", card: top, pitch: [alone] }));
+  const posts = (await view(page)).requests.filter((url) => url.endsWith("/actions"));
+  assert.equal(posts.length, 1);
+  report.push(`${label}: pitching ${alone} alone covers the cost and sends ${canonical(sent)} at once (1 POST, revision ${start.revision} -> ${after.revision})`);
+  await page.shot(`${label}-5-sent`);
+}
+
+/** Several moves on one object, and variants left after payment, on Dash I/O's first state. */
+async function choices(page, label, report) {
+  await page.goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
+  await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+  await listen(page);
+  const start = await run(page);
+  const weapon = start.legalActions.find((a) => a.kind === "weapon");
+  await click(page, `[data-object="weapon:${weapon.weapon ?? ""}"]`);
+  const moves = await page.evaluate("[...document.querySelectorAll('[aria-labelledby=pitch-perfect-decision] [data-subject]')].map((b) => b.textContent.trim())");
+  assert.ok(moves.length >= 2, `${label}: the weapon asks which move`);
+  await page.mouse(2, 2, 350);
+  await page.shot(`${label}-1-pick-a-move`);
+  await clickPanel(page, "#pitch-perfect-cancel");
+  report.push(`${label}: the pistol has ${moves.length} moves -> asked first: ${JSON.stringify(moves)}`);
+  const boosted = start.legalActions.filter((a) => a.kind === "play" && "boost" in a);
+  const card = boosted.find((a) => boosted.filter((b) => b.card === a.card && canonical(b.pitch) === canonical(a.pitch)).length > 1).card;
+  await click(page, `[data-object="card:${card}"]`);
+  const list = await page.evaluate("[...document.querySelectorAll('[aria-labelledby=pitch-perfect-decision] [data-action]')].map((b) => b.textContent.trim())");
+  assert.ok(list.length >= 2, `${label}: variants left after payment are listed`);
+  await page.mouse(2, 2, 350);
+  await page.shot(`${label}-2-provisional-list`);
+  await clickPanel(page, "#pitch-perfect-cancel");
+  assert.deepEqual((await view(page)).requests, []);
+  report.push(`${label}: ${start.catalog[start.state.cards[card]].name}: payment settled, ${list.length} variants listed ${JSON.stringify(list)}; Cancel sent nothing`);
+}
+
+/** Keyboard only, on Dash I/O: Tab to a marked card, Enter selects, Escape cancels, Space pitches; the move is sent. */
+async function keyboard(page, label, report) {
+  await page.goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
+  await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+  const start = await run(page);
+  const target = start.legalActions.find((a) => a.kind === "play" && a.pitch.length === 1);
+  assert.ok(target, `${label}: a card paid by one pitch`);
+  const focused = () => page.evaluate("(() => { const e = document.activeElement; return { object: e.dataset.object ?? null, mark: e.dataset.mark ?? null, action: e.dataset.action ?? null, ring: getComputedStyle(e).outlineStyle + ' ' + getComputedStyle(e).outlineWidth, text: e.textContent.trim().slice(0, 40) }; })()");
+  await page.evaluate("document.querySelector('#pitch-perfect-decision').focus()");
+  const tabTo = async (test, what) => {
+    for (let i = 0; i < 60; i++) { await page.key("Tab"); const f = await focused(); if (test(f)) return f; }
+    throw new Error(`${label}: Tab never reached ${what}`);
+  };
+  // The panel comes after the board in reading order? Either way Tab cycles through the page.
+  const reached = await tabTo((f) => f.object === `card:${target.card}`, target.card);
+  assert.equal(reached.mark, "legal"); assert.equal(reached.ring, "solid 3px");
+  await page.key("Enter");
+  assert.ok((await view(page)).cancel, `${label}: Enter selects`);
+  let escapes = 0;
+  while ((await view(page)).cancel && escapes < 3) { await page.key("Escape"); escapes++; }
+  assert.ok(!(await view(page)).cancel, `${label}: Escape cancels`);
+  assert.equal((await focused()).object, `card:${target.card}`, `${label}: focus stays on the card after Escape`);
+  await page.key(" ");
+  assert.ok((await view(page)).cancel, `${label}: Space selects`);
+  const payer = await tabTo((f) => f.mark === "pay", "a card that can pay");
+  await page.key(" ");
+  let listed = "";
+  if ((await view(page)).cancel) {
+    // Variants that differ in something else (boost): the provisional list, reached with Tab, chosen with Enter.
+    await tabTo((f) => f.action && canonical(JSON.parse(f.action)) === canonical(target), "the variant in the list");
+    await page.key("Enter");
+    listed = ", Tab to the variant in the list, Enter";
+  }
+  await page.waitFor("!document.querySelector('#pitch-perfect-cancel') && !document.querySelector('[aria-disabled=true]')", "sent");
+  await sleep(300);
+  const sent = (await run(page)).state.history.at(-1)?.action;
+  assert.equal(canonical(sent), canonical(target));
+  report.push(`${label}: keyboard only: Tab to ${target.card} (ring ${reached.ring}), Enter selects, Escape ×${escapes} cancels and keeps focus on the card, Space selects, Tab to ${payer.object} (Can pay), Space pitches${listed}; sent ${canonical(sent)}`);
+}
+
+async function playthrough(page, label, puzzleId, tally, report) {
+  await page.goto(`/pitch-perfect/play/${puzzleId}`);
+  await page.waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
+  let checks = 0;
+  for (const action of ORACLE[puzzleId].trace) {
+    const current = await run(page);
+    if (current.status === "active" && current.legalActions.length === 1 && current.legalActions[0].kind === "look") {
+      await assertCoverage(page, `${label} look`); checks++;
+      const look = (await perform(page, { kind: "look" })).map((step) => step.split(" ")[0]).join(" + ");
+      tally[look] = (tally[look] ?? 0) + 1;
+    }
+    await assertCoverage(page, `${label} before ${canonical(action)}`); checks++;
+    const steps = await perform(page, action);
+    const shape = steps.map((step) => step.split(" ")[0]).join(" + ");
+    tally[shape] = (tally[shape] ?? 0) + 1;
+    if ((action.pitch ?? []).length > 1) tally["multi-card payment"] = (tally["multi-card payment"] ?? 0) + 1;
+  }
+  await page.waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
+  const badge = await page.evaluate("document.querySelector('[data-tone]')?.textContent.trim()");
+  assert.match(badge, /Pitch Perfect/i, `${label}: the certified line ends in PITCH PERFECT`);
+  report.push(`${label}: ${ORACLE[puzzleId].trace.length} actions by direct play, marks equal the legal actions at all ${checks} steps -> ${badge}`);
+  await page.shot(`${label}-result`);
+}
+
+async function main() {
+  const send = await connect();
+  const report = [];
+  for (const [width, height] of VIEWPORTS) {
+    const tally = {};
+    for (const [name, step] of [["payment", payment], ["choices", choices], ["keyboard", keyboard]]) {
+      const page = await openPage(send, `${width}-${name}`, width, height);
+      await step(page, `${width}-${name}`, report);
+      await page.close();
+    }
+    for (const [name, puzzleId] of PLAYTHROUGHS) {
+      const page = await openPage(send, `${width}-${name}`, width, height);
+      await playthrough(page, `${width}-${name}`, puzzleId, tally, report);
+      await page.close();
+    }
+    report.push(`${width}: how the actions were taken: ${JSON.stringify(tally)}`);
+    assert.ok(tally.board, `${width}: no action was sent by one click on the board`);
+    assert.ok(Object.keys(tally).some((shape) => shape.endsWith("list")), `${width}: no action went through the provisional list`);
+    assert.ok(tally["multi-card payment"], `${width}: no payment pitched two cards`);
+  }
+  console.log(report.join("\n"));
+  console.log(`Screenshots: ${OUT}`);
+  process.exit(0);
+}
+
+main().catch((error) => { console.error(error); process.exit(1); });

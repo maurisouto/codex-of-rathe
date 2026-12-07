@@ -6,7 +6,6 @@ import { dashIoRun, result } from "./fixtures.test-data";
 import { ResultPanel, outcome } from "./result";
 import { PREVIEW_GRACE_MS, createPreviewController, dismissOnEscape, placePreview, previewReducer, type PreviewEvent, type PreviewState, type PreviewTarget } from "./parts";
 
-const decode = (value: string) => value.replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
 
 describe("Pitch Perfect board", () => {
   it("shows face-down deck positions without any identity, and revealed ones with their card", () => {
@@ -17,16 +16,12 @@ describe("Pitch Perfect board", () => {
     expect(html).toContain("1 revealed, 1 face down.");
   });
 
-  it("sends each legal action exactly as the server listed it, labelled by kind", () => {
-    const html = renderToStaticMarkup(createElement(Decision, { run: dashIoRun, disabled: false, onAct: () => {} }));
-    const sent = [...html.matchAll(/data-action="([^"]+)"/g)].map((match) => JSON.parse(decode(match[1]!)));
-    // Groups with several variants stay closed until opened, so only single-variant decisions render buttons.
-    expect(sent).toEqual([dashIoRun.legalActions[7], dashIoRun.legalActions[3], dashIoRun.legalActions[4], dashIoRun.legalActions[0]]);
-    expect(html).toContain("Play a card");
-    expect(html).toContain("Use a weapon");
-    expect(html).toContain("End the turn");
-    expect(html).toContain('aria-expanded="false"');
-    expect(html).not.toMatch(/>Play<\/button>/);
+  it("lists only the actions with no board object in the panel; the board takes the rest", () => {
+    const html = renderToStaticMarkup(createElement(Decision, { run: dashIoRun, disabled: false, onAct: () => {}, selection: null, onSelect: () => {} }));
+    expect([...html.matchAll(/data-subject="([^"]+)"/g)].map((match) => match[1])).toEqual(["finish"]);
+    expect(html).not.toContain("data-action=");
+    expect(html).toContain("4 cards and objects on the board are marked Playable");
+    expect(html).not.toContain("Cancel");
   });
 
   it("renders the hero and weapons from the redacted view", () => {
@@ -91,10 +86,13 @@ describe("Pitch Perfect card preview", () => {
 
   it("closes on Escape whatever holds it open, without needing focus", () => {
     let dismissed = 0;
+    let used = 0;
     const onKey = dismissOnEscape(() => dismissed++);
-    onKey({ key: "Enter" });
-    onKey({ key: "Escape" });
+    onKey({ key: "Enter", preventDefault: () => used++ });
+    onKey({ key: "Escape", preventDefault: () => used++ });
     expect(dismissed).toBe(1);
+    // The press is marked as used, so it does not also cancel a selected action.
+    expect(used).toBe(1);
     const open = run([{ type: "enter", source: "card", target: target("a") }, { type: "enter", source: "preview" }, { type: "enter", source: "focus", target: target("a") }]);
     expect(previewReducer(open, { type: "dismiss" }).target).toBeNull();
   });
@@ -114,7 +112,7 @@ describe("Pitch Perfect card preview", () => {
       controller.enter("card", target("a"));
       controller.leave("card", "a");
       controller.enter("card", target("b")); // hover intent: the switch to B waits PREVIEW_GRACE_MS
-      dismissOnEscape(controller.dismiss)({ key: "Escape" });
+      dismissOnEscape(controller.dismiss)({ key: "Escape", preventDefault: () => {} });
       expect(open()).toBeNull();
       vi.advanceTimersByTime(PREVIEW_GRACE_MS + 50);
       expect(open()).toBeNull();
