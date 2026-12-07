@@ -6,10 +6,11 @@
 // - Dash I/O's top card, with the real mouse: the cards marked Can pay are exactly the next pitches of the variants
 //   still possible (computed here from legalActions), a pitched card moves to the pitch zone with the resource pool,
 //   Cancel and Escape return it to the hand with no request sent, and the last pitch sends the exact action.
-// - A move with several variants that differ in something else ends in the provisional list; an object with several
+// - A move with several variants that differ in something else ends in the choices dialog (Stage C): focus, Escape,
+//   Cancel with no request, one question per differing field with Back, the exact action sent; an object with several
 //   moves asks which first.
 // - Keyboard only: Tab to a marked card, Enter selects, Escape cancels (after closing the preview), Space pitches.
-// - Ten certified lines played to the end with direct play only (board, panel entries, provisional list), one per
+// - Ten certified lines played to the end with direct play only (board, panel entries, choices dialog), one per
 //   objective and the structurally special heroes; before every action the green marks equal the objects the legal
 //   actions name, and nothing in the panel sends an action by itself.
 const assert = require("node:assert/strict");
@@ -231,14 +232,59 @@ async function choices(page, label, report) {
   report.push(`${label}: the pistol has ${moves.length} moves -> asked first: ${JSON.stringify(moves)}`);
   const boosted = start.legalActions.filter((a) => a.kind === "play" && "boost" in a);
   const card = boosted.find((a) => boosted.filter((b) => b.card === a.card && canonical(b.pitch) === canonical(a.pitch)).length > 1).card;
+  const dialog = () => page.evaluate(`(() => { const d = document.querySelector('#pitch-perfect-choices'); if (!d) return null;
+    return { title: d.querySelector('h2').textContent, prompt: d.querySelector('[class*=choicesPrompt]').textContent, modal: d.getAttribute('aria-modal'),
+      options: [...d.querySelectorAll('[data-option]')].map((b) => b.textContent.trim()), focused: document.activeElement?.dataset.option ?? document.activeElement?.textContent.trim(),
+      back: [...d.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Back') }; })()`);
   await click(page, `[data-object="card:${card}"]`);
-  const list = await page.evaluate("[...document.querySelectorAll('[aria-labelledby=pitch-perfect-decision] [data-action]')].map((b) => b.textContent.trim())");
-  assert.ok(list.length >= 2, `${label}: variants left after payment are listed`);
-  await page.mouse(2, 2, 350);
-  await page.shot(`${label}-2-provisional-list`);
-  await clickPanel(page, "#pitch-perfect-cancel");
-  assert.deepEqual((await view(page)).requests, []);
-  report.push(`${label}: ${start.catalog[start.state.cards[card]].name}: payment settled, ${list.length} variants listed ${JSON.stringify(list)}; Cancel sent nothing`);
+  let shown = await dialog();
+  assert.ok(shown && shown.options.length >= 2 && shown.modal === "true", `${label}: the choices dialog opens`);
+  assert.equal(shown.focused, (await page.evaluate("document.querySelector('#pitch-perfect-choices [data-option]').dataset.option")), `${label}: focus on the first option`);
+  await page.shot(`${label}-2-dialog`);
+  await page.key("Escape");
+  assert.equal(await dialog(), null, `${label}: Escape closes the dialog`);
+  assert.ok(!(await view(page)).cancel, `${label}: Escape cancels the selection`);
+  const back = await page.evaluate("document.activeElement?.dataset.object ?? null");
+  await click(page, `[data-object="card:${card}"]`);
+  await click(page, "#pitch-perfect-choices-cancel");
+  assert.ok(!(await dialog()) && !(await view(page)).cancel, `${label}: the dialog's Cancel clears the selection`);
+  assert.deepEqual((await view(page)).requests, [], `${label}: requests while choosing and cancelling`);
+  report.push(`${label}: ${start.catalog[start.state.cards[card]].name}: payment settled -> dialog "${shown.title}" asks "${shown.prompt}" ${JSON.stringify(shown.options)}, focus on the first option; Escape and the dialog's Cancel both clear it (focus back on ${back}); requests sent: 0`);
+  await click(page, `[data-object="card:${card}"]`);
+  const pick = await page.evaluate("[...document.querySelectorAll('#pitch-perfect-choices [data-option]')].at(-1).dataset.action");
+  await click(page, "#pitch-perfect-choices li:last-child [data-option]");
+  await page.waitFor("!document.querySelector('#pitch-perfect-choices') && !document.querySelector('[aria-disabled=true]')", "sent");
+  await sleep(300);
+  const sent = (await run(page)).state.history.at(-1)?.action;
+  assert.equal(canonical(sent), canonical(JSON.parse(pick)), `${label}: the option sent its action`);
+  report.push(`${label}: choosing "${shown.options.at(-1)}" sent ${canonical(sent)}`);
+
+  // Two questions (Ira's Strike in ira-04: a mode, then the card for the bottom of the deck), with Back.
+  await page.goto("/pitch-perfect/play/ira-04-strike-fork");
+  await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+  const ira = await run(page);
+  const moded = ira.legalActions.find((a) => a.mode && a.bottom);
+  await click(page, `[data-object="card:${moded.card}"]`);
+  if (!(await dialog())) await clickPanel(page, `[aria-labelledby=pitch-perfect-decision] [data-subject="card:${moded.card}"]`);
+  const first = await dialog();
+  assert.equal(first.prompt, "Choose a mode.");
+  assert.equal(first.back, false);
+  await click(page, "#pitch-perfect-choices li:first-child [data-option]");
+  const second = await dialog();
+  assert.equal(second.prompt, "Which card goes on the bottom of your deck?");
+  assert.ok(second.back, `${label}: Back offered on the second question`);
+  await page.shot(`${label}-3-second-question`);
+  await page.evaluate("[...document.querySelectorAll('#pitch-perfect-choices button')].find((b) => b.textContent.trim() === 'Back').click()");
+  await sleep(150);
+  assert.equal((await dialog()).prompt, "Choose a mode.", `${label}: Back returns to the first question`);
+  await click(page, "#pitch-perfect-choices li:last-child [data-option]");
+  const target = await page.evaluate("document.querySelector('#pitch-perfect-choices li:first-child [data-option]').dataset.action");
+  await click(page, "#pitch-perfect-choices li:first-child [data-option]");
+  await page.waitFor("!document.querySelector('#pitch-perfect-choices') && !document.querySelector('[aria-disabled=true]')", "sent");
+  await sleep(300);
+  const strike = (await run(page)).state.history.at(-1)?.action;
+  assert.equal(canonical(strike), canonical(JSON.parse(target)));
+  report.push(`${label}: ira-04: "${first.prompt}" ${JSON.stringify(first.options)} -> "${second.prompt}" ${JSON.stringify(second.options)}; Back returned to the mode; the last mode and first card sent ${canonical(strike)}`);
 }
 
 /** Keyboard only, on Dash I/O: Tab to a marked card, Enter selects, Escape cancels, Space pitches; the move is sent. */
@@ -269,10 +315,12 @@ async function keyboard(page, label, report) {
   await page.key(" ");
   let listed = "";
   if ((await view(page)).cancel) {
-    // Variants that differ in something else (boost): the provisional list, reached with Tab, chosen with Enter.
-    await tabTo((f) => f.action && canonical(JSON.parse(f.action)) === canonical(target), "the variant in the list");
+    // Variants that differ in something else (boost): the choices dialog takes focus; Tab to the option, Enter.
+    const start = await focused();
+    assert.ok(start.text && (await page.evaluate("!!document.activeElement.closest('#pitch-perfect-choices')")), `${label}: focus in the dialog`);
+    await tabTo((f) => f.action && canonical(JSON.parse(f.action)) === canonical(target), "the option in the dialog");
     await page.key("Enter");
-    listed = ", Tab to the variant in the list, Enter";
+    listed = ", the dialog took focus, Tab to the option, Enter";
   }
   await page.waitFor("!document.querySelector('#pitch-perfect-cancel') && !document.querySelector('[aria-disabled=true]')", "sent");
   await sleep(300);
@@ -322,7 +370,7 @@ async function main() {
     }
     report.push(`${width}: how the actions were taken: ${JSON.stringify(tally)}`);
     assert.ok(tally.board, `${width}: no action was sent by one click on the board`);
-    assert.ok(Object.keys(tally).some((shape) => shape.endsWith("list")), `${width}: no action went through the provisional list`);
+    assert.ok(Object.keys(tally).some((shape) => shape.endsWith("dialog")), `${width}: no action went through the choices dialog`);
     assert.ok(tally["multi-card payment"], `${width}: no payment pitched two cards`);
   }
   console.log(report.join("\n"));

@@ -131,28 +131,30 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
     if (!run || run.status !== "active" || busy || pending.current) return;
     const step = next ? stepOf(run, next) : null;
     if (step?.type === "send") { setSelection(null); act(step.action); return; }
+    const object = selection?.object;
     setSelection(next);
-    if (!step) return;
     // A pitched card leaves the hand, taking focus with it: keyboard play continues on the next card that can pay.
-    // A move or a choice to pick from the panel takes focus to it.
+    // A move to pick takes focus to the panel; the choices dialog focuses its own first option. Cancelling from the
+    // dialog or the panel returns focus to the selected object.
     requestAnimationFrame(() => {
       const focused = document.activeElement;
-      if (step.type === "pay") {
-        if (!focused || focused === document.body) document.querySelector<HTMLElement>("[data-mark=pay]")?.focus();
-      } else document.getElementById("pitch-perfect-selected")?.focus();
+      const lost = !focused || focused === document.body;
+      if (!step) { if (lost) (document.querySelector<HTMLElement>(`[data-object="${object}"]`) ?? heading.current)?.focus(); }
+      else if (step.type === "pay") { if (lost) document.querySelector<HTMLElement>("[data-object][data-mark=pay]")?.focus(); }
+      else if (step.type === "subject") document.getElementById("pitch-perfect-selected")?.focus();
     });
-  }, [act, busy, run]);
+  }, [act, busy, run, selection]);
 
   // Escape cancels the selection (a preview open on the board takes the first Escape).
   const selecting = selection !== null && run?.status === "active" && selection.runId === run.runId && selection.revision === run.revision;
   useEffect(() => {
     if (!selecting) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !event.defaultPrevented) setSelection(null);
+      if (event.key === "Escape" && !event.defaultPrevented) choose(null);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [selecting]);
+  }, [selecting, choose]);
 
   // Move focus to the decision (or the result) after every server update, so keyboard play continues in place.
   useEffect(() => {

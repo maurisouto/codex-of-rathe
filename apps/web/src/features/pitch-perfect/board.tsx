@@ -1,10 +1,11 @@
-import { useState, type ReactNode, type Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import type { PitchPerfectJson, PitchPerfectRun, PitchPerfectRunAction } from "@gac/shared/pitch-perfect";
 import {
-  cardName, cardOf, describeAction, instanceName, objectiveLabel, variantLabel, type ActionGroup, type DescribedAction,
+  cardName, cardOf, describeAction, instanceName, objectiveLabel, variantLabel, type DescribedAction,
 } from "./format";
 import { BoardCard, CardBack, EmptySlot, PreviewProvider, type Interaction } from "./parts";
-import { cardKey, decisions, marks, pitch, remainingLabels, select, stepOf, weaponKey, type Selection, type Step } from "./select";
+import { ChoicesDialog } from "./choices";
+import { answer, cardKey, decisions, marks, pitch, select, stepOf, unanswer, weaponKey, type Selection, type Step } from "./select";
 import styles from "./pitch-perfect.module.css";
 
 type Weapon = { uid?: string; id: string; steam?: number; used?: boolean };
@@ -214,32 +215,12 @@ function ActionButton({ variant, label, disabled, onAct, subject }: {
   </button>;
 }
 
-function Group({ group, disabled, open, onToggle, onAct }: { group: ActionGroup; disabled: boolean; open: boolean; onToggle: () => void; onAct: (action: PitchPerfectRunAction) => void }) {
-  const id = `pitch-perfect-variants-${group.subject.replace(/[^a-z0-9-]/gi, "-")}`;
-  if (group.variants.length === 1) {
-    const [variant] = group.variants as [DescribedAction];
-    return <li className={styles.group}><div className={styles.groupHead}>
-      <ActionButton variant={variant} disabled={disabled} onAct={onAct} label={variant.details.length ? `${group.title} · ${variantLabel(variant)}` : group.title} />
-    </div></li>;
-  }
-  return <li className={styles.group}>
-    <div className={styles.groupHead}>
-      <span className={styles.groupTitle}>{group.title}</span>
-      <button type="button" className={styles.toggle} aria-expanded={open} aria-controls={id} onClick={onToggle}>
-        {open ? "Hide" : "Choose"} {group.variants.length} ways
-      </button>
-    </div>
-    {open && <ul id={id} className={styles.variants} aria-label={`Ways to ${group.title[0]!.toLowerCase()}${group.title.slice(1)}`}>{group.variants.map((variant, index) =>
-      <li key={index}><ActionButton variant={variant} disabled={disabled} onAct={onAct} label={variantLabel(variant)} /></li>)}</ul>}
-  </li>;
-}
-
 /** What the selected decision needs next, in words: the same text goes to the live region. */
 function instruction(step: Step) {
   switch (step.type) {
     case "subject": return "This has more than one move. Choose which one.";
     case "pay": return `Pay for it: pitch a card marked Can pay from your hand (${step.payable.length} ${step.payable.length === 1 ? "card can" : "cards can"} pay now). Nothing is sent until the cost is paid.`;
-    case "choose": return "The payment is settled. Choose how to make this move.";
+    case "choose": return `The payment is settled. Choose in the dialog: ${step.question.prompt}`;
     default: return "";
   }
 }
@@ -247,8 +228,8 @@ function instruction(step: Step) {
 /**
  * The current decision. Cards and objects with a legal action are selected on the board; this panel lists the
  * actions that belong to no board object (close the chain, finish, Kano's look, resolving a layer), and, while a
- * decision is selected, what it still needs and a Cancel button. Until the choices dialog (Stage C) exists, variants
- * that differ in something other than payment are listed here once payment has narrowed them.
+ * decision is selected, what it still needs and a Cancel button. Variants that differ in something other than payment
+ * are chosen in the choices dialog once payment has narrowed them.
  */
 export function Decision({ run, disabled, onAct, headingRef, selection, onSelect }: {
   run: PitchPerfectRun & { status: "active" }; disabled: boolean; onAct: (action: PitchPerfectRunAction) => void; headingRef?: Ref<HTMLHeadingElement>;
@@ -256,7 +237,6 @@ export function Decision({ run, disabled, onAct, headingRef, selection, onSelect
 }) {
   const { onBoard, offBoard } = decisions(run);
   const step = stepOf(run, selection);
-  const [open, setOpen] = useState<Record<string, boolean>>({});
   const stack = list<Layer>(run.state.stack);
   const pending = run.state.pendingAttack && typeof run.state.pendingAttack === "object" ? run.state.pendingAttack as { uid?: string | null } : null;
   const objects = onBoard.size;
@@ -276,13 +256,11 @@ export function Decision({ run, disabled, onAct, headingRef, selection, onSelect
       </div></li>)}</ul>}
       {step.type === "pay" && step.stop.length > 0 && <ul className={styles.groups} aria-label="Or stop paying here">
         {step.stop.map((variant, index) => <li key={index} className={styles.group}><div className={styles.groupHead}>
-          <ActionButton variant={variant} label={`Stop here: ${remainingLabels(run, step.stop)[index]}`} disabled={disabled} onAct={onAct} />
+          <ActionButton variant={variant} label={`Stop here: ${variantLabel(variant)}`} disabled={disabled} onAct={onAct} />
         </div></li>)}</ul>}
-      {/* Provisional until Stage C's choices dialog: the variants left after payment, as the Stage 3 list. */}
-      {step.type === "choose" && <ul className={styles.groups}>
-        <Group group={{ ...step.group, variants: step.variants.map((variant, index) => ({ ...variant, details: [remainingLabels(run, step.variants)[index]!] })) }} disabled={disabled}
-          open={open[step.group.subject] ?? true} onToggle={() => setOpen((current) => ({ ...current, [step.group.subject]: !(current[step.group.subject] ?? true) }))} onAct={onAct} />
-      </ul>}
+      {step.type === "choose" && <ChoicesDialog title={step.group.title} question={step.question} step={(selection!.answers?.length ?? 0) + 1} disabled={disabled}
+        onAnswer={(value) => onSelect(answer(run, selection!, value))} onBack={selection!.answers?.length ? () => onSelect(unanswer(selection!)) : undefined}
+        onCancel={() => onSelect(null)} />}
       <button type="button" id="pitch-perfect-cancel" className={styles.toggle} aria-disabled={disabled} onClick={() => !disabled && onSelect(null)}>Cancel</button>
     </div> : offBoard.length > 0 && <div className={styles.section}>
       <h3>Other actions</h3>

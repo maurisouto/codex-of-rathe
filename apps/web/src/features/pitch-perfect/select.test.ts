@@ -4,14 +4,15 @@ import { describe, expect, it } from "vitest";
 import type { PitchPerfectEngineAction, PitchPerfectRunAction } from "@gac/shared/pitch-perfect";
 import { Board, Decision } from "./board";
 import { dashIoRun } from "./fixtures.test-data";
-import { decisions, marks, objectOf, pitch, remainingLabels, select, stepOf, type Selection, type Step } from "./select";
+import { Choices } from "./choices";
+import { answer, decisions, marks, objectOf, pitch, select, stepOf, unanswer, type Selection, type Step } from "./select";
 
 const decode = (value: string) => value.replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
 const json = (value: unknown) => JSON.stringify(value);
 
 /**
  * Plays the client's own steps towards one legal action: select its object (or its panel entry), pick its decision
- * when the object has several, pitch its cards in order, then pick it from the remaining variants if any are left.
+ * when the object has several, pitch its cards in order, then answer the choices dialog's questions for it.
  * Returns the action that would be sent, or throws where the path breaks.
  */
 function reach(run: typeof dashIoRun, action: PitchPerfectRunAction) {
@@ -27,8 +28,12 @@ function reach(run: typeof dashIoRun, action: PitchPerfectRunAction) {
     if (step.type !== "pay" || !step.payable.includes(uid)) throw new Error(`cannot pitch ${uid} for ${json(action)}`);
     step = stepOf(run, selection = pitch(run, selection, uid));
   }
+  while (step.type === "choose") {
+    const option = step.question.options.find((entry) => entry.actions.includes(action));
+    if (!option) throw new Error(`no option keeps ${json(action)}`);
+    step = stepOf(run, selection = answer(run, selection, option.value));
+  }
   if (step.type === "send") return step.action;
-  if (step.type === "choose" && step.variants.some((variant) => variant.action === action)) return action;
   throw new Error(`ended in ${step.type} for ${json(action)}`);
 }
 
@@ -85,24 +90,53 @@ describe("Pitch Perfect direct play", () => {
     expect(stepOf(dashIoRun, select(dashIoRun, null, "finish"))).toEqual({ type: "send", action: { kind: "finish" } });
   });
 
-  it("lists variants that differ in something other than payment once payment is settled", () => {
-    const step = stepOf(dashIoRun, select(dashIoRun, "card:c1"));
-    expect(step.type).toBe("choose");
-    expect(step.type === "choose" && step.variants.map((variant) => variant.action)).toEqual([dashIoRun.legalActions[5], dashIoRun.legalActions[6]]);
+  it("asks about a field that differs once payment is settled, one option per value, then sends", () => {
+    const selected = select(dashIoRun, "card:c1");
+    const step = stepOf(dashIoRun, selected);
+    expect(step.type === "choose" && step.question).toEqual({
+      field: "boost", prompt: "Boost it?",
+      options: [
+        { value: "false", label: "Do not boost", actions: [dashIoRun.legalActions[5]] },
+        { value: "true", label: "Boost", actions: [dashIoRun.legalActions[6]] },
+      ],
+    });
+    expect(stepOf(dashIoRun, answer(dashIoRun, selected, "true"))).toEqual({ type: "send", action: dashIoRun.legalActions[6] });
+    // A value no option offers is ignored.
+    expect(answer(dashIoRun, selected, "\"maybe\"")).toBe(selected);
   });
 
-  it("tells apart variants that differ only in which copy of a card they name", () => {
+  it("asks one question per differing field, narrowing as it goes, and can step back", () => {
+    // Ira's Strike: a mode and a card to put on the bottom (from ira-04-strike-fork's first state).
+    const legalActions = ["draw", "power"].flatMap((mode) => ["c2", "c3"].map((bottom) => ({ kind: "play", card: "c1", pitch: [], mode, bottom, boost: false })));
+    const run = { ...dashIoRun, state: { ...dashIoRun.state, hand: ["c1", "c2", "c3"] }, legalActions };
+    const selected = select(run, "card:c1");
+    const first = stepOf(run, selected);
+    expect(first.type === "choose" && [first.question.prompt, first.question.options.map((option) => option.label)]).toEqual(["Choose a mode.", ["Draw", "Power"]]);
+    const moded = answer(run, selected, "\"power\"");
+    const second = stepOf(run, moded);
+    expect(second.type === "choose" && [second.question.prompt, second.question.options.map((option) => option.label)])
+      .toEqual(["Which card goes on the bottom of your deck?", ["Zipper Hit (Blue)", "Mini Forcefield (Red)"]]);
+    expect(stepOf(run, answer(run, moded, "\"c3\""))).toEqual({ type: "send", action: legalActions[3] });
+    expect(stepOf(run, unanswer(moded))).toEqual(first);
+  });
+
+  it("tells apart options that differ only in which copy of a card they name", () => {
     // Kassai banishes two of several identical copies: the names read alike, so the graveyard positions are given.
     const run = {
       ...dashIoRun,
-      state: { ...dashIoRun.state, graveyard: ["c1", "c4", "c5"], cards: { ...dashIoRun.state.cards, c4: "zero-to-sixty-red", c5: "zero-to-sixty-red" } },
+      state: { ...dashIoRun.state, hand: ["c2"], graveyard: ["c1", "c4", "c5"], cards: { ...dashIoRun.state.cards, c4: "zero-to-sixty-red", c5: "zero-to-sixty-red" } },
       legalActions: [{ kind: "kassai", cards: ["c1", "c4"] }, { kind: "kassai", cards: ["c1", "c5"] }, { kind: "kassai", cards: ["c4", "c5"] }],
     };
     const step = stepOf(run, select(run, "hero"));
-    expect(step.type).toBe("choose");
-    const labels = step.type === "choose" ? remainingLabels(run, step.variants) : [];
+    const labels = step.type === "choose" ? step.question.options.map((option) => option.label) : [];
     expect(new Set(labels).size).toBe(3);
-    expect(labels[0]).toMatch(/graveyard cards 1, 2$/);
+    expect(labels[0]).toBe("Zero to Sixty (Red) and Zero to Sixty (Red) (graveyard card 1, graveyard card 2)");
+  });
+
+  it("tells an omitted field apart from false, as the server does", () => {
+    const run = { ...dashIoRun, legalActions: [{ kind: "play", card: "c1", pitch: [] }, { kind: "play", card: "c1", pitch: [], boost: false }] };
+    const step = stepOf(run, select(run, "card:c1"));
+    expect(step.type === "choose" && step.question.options.map((option) => [option.value, option.label])).toEqual([["absent", "Not offered"], ["false", "Do not boost"]]);
   });
 
   it("drops a selection made on an older revision", () => {
@@ -143,15 +177,23 @@ describe("Pitch Perfect direct play", () => {
       expect(html).toContain('data-object="card:c3" data-mark="selected"');
     });
 
-    it("shows the remaining variants and Cancel in the panel while a decision is selected", () => {
-      const html = renderToStaticMarkup(createElement(Decision, { run: dashIoRun, disabled: false, onAct: () => {}, selection: select(dashIoRun, "card:c1"), onSelect: () => {} }));
+    it("puts the question in a dialog with one option per value, Cancel, and Back after an answer", () => {
+      const step = stepOf(dashIoRun, select(dashIoRun, "card:c1"));
+      if (step.type !== "choose") throw new Error(step.type);
+      const props = { title: step.group.title, question: step.question, step: 1, onAnswer: () => {}, onCancel: () => {}, disabled: false };
+      const html = renderToStaticMarkup(createElement(Choices, props));
+      expect(html).toContain('role="dialog" aria-modal="true"');
+      expect(html).toContain(">Play Zero to Sixty (Red)<");
+      expect(html).toContain(">Boost it?<");
       const sent = [...html.matchAll(/data-action="([^"]+)"/g)].map((match) => JSON.parse(decode(match[1]!)));
       expect(sent).toEqual([dashIoRun.legalActions[5], dashIoRun.legalActions[6]]);
-      expect(html).toContain(">No boost<");
-      expect(html).toContain(">Boost<");
-      expect(html).toContain('id="pitch-perfect-cancel"');
-      // The off-board actions wait until the selection is cancelled or sent.
-      expect(html).not.toContain('data-subject="finish"');
+      expect(html).toContain('id="pitch-perfect-choices-cancel"');
+      expect(html).not.toContain(">Back<");
+      expect(renderToStaticMarkup(createElement(Choices, { ...props, step: 2, onBack: () => {} }))).toContain(">Back<");
+      // The panel keeps the selection and its Cancel; the variants are no longer listed there.
+      const panel = renderToStaticMarkup(createElement(Decision, { run: dashIoRun, disabled: false, onAct: () => {}, selection: select(dashIoRun, "card:c1"), onSelect: () => {} }));
+      expect(panel).toContain('id="pitch-perfect-cancel"');
+      expect(panel).not.toContain("data-action=");
     });
   });
 });

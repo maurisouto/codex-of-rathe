@@ -1,5 +1,5 @@
 import type { PitchPerfectEngineAction, PitchPerfectJson, PitchPerfectRun, PitchPerfectRunAction } from "@gac/shared/pitch-perfect";
-import { groupActions, type ActionGroup, type DescribedAction } from "./format";
+import { groupActions, instanceName, type ActionGroup, type DescribedAction } from "./format";
 
 /**
  * Direct play on the board. Every legal action belongs to one board object (a card, a weapon, the hero, a token or
@@ -64,7 +64,11 @@ export function decisions(run: Run): Decisions {
  * A selection exists only on the client, for the run and revision it was made on (a restarted run starts again at
  * revision 0, so the revision alone does not identify it); nothing is sent until `send`.
  */
-export type Selection = { runId: string; revision: number; object: string | null; subject: string | null; pitched: string[] };
+export type Selection = {
+  runId: string; revision: number; object: string | null; subject: string | null; pitched: string[];
+  /** Answers to the choices dialog's questions so far, in order: the field asked and the value chosen (see valueKey). */
+  answers?: { field: string; value: string }[];
+};
 
 export type Step =
   | { type: "none" }
@@ -72,8 +76,8 @@ export type Step =
   | { type: "subject"; groups: ActionGroup[] }
   /** Pitch one of `payable`; `stop` lists variants that are already paid exactly, if any. */
   | { type: "pay"; group: ActionGroup; payable: string[]; stop: DescribedAction[] }
-  /** Payment is settled and several variants remain that differ in something else. */
-  | { type: "choose"; group: ActionGroup; variants: DescribedAction[] }
+  /** Payment is settled and several variants remain that differ in something else: ask about one field. */
+  | { type: "choose"; group: ActionGroup; variants: DescribedAction[]; question: Question }
   | { type: "send"; action: PitchPerfectRunAction };
 
 const paid = (variant: DescribedAction) => (variant.action as PitchPerfectEngineAction).pitch ?? [];
@@ -95,10 +99,21 @@ export function stepOf(run: Run, selection: Selection | null): Step {
   const exact = survivors.filter((variant) => paid(variant).length === pitched.length);
   const payable = [...new Set(survivors.filter((variant) => paid(variant).length > pitched.length).map((variant) => paid(variant)[pitched.length]!))];
   if (payable.length) return { type: "pay", group, payable, stop: exact };
-  if (exact.length === 1) return { type: "send", action: exact[0]!.action };
-  if (exact.length > 1) return { type: "choose", group, variants: exact };
+  const left = (selection.answers ?? []).reduce((variants, { field, value }) => variants.filter((variant) => valueKey(variant, field) === value), exact);
+  if (left.length === 1) return { type: "send", action: left[0]!.action };
+  if (left.length > 1) return { type: "choose", group, variants: left, question: question(run, left) };
   return { type: "none" };
 }
+
+/** The selection after choosing `value` for the current question's field. */
+export function answer(run: Run, selection: Selection, value: string): Selection {
+  const step = stepOf(run, selection);
+  if (step.type !== "choose" || !step.question.options.some((option) => option.value === value)) return selection;
+  return { ...selection, answers: [...(selection.answers ?? []), { field: step.question.field, value }] };
+}
+
+/** One step back in the choices dialog: the last answer is withdrawn. */
+export const unanswer = (selection: Selection): Selection => ({ ...selection, answers: (selection.answers ?? []).slice(0, -1) });
 
 export const select = (run: Run, object: string | null, subject: string | null = null): Selection =>
   ({ runId: run.runId, revision: run.revision, object, subject, pitched: [] });
@@ -110,20 +125,77 @@ export function pitch(run: Run, selection: Selection, uid: string): Selection {
 }
 
 /**
- * Words for the variants left once payment is settled: they share the payment, so each says what else differs, and
- * its own title when titles differ (a different card retrieved or banished). Copies of the same card read alike, so
- * labels that would still be equal also give the graveyard positions the variant names, or else its number.
+ * The choices dialog. Variants left after payment differ in one or more fields of the action the server sent; the
+ * dialog asks about one field at a time, with one option per distinct value, worded from the field and its value
+ * (never from a card's own text). Fields are asked in a fixed order; any field the engine adds later is still asked.
  */
-export function remainingLabels(view: Pick<Run, "state">, variants: DescribedAction[]) {
-  const titles = new Set(variants.map((variant) => variant.title));
-  const labels = variants.map((variant) => [titles.size > 1 ? variant.title : "", ...variant.details.filter((detail) => !detail.startsWith("Pitch "))]
-    .filter(Boolean).join(" · ") || "No choices to make");
-  return labels.map((label, index) => {
-    if (labels.indexOf(label) === labels.lastIndexOf(label)) return label;
-    const cards = (variants[index]!.action as PitchPerfectEngineAction).cards ?? [];
-    const positions = cards.map((uid) => view.state.graveyard.indexOf(uid) + 1);
-    return positions.length && positions.every((position) => position > 0) ? `${label} · graveyard cards ${positions.join(", ")}` : `${label} · option ${index + 1}`;
+export type Question = { field: string; prompt: string; options: { value: string; label: string; actions: PitchPerfectRunAction[] }[] };
+
+const FIELD_ORDER = ["mode", "boost", "crank", "banish", "bottom", "burn", "card", "cards"];
+const ABSENT = "absent";
+
+/** A field's value as a comparable key; an omitted field differs from false or null, as on the wire. */
+export function valueKey(variant: DescribedAction, field: string) {
+  const action = variant.action as Record<string, unknown>;
+  return field in action ? JSON.stringify(action[field]) : ABSENT;
+}
+
+const PROMPTS: Record<string, string> = {
+  mode: "Choose a mode.",
+  boost: "Boost it?",
+  crank: "Crank it?",
+  banish: "Banish the top card of your deck?",
+  bottom: "Which card goes on the bottom of your deck?",
+  burn: "Banish a card from your graveyard?",
+  card: "Which card?",
+  cards: "Which cards?",
+};
+
+const YES_NO: Record<string, [string, string]> = {
+  boost: ["Boost", "Do not boost"], crank: ["Crank", "Do not crank"], banish: ["Banish it", "Do not banish"],
+};
+
+/** Where a card is, for telling identical copies apart: "graveyard card 2". */
+function place(run: Pick<Run, "state">, uid: string) {
+  for (const zone of ["hand", "arsenal", "graveyard", "banish", "pitch"] as const) {
+    const index = run.state[zone].indexOf(uid);
+    if (index >= 0) return `${zone === "banish" ? "banished" : zone} card ${index + 1}`;
+  }
+  const deck = run.state.deck.indexOf(uid);
+  return deck >= 0 ? `deck position ${deck + 1}` : null;
+}
+
+function optionLabel(run: Pick<Run, "state" | "catalog">, field: string, raw: string) {
+  if (raw === ABSENT) return "Not offered";
+  const value = JSON.parse(raw) as unknown;
+  if (YES_NO[field] && typeof value === "boolean") return YES_NO[field][value ? 0 : 1];
+  if (value === null) return "None";
+  if (field === "mode" && typeof value === "string") return value[0]!.toUpperCase() + value.slice(1).replace(/-/g, " ");
+  if (typeof value === "string") return instanceName(run, value);
+  if (Array.isArray(value)) return value.map((uid) => instanceName(run, String(uid))).join(" and ");
+  return String(value);
+}
+
+/** The next question for the variants left: the first field, in FIELD_ORDER then by name, whose values differ. */
+export function question(run: Pick<Run, "state" | "catalog">, variants: DescribedAction[]): Question {
+  const fields = [...new Set(variants.flatMap((variant) => Object.keys(variant.action)))]
+    .filter((field) => field !== "kind" && field !== "pitch")
+    .sort((a, b) => ((FIELD_ORDER.indexOf(a) + 1 || 99) - (FIELD_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+  const field = fields.find((name) => new Set(variants.map((variant) => valueKey(variant, name))).size > 1) ?? "kind";
+  const values = [...new Set(variants.map((variant) => valueKey(variant, field)))];
+  const labels = values.map((value) => optionLabel(run, field, value));
+  const options = values.map((value, index) => {
+    let label = labels[index]!;
+    // Copies of one card read alike: say where each is.
+    if (labels.indexOf(label) !== labels.lastIndexOf(label) && value !== ABSENT) {
+      const parsed = JSON.parse(value) as unknown;
+      const uids = (Array.isArray(parsed) ? parsed : [parsed]).filter((uid): uid is string => typeof uid === "string");
+      const places = uids.map((uid) => place(run, uid));
+      label += places.every(Boolean) ? ` (${places.join(", ")})` : ` (option ${index + 1})`;
+    }
+    return { value, label, actions: variants.filter((variant) => valueKey(variant, field) === value).map((variant) => variant.action) };
   });
+  return { field, prompt: PROMPTS[field] ?? `Choose ${field}.`, options };
 }
 
 export type Mark = "legal" | "pay" | "selected";

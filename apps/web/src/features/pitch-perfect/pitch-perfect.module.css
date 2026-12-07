@@ -178,6 +178,13 @@
 .selection > p{margin:0 0 10px}
 .selection > .toggle{margin-top:10px}
 
+/* The choices dialog (Stage C): portaled outside the page, so it carries .root for the palette and focus ring. */
+.choicesBackdrop{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgb(10 12 16 / 72%);backdrop-filter:blur(2px)}
+.choices{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px;border:1px solid var(--pp-gold);border-radius:14px;background:linear-gradient(160deg,var(--pp-obsidian),var(--pp-graphite));box-shadow:0 24px 64px rgb(0 0 0 / 60%)}
+.choices h2{margin:2px 0 6px}
+.choicesPrompt{margin:0 0 12px;font-size:1.05rem}
+.choices .actions{margin-top:14px;justify-content:flex-end}
+
 .chainStrip{min-height:64px;padding-bottom:8px;border-bottom:1px solid rgb(217 188 122 / 40%)}
 .chainLinks{list-style:none;padding:0;margin:0;display:flex;gap:10px;overflow-x:auto}
 .chainLinks li{flex:none;width:clamp(76px,8.5%,124px)}

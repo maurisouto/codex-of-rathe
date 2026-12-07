@@ -1,6 +1,6 @@
 // Play-screen Stage B: drives the play screen the way a player does, for the CDP playtests. An action is taken by
 // selecting its board object (or its entry in the panel when it has none), picking its move when the object has
-// several, pitching its cards in order, and picking it from the remaining variants if any are left. The mapping from
+// several, pitching its cards in order, and answering the choices dialog's questions if any are left. The mapping from
 // an action to its object and move is written here independently of the app, so a check that uses it also checks
 // the app's own mapping. Every function runs inside the page through the caller's `evaluate`.
 
@@ -36,7 +36,7 @@ const PAGE = String.raw`
 
 /**
  * Takes `action` through the UI and returns the steps used: "board <object>" or "panel <move>", "move <move>",
- * "pitch <uid>", "list" (the provisional variant list), "confirm". With wait (default) it returns once the server
+ * "pitch <uid>", "dialog" (one answer in the choices dialog), "confirm". With wait (default) it returns once the server
  * has applied it (or answered a conflict). It never uses a button that sends an action outside the selection.
  */
 const perform = (page, action, { wait = true } = {}) => page.evaluate(`(async () => {
@@ -61,11 +61,13 @@ const perform = (page, action, { wait = true } = {}) => page.evaluate(`(async ()
     const card = await until(() => select('[data-object="card:' + uid + '"][data-mark=pay]'), 'card ' + uid + ' marked Can pay');
     card.click(); steps.push('pitch ' + uid); await sleep(60);
   }
-  if (select('#pitch-perfect-cancel')) {
-    const button = [...document.querySelectorAll('[aria-labelledby=pitch-perfect-decision] [data-action]')].find((b) => canonical(JSON.parse(b.dataset.action)) === canonical(action));
-    if (!button) throw new Error('the remaining variants do not include ' + canonical(action) + ': ' + select('[aria-labelledby=pitch-perfect-decision]').innerText.slice(0, 300));
-    button.click(); steps.push('list');
+  for (let asked = 0; select('#pitch-perfect-choices'); asked++) {
+    if (asked > 8) throw new Error('the choices dialog does not end');
+    const option = [...document.querySelectorAll('#pitch-perfect-choices [data-option]')].find((b) => JSON.parse(b.dataset.actions).some((a) => canonical(a) === canonical(action)));
+    if (!option) throw new Error('no option keeps ' + canonical(action) + ': ' + select('#pitch-perfect-choices').innerText.slice(0, 300));
+    option.click(); steps.push('dialog'); await sleep(80);
   }
+  if (select('#pitch-perfect-cancel')) throw new Error('still selected after the last step: ' + select('[aria-labelledby=pitch-perfect-decision]').innerText.slice(0, 300));
   if (action.kind === 'finish' || action.kind === 'terra-finish') {
     const confirm = await until(() => [...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Finish the turn'), 'the finish confirmation');
     confirm.click(); steps.push('confirm');

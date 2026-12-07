@@ -1,13 +1,13 @@
 // Play-screen Stage B: every legal action stays reachable through direct play. Walks the states of every puzzle in
 // the catalog with the real engine (breadth first, a capped sample per depth) and, for each state's redacted view
 // and each entry of its legalActions, replays the client's own steps (apps/web .../select.ts): select the object or
-// the panel entry, pick the decision, pitch its cards in order, pick it from the remaining variants. Test tooling only.
+// the panel entry, pick the decision, pitch its cards in order, answer the choices dialog. Test tooling only.
 // Usage (from apps/api): npx tsx --tsconfig tsconfig.json ../../scripts/pitch-perfect/reachability.ts
 import type { PitchPerfectEngineAction, PitchPerfectRunAction } from "@gac/shared/pitch-perfect";
 import { PITCH_PERFECT_PUZZLES } from "../../apps/api/src/server/pitch-perfect/content/puzzles";
 import { applySessionAction, startSession, type PitchPerfectSession } from "../../apps/api/src/server/pitch-perfect/session";
 import { canonicalAction, publicLegalActions, toPublicView } from "../../apps/api/src/server/pitch-perfect/presentation";
-import { decisions, objectOf, pitch, remainingLabels, select, stepOf, type Selection, type Step } from "../../apps/web/src/features/pitch-perfect/select";
+import { answer, decisions, objectOf, pitch, select, stepOf, type Selection, type Step } from "../../apps/web/src/features/pitch-perfect/select";
 
 const WIDTH = Number(process.env.REACH_WIDTH ?? 200);
 const DEPTH = 20;
@@ -36,14 +36,20 @@ function reach(run: Run, action: PitchPerfectRunAction): string | null {
     if (step.stop.length) count("pay: variants already paid while more can pay");
     step = stepOf(run, selection = pitch(run, selection, uid));
   }
-  if (step.type === "send") { count(`sent: ${board ? "board" : "panel"}`); return canonicalAction(step.action) === canonicalAction(action) ? null : "sent another action"; }
-  if (step.type === "choose") {
-    if (!step.variants.some((variant) => variant.action === action)) return "not among the remaining variants";
-    const labels = remainingLabels(run, step.variants);
-    if (new Set(labels).size < labels.length) count(`choose: identical labels (${action.kind})`);
-    count(`choose: ${board ? "board" : "panel"} ${action.kind}`);
-    return null;
+  let asked = 0;
+  while (step.type === "choose") {
+    const { question } = step;
+    const labels = question.options.map((option) => option.label);
+    if (question.options.length < 2) return `a question with ${question.options.length} option`;
+    if (new Set(labels).size < labels.length) return `two options read alike: ${JSON.stringify(labels)}`;
+    count(`question: ${action.kind} ${question.field}`);
+    const option = question.options.find((entry) => entry.actions.includes(action));
+    if (!option) return `no option of "${question.prompt}" keeps it`;
+    step = stepOf(run, selection = answer(run, selection, option.value));
+    asked++;
   }
+  if (asked) count(`dialog: ${asked} question${asked > 1 ? "s" : ""}`);
+  if (step.type === "send") { count(`sent: ${board ? "board" : "panel"}`); return canonicalAction(step.action) === canonicalAction(action) ? null : "sent another action"; }
   return `ended in ${step.type}`;
 }
 
