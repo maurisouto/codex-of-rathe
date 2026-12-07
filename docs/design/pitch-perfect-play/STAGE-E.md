@@ -12,7 +12,15 @@ Guess, Fragments and every other minigame.
 
 Not in this stage: effects (F) and result placement (G). The result panel stays where it was, in the side column.
 
-Review (rathe-revision): _pending_
+Review (rathe-revision) on `49604b8`: **READY TO MERGE**, with no findings. The reviewer found that:
+- progress matches the server's damage semantics;
+- the maximum stays hidden;
+- the weighted value is not calculated on the client;
+- the counters, the log and the session logic are intact. The `Decision` and `TurnActions` bodies and the
+  play/session/selection logic are unchanged.
+
+The reviewer's own checks: 45/45 focused tests pass, and the protected diff and the diff check are clean. It did not
+rerun the full browser and build checks; the results below are on the same SHA.
 
 ## What was already there, and what was missing
 
