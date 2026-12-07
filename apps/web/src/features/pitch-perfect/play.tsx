@@ -43,8 +43,10 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
 
   const show = useCallback((next: PitchPerfectRun) => {
     // Every run shown here is the server's current state, so an action left unsent by a network failure no
-    // longer applies; a retry of that same request never passes through here.
+    // longer applies; a retry of that same request never passes through here. Nor does a decision still being
+    // prepared on the board (restart, resume, reload after a 409): its previewed pitch belongs to the run it was made on.
     pending.current = null;
+    setSelection(null);
     setRun(next);
     try { sessionStorage.setItem(storageKey(actor, puzzleId), next.runId); } catch { /* storage is optional */ }
   }, [actor, puzzleId]);
@@ -142,7 +144,7 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
   }, [act, busy, run]);
 
   // Escape cancels the selection (a preview open on the board takes the first Escape).
-  const selecting = selection !== null && run?.status === "active" && selection.revision === run.revision;
+  const selecting = selection !== null && run?.status === "active" && selection.runId === run.runId && selection.revision === run.revision;
   useEffect(() => {
     if (!selecting) return;
     const onKey = (event: KeyboardEvent) => {

@@ -112,6 +112,15 @@ describe("Pitch Perfect direct play", () => {
     expect([...marks(next, stale).values()].every((mark) => mark === "legal")).toBe(true);
   });
 
+  it("drops a selection made on another run, even at the same revision (a restart starts again at 0)", () => {
+    // Pitching c1 in preview, then restarting: the new run must not inherit the pitch.
+    const old = pitch(dashIoRun, select(dashIoRun, "card:c3"), "c1");
+    const restarted = { ...dashIoRun, runId: "0b7c9d1e-2f3a-4b5c-8d6e-7f8091a2b3c4" };
+    expect(stepOf(restarted, old)).toEqual({ type: "none" });
+    expect([...marks(restarted, old).values()].every((mark) => mark === "legal")).toBe(true);
+    expect(stepOf(restarted, pitch(restarted, old, "c2"))).toEqual({ type: "none" });
+  });
+
   describe("rendering", () => {
     const play = (selection: Selection | null) => ({ selection, onSelect: () => {} });
 

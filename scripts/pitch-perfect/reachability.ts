@@ -61,7 +61,7 @@ for (const entry of PITCH_PERFECT_PUZZLES) {
       states++;
       const view = toPublicView(puzzle, session.state, session.lookedAt);
       const legalActions = publicLegalActions(session.state, session.lookedAt);
-      const run = { ...view, revision: depth, legalActions };
+      const run = { ...view, runId: puzzle.id, revision: depth, legalActions };
       for (const action of legalActions) {
         actions++;
         const problem = reach(run, action);

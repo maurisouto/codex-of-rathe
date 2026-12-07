@@ -8,7 +8,7 @@ import { groupActions, type ActionGroup, type DescribedAction } from "./format";
  * pitched so far, and the exact legal entry is sent once one remains. Nothing here knows a rule or a cost: it only
  * filters the server's `legalActions`.
  */
-type Run = Pick<PitchPerfectRun, "state" | "catalog" | "revision"> & { legalActions: PitchPerfectRunAction[] };
+type Run = Pick<PitchPerfectRun, "state" | "catalog" | "runId" | "revision"> & { legalActions: PitchPerfectRunAction[] };
 type Keyed = { uid?: string | null };
 
 const list = <T,>(value: PitchPerfectJson | undefined) => (Array.isArray(value) ? value : []) as unknown as T[];
@@ -60,8 +60,11 @@ export function decisions(run: Run): Decisions {
   return { onBoard, offBoard };
 }
 
-/** A selection exists only on the client, for the revision it was made on; nothing is sent until `send`. */
-export type Selection = { revision: number; object: string | null; subject: string | null; pitched: string[] };
+/**
+ * A selection exists only on the client, for the run and revision it was made on (a restarted run starts again at
+ * revision 0, so the revision alone does not identify it); nothing is sent until `send`.
+ */
+export type Selection = { runId: string; revision: number; object: string | null; subject: string | null; pitched: string[] };
 
 export type Step =
   | { type: "none" }
@@ -82,7 +85,7 @@ const paid = (variant: DescribedAction) => (variant.action as PitchPerfectEngine
  * next, which also stops pitching once the cost is covered.
  */
 export function stepOf(run: Run, selection: Selection | null): Step {
-  if (!selection || selection.revision !== run.revision) return { type: "none" };
+  if (!selection || selection.runId !== run.runId || selection.revision !== run.revision) return { type: "none" };
   const { onBoard, offBoard } = decisions(run);
   const groups = selection.object === null ? offBoard : onBoard.get(selection.object) ?? [];
   const group = selection.subject === null ? (groups.length === 1 ? groups[0] : undefined) : groups.find((entry) => entry.subject === selection.subject);
@@ -98,7 +101,7 @@ export function stepOf(run: Run, selection: Selection | null): Step {
 }
 
 export const select = (run: Run, object: string | null, subject: string | null = null): Selection =>
-  ({ revision: run.revision, object, subject, pitched: [] });
+  ({ runId: run.runId, revision: run.revision, object, subject, pitched: [] });
 
 /** The selection after pitching `uid`, if that card may pay now; otherwise unchanged. */
 export function pitch(run: Run, selection: Selection, uid: string): Selection {

@@ -185,6 +185,36 @@ async function payment(page, label, report) {
   await page.shot(`${label}-5-sent`);
 }
 
+/** A restart during payment: the new run (revision 0 again) inherits neither the selection nor the previewed pitch. */
+async function restart(page, label, report) {
+  await page.goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
+  await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+  const old = await run(page);
+  const top = old.state.deck[0];
+  const variants = old.legalActions.filter((a) => a.kind === "io-play" && a.card === top);
+  const first = variants.find((a) => a.pitch.length > 1).pitch[0], alone = variants.find((a) => a.pitch.length === 1).pitch[0];
+  await click(page, `[data-object="card:${top}"]`);
+  await click(page, `[data-object="card:${first}"]`);
+  assert.ok((await view(page)).pitched.length, `${label}: pitched in preview`);
+  await clickPanel(page, "button:not([data-action]):not([data-subject])[class*=toggle]:is(:not(#pitch-perfect-cancel))");
+  await page.waitFor("!!document.querySelector('[role=dialog]')", "restart dialog");
+  await page.evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Restart puzzle').click()");
+  await page.waitFor(`(() => { const k = Object.keys(sessionStorage).find((e) => e.startsWith('pitch-perfect-run:')); return k && sessionStorage.getItem(k) !== ${JSON.stringify(old.runId)}; })() && !document.querySelector('[aria-disabled=true]')`, "the new run");
+  await sleep(300);
+  const fresh = await run(page);
+  assert.equal(fresh.revision, old.revision, `${label}: the new run starts at the same revision`);
+  const shown = await view(page);
+  assert.ok(!shown.cancel && !shown.pitched.length && shown.hand.includes(`card:${first}`), `${label}: the old selection leaked into the new run`);
+  await assertCoverage(page, `${label} after restart`);
+  await click(page, `[data-object="card:${top}"]`);
+  await click(page, `[data-object="card:${alone}"]`);
+  await page.waitFor("!document.querySelector('#pitch-perfect-cancel') && !document.querySelector('[aria-disabled=true]')", "sent");
+  await sleep(300);
+  const sent = (await run(page)).state.history.at(-1)?.action;
+  assert.equal(canonical(sent), canonical({ kind: "io-play", card: top, pitch: [alone] }), `${label}: the new run sent another payment`);
+  report.push(`${label}: pitched ${first} in preview, restarted (run ${old.runId.slice(0, 8)} -> ${fresh.runId.slice(0, 8)}, both at revision ${fresh.revision}): no selection, ${first} back in the hand; then ${alone} alone sent ${canonical(sent)}`);
+}
+
 /** Several moves on one object, and variants left after payment, on Dash I/O's first state. */
 async function choices(page, label, report) {
   await page.goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
@@ -280,7 +310,7 @@ async function main() {
   const report = [];
   for (const [width, height] of VIEWPORTS) {
     const tally = {};
-    for (const [name, step] of [["payment", payment], ["choices", choices], ["keyboard", keyboard]]) {
+    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard]]) {
       const page = await openPage(send, `${width}-${name}`, width, height);
       await step(page, `${width}-${name}`, report);
       await page.close();

@@ -9,7 +9,8 @@ visible focus ring, Enter/Space selects, Escape cancels). The engine, API, contr
 and every other minigame. Not in this stage: the choices dialog (C), the no-card menu (D), the information area (E),
 effects (F), result placement (G).
 
-Review (rathe-revision): _pending_
+Review (rathe-revision): first pass on `94fea35` — **CHANGES REQUIRED** (one P2, fixed below in
+[Correction after cross-review](#correction-after-cross-review)); second pass: _pending_
 
 ## How it plays
 
@@ -113,7 +114,7 @@ remain, scoped to the no-card actions, the move picker, the provisional list and
 | `cd apps/web && npx tsc --noEmit` | 0 errors |
 | `cd apps/api && npx tsc --noEmit` | 0 errors |
 | `npx eslint` on `src/features/pitch-perfect` and `src/app/(public)/pitch-perfect` | clean (the 4 errors `npx eslint .` reports are in files this branch does not touch: public profile, mobile nav, profile, Fragments rail) |
-| Root `npm test` | 96 files, 793 tests, all passing (`select.test.ts` new with 13 tests; `board.test.ts` one test replaced, two updated) |
+| Root `npm test` | 96 files, 794 tests, all passing (`select.test.ts` new with 14 tests, one of them the restart regression; `board.test.ts` one test replaced, two updated) |
 | Production build (`npm run build`) | exit 0 |
 | `git diff main -- research/perfect-turn/ packages/shared/src/pitch-perfect/contract.ts apps/api` | empty |
 | `scripts/pitch-perfect/reachability.ts` | 71 puzzles, 37,488 states, 95,307 legal actions: **0 unreachable**; every card-, weapon-, hero-, token- and item-tied action is on the board, never in the panel; no provisional list with two equal labels |
@@ -124,6 +125,8 @@ remain, scoped to the no-card actions, the move picker, the provisional list and
 | `scripts/pitch-perfect/brand-check.cjs` | pass, 105 measurements, 0 failures, including Playable chip 11.9:1 and its green border 7.6:1, Can pay border (Gold) 7.9:1, Selected chip (Obsidian on green) 9.3:1, counter number 11.7:1 and label 7.0:1, move buttons, Cancel and the selection text |
 
 ### Direct play in the browser (`direct-play-check.cjs`)
+
+(Results after the correction below; the restart step was added by it.)
 
 Run on the real web app, API and PostgreSQL with headless Chrome, at 1280×900 and 1920×1080, each step a real
 mouse click or key press unless noted:
@@ -138,6 +141,9 @@ mouse click or key press unless noted:
   page's `fetch` is wrapped and counted).
 - **Send without an extra click.** Pitching `c2` alone sends `{"kind":"io-play","card":"c3","pitch":["c2"]}` at once:
   one POST, revision 0 → 1.
+- **Restart during payment.** Pitching `c1` in preview and then restarting gives a new run, also at revision 0. It has
+  no selection, nothing is pitched and `c1` is back in the hand. Pitching `c2` alone then sends exactly
+  `{"kind":"io-play","card":"c3","pitch":["c2"]}`.
 - **Move picker.** The Teklo Plasma Pistol asks first between Load and Attack.
 - **Provisional list.** Zero to Sixty settles its payment and then lists **No boost** and **Boost**. Cancel sends
   nothing.
@@ -182,6 +188,43 @@ mouse click or key press unless noted:
 | Provisional list: No boost / Boost | ![](./stage-b/1280-choices-2-provisional-list.jpg) |
 | The same at 1920: marks, pay, pitched preview, list | ![](./stage-b/1920-payment-1-marks.jpg) ![](./stage-b/1920-payment-2-pay.jpg) ![](./stage-b/1920-payment-3-pitched-preview.jpg) ![](./stage-b/1920-choices-2-provisional-list.jpg) |
 | Results reached by direct play: Arakni (value) and Kassai at 1280 | ![](./stage-b/1280-max-value-result.jpg) ![](./stage-b/1280-kassai-result.jpg) |
+
+## Correction after cross-review
+
+**P2 (rathe-revision on `94fea35`): an unsent selection survived a restart.** Reproduced by the reviewer:
+1. Select Dash I/O's deck top and pitch `c1` in preview.
+2. Restart the puzzle.
+3. Click `c2`.
+
+The new run sent `pitch: ["c1","c2"]`, mixing in a card pitched in the previous run.
+
+Root cause, confirmed in the code:
+- `stepOf` validated a selection only against `run.revision`, and a restarted run starts again at revision 0.
+- `show()` in `play.tsx` clears `pending.current` for every run it shows, but did not clear the selection.
+
+Fix (both, as defence in depth):
+- `show()` clears the selection exactly as it clears `pending.current`. Any run the server sends (restart, resume,
+  reload after a 409, an applied action) drops a decision being prepared and its previewed pitch.
+- A `Selection` also carries the `runId` it was made on. `stepOf` and the Escape listener ignore a selection from
+  another run, even at the same revision.
+
+Regression tests:
+- `select.test.ts`: "drops a selection made on another run, even at the same revision". It pitches `c1` on one run,
+  then checks that a run with another `runId` at the same revision shows no step, has only Playable marks, and ignores
+  a further pitch. It **fails without the fix** (verified by reverting `select.ts`: 1 failed) and passes with it.
+- `direct-play-check.cjs` (new **restart** step, at 1280 and 1920) runs the reviewer's exact scenario in the browser,
+  through the real Restart dialog. The new run has a different `runId` at the same revision 0. After the restart there
+  is no selection, `c1` is back in the hand and the marks equal the legal actions. Pitching `c2` alone sends exactly
+  `{"kind":"io-play","card":"c3","pitch":["c2"]}`.
+
+Reverification after the fix:
+- tsc: 0 errors in web and api. ESLint is clean on the Pitch Perfect paths.
+- Root `npm test`: 96 files, 794 tests.
+- Build: exit 0.
+- Reachability: 95,307 actions, 0 unreachable.
+- Browser checks: `direct-play-check` (all steps, both viewports), `playmat-check`, `browser-playtest`,
+  `fault-playtest` and `brand-check` (105 ok, 0 fail) all pass.
+- The protected diff is still empty.
 
 ### How to rerun
 
