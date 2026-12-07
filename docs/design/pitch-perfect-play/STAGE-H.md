@@ -14,7 +14,18 @@ Untouched: the engine, the API, the contract (`packages/shared/src/pitch-perfect
 proposal. The formal design record (README, art-direction, acceptance and FREEZE, in the three-of-a-kind format) is
 **not** written yet. The brief says that happens after the owner approves the finished screen in person.
 
-Review (rathe-revision): _pending_
+Final review (rathe-revision) on `742d325`, covering Stage H and the accumulated A–H changes: **READY TO MERGE**,
+with no unresolved findings.
+
+The reviewer's own checks:
+- the web and API typechecks pass;
+- the finish-scroll component checks pass: focus stays on the result, the links scroll into view, and the heading
+  takes priority when the column cannot fit;
+- the protected diffs and the diff check are clean;
+- 804/804 tests pass with two workers. Its first run, with typechecks running at the same time, had one timeout in
+  an unchanged Future Sight test, which passed on the rerun.
+
+The reviewer did not rerun the full browser and build checks; the results below are on the same SHA.
 
 ## The eight stages
 
@@ -27,7 +38,7 @@ Review (rathe-revision): _pending_
 | E | The information band: objective with progress (hidden maximum never shown), counters, action log | READY TO MERGE (`49604b8`) |
 | F | F1: a "Waiting to resolve" zone for non-attacks on the stack. **F2 (an active effects list) is a proposal only** | F1 READY TO MERGE (`3743467`) |
 | G | The result beside the board left as the turn ended; the band reads final and follows the server's verdict | READY TO MERGE (`7bd4430`) |
-| H | This stage: the items below, a contrast and responsive pass over A–G together, keyboard-only play end to end | _pending_ |
+| H | This stage: the items below, a contrast and responsive pass over A–G together, keyboard-only play end to end | READY TO MERGE (`742d325`, A–H as a whole) |
 
 ## The three items carried over
 
