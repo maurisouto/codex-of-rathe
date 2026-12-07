@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Board, Decision, Deck, TurnActions } from "./board";
+import { Board, Decision, Deck, RunInfo, TurnActions } from "./board";
 import { select } from "./select";
 import { dashIoRun, result } from "./fixtures.test-data";
 import { ResultPanel, outcome } from "./result";
@@ -41,6 +41,40 @@ describe("Pitch Perfect board", () => {
     const menu = renderToStaticMarkup(createElement(TurnActions, { run, disabled: false, selection: null, onSelect: () => {} }));
     expect(menu).not.toContain("data-subject=");
     expect(menu).toContain("None right now: every move is on the board.");
+  });
+
+  it("groups objective, progress, counters and the log in one information area", () => {
+    const run = { ...dashIoRun, state: { ...dashIoRun.state, physical: 4, arcane: 1, history: [{ action: dashIoRun.legalActions[4]! }] } };
+    const html = renderToStaticMarkup(createElement(RunInfo, { run }));
+    expect(html).toContain('aria-labelledby="pitch-perfect-info"');
+    expect(html).toContain(">Maximum damage<");
+    // Damage so far counts arcane, as the result does; no figure is offered against the hidden maximum.
+    expect(html).toContain('aria-label="Damage so far: 5"');
+    expect(html).toContain("The best possible total is shown when you finish.");
+    expect(html).not.toMatch(/maximum of|best possible total is \d|certified/i);
+    expect(html).toContain('aria-label="Turn status"');
+    expect(html).toContain('id="pitch-perfect-log">Actions so far (1)<');
+  });
+
+  it("shows damage against the public threshold for a minimum-damage objective", () => {
+    const at = (physical: number) => renderToStaticMarkup(createElement(RunInfo, {
+      run: { ...dashIoRun, puzzle: { ...dashIoRun.puzzle, objective: { type: "MINIMUM_DAMAGE", threshold: 6 } }, state: { ...dashIoRun.state, physical } },
+    }));
+    expect(at(2)).toContain('aria-label="Damage so far: 2 of 6"');
+    expect(at(2)).toContain("4 more to reach it.");
+    expect(at(7)).toContain("Threshold reached.");
+  });
+
+  it("shows the value objective's parts, not a total the client would have to weigh", () => {
+    const html = renderToStaticMarkup(createElement(RunInfo, {
+      run: { ...dashIoRun, puzzle: { ...dashIoRun.puzzle, objective: { type: "MAXIMUM_VALUE", threshold: null } },
+        state: { ...dashIoRun.state, physical: 3, valueProfile: true, valueGenerated: { might: 2, gold: 0, "golden-cog": 0 } } },
+    }));
+    expect(html).toContain('aria-label="Damage so far: 3"');
+    expect(html).toContain("Value is this damage plus each token generated at its weight, totalled when you finish.");
+    expect(html).toContain("Tokens generated");
+    expect(html).toContain("Might ×2");
+    expect(html).not.toContain("Value so far");
   });
 
   it("renders the hero and weapons from the redacted view", () => {

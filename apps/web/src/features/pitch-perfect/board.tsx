@@ -18,8 +18,42 @@ const list = <T,>(value: PitchPerfectJson | undefined) => (Array.isArray(value) 
 const number = (value: PitchPerfectJson | undefined) => (typeof value === "number" ? value : null);
 const titleCase = (value: string) => value.split("-").map((word) => word[0]!.toUpperCase() + word.slice(1)).join(" ");
 
+/**
+ * The information area (BRIEF §8), outside the playmat: the objective and the progress toward it, the turn counters
+ * and the log of actions taken. Progress is only what the redacted view already shows: damage dealt so far (physical
+ * plus arcane, as the result counts it), against the public threshold for MINIMUM_DAMAGE. The certified maximum stays
+ * hidden until the run ends (Stage 2), so no "X of the best" figure is shown; a value total is weighted by the
+ * engine, so the value objective shows its parts (damage, tokens generated) and is totalled in the result.
+ */
+export function RunInfo({ run }: { run: PitchPerfectRun }) {
+  return <section className={styles.info} aria-labelledby="pitch-perfect-info">
+    <h2 id="pitch-perfect-info" className={styles.srOnly}>Turn information</h2>
+    <ObjectiveProgress run={run} />
+    <RunStats run={run} />
+    <ActionLog run={run} />
+  </section>;
+}
+
+function ObjectiveProgress({ run }: { run: PitchPerfectRun }) {
+  const { objective } = run.puzzle;
+  const damage = run.state.physical + (number(run.state.arcane) ?? 0);
+  const threshold = objective.type === "MINIMUM_DAMAGE" ? objective.threshold : null;
+  const note = threshold !== null
+    ? damage >= threshold ? "Threshold reached." : `${threshold - damage} more to reach it.`
+    : objective.type === "MAXIMUM_VALUE" ? "Value is this damage plus each token generated at its weight, totalled when you finish."
+    : "The best possible total is shown when you finish.";
+  return <div className={styles.objective} data-objective={objective.type}>
+    <p className={styles.eyebrow}>Objective</p>
+    <p className={styles.objectiveText}>{objectiveLabel(objective)}</p>
+    <p className={styles.progress} aria-label={`Damage so far: ${damage}${threshold !== null ? ` of ${threshold}` : ""}`}>
+      <span>Damage so far</span><strong>{damage}{threshold !== null && <small> of {threshold}</small>}</strong>
+    </p>
+    <p className={styles.muted}>{note}</p>
+  </div>;
+}
+
 /** Numbers the player tracks every step. Each has a written label, never colour alone. */
-export function RunStats({ run }: { run: PitchPerfectRun }) {
+function RunStats({ run }: { run: PitchPerfectRun }) {
   const { state } = run;
   const arcane = number(state.arcane);
   const value = state.valueProfile === true;
@@ -192,12 +226,12 @@ export function Hand({ run, pitched = [], interact }: { run: PitchPerfectRun; pi
 }
 
 /** Every action taken this run, in order. */
-export function ActionLog({ run }: { run: PitchPerfectRun }) {
+function ActionLog({ run }: { run: PitchPerfectRun }) {
   const { history } = run.state;
-  return <section className={styles.panel} aria-labelledby="pitch-perfect-log">
+  return <section className={styles.log} aria-labelledby="pitch-perfect-log">
     <h2 id="pitch-perfect-log">Actions so far ({history.length})</h2>
     {history.length === 0 ? <p className={styles.empty}>No actions yet.</p> :
-      <ol className={styles.history}>{history.map((entry, index) => {
+      <ol className={styles.history} role="list">{history.map((entry, index) => {
         const described = describeAction(run, entry.action as PitchPerfectRunAction);
         return <li key={index}>{described.title}{described.details.length ? ` (${variantLabel(described)})` : ""}</li>;
       })}</ol>}

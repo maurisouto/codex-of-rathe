@@ -13,6 +13,9 @@
 // - Turn actions (Stage D): its own menu beside the board, clear of every zone; Tab reaches its entries with a visible
 //   ring; Enter on Finish asks for confirmation (nothing sent until confirmed); its entries wait while a card is
 //   selected; Kano's look is sent from it by keyboard alone.
+// - Information area (Stage E), before and after every action of every play-through: above the board and clear of it,
+//   progress equal to the server's damage (and the public threshold), the log as long as the history, and no
+//   certified maximum in the page or the run response until the run ends.
 // - Ten certified lines played to the end with direct play only (board, Turn actions, choices dialog), one per
 //   objective and the structurally special heroes; before every action the green marks equal the objects the legal
 //   actions name, Turn actions holds exactly the moves with no board object and overlaps no zone, and nothing sends an
@@ -393,10 +396,40 @@ async function menu(page, label, report) {
   await page.shot(`${label}-3-kano-look`);
 }
 
+/**
+ * The information area (Stage E) against the run on screen: placed above the board and clear of it, its progress
+ * equal to the damage in the server's view (physical + arcane) and the public threshold, and nothing anywhere on the
+ * page or in the run response that gives the certified maximum before the run ends.
+ */
+async function assertInfo(page, label, puzzleId) {
+  const info = await page.evaluate(`(async () => { ${PAGE}
+    const run = await current();
+    const area = select('[aria-labelledby=pitch-perfect-info]'), board = select('[class*=boardScroll]');
+    if (!area) return { missing: true };
+    const a = area.getBoundingClientRect(), b = board.getBoundingClientRect();
+    return { status: run.status, physical: run.state.physical, arcane: run.state.arcane ?? 0, objective: run.puzzle.objective,
+      progress: area.querySelector('[class*=progress]')?.getAttribute('aria-label'), text: area.innerText,
+      above: a.bottom <= b.top, overlaps: a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom,
+      responseHasMaximum: JSON.stringify(run).includes('"maximum"'), page: document.querySelector('main').innerText,
+      log: area.querySelectorAll('[aria-labelledby=pitch-perfect-log] li').length, history: run.state.history.length }; })()`);
+  assert.ok(!info.missing, `${label}: the information area is on screen`);
+  assert.ok(info.above && !info.overlaps, `${label}: the information area sits above the board, clear of it`);
+  const damage = info.physical + info.arcane;
+  const threshold = info.objective.type === "MINIMUM_DAMAGE" ? info.objective.threshold : null;
+  assert.equal(info.progress, `Damage so far: ${damage}${threshold !== null ? ` of ${threshold}` : ""}`, `${label}: progress`);
+  assert.equal(info.log, info.history, `${label}: the log lists every action taken`);
+  if (info.status === "active") {
+    assert.ok(!info.responseHasMaximum, `${label}: the run response carries no maximum`);
+    assert.ok(!/certified maximum|best possible total is \d/i.test(info.page), `${label}: the page names no maximum before the end`);
+  }
+  return { damage, threshold, objective: info.objective.type, maximum: ORACLE[puzzleId].maximum, text: info.text.replace(/\s+/g, " ") };
+}
+
 async function playthrough(page, label, puzzleId, tally, report) {
   await page.goto(`/pitch-perfect/play/${puzzleId}`);
   await page.waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
   let checks = 0;
+  const progress = [(await assertInfo(page, `${label} start`, puzzleId)).damage];
   for (const action of ORACLE[puzzleId].trace) {
     const current = await run(page);
     if (current.status === "active" && current.legalActions.length === 1 && current.legalActions[0].kind === "look") {
@@ -406,6 +439,7 @@ async function playthrough(page, label, puzzleId, tally, report) {
     }
     await assertCoverage(page, `${label} before ${canonical(action)}`); checks++;
     const steps = await perform(page, action);
+    if ((await run(page)).status === "active") progress.push((await assertInfo(page, `${label} after ${canonical(action)}`, puzzleId)).damage);
     const shape = steps.map((step) => step.split(" ")[0]).join(" + ");
     tally[shape] = (tally[shape] ?? 0) + 1;
     if ((action.pitch ?? []).length > 1) tally["multi-card payment"] = (tally["multi-card payment"] ?? 0) + 1;
@@ -413,7 +447,9 @@ async function playthrough(page, label, puzzleId, tally, report) {
   await page.waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
   const badge = await page.evaluate("document.querySelector('[data-tone]')?.textContent.trim()");
   assert.match(badge, /Pitch Perfect/i, `${label}: the certified line ends in PITCH PERFECT`);
+  const end = await assertInfo(page, `${label} end`, puzzleId);
   report.push(`${label}: ${ORACLE[puzzleId].trace.length} actions by direct play, marks equal the legal actions at all ${checks} steps -> ${badge}`);
+  report.push(`${label}: information area (${end.objective}${end.threshold !== null ? `, threshold ${end.threshold}` : ""}): damage so far ${JSON.stringify(progress)} while active, ${end.damage} at the end; certified maximum ${end.maximum}, absent from every in-progress response and page`);
   await page.shot(`${label}-result`);
 }
 

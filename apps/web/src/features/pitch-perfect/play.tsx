@@ -6,8 +6,8 @@ import type { PitchPerfectActionRequest, PitchPerfectRun, PitchPerfectRunAction 
 import { useAuth } from "@/components/auth/auth-context";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
 import { api, errorMessage, errorStatus } from "./api";
-import { ActionLog, Board, Decision, RunStats, TurnActions } from "./board";
-import { describeAction, difficultyLabel, objectiveLabel, puzzleTitle } from "./format";
+import { Board, Decision, RunInfo, TurnActions } from "./board";
+import { describeAction, difficultyLabel, puzzleTitle } from "./format";
 import { CardText } from "./parts";
 import { ResultPanel, outcome } from "./result";
 import { stepOf, type Selection } from "./select";
@@ -180,7 +180,6 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
       <div>
         <p className={styles.eyebrow}>{difficultyLabel(run.puzzle.difficulty)} · {run.catalog[run.state.hero]?.name ?? run.puzzle.hero}</p>
         <h1>{puzzleTitle(run.puzzle)}</h1>
-        <p className={styles.lead}>Objective: {objectiveLabel(run.puzzle.objective)}.</p>
         {run.catalog[run.state.hero] && <div className={styles.heroAbility}><span className={styles.eyebrow}>Hero ability</span><CardText text={run.catalog[run.state.hero]!.text} /></div>}
       </div>
       <div className={styles.actions}>
@@ -189,7 +188,7 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
         {run.status === "active" && <button type="button" className={styles.toggle} aria-disabled={busy} onClick={() => !busy && setConfirm({ kind: "restart" })}>Restart puzzle</button>}
       </div>
     </div>
-    <RunStats run={run} />
+    <RunInfo run={run} />
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     {error && <div className={styles.error} role="alert"><p>{error.message}</p>
       {error.retry && <button type="button" className={styles.toggle} onClick={error.retry}>Try again</button>}</div>}
@@ -213,7 +212,6 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
           <p>A newer run replaced this one, so it has no result.</p>
           <div className={styles.actions}><button type="button" className={styles.actionButton} style={{ width: "auto" }} aria-disabled={busy} onClick={() => !busy && void start(false)}>Continue the current run</button></div>
         </section>}
-        <ActionLog run={run} />
       </aside>
     </div>
     <ConfirmModal open={finishing !== null} title="Finish the turn?" destructive

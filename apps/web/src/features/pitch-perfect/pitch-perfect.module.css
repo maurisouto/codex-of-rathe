@@ -67,6 +67,24 @@
 .stat strong{font-family:var(--font-mono),ui-monospace,monospace;font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--pp-ivory)}
 .stat[data-stat=resources] strong{color:var(--pp-gold)}
 .stat small{display:block;color:var(--pp-ivory-dim);font-size:.75rem}
+/* The information area (Stage E), one band above the playmat: objective and progress, beside the counters over the log. */
+.info{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);grid-template-areas:"objective stats" "objective log";gap:10px 14px;margin:14px 0;padding:14px;border:1px solid rgb(217 188 122 / 28%);border-radius:12px;background:rgb(20 24 30 / 60%)}
+.info .stats{grid-area:stats;margin:0;align-content:start;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+.info .objective{align-self:start}
+.objective{grid-area:objective;min-width:0;padding:8px 12px;border-left:3px solid var(--pp-gold);border-radius:8px;background:rgb(36 43 53 / 88%)}
+.objective .muted{margin:2px 0 0;font-size:.8rem}
+.objectiveText{margin:2px 0 6px;color:var(--pp-ivory);font-weight:600}
+.progress{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.progress span{font-size:.75rem;color:var(--pp-ivory-dim);text-transform:uppercase;letter-spacing:.08em}
+.progress strong{font-family:var(--font-mono),ui-monospace,monospace;font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--pp-ivory)}
+.progress small{font-size:1rem;color:var(--pp-ivory-dim)}
+.log{grid-area:log;min-width:0;border-top:1px solid rgb(217 188 122 / 20%);padding-top:8px}
+.log h2{margin:0;font-size:.95rem}
+.log .history{display:flex;flex-wrap:wrap;gap:4px 16px;padding-left:0;list-style:none;counter-reset:step}
+.log .history li{margin:0;counter-increment:step}
+.log .history li::before{content:counter(step) ". ";color:var(--pp-gold);font-family:var(--font-mono),ui-monospace,monospace}
+.log .empty{margin:4px 0 0}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr);grid-template-areas:"objective" "stats" "log"}}
 
 .decision h2{margin-top:0}
 .turnActions h2{margin:0 0 4px}
