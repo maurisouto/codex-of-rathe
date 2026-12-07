@@ -8,7 +8,13 @@ produced it. The task was to confirm and polish, not rebuild.
 Untouched: the engine, the API, the contract (`packages/shared/src/pitch-perfect/contract.ts`),
 `research/perfect-turn/`, and the result component itself (`result.tsx`). Stage H is not in this stage.
 
-Review (rathe-revision): _pending_
+Review (rathe-revision) on `7bd4430`: **READY TO MERGE**, with no findings.
+- The final wording follows the server's result flags.
+- The badge logic, the placement, the focus and the previews on the final board are intact.
+- The reviewer's own checks: 47/47 focused tests pass, the protected diffs against `main` and against the stage base
+  are empty, and the diff check is clean.
+
+The reviewer did not rerun the full browser and build checks; the results below are on the same SHA.
 
 ## Placement (confirmed, unchanged)
 
