@@ -10,7 +10,12 @@ PR: not opened yet — this session could not create it (`gh` is not installed a
 https://github.com/maurisouto/codex-of-rathe/compare/main...feat/pitch-perfect-playmat?expand=1 ·
 Review (rathe-revision): first pass on `df8e4ee` — **CHANGES REQUIRED** (three bugs, fixed below in
 [Correction after cross-review](#correction-after-cross-review)); second pass on `4a64f9f` — **CHANGES REQUIRED** (one
-P2, fixed in [Second correction](#second-correction-escape-during-a-pending-switch)); third pass: _pending_
+P2, fixed in [Second correction](#second-correction-escape-during-a-pending-switch)); third pass on `20002bf` —
+**READY TO MERGE**. The reviewer confirmed the Escape fix with its own provider-level reproduction: closed right after
+Escape and still closed 250 ms later. It also confirmed that the focused tests pass (28/28); that the decision,
+request, 409 and recovery code and the leaderboard's `.table` rules are unchanged from `main`; that the protected
+paths have no diff; and that there were no new findings. It did not independently rerun the browser and build checks
+(results above, on the same SHA). This line is the only change after `20002bf`.
 
 ## What changed
 
