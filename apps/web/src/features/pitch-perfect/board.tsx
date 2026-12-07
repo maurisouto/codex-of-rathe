@@ -10,6 +10,7 @@ type Weapon = { uid?: string; id: string; steam?: number; used?: boolean };
 type Token = { uid: string; card: string; steam?: number; controller?: string };
 type Item = { uid: string | null; steam?: number };
 type Layer = { kind: string; card?: string | null };
+type Link = { uid: string | null; card?: string };
 
 const list = <T,>(value: PitchPerfectJson | undefined) => (Array.isArray(value) ? value : []) as unknown as T[];
 const number = (value: PitchPerfectJson | undefined) => (typeof value === "number" ? value : null);
@@ -92,7 +93,9 @@ export function Board({ run }: { run: PitchPerfectRun }) {
   const weapons = [...list<Weapon>(state.weapons), ...(state.weapon && typeof state.weapon === "object" ? [state.weapon as unknown as Weapon] : [])];
   const items = list<Item>(state.arena);
   const tokens = list<Token>(state.tokens);
-  const chain = (list<{ uid: string | null }>(state.chainLinks).length ? list<{ uid: string | null }>(state.chainLinks).map((link) => link.uid) : state.chain);
+  // A chain link names its card (a weapon's instance is not in state.cards); schemas without chainLinks list uids.
+  const links = list<Link>(state.chainLinks);
+  const chain: Link[] = links.length ? links : state.chain.map((uid) => ({ uid }));
   const weapon = (slot: number) => {
     const entry = weapons[slot];
     const card = entry ? catalog[entry.id] : null;
@@ -108,9 +111,9 @@ export function Board({ run }: { run: PitchPerfectRun }) {
       <section className={styles.chainStrip} data-zone="chain" style={{ gridArea: "chain" }} aria-label={`Combat chain: ${chain.length} ${chain.length === 1 ? "link" : "links"}`}>
         <p className={styles.zoneLabel} aria-hidden="true">Combat chain</p>
         {chain.length === 0 ? <p className={styles.chainEmpty}>No attacks on the chain.</p> :
-          <ol className={styles.chainLinks}>{chain.map((uid, index) => {
-            const card = cardOf(run, uid);
-            return <li key={uid ?? `link-${index}`}>{card ? <BoardCard card={card} label={`Chain link ${index + 1}`} note={`Chain link ${index + 1}`} /> : <CardBack position={index + 1} />}</li>;
+          <ol className={styles.chainLinks}>{chain.map((link, index) => {
+            const card = (link.card ? catalog[link.card] : undefined) ?? cardOf(run, link.uid);
+            return <li key={link.uid ?? `link-${index}`}>{card ? <BoardCard card={card} label={`Chain link ${index + 1}`} note={`Chain link ${index + 1}`} /> : <CardBack position={index + 1} />}</li>;
           })}</ol>}
       </section>
       {(["head", "chest", "arms", "legs"] as const).map((slot) => <Slot key={slot} area={slot} label={titleCase(slot)} />)}

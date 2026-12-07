@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
 import type { PitchPerfectPublicCard } from "@gac/shared/pitch-perfect";
 import { cardName, pitchName, textSegments } from "./format";
 import styles from "./pitch-perfect.module.css";
@@ -53,37 +53,142 @@ export function CardBack({ position }: { position: number }) {
   </div>;
 }
 
-type Preview = { card: PitchPerfectPublicCard; note?: string; side: "left" | "right" };
-const PreviewContext = createContext<((preview: Preview | null) => void) | null>(null);
+type Box = { left: number; top: number; right: number; bottom: number };
+export type PreviewTarget = { key: string; card: PitchPerfectPublicCard; note?: string; anchor: Box };
+export type PreviewSource = "card" | "preview" | "focus";
+export type PreviewState = { target: PreviewTarget | null; sources: PreviewSource[] };
+export type PreviewEvent =
+  | { type: "enter"; source: "card" | "focus"; target: PreviewTarget }
+  | { type: "enter"; source: "preview" }
+  | { type: "leave"; source: PreviewSource; key?: string }
+  | { type: "dismiss" };
+
+const CLOSED: PreviewState = { target: null, sources: [] };
+/** How long a pointer may be between the card and its preview (or back) before the preview closes. */
+export const PREVIEW_GRACE_MS = 200;
 
 /**
- * Hover-to-enlarge for the board. One preview panel for the whole board, fixed to the side of the screen away from
- * the card, so it never covers the card itself and never leaves the viewport. It also opens on keyboard focus.
+ * Whether the enlarged card is open, from one place (WCAG 1.4.13): it stays open while the pointer is on the card or
+ * on the preview, or the card has keyboard focus, and closes when none of those holds or on Escape (dismiss).
+ * A leave carries the card's key, so a late leave from one card never closes another card's preview.
  */
+export function previewReducer(state: PreviewState, event: PreviewEvent): PreviewState {
+  switch (event.type) {
+    case "enter":
+      if (event.source === "preview") return state.target && !state.sources.includes("preview") ? { ...state, sources: [...state.sources, "preview"] } : state;
+      if (state.target?.key === event.target.key) return { target: event.target, sources: state.sources.includes(event.source) ? state.sources : [...state.sources, event.source] };
+      return { target: event.target, sources: [event.source] };
+    case "leave": {
+      if (!state.target || (event.key !== undefined && event.key !== state.target.key)) return state;
+      const sources = state.sources.filter((source) => source !== event.source);
+      return sources.length ? { ...state, sources } : CLOSED;
+    }
+    case "dismiss":
+      return CLOSED;
+  }
+}
+
+/** Escape closes the preview wherever focus is (the listener is on the document while the preview is open). */
+export const dismissOnEscape = (dispatch: (event: PreviewEvent) => void) => (event: Pick<KeyboardEvent, "key">) => {
+  if (event.key === "Escape") dispatch({ type: "dismiss" });
+};
+
+/**
+ * Beside the card, on the side with more room, so the pointer can travel straight from the card onto it; never over
+ * the card and never outside the viewport.
+ */
+export function placePreview(anchor: Box, viewport: { width: number; height: number }, height: number, gap = 8, margin = 12) {
+  const right = viewport.width - anchor.right - gap - margin, left = anchor.left - gap - margin;
+  const side = right >= left ? "right" : "left";
+  const width = Math.min(620, Math.max(side === "right" ? right : left, 0));
+  const top = Math.max(margin, Math.min((anchor.top + anchor.bottom) / 2 - height / 2, viewport.height - height - margin));
+  return { side, width, left: side === "right" ? anchor.right + gap : anchor.left - gap - width, top } as const;
+}
+
+type PreviewApi = { enter: (source: "card" | "focus", target: PreviewTarget) => void; leave: (source: PreviewSource, key: string) => void };
+const PreviewContext = createContext<PreviewApi | null>(null);
+
+/** Hover-to-enlarge for the board: one preview panel, opened by hover or focus on any board card. */
 export function PreviewProvider({ children }: { children: ReactNode }) {
-  const [preview, setPreview] = useState<Preview | null>(null);
-  return <PreviewContext.Provider value={setPreview}>
+  const [state, dispatch] = useReducer(previewReducer, CLOSED);
+  const timers = useRef<Partial<Record<PreviewSource | "switch", ReturnType<typeof setTimeout>>>>({});
+  const openKey = useRef<string | null>(null);
+  const switching = useRef<string | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => { openKey.current = state.target?.key ?? null; }, [state.target]);
+  const api = useMemo<PreviewApi>(() => {
+    const cancel = (source: PreviewSource | "switch") => {
+      clearTimeout(timers.current[source]); delete timers.current[source];
+      if (source === "switch") switching.current = null;
+    };
+    return {
+      enter: (source, target) => {
+        // Hover intent: with a preview open, the pointer crossing another card on its way to the preview (a fanned hand
+        // is contiguous) only takes over after it rests there; reaching the preview or leaving that card cancels it.
+        if (source === "card" && openKey.current !== null && openKey.current !== target.key) {
+          cancel("switch");
+          switching.current = target.key;
+          // The open card's pending leave stays scheduled: it still closes the preview if the pointer goes nowhere.
+          timers.current.switch = setTimeout(() => { cancel("switch"); dispatch({ type: "enter", source, target }); }, PREVIEW_GRACE_MS);
+          return;
+        }
+        cancel(source);
+        cancel("switch");
+        dispatch({ type: "enter", source, target });
+      },
+      // The pointer gets a moment to cross from the card to the preview; focus leaves at once.
+      leave: (source, key) => {
+        if (source === "card" && switching.current === key) { cancel("switch"); return; }
+        cancel(source);
+        if (source === "focus") dispatch({ type: "leave", source, key });
+        else timers.current[source] = setTimeout(() => { delete timers.current[source]; dispatch({ type: "leave", source, key }); }, PREVIEW_GRACE_MS);
+      },
+    };
+  }, []);
+  const target = state.target;
+  useEffect(() => {
+    if (!target) return;
+    const onKey = dismissOnEscape(dispatch);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [target]);
+  useEffect(() => () => Object.values(timers.current).forEach(clearTimeout), []);
+  useLayoutEffect(() => {
+    const element = panel.current;
+    // Under 900 px the stylesheet docks the preview as a bottom sheet instead.
+    if (!element || !target || window.innerWidth < 900) return;
+    const viewport = { width: window.innerWidth, height: window.innerHeight };
+    element.style.width = `${placePreview(target.anchor, viewport, 0).width}px`;
+    const place = placePreview(target.anchor, viewport, element.offsetHeight);
+    Object.assign(element.style, { left: `${place.left}px`, top: `${place.top}px` });
+    element.dataset.side = place.side;
+  }, [target]);
+  const key = target?.key ?? "";
+  return <PreviewContext.Provider value={api}>
     {children}
-    {preview && <div className={styles.preview} data-side={preview.side} role="tooltip" id="pitch-perfect-preview">
-      <div className={styles.previewArt}><CardArt card={preview.card} /></div>
-      <CardView card={preview.card} wide note={preview.note} />
+    {target && <div ref={panel} className={styles.preview} role="tooltip" id="pitch-perfect-preview"
+      onMouseEnter={() => { clearTimeout(timers.current.preview); clearTimeout(timers.current.switch); switching.current = null; dispatch({ type: "enter", source: "preview" }); }}
+      onMouseLeave={() => api.leave("preview", key)}>
+      <div className={styles.previewArt}><CardArt card={target.card} /></div>
+      <CardView card={target.card} wide note={target.note} />
     </div>}
   </PreviewContext.Provider>;
 }
 
 /** A card on the board: its artwork with its name and pitch written beneath, enlarged on hover or focus. */
 export function BoardCard({ card, note, label }: { card: PitchPerfectPublicCard; note?: string; label?: string }) {
-  const setPreview = useContext(PreviewContext);
-  const show = (element: HTMLElement) => {
-    const box = element.getBoundingClientRect();
-    setPreview?.({ card, note, side: box.left + box.width / 2 > window.innerWidth / 2 ? "left" : "right" });
+  const preview = useContext(PreviewContext);
+  const key = useId();
+  const enter = (source: "card" | "focus", element: HTMLElement) => {
+    const { left, top, right, bottom } = element.getBoundingClientRect();
+    preview?.enter(source, { key, card, note, anchor: { left, top, right, bottom } });
   };
-  const hide = () => setPreview?.(null);
   const name = cardName(card);
   return <figure className={styles.boardCard} data-pitch={card.pitch ?? "none"} data-card-id={card.id} tabIndex={0}
     aria-label={[label, name, card.pitch !== null ? `Pitch ${card.pitch} (${pitchName(card.pitch)})` : "", note].filter(Boolean).join(". ")}
-    onMouseEnter={(event) => show(event.currentTarget)} onMouseLeave={hide} onFocus={(event) => show(event.currentTarget)} onBlur={hide}
-    aria-describedby="pitch-perfect-preview" onKeyDown={(event) => { if (event.key === "Escape") hide(); }}>
+    aria-describedby="pitch-perfect-preview"
+    onMouseEnter={(event) => enter("card", event.currentTarget)} onMouseLeave={() => preview?.leave("card", key)}
+    onFocus={(event) => enter("focus", event.currentTarget)} onBlur={() => preview?.leave("focus", key)}>
     <CardArt card={card} />
     <figcaption aria-hidden="true">
       <strong>{name}</strong>

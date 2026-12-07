@@ -154,7 +154,7 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     {error && <div className={styles.error} role="alert"><p>{error.message}</p>
       {error.retry && <button type="button" className={styles.toggle} onClick={error.retry}>Try again</button>}</div>}
-    <div className={styles.table}>
+    <div className={styles.playGrid}>
       <div className={styles.boardScroll}><Board run={run} /></div>
       {/* Until the board takes actions directly (Stage B), the decision and the log sit beside it. */}
       <aside className={styles.side} aria-label="Turn">

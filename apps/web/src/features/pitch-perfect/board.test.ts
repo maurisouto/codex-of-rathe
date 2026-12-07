@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Board, Decision, Deck } from "./board";
 import { dashIoRun, result } from "./fixtures.test-data";
 import { ResultPanel, outcome } from "./result";
+import { dismissOnEscape, placePreview, previewReducer, type PreviewEvent, type PreviewState, type PreviewTarget } from "./parts";
 
 const decode = (value: string) => value.replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
 
@@ -47,6 +48,69 @@ describe("Pitch Perfect board", () => {
     const html = renderToStaticMarkup(createElement(Deck, { run: dashIoRun }));
     expect(html).toMatch(/data-revealed-top="true"><figure[^>]*data-card-id="mini-forcefield-red"/);
     expect(html).toContain("Pitch 1 (Red)");
+  });
+});
+
+describe("Pitch Perfect combat chain", () => {
+  const chainZone = (html: string) => html.slice(html.indexOf('data-zone="chain"'), html.indexOf('data-zone="head"'));
+
+  it("shows a weapon's chain link as the weapon the server names, never as a face-down back", () => {
+    // iii-io-56 after attacking with Teklo Plasma Pistol: the link names the weapon; its instance is not in state.cards.
+    const run = { ...dashIoRun, state: { ...dashIoRun.state, chain: [], chainLinks: [{ uid: "w1", card: "teklo-plasma-pistol", source: "weapon", controller: "player", talents: [] }] } };
+    const chain = chainZone(renderToStaticMarkup(createElement(Board, { run })));
+    expect(chain).toContain('data-card-id="teklo-plasma-pistol"');
+    expect(chain).toContain("Chain link 1");
+    expect(chain).not.toContain("data-face-down");
+  });
+
+  it("still resolves plain chain uids for schemas without chain links", () => {
+    const run = { ...dashIoRun, state: { ...dashIoRun.state, chain: ["c1"], chainLinks: [] } };
+    const chain = chainZone(renderToStaticMarkup(createElement(Board, { run })));
+    expect(chain).toContain('data-card-id="zero-to-sixty-red"');
+    expect(chain).not.toContain("data-face-down");
+  });
+});
+
+describe("Pitch Perfect card preview", () => {
+  const target = (key: string): PreviewTarget => ({ key, card: dashIoRun.catalog["zipper-hit-blue"]!, anchor: { left: 500, top: 600, right: 588, bottom: 750 } });
+  const run = (events: PreviewEvent[], state: PreviewState = { target: null, sources: [] }) => events.reduce(previewReducer, state);
+
+  it("stays open while the pointer moves from the card onto the preview, and closes when it leaves both", () => {
+    const onPreview = run([{ type: "enter", source: "card", target: target("a") }, { type: "enter", source: "preview" }, { type: "leave", source: "card", key: "a" }]);
+    expect(onPreview.target?.key).toBe("a");
+    expect(previewReducer(onPreview, { type: "leave", source: "preview", key: "a" }).target).toBeNull();
+  });
+
+  it("does not close on blur while the pointer is still on the card or the preview", () => {
+    expect(run([{ type: "enter", source: "focus", target: target("a") }, { type: "enter", source: "card", target: target("a") }, { type: "leave", source: "focus", key: "a" }]).target?.key).toBe("a");
+    expect(run([{ type: "enter", source: "focus", target: target("a") }, { type: "enter", source: "preview" }, { type: "leave", source: "focus", key: "a" }]).target?.key).toBe("a");
+    expect(run([{ type: "enter", source: "focus", target: target("a") }, { type: "leave", source: "focus", key: "a" }]).target).toBeNull();
+    // A late leave from another card does not close this one.
+    expect(run([{ type: "enter", source: "card", target: target("b") }, { type: "leave", source: "card", key: "a" }]).target?.key).toBe("b");
+  });
+
+  it("closes on Escape whatever holds it open, without needing focus", () => {
+    const events: PreviewEvent[] = [];
+    const onKey = dismissOnEscape((event) => events.push(event));
+    onKey({ key: "Enter" });
+    onKey({ key: "Escape" });
+    expect(events).toEqual([{ type: "dismiss" }]);
+    const open = run([{ type: "enter", source: "card", target: target("a") }, { type: "enter", source: "preview" }, { type: "enter", source: "focus", target: target("a") }]);
+    expect(previewReducer(open, events[0]!).target).toBeNull();
+  });
+
+  it("sits beside the card, inside the viewport, never over it", () => {
+    for (const [width, height] of [[1280, 900], [1920, 1080]] as const) {
+      for (const anchor of [{ left: 60, top: 300, right: 150, bottom: 430 }, { left: 780, top: 640, right: 868, bottom: 790 }, { left: 1100, top: 120, right: 1190, bottom: 250 }]) {
+        const place = placePreview(anchor, { width, height }, 380);
+        expect(place.left).toBeGreaterThanOrEqual(0);
+        expect(place.left + place.width).toBeLessThanOrEqual(width);
+        expect(place.top).toBeGreaterThanOrEqual(0);
+        expect(place.top + 380).toBeLessThanOrEqual(height);
+        expect(place.left + place.width <= anchor.left || place.left >= anchor.right).toBe(true);
+        expect(Math.min(Math.abs(place.left - anchor.right), Math.abs(anchor.left - (place.left + place.width)))).toBe(8);
+      }
+    }
   });
 });
 

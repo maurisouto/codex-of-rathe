@@ -62,7 +62,11 @@ async function openPage(send, name, width, height) {
       await send("Page.navigate", { url: APP + url }, sessionId); await sleep(400);
       await page.waitFor("document.readyState === 'complete'", `load ${url}`); await sleep(500);
     },
-    async mouse(x, y) { await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y }, sessionId); await sleep(200); },
+    async mouse(x, y, settle = 200) { await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y }, sessionId); await sleep(settle); },
+    async escape() {
+      for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 }, sessionId);
+      await sleep(150);
+    },
     async shot(file, full = true) {
       // Card art is lazy and remote: give it a moment so a capture right after an action is not blank.
       await page.waitFor("[...document.querySelectorAll('[data-zone] img, #pitch-perfect-preview img')].every((img) => img.complete)", "card art", 10_000).catch(() => {});
@@ -109,7 +113,7 @@ const layout = (page) => page.evaluate(`(() => {
     if (zones[name]) { zones[name].duplicate = true; continue; }
     const painted = [zone, ...zone.querySelectorAll('*')].filter((el) => !el.closest('[class*=srOnly]')).map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
     const union = painted.reduce((a, r) => ({ left: Math.min(a.left, r.left), top: Math.min(a.top, r.top), right: Math.max(a.right, r.right), bottom: Math.max(a.bottom, r.bottom) }), { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity });
-    zones[name] = { box: box(zone.getBoundingClientRect()), painted: box(union), cards: zone.querySelectorAll('figure').length, empty: !!zone.querySelector('[class*=emptySlot]'), label: zone.innerText.replace(/\\s+/g, ' ').trim().slice(0, 40) };
+    zones[name] = { box: box(zone.getBoundingClientRect()), painted: box(union), cards: zone.querySelectorAll('figure').length, faceDown: zone.querySelectorAll('[data-face-down]').length, empty: !!zone.querySelector('[class*=emptySlot]'), label: zone.innerText.replace(/\\s+/g, ' ').trim().slice(0, 40) };
   }
   const top = document.querySelector('[data-revealed-top]');
   return { zones, revealedTop: top ? box(top.getBoundingClientRect()) : null, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -129,6 +133,7 @@ function checkLayout(view, label, report) {
     if (overlap(z[a].painted, z[b].painted)) overlaps.push(`${a}/${b} ${JSON.stringify([z[a].painted, z[b].painted])}`);
   }
   assert.deepEqual(overlaps, [], `${label}: painted zones overlap`);
+  assert.equal(z.chain.faceDown, 0, `${label}: a chain link is drawn face down`);
   for (const slot of ["head", "chest", "arms", "legs"]) assert.ok(z[slot].empty && z[slot].cards === 0, `${label}: ${slot} must be an empty labelled position`);
   const b = (name) => z[name].box;
   assert.ok(b("chain").bottom <= Math.min(...ZONES.slice(1).map((name) => b(name).top)) + 1, `${label}: chain above the board`);
@@ -142,7 +147,7 @@ function checkLayout(view, label, report) {
   assert.equal(view.overflow, 0, `${label}: page overflows horizontally`);
   assert.equal(view.boardScroll, 0, `${label}: board needs horizontal scrolling`);
   if (view.revealedTop) assert.ok(inside(view.revealedTop, { ...b("deck"), top: b("deck").top - 30 }), `${label}: revealed top sits on the deck pile ${JSON.stringify([view.revealedTop, b("deck")])}`);
-  report.push(`${label}: 15 zones, no painted overlap, positions ok, equipment empty, overflow 0${view.revealedTop ? ", revealed top on the deck pile" : ""}`);
+  report.push(`${label}: 15 zones, no painted overlap, positions ok, equipment empty, overflow 0${z.chain.cards ? `, chain shows ${z.chain.cards} card(s) face up` : ""}${view.revealedTop ? ", revealed top on the deck pile" : ""}`);
 }
 
 /** Moves the real mouse onto a board card and checks the enlarged preview. */
@@ -162,8 +167,28 @@ async function hover(page, selector, label, report) {
   assert.ok(preview.font >= 15, `${label}: preview text ${preview.font}px`);
   report.push(`${label}: hover ${target.id} -> preview "${preview.name}", text ${preview.font}px/${preview.lineHeight}, art ${Math.round(preview.artWidth)}px wide, inside the viewport, clear of the card`);
   await page.shot(`${label}-hover`, false);
-  await page.mouse(1, 1);
-  assert.equal(await page.evaluate("!!document.querySelector('#pitch-perfect-preview')"), false, `${label}: preview stays after the mouse leaves`);
+
+  // WCAG 1.4.13. Hoverable: the pointer travels from the card onto the preview and rests there; it stays open.
+  const open = () => page.evaluate("document.querySelector('#pitch-perfect-preview')?.querySelector('strong')?.textContent ?? null");
+  const y = Math.max(preview.rect.top + 20, Math.min(target.y, preview.rect.bottom - 20));
+  const x = (preview.rect.left + preview.rect.right) / 2;
+  for (let step = 1; step <= 8; step++) await page.mouse(target.x + ((x - target.x) * step) / 8, target.y + ((y - target.y) * step) / 8, 30);
+  await sleep(500);
+  assert.equal(await open(), preview.name, `${label}: preview closed while the pointer moved onto it`);
+  await page.mouse(1, 1, 450);
+  assert.equal(await open(), null, `${label}: preview stays after the pointer leaves the card and the preview`);
+  // Persistent: blur does not close it while the pointer is on the card.
+  await page.evaluate(`document.querySelector(${JSON.stringify(selector)}).focus({ preventScroll: true })`);
+  await page.mouse(target.x, target.y);
+  await page.evaluate("document.activeElement.blur()");
+  await sleep(300);
+  assert.equal(await open(), preview.name, `${label}: blur closed the preview with the pointer still on the card`);
+  // Dismissible: Escape closes it with nothing focused.
+  assert.equal(await page.evaluate("document.activeElement === document.body"), true);
+  await page.escape();
+  assert.equal(await open(), null, `${label}: Escape without focus left the preview open`);
+  await page.mouse(1, 1, 450);
+  report.push(`${label}: preview beside the card (${Math.round(preview.rect.left)}-${Math.round(preview.rect.right)} px vs card ${Math.round(target.rect.left)}-${Math.round(target.rect.right)}), stays open card -> preview, closes on leave, survives blur under the pointer, Escape closes it unfocused`);
 }
 
 async function main() {
@@ -193,6 +218,7 @@ async function main() {
         await choose(page, action);
         const view = await layout(page);
         if ((await runState(page)).status === "active") checkLayout(view, `${label} after ${action.kind}`, report);
+        if (view.zones.chain.cards && action.kind === "weapon") await page.shot(`${label}-weapon-on-chain`);
       }
       await page.waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
       const badge = await page.evaluate("document.querySelector('#pitch-perfect-result').closest('section').querySelector('h2').textContent.trim()");

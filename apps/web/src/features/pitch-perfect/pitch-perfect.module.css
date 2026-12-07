@@ -118,7 +118,7 @@
    directly. The play page widens past the site frame so the board can follow the printed mat. */
 .playRoot{--play-w:min(1840px,calc(100vw - 32px));width:var(--play-w);margin-left:calc(50% - var(--play-w) / 2)}
 .playScreen{max-width:none;padding:12px 0 24px}
-.table{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.playGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .boardScroll{min-width:0;overflow-x:auto}
 .side{display:flex;flex-direction:column;gap:12px;min-width:0}
 .side h2{margin-top:0}
@@ -179,18 +179,17 @@
 .fan li{flex:none;width:clamp(84px,14%,150px);margin:0 -.6%;transform-origin:50% 140%;transform:rotate(calc(var(--i) * 3deg)) translateY(var(--y));transition:transform 140ms ease}
 .fan li:hover,.fan li:focus-within{transform:translateY(-10px);z-index:2}
 
-/* Hover-to-enlarge: one panel, fixed to the side of the screen away from the card. */
-.preview{position:fixed;top:50%;z-index:60;translate:0 -50%;width:min(620px,calc(50vw - 24px));display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:14px;border:1px solid rgb(217 188 122 / 45%);background:rgb(20 24 30 / 97%);box-shadow:0 18px 48px rgb(0 0 0 / 60%);pointer-events:none}
-.preview[data-side=left]{left:16px}.preview[data-side=right]{right:16px}
+/* Hover-to-enlarge: one panel beside the card (placed by placePreview), that the pointer can move onto. */
+.preview{position:fixed;top:12px;left:12px;z-index:60;width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:14px;border:1px solid rgb(217 188 122 / 45%);background:rgb(20 24 30 / 97%);box-shadow:0 18px 48px rgb(0 0 0 / 60%)}
 .preview .card{display:block;padding:0;border:0;background:transparent}
 .preview .card .cardArt{display:none}
 .preview .cardBody strong{font-family:var(--font-display),serif;font-size:1.2rem;color:var(--pp-gold)}
 .preview .cardMeta{font-size:.9rem}
 .preview .cardText{font-size:1rem;line-height:1.5}
 
-@media(max-width:1099px){.table{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1099px){.playGrid{grid-template-columns:minmax(0,1fr)}}
 /* Narrow screens are out of scope for the redesign; keep the enlarged card usable there as a bottom sheet. */
-@media(max-width:899px){.preview{inset:auto 12px 12px;width:auto;translate:none;grid-template-columns:96px minmax(0,1fr);max-height:60vh;overflow:auto}}
+@media(max-width:899px){.preview{inset:auto 12px 12px;width:auto;grid-template-columns:96px minmax(0,1fr);max-height:60vh;overflow:auto}}
 
 /* Result: the three states differ by text, glyph, size, fill and ornament, not by colour alone. */
 .badge{position:relative;isolation:isolate;overflow:hidden;display:inline-block;font-family:var(--font-display),serif;text-transform:uppercase;letter-spacing:.14em;font-weight:700;padding:6px 16px;border-radius:10px;margin:4px 0 8px}
