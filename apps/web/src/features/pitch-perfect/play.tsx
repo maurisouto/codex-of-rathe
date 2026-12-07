@@ -6,7 +6,7 @@ import type { PitchPerfectActionRequest, PitchPerfectRun, PitchPerfectRunAction 
 import { useAuth } from "@/components/auth/auth-context";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
 import { api, errorMessage, errorStatus } from "./api";
-import { ActionLog, Board, Decision, RunStats } from "./board";
+import { ActionLog, Board, Decision, RunStats, TurnActions } from "./board";
 import { describeAction, difficultyLabel, objectiveLabel, puzzleTitle } from "./format";
 import { CardText } from "./parts";
 import { ResultPanel, outcome } from "./result";
@@ -131,15 +131,16 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
     if (!run || run.status !== "active" || busy || pending.current) return;
     const step = next ? stepOf(run, next) : null;
     if (step?.type === "send") { setSelection(null); act(step.action); return; }
-    const object = selection?.object;
+    const previous = selection;
     setSelection(next);
     // A pitched card leaves the hand, taking focus with it: keyboard play continues on the next card that can pay.
     // A move to pick takes focus to the panel; the choices dialog focuses its own first option. Cancelling from the
-    // dialog or the panel returns focus to the selected object.
+    // dialog or the panel returns focus to the selected object, or to its Turn actions entry.
     requestAnimationFrame(() => {
       const focused = document.activeElement;
       const lost = !focused || focused === document.body;
-      if (!step) { if (lost) (document.querySelector<HTMLElement>(`[data-object="${object}"]`) ?? heading.current)?.focus(); }
+      const origin = previous?.object ? `[data-object="${previous.object}"]` : `[aria-labelledby=pitch-perfect-actions] [data-subject="${previous?.subject}"]`;
+      if (!step) { if (lost) (document.querySelector<HTMLElement>(origin) ?? heading.current)?.focus(); }
       else if (step.type === "pay") { if (lost) document.querySelector<HTMLElement>("[data-object][data-mark=pay]")?.focus(); }
       else if (step.type === "subject") document.getElementById("pitch-perfect-selected")?.focus();
     });
@@ -194,10 +195,11 @@ function ActorPlay({ actor, puzzleId }: { actor: string; puzzleId: string }) {
       {error.retry && <button type="button" className={styles.toggle} onClick={error.retry}>Try again</button>}</div>}
     <div className={styles.playGrid}>
       <div className={styles.boardScroll}><Board run={run} play={run.status === "active" ? { selection, onSelect: choose } : undefined} /></div>
-      {/* Actions with no card on the board, the selection's next step and Cancel sit beside the board until Stage D's menu. */}
+      {/* The selection's next step and Cancel, then the actions with no card on the board: beside the board, never over it. */}
       <aside className={styles.side} aria-label="Turn">
         {run.status === "active" && <Decision key={run.revision} run={run} disabled={busy} onAct={(action) => { setSelection(null); act(action); }} headingRef={heading}
           selection={selection} onSelect={choose} />}
+        {run.status === "active" && <TurnActions run={run} disabled={busy} selection={selection} onSelect={choose} />}
         {run.status === "complete" && <>
           <ResultPanel result={run.result} headingRef={heading} />
           <div className={styles.actions}>

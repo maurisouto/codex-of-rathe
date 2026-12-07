@@ -226,16 +226,15 @@ function instruction(step: Step) {
 }
 
 /**
- * The current decision. Cards and objects with a legal action are selected on the board; this panel lists the
- * actions that belong to no board object (close the chain, finish, Kano's look, resolving a layer), and, while a
- * decision is selected, what it still needs and a Cancel button. Variants that differ in something other than payment
- * are chosen in the choices dialog once payment has narrowed them.
+ * The current decision. Cards and objects with a legal action are selected on the board, and actions with no board
+ * object from the Turn actions menu; while a decision is selected, this panel says what it still needs and offers
+ * Cancel. Variants that differ in something other than payment are chosen in the choices dialog.
  */
 export function Decision({ run, disabled, onAct, headingRef, selection, onSelect }: {
   run: PitchPerfectRun & { status: "active" }; disabled: boolean; onAct: (action: PitchPerfectRunAction) => void; headingRef?: Ref<HTMLHeadingElement>;
   selection: Selection | null; onSelect: (next: Selection | null) => void;
 }) {
-  const { onBoard, offBoard } = decisions(run);
+  const { onBoard } = decisions(run);
   const step = stepOf(run, selection);
   const stack = list<Layer>(run.state.stack);
   const pending = run.state.pendingAttack && typeof run.state.pendingAttack === "object" ? run.state.pendingAttack as { uid?: string | null } : null;
@@ -244,11 +243,11 @@ export function Decision({ run, disabled, onAct, headingRef, selection, onSelect
   const selectedTitle = step.type === "pay" || step.type === "choose" ? step.group.title : "Several moves";
   return <section className={`${styles.panel} ${styles.decision}`} aria-labelledby="pitch-perfect-decision">
     <h2 id="pitch-perfect-decision" ref={headingRef} tabIndex={-1}>Your decision</h2>
-    <p className={styles.muted}>{objectiveLabel(run.puzzle.objective)}. {step.type !== "none" ? "" : objects === 0 ? "Nothing on the board can act right now." : `${objects === 1 ? "One card or object" : `${objects} cards and objects`} on the board ${objects === 1 ? "is" : "are"} marked Playable: select one to act with it.`}</p>
+    <p className={styles.muted}>{objectiveLabel(run.puzzle.objective)}. {step.type !== "none" ? "" : objects === 0 ? "Nothing on the board can act right now: see Turn actions." : `${objects === 1 ? "One card or object" : `${objects} cards and objects`} on the board ${objects === 1 ? "is" : "are"} marked Playable: select one to act with it.`}</p>
     {stack.length > 0 && <p className={styles.notice}>Waiting to resolve: {stack.map((layer) => layer.card ? instanceName(run, layer.card) : titleCase(layer.kind)).join(", then ")}.</p>}
     {pending && <p className={styles.notice}>Attack waiting for reactions: {instanceName(run, pending.uid)}.</p>}
     <p className={styles.srOnly} role="status" aria-live="polite">{said && `${selectedTitle}. ${said}`}</p>
-    {step.type !== "none" ? <div className={styles.selection} role="group" aria-labelledby="pitch-perfect-selected">
+    {step.type !== "none" && <div className={styles.selection} role="group" aria-labelledby="pitch-perfect-selected">
       <h3 id="pitch-perfect-selected" tabIndex={-1}>Selected: {selectedTitle}</h3>
       <p>{said}</p>
       {step.type === "subject" && <ul className={styles.groups}>{step.groups.map((group) => <li key={group.subject} className={styles.group}><div className={styles.groupHead}>
@@ -262,11 +261,29 @@ export function Decision({ run, disabled, onAct, headingRef, selection, onSelect
         onAnswer={(value) => onSelect(answer(run, selection!, value))} onBack={selection!.answers?.length ? () => onSelect(unanswer(selection!)) : undefined}
         onCancel={() => onSelect(null)} />}
       <button type="button" id="pitch-perfect-cancel" className={styles.toggle} aria-disabled={disabled} onClick={() => !disabled && onSelect(null)}>Cancel</button>
-    </div> : offBoard.length > 0 && <div className={styles.section}>
-      <h3>Other actions</h3>
-      <ul className={styles.groups}>{offBoard.map((group) => <li key={group.subject} className={styles.group}><div className={styles.groupHead}>
-        <ActionButton variant={group.variants[0]!} subject={group.subject} label={group.title} disabled={disabled} onAct={() => onSelect(select(run, null, group.subject))} />
-      </div></li>)}</ul>
     </div>}
+  </section>;
+}
+
+/**
+ * Turn actions (BRIEF §6): every legal decision with no board object to select (close the chain, finish, Kano's look,
+ * resolving a layer). It sits beside the board, never over it. An entry selects its decision exactly as a board object
+ * does, so payment and the choices dialog work the same; one with a single legal entry is sent at once. While a
+ * decision is selected, the entries wait until it is sent or cancelled.
+ */
+export function TurnActions({ run, disabled, selection, onSelect }: {
+  run: PitchPerfectRun & { status: "active" }; disabled: boolean; selection: Selection | null; onSelect: (next: Selection | null) => void;
+}) {
+  const { offBoard } = decisions(run);
+  const selecting = stepOf(run, selection).type !== "none";
+  return <section className={`${styles.panel} ${styles.turnActions}`} aria-labelledby="pitch-perfect-actions">
+    <h2 id="pitch-perfect-actions">Turn actions</h2>
+    {offBoard.length === 0 ? <p className={styles.muted}>None right now: every move is on the board.</p> : <>
+      <p className={styles.muted} id="pitch-perfect-actions-note">{selecting ? "Send or cancel the selected decision to use these." : "Moves that belong to no card on the board."}</p>
+      <ul className={styles.groups}>{offBoard.map((group) => <li key={group.subject}>
+        <ActionButton variant={group.variants[0]!} subject={group.subject} label={group.title} disabled={disabled || selecting}
+          onAct={() => onSelect(select(run, null, group.subject))} />
+      </li>)}</ul>
+    </>}
   </section>;
 }

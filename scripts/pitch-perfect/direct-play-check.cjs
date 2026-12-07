@@ -1,4 +1,4 @@
-// Pitch Perfect play-screen redesign, Stage B: direct play (select, pay, cancel), checked in a real browser.
+// Pitch Perfect play-screen redesign, Stages B-D: direct play (select, pay, cancel, choices, Turn actions), in a real browser.
 // Same prerequisites as browser-playtest.cjs, with the oracle JSON written for the puzzles in PLAYTHROUGHS below:
 //   (cd apps/api && npx tsx --tsconfig tsconfig.json ../../scripts/pitch-perfect/oracle.ts <the ten ids>) > /tmp/pitch-perfect-oracle.json
 // Then: node --experimental-websocket scripts/pitch-perfect/direct-play-check.cjs
@@ -10,9 +10,13 @@
 //   Cancel with no request, one question per differing field with Back, the exact action sent; an object with several
 //   moves asks which first.
 // - Keyboard only: Tab to a marked card, Enter selects, Escape cancels (after closing the preview), Space pitches.
-// - Ten certified lines played to the end with direct play only (board, panel entries, choices dialog), one per
+// - Turn actions (Stage D): its own menu beside the board, clear of every zone; Tab reaches its entries with a visible
+//   ring; Enter on Finish asks for confirmation (nothing sent until confirmed); its entries wait while a card is
+//   selected; Kano's look is sent from it by keyboard alone.
+// - Ten certified lines played to the end with direct play only (board, Turn actions, choices dialog), one per
 //   objective and the structurally special heroes; before every action the green marks equal the objects the legal
-//   actions name, and nothing in the panel sends an action by itself.
+//   actions name, Turn actions holds exactly the moves with no board object and overlaps no zone, and nothing sends an
+//   action by itself.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -329,6 +333,66 @@ async function keyboard(page, label, report) {
   report.push(`${label}: keyboard only: Tab to ${target.card} (ring ${reached.ring}), Enter selects, Escape ×${escapes} cancels and keeps focus on the card, Space selects, Tab to ${payer.object} (Can pay), Space pitches${listed}; sent ${canonical(sent)}`);
 }
 
+/** Turn actions (Stage D): placement, keyboard, waiting during a selection, and Kano's look sent from it. */
+async function menu(page, label, report) {
+  await page.goto("/pitch-perfect/play/iii-io-56-permission-and-crank");
+  await page.waitFor("!!document.querySelector('[data-mark=legal]')", "marks");
+  await assertCoverage(page, `${label} start`);
+  const place = await page.evaluate(`(() => { const r = (s) => document.querySelector(s).getBoundingClientRect();
+    const m = r('[aria-labelledby=pitch-perfect-actions]'), b = r('[class*=boardScroll]'), d = r('[aria-labelledby=pitch-perfect-decision]');
+    return { menu: [Math.round(m.left), Math.round(m.top), Math.round(m.width), Math.round(m.height)], gap: Math.round(m.left - b.right), belowDecision: m.top >= d.bottom }; })()`);
+  assert.ok(place.gap >= 0, `${label}: Turn actions sits right of the board (gap ${place.gap})`);
+  assert.ok(place.belowDecision, `${label}: Turn actions follows the decision panel`);
+  await listen(page);
+  const focused = () => page.evaluate("(() => { const e = document.activeElement; return { subject: e.dataset.subject ?? null, inMenu: !!e.closest('[aria-labelledby=pitch-perfect-actions]'), ring: getComputedStyle(e).outlineStyle + ' ' + getComputedStyle(e).outlineWidth }; })()");
+  await page.evaluate("document.querySelector('#pitch-perfect-decision').focus()");
+  let reached = null;
+  for (let i = 0; i < 60 && !reached; i++) { await page.key("Tab"); const f = await focused(); if (f.inMenu && f.subject === "finish") reached = f; }
+  assert.ok(reached, `${label}: Tab reaches Finish in Turn actions`);
+  assert.equal(reached.ring, "solid 3px", `${label}: visible focus ring on the menu entry`);
+  await page.shot(`${label}-1-focus`);
+  await page.key("Enter");
+  await page.waitFor("[...document.querySelectorAll('[role=dialog]')].some((d) => d.textContent.includes('Finish the turn?'))", "the finish confirmation");
+  await page.evaluate("[...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === 'Keep playing').click()");
+  await sleep(200);
+  assert.deepEqual((await view(page)).requests, [], `${label}: Finish from the menu sends nothing before it is confirmed`);
+  const start = await run(page);
+  assert.equal(start.revision, 0);
+  // While a card is selected, the menu's entries wait.
+  await click(page, `[data-object="card:c3"]`);
+  const waiting = await page.evaluate("(() => { const m = document.querySelector('[aria-labelledby=pitch-perfect-actions]'); return { disabled: [...m.querySelectorAll('[data-subject]')].every((b) => b.getAttribute('aria-disabled') === 'true'), note: m.querySelector('p').textContent }; })()");
+  assert.ok(waiting.disabled, `${label}: menu entries wait during a selection`);
+  await page.shot(`${label}-2-waiting`);
+  await page.evaluate("document.querySelector('[aria-labelledby=pitch-perfect-actions] [data-subject=finish]').click()");
+  await sleep(200);
+  assert.ok((await view(page)).cancel, `${label}: clicking a waiting entry keeps the selection`);
+  assert.ok(!(await page.evaluate("[...document.querySelectorAll('[role=dialog]')].some((d) => d.textContent.includes('Finish the turn?'))")), `${label}: and does not ask to finish`);
+  await clickPanel(page, "#pitch-perfect-cancel");
+  assert.deepEqual((await view(page)).requests, [], `${label}: requests`);
+  report.push(`${label}: Turn actions at ${JSON.stringify(place.menu)} (x, y, w, h), ${place.gap}px right of the board, under the decision panel; Tab reaches Finish (ring ${reached.ring}); Enter asks "Finish the turn?", Keep playing sends nothing; with a card selected the entries wait ("${waiting.note}") and a click on one changes nothing; requests sent: 0`);
+
+  // Kano's look has no card on the board: Tab to it in the menu, Enter sends it.
+  await page.goto("/pitch-perfect/play/ii-kano-37-crucible-or-look");
+  await page.waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
+  // Follow the certified line by direct play until the look is offered.
+  let kano = await run(page), played = 0;
+  for (const action of ORACLE["ii-kano-37-crucible-or-look"].trace) {
+    if (kano.legalActions.some((a) => a.kind === "look")) break;
+    await perform(page, action); played++;
+    kano = await run(page);
+  }
+  assert.ok(kano.legalActions.some((a) => a.kind === "look"), `${label}: Kano offers a look on the certified line`);
+  await assertCoverage(page, `${label} kano`);
+  await page.evaluate("document.querySelector('#pitch-perfect-decision').focus()");
+  let look = null;
+  for (let i = 0; i < 60 && !look; i++) { await page.key("Tab"); const f = await focused(); if (f.inMenu && f.subject === "look") look = f; }
+  assert.ok(look, `${label}: Tab reaches Kano's look`);
+  await page.key("Enter");
+  for (const end = Date.now() + 15000; ; await sleep(150)) { const after = await run(page); if (after.revision > kano.revision) { report.push(`${label}: Kano, after ${played} moves of the certified line: Tab to Look in Turn actions (ring ${look.ring}), Enter sent the look (revision ${kano.revision} -> ${after.revision}; look offered after: ${after.legalActions.some((a) => a.kind === "look")}; the top card is now ${after.state.deck[0] ? "face up" : "still face down"})`);
+    assert.ok(!after.legalActions.some((a) => a.kind === "look") && after.state.deck[0], `${label}: the look was applied`); break; } if (Date.now() > end) throw new Error(`${label}: the look was not sent`); }
+  await page.shot(`${label}-3-kano-look`);
+}
+
 async function playthrough(page, label, puzzleId, tally, report) {
   await page.goto(`/pitch-perfect/play/${puzzleId}`);
   await page.waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
@@ -358,7 +422,7 @@ async function main() {
   const report = [];
   for (const [width, height] of VIEWPORTS) {
     const tally = {};
-    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard]]) {
+    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu]]) {
       const page = await openPage(send, `${width}-${name}`, width, height);
       await step(page, `${width}-${name}`, report);
       await page.close();

@@ -95,7 +95,7 @@ const runState = (page) => page.evaluate(`(async () => {
   return { runId, headers, run: await (await fetch('/api/pitch-perfect/runs/' + runId, { headers })).json() };
 })()`);
 
-/** Takes `action` by direct play (play-screen Stage B): its board object or panel entry, its payment, its variant. */
+/** Takes `action` by direct play (play-screen Stage B): its board object or Turn actions entry, its payment, its variant. */
 async function choose(page, action) {
   await perform(page, action);
 }

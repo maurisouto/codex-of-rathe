@@ -1,5 +1,5 @@
 // Play-screen Stage B: drives the play screen the way a player does, for the CDP playtests. An action is taken by
-// selecting its board object (or its entry in the panel when it has none), picking its move when the object has
+// selecting its board object (or its Turn actions entry when it has none), picking its move when the object has
 // several, pitching its cards in order, and answering the choices dialog's questions if any are left. The mapping from
 // an action to its object and move is written here independently of the app, so a check that uses it also checks
 // the app's own mapping. Every function runs inside the page through the caller's `evaluate`.
@@ -35,7 +35,7 @@ const PAGE = String.raw`
 `;
 
 /**
- * Takes `action` through the UI and returns the steps used: "board <object>" or "panel <move>", "move <move>",
+ * Takes `action` through the UI and returns the steps used: "board <object>" or "menu <move>" (Turn actions), "move <move>",
  * "pitch <uid>", "dialog" (one answer in the choices dialog), "confirm". With wait (default) it returns once the server
  * has applied it (or answered a conflict). It never uses a button that sends an action outside the selection.
  */
@@ -43,16 +43,16 @@ const perform = (page, action, { wait = true } = {}) => page.evaluate(`(async ()
   ${PAGE}
   const action = ${JSON.stringify(action)};
   const steps = [];
-  await until(() => select('#pitch-perfect-decision') && !select('[aria-labelledby=pitch-perfect-decision] [aria-disabled=true]'), 'the decision');
+  await until(() => select('#pitch-perfect-decision') && !select('[aria-labelledby=pitch-perfect-decision] [aria-disabled=true], [aria-labelledby=pitch-perfect-actions] [aria-disabled=true]'), 'the decision');
   if (select('#pitch-perfect-cancel')) throw new Error('a selection is already open');
   const before = ${wait} ? await current() : null;
   const object = objectKey(action), move = moveKey(action);
   const onBoard = object && select('[data-object="' + object + '"][data-mark=legal]');
   if (onBoard) { onBoard.click(); steps.push('board ' + object); }
   else {
-    const entry = select('[aria-labelledby=pitch-perfect-decision] [data-subject="' + move + '"]');
+    const entry = select('[aria-labelledby=pitch-perfect-actions] [data-subject="' + move + '"]');
     if (!entry) throw new Error('nothing selects ' + canonical(action) + (object ? ' (its object ' + object + ' is not marked)' : ''));
-    entry.click(); steps.push('panel ' + move);
+    entry.click(); steps.push('menu ' + move);
   }
   await sleep(60);
   const pick = select('#pitch-perfect-selected') && select('[aria-labelledby=pitch-perfect-decision] [data-subject="' + move + '"]');
@@ -83,7 +83,9 @@ const perform = (page, action, { wait = true } = {}) => page.evaluate(`(async ()
 
 /**
  * With nothing selected: the board objects marked Playable must be exactly the objects named by the legal actions
- * (computed here, not by the app), each drawn on screen, and the panel must send nothing by itself.
+ * (computed here, not by the app), each drawn on screen; Turn actions must hold exactly the moves with no board object
+ * (none duplicating the board), sit clear of the board, and send nothing without a selection; the decision panel
+ * lists no move by itself.
  */
 const coverage = (page) => page.evaluate(`(async () => {
   ${PAGE}
@@ -93,9 +95,15 @@ const coverage = (page) => page.evaluate(`(async () => {
   const marked = [...document.querySelectorAll('[data-mark=legal]')].map((e) => e.dataset.object).sort();
   const hidden = [...document.querySelectorAll('[data-mark=legal]')].filter((e) => !e.getClientRects().length).map((e) => e.dataset.object);
   const panelMoves = [...new Set(run.legalActions.filter((a) => !objectKey(a)).map(moveKey))].sort();
-  const panel = [...document.querySelectorAll('[aria-labelledby=pitch-perfect-decision] [data-subject]')].map((e) => e.dataset.subject).sort();
-  const senders = document.querySelectorAll('[aria-labelledby=pitch-perfect-decision] [data-action]').length;
-  return { expected, marked, hidden, panelMoves, panel, senders, other: document.querySelectorAll('[data-mark]:not([data-mark=legal])').length };
+  const panel = [...document.querySelectorAll('[aria-labelledby=pitch-perfect-actions] [data-subject]')].map((e) => e.dataset.subject).sort();
+  const senders = document.querySelectorAll('[aria-labelledby=pitch-perfect-actions] [data-action], [aria-labelledby=pitch-perfect-decision] [data-action], [aria-labelledby=pitch-perfect-decision] [data-subject]').length;
+  // The menu against the board's own box and every zone in it, in page coordinates.
+  const box = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY }; };
+  const menu = select('[aria-labelledby=pitch-perfect-actions]');
+  const board = [select('[class*=boardScroll]'), ...document.querySelectorAll('[data-zone]')].filter(Boolean);
+  const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  const overlaps = menu ? board.filter((e) => meets(box(menu), box(e))).map((e) => e.dataset.zone ?? 'board') : ['no Turn actions menu'];
+  return { expected, marked, hidden, panelMoves, panel, senders, overlaps, other: document.querySelectorAll('[data-mark]:not([data-mark=legal])').length };
 })()`);
 
 /** Throws unless the marks match the legal actions exactly (see coverage). */
@@ -105,8 +113,9 @@ async function assertCoverage(page, label) {
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   if (!same(view.expected, view.marked)) throw new Error(`${label}: marked ${JSON.stringify(view.marked)}, legal actions name ${JSON.stringify(view.expected)}`);
   if (view.hidden.length) throw new Error(`${label}: marked but not drawn: ${JSON.stringify(view.hidden)}`);
-  if (!same(view.panelMoves, view.panel)) throw new Error(`${label}: panel moves ${JSON.stringify(view.panel)}, expected ${JSON.stringify(view.panelMoves)}`);
-  if (view.senders || view.other) throw new Error(`${label}: with nothing selected, ${view.senders} panel buttons send an action and ${view.other} cards carry another mark`);
+  if (!same(view.panelMoves, view.panel)) throw new Error(`${label}: Turn actions ${JSON.stringify(view.panel)}, expected ${JSON.stringify(view.panelMoves)}`);
+  if (view.overlaps.length) throw new Error(`${label}: Turn actions overlaps ${JSON.stringify(view.overlaps)}`);
+  if (view.senders || view.other) throw new Error(`${label}: with nothing selected, ${view.senders} panel buttons send or list a move by themselves and ${view.other} cards carry another mark`);
   return view;
 }
 

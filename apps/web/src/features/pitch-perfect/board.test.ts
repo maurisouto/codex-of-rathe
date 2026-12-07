@@ -1,7 +1,8 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Board, Decision, Deck } from "./board";
+import { Board, Decision, Deck, TurnActions } from "./board";
+import { select } from "./select";
 import { dashIoRun, result } from "./fixtures.test-data";
 import { ResultPanel, outcome } from "./result";
 import { PREVIEW_GRACE_MS, createPreviewController, dismissOnEscape, placePreview, previewReducer, type PreviewEvent, type PreviewState, type PreviewTarget } from "./parts";
@@ -16,12 +17,30 @@ describe("Pitch Perfect board", () => {
     expect(html).toContain("1 revealed, 1 face down.");
   });
 
-  it("lists only the actions with no board object in the panel; the board takes the rest", () => {
-    const html = renderToStaticMarkup(createElement(Decision, { run: dashIoRun, disabled: false, onAct: () => {}, selection: null, onSelect: () => {} }));
-    expect([...html.matchAll(/data-subject="([^"]+)"/g)].map((match) => match[1])).toEqual(["finish"]);
-    expect(html).not.toContain("data-action=");
-    expect(html).toContain("4 cards and objects on the board are marked Playable");
-    expect(html).not.toContain("Cancel");
+  it("lists only the actions with no board object in Turn actions, and none in the decision panel", () => {
+    const menu = renderToStaticMarkup(createElement(TurnActions, { run: dashIoRun, disabled: false, selection: null, onSelect: () => {} }));
+    expect(menu).toContain('aria-labelledby="pitch-perfect-actions"');
+    expect([...menu.matchAll(/data-subject="([^"]+)"/g)].map((match) => match[1])).toEqual(["finish"]);
+    expect(menu).not.toContain("data-action=");
+    expect(menu).not.toContain('aria-disabled="true"');
+    const panel = renderToStaticMarkup(createElement(Decision, { run: dashIoRun, disabled: false, onAct: () => {}, selection: null, onSelect: () => {} }));
+    expect(panel).not.toContain("data-subject=");
+    expect(panel).not.toContain("data-action=");
+    expect(panel).toContain("4 cards and objects on the board are marked Playable");
+    expect(panel).not.toContain("Cancel");
+  });
+
+  it("keeps Turn actions waiting while a decision is selected, and says so", () => {
+    const menu = renderToStaticMarkup(createElement(TurnActions, { run: dashIoRun, disabled: false, selection: select(dashIoRun, "card:c3"), onSelect: () => {} }));
+    expect(menu).toContain('data-subject="finish" aria-disabled="true"');
+    expect(menu).toContain("Send or cancel the selected decision to use these.");
+  });
+
+  it("says when every move is on the board", () => {
+    const run = { ...dashIoRun, legalActions: dashIoRun.legalActions.filter((action) => action.kind !== "finish") };
+    const menu = renderToStaticMarkup(createElement(TurnActions, { run, disabled: false, selection: null, onSelect: () => {} }));
+    expect(menu).not.toContain("data-subject=");
+    expect(menu).toContain("None right now: every move is on the board.");
   });
 
   it("renders the hero and weapons from the redacted view", () => {

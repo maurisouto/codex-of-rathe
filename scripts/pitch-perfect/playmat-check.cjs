@@ -86,7 +86,7 @@ const runState = (page) => page.evaluate(`(async () => {
   return (await fetch('/api/pitch-perfect/runs/' + sessionStorage.getItem(key), { headers })).json();
 })()`);
 
-/** Takes `action` by direct play (Stage B): its board object or panel entry, its payment, its variant. */
+/** Takes `action` by direct play (Stage B): its board object or Turn actions entry, its payment, its variant. */
 const choose = (page, action) => perform(page, action);
 
 /** Layout of the board as painted: each zone's box and the union of everything drawn inside it (transforms included). */
