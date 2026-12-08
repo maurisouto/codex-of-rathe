@@ -456,22 +456,38 @@ async function assertResult(page, label) {
   // Hover-to-enlarge on the final board, with the real mouse, once the lazy card art has loaded: art arriving between
   // measuring the card and moving the pointer shifts the layout under it.
   await page.waitFor("[...document.querySelectorAll('[data-zone] img')].every((img) => img.complete)", "card art", 10_000).catch(() => {});
-  const target = await page.evaluate(`(() => { const f = [...document.querySelectorAll('[role=region][aria-label^=Board] figure[data-card-id]')].find((e) => e.getClientRects().length);
-    if (!f) return null; f.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = f.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, name: f.querySelector('figcaption strong').textContent }; })()`);
+  // The card is measured only once the page has stopped scrolling: the finish scrolls the result into view smoothly
+  // (the site's scroll-behavior), and this check's own scroll can land a frame later; a card measured before either
+  // ends is no longer under the pointer.
+  await scrollSettled(page);
+  const found = await page.evaluate(`(() => { const f = [...document.querySelectorAll('[role=region][aria-label^=Board] figure[data-card-id]')].find((e) => e.getClientRects().length);
+    if (!f) return false; f.setAttribute('data-hover-target', ''); f.scrollIntoView({ block: 'center', behavior: 'instant' }); return true; })()`);
+  await scrollSettled(page);
+  const target = found && await page.evaluate(`(() => { ${CARD_NAME} const f = document.querySelector('[data-hover-target]'); f.removeAttribute('data-hover-target');
+    const r = f.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, name: cardName(f) }; })()`);
   assert.ok(target, `${label}: a card on the final board`);
   await page.mouse(target.x, target.y, 600);
   const preview = await page.evaluate("document.querySelector('[role=tooltip][id=pitch-perfect-preview] strong')?.textContent ?? null");
-  const under = await page.evaluate(`document.elementFromPoint(${target.x}, ${target.y})?.closest('figure')?.querySelector('figcaption strong')?.textContent ?? null`);
+  const under = await page.evaluate(`document.elementFromPoint(${target.x}, ${target.y})?.closest('figure')?.dataset.cardId ?? null`);
   assert.equal(preview, target.name, `${label}: hovering ${target.name} on the final board enlarges it (under the pointer: ${under})`);
   await page.mouse(2, 2, 400);
   return { ...shown, hovered: target.name };
 }
 
+/** Resolves once the page has not scrolled for 300ms (a smooth scroll the app started has ended). */
+const scrollSettled = (page) => page.evaluate(`(async () => {
+  for (let last = scrollY, still = 0, end = Date.now() + 5000; still < 3 && Date.now() < end; ) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    still = scrollY === last ? still + 1 : 0; last = scrollY;
+  }
+})()`);
+/** In the page: a board card's name, from its caption, or from its artwork's alt text for a compact (art-only) card. */
+const CARD_NAME = "const cardName = (f) => f.querySelector('figcaption strong')?.textContent.trim() ?? f.querySelector('img')?.alt.replace(/^Artwork: /, '') ?? null;";
 /** What each zone shows: its card names, in order (null when the zone is not drawn). */
-const zones = (page) => page.evaluate(`(() => Object.fromEntries(["chain", "stack", "graveyard", "arena", "hand"].map((zone) => {
+const zones = (page) => page.evaluate(`(() => { ${CARD_NAME} return Object.fromEntries(["chain", "stack", "graveyard", "arena", "hand"].map((zone) => {
   const e = document.querySelector('[data-zone=' + zone + ']');
-  return [zone, e ? [...e.querySelectorAll('figure')].map((f) => f.querySelector('figcaption strong, [class*=cardName], strong')?.textContent.trim() ?? f.textContent.trim().slice(0, 30)).concat([...e.querySelectorAll('[class*=stackAbility]')].map((p) => p.firstChild.textContent)) : null];
-})))()`);
+  return [zone, e ? [...e.querySelectorAll('figure')].map((f) => cardName(f) ?? f.textContent.trim().slice(0, 30)).concat([...e.querySelectorAll('[class*=stackAbility]')].map((p) => p.firstChild.textContent)) : null];
+})); })()`);
 const damageSoFar = (page) => page.evaluate("document.querySelector('[aria-labelledby=pitch-perfect-info] [class*=progress]').getAttribute('aria-label')");
 
 /**
@@ -659,12 +675,107 @@ async function playthrough(page, label, puzzleId, tally, report) {
   await page.shot(`${label}-result`);
 }
 
+/** Board density: puzzles with the graveyard, banished and combat chain zones full, and one with them empty. */
+const DENSITY = [
+  ["graveyard", "ii-fai-40-draw-the-rupture"], ["banished", "iii-kassai-51-next-weapon-hit"], ["chain", "ii-fai-25-free-at-three"],
+  ["banish-play", "kano-13-beyond-one-action"], ["empty", "ira-01-finish-last"],
+];
+/** The compact zones: art-only thumbnails, enlarged by the shared preview on hover or focus. */
+const COMPACT = ["graveyard", "banish", "chain", "head", "chest", "arms", "legs"];
+/** The board's height and rows, the compact zones' cards, and whether the whole hand is in sight once the board is. */
+const measure = (page) => page.evaluate(`(() => {
+  const board = document.querySelector('[role=region][aria-label^=Board]');
+  board.scrollIntoView({ block: 'start', behavior: 'instant' });
+  const b = board.getBoundingClientRect();
+  const hand = [...document.querySelectorAll('[data-zone=hand] figure')].map((f) => f.getBoundingClientRect());
+  const cards = (zone) => [...document.querySelectorAll('[data-zone=' + zone + '] figure')];
+  return {
+    board: Math.round(b.height), rows: getComputedStyle(board).gridTemplateRows.split(' ').map((v) => Math.round(parseFloat(v))),
+    counts: { graveyard: cards('graveyard').length, banish: cards('banish').length, chain: cards('chain').length, hand: hand.length },
+    handInSight: hand.every((r) => r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth),
+    handBottom: hand.length ? Math.round(Math.max(...hand.map((r) => r.bottom)) - b.top) : null,
+    compact: ${JSON.stringify(COMPACT)}.flatMap((zone) => cards(zone).map((f) => ({ zone, captioned: !!f.querySelector('figcaption strong'),
+      mark: f.dataset.mark ?? null, chip: (() => { const c = f.querySelector('[class*=markChip]'); return c && c.getClientRects().length && getComputedStyle(c).visibility !== 'hidden' ? c.textContent : null; })(),
+      chipLines: (() => { const c = f.querySelector('[class*=markChip]'); return c ? Math.round(c.getBoundingClientRect().height / parseFloat(getComputedStyle(c).lineHeight)) : null; })(),
+      button: f.getAttribute('role') === 'button', height: Math.round(f.getBoundingClientRect().height) }))),
+  };
+})()`);
+
+/**
+ * Board density: on real certified lines, the board's height at every step (the graveyard, banished and chain zones
+ * at their fullest, and a line that leaves them empty). With PITCH_PERFECT_DENSITY_BASELINE set it only measures,
+ * for the before figures; otherwise, at every step: the cards of those zones and of equipment are art only; a marked
+ * one still says its mark in words and is a button; the whole hand is in sight once the board is; and the real mouse
+ * and keyboard focus both open the full card from every compact zone that has a card.
+ */
+async function density(page, label, report) {
+  const baseline = !!process.env.PITCH_PERFECT_DENSITY_BASELINE;
+  for (const [name, puzzleId] of DENSITY) {
+    await page.goto(`/pitch-perfect/play/${puzzleId}`);
+    await page.waitFor("!!document.querySelector('#pitch-perfect-decision')", "play");
+    const heights = [], previewed = new Set(), marked = [];
+    let fullest = null, tallest = null;
+    const check = async (when) => {
+      const shown = await measure(page);
+      heights.push(shown.board);
+      // Two captures, as the player sees them with the board in view: the step where the three zones are fullest with
+      // cards still in hand, and the step where the board is tallest.
+      const fill = shown.counts.graveyard + shown.counts.banish + shown.counts.chain;
+      const capture = async (file) => { await page.mouse(2, 2, 300); await measure(page); await page.shot(file, false); };
+      if (shown.counts.hand && (!fullest || fill >= fullest.fill)) { fullest = { ...shown, fill, when }; await capture(`${label}-density-${name}`); }
+      if (!tallest || shown.board > tallest.board) { tallest = { ...shown, when }; await capture(`${label}-density-${name}-tallest`); }
+      if (baseline) return;
+      assert.ok(shown.handInSight, `${label} ${name} ${when}: the whole hand is in sight once the board is (hand ends ${shown.handBottom}px below the board's top)`);
+      for (const card of shown.compact) {
+        assert.ok(!card.captioned, `${label} ${name} ${when}: a ${card.zone} card still has its caption`);
+        if (card.mark) { assert.ok(card.chip, `${label} ${name} ${when}: a marked ${card.zone} card says nothing in words`);
+          assert.equal(card.chipLines, 1, `${label} ${name} ${when}: a marked ${card.zone} card's "${card.chip}" is broken over ${card.chipLines} lines`); marked.push(`${card.zone} ${card.mark}: "${card.chip}"${card.button ? ", a button" : ""}`); }
+        if (card.mark && card.mark !== "selected") assert.ok(card.button, `${label} ${name} ${when}: a marked ${card.zone} card is not a button`);
+      }
+      for (const zone of COMPACT.filter((zone) => !previewed.has(zone) && shown.compact.some((card) => card.zone === zone))) {
+        await page.waitFor("[...document.querySelectorAll('[data-zone] img')].every((img) => img.complete)", "card art", 10_000).catch(() => {});
+        await page.evaluate(`document.querySelector('[data-zone=${zone}] figure').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+        await scrollSettled(page);
+        const target = await page.evaluate(`(() => { const f = document.querySelector('[data-zone=${zone}] figure');
+          const r = f.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, id: f.dataset.cardId }; })()`);
+        const expected = await page.evaluate(`(async () => { ${PAGE} const run = await current(); return run.catalog[${JSON.stringify(target.id)}].name; })()`);
+        await page.mouse(target.x, target.y, 600);
+        const hovered = await page.evaluate("document.querySelector('#pitch-perfect-preview strong')?.textContent ?? null");
+        assert.ok(hovered?.startsWith(expected), `${label} ${name}: hovering a ${zone} card enlarges it (${hovered} vs ${expected})`);
+        await page.mouse(2, 2, 400);
+        let focused = null;
+        for (let i = 0; i < 120 && !focused; i++) {
+          await page.key("Tab");
+          focused = await page.evaluate(`(() => { const e = document.activeElement; if (!e?.closest('[data-zone=${zone}]') || e.tagName !== 'FIGURE') return null;
+            const s = getComputedStyle(e); return { ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, preview: document.querySelector('#pitch-perfect-preview strong')?.textContent ?? null }; })()`);
+        }
+        assert.ok(focused, `${label} ${name}: Tab reaches a ${zone} card`);
+        assert.ok(focused.ring && focused.preview, `${label} ${name}: keyboard focus on a ${zone} card shows a ring and the full card (${JSON.stringify(focused)})`);
+        await page.escape();
+        await page.evaluate("document.activeElement?.blur()");
+        previewed.add(zone);
+        report.push(`${label}-density ${name}: ${zone} card: art only; hover and keyboard focus enlarge ${hovered}`);
+      }
+    };
+    await check("at the start");
+    for (const action of ORACLE[puzzleId].trace) {
+      const current = await run(page);
+      if (current.status === "active" && current.legalActions.length === 1 && current.legalActions[0].kind === "look") await perform(page, { kind: "look" });
+      await perform(page, action);
+      if ((await run(page)).status === "active") await check(`after ${canonical(action)}`);
+    }
+    await page.waitFor("!!document.querySelector('#pitch-perfect-result')", "result");
+    const at = (entry) => `graveyard ${entry.counts.graveyard}, banished ${entry.counts.banish}, chain ${entry.counts.chain}, hand ${entry.counts.hand} -> board ${entry.board}px, rows ${JSON.stringify(entry.rows)}${entry.handBottom !== null ? `, hand ends ${entry.handBottom}px below the board's top` : ""}`;
+    report.push(`${label}-density ${name} (${puzzleId}): board height ${Math.min(...heights)}-${Math.max(...heights)}px over ${heights.length} steps; fullest with a hand ${fullest.when}: ${at(fullest)}; tallest ${tallest.when}: ${at(tallest)}${marked.length ? `; marked compact cards: ${[...new Set(marked)].join("; ")}` : ""}`);
+  }
+}
+
 async function main() {
   const send = await connect();
   const report = [];
   for (const [width, height] of VIEWPORTS) {
     const tally = {};
-    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu], ["effects", effects], ["verdicts", verdicts], ["keyboard-play", keyboardPlay]].filter(([name]) => !process.env.PITCH_PERFECT_ONLY || name === process.env.PITCH_PERFECT_ONLY)) {
+    for (const [name, step] of [["payment", payment], ["restart", restart], ["choices", choices], ["keyboard", keyboard], ["menu", menu], ["effects", effects], ["verdicts", verdicts], ["keyboard-play", keyboardPlay], ["density", density]].filter(([name]) => !process.env.PITCH_PERFECT_ONLY || name === process.env.PITCH_PERFECT_ONLY)) {
       const page = await openPage(send, `${width}-${name}`, width, height);
       await step(page, `${width}-${name}`, report);
       await page.close();
