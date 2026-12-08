@@ -8,7 +8,10 @@ Untouched: the engine, the API, the contract (`packages/shared/src/pitch-perfect
 `research/perfect-turn/`, the position of every playmat zone (Stage A), and the hover-to-enlarge system (Stage A),
 which is reused as it is.
 
-PR: _pending_ · Review (rathe-revision): _pending_
+PR: not opened from this session (the GitHub connector returned `403 Resource not accessible by integration`). The
+branch is pushed; open it from
+https://github.com/maurisouto/codex-of-rathe/compare/main...feat/pitch-perfect-board-density?expand=1 ·
+Review (rathe-revision): _pending_
 
 ## The cause
 
