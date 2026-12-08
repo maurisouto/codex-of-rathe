@@ -11,7 +11,8 @@ which is reused as it is.
 PR: not opened from this session (the GitHub connector returned `403 Resource not accessible by integration`). The
 branch is pushed; open it from
 https://github.com/maurisouto/codex-of-rathe/compare/main...feat/pitch-perfect-board-density?expand=1 ·
-Review (rathe-revision): _pending_
+Review (rathe-revision) on `6d614d0`: **READY TO MERGE**, with no blocking finding (see
+[Cross-review](#cross-review)).
 
 ## The cause
 
@@ -51,8 +52,9 @@ These zones now draw **art-only thumbnails** through a new `compact` mode of `Bo
 ### 2. Legal-action marks in a compact zone: checked against the engine, kept in words
 
 I did not assume these zones never act. `scripts/pitch-perfect/compact-zones-survey.ts` walks the same sample as the
-Stage B reachability check: 71 puzzles, 37,488 states. In every state it asks the client's own `decisions()` which
-board objects have a legal action, then looks up where the board draws each one.
+Stage B reachability check: 71 puzzles, 37,488 states. In every state it takes the card each **raw** legal action is
+taken with (`play`, `io-play`, `discard`, `uzuri`), before the client routes anything onto the board, and looks up the
+zone that card is in.
 
 | Zone | Cards with a legal action | Example |
 |---|---|---|
@@ -203,6 +205,34 @@ The mark chip under a compact thumbnail is the same `.markChip`, Ivory with a gr
 in a hand card's caption: 11.94:1 for the text and 7.60:1 for the border. Under a compact thumbnail it sits instead on
 the playmat's dark background, and `brand-check` does not reach that state, since it needs Kano's look. That position
 is not measured separately.
+
+## Cross-review
+
+rathe-revision (Codex) reviewed `6d614d0` and reported **READY TO MERGE**, with no blocking finding. Its own checks:
+- **Code.** The compact `BoardCard` keeps the same handlers, accessible name, `aria-describedby`, tab stop and
+  activation as the full card.
+- **CSS.** The cascade keeps the legal/pay/selected glow over the compact shadow; computed styles were checked in
+  Chromium.
+- **Unchanged.** `PreviewProvider`, the preview controller, reducer and placement are text-identical to `main`, and so
+  are all `grid-template-areas`. The protected diff is empty.
+- **Browser.** In an isolated Chromium, on the real `BoardCard` and compiled CSS, the reviewer checked the glows, the
+  one-line chips in an 86px column, the button roles, Tab focus opening the preview, Enter activation, and real-mouse
+  hover and click.
+- **Tests.** 49/49 focused tests pass.
+- **The check race fix** is in test tooling, waits before and after its own scroll, and still asserts the preview's
+  identity.
+
+**One non-blocking finding, addressed.** The first version of `compact-zones-survey.ts` started from
+`decisions().onBoard`. `boardObjects` never offers graveyard or chain cards as board objects, so a graveyard or chain
+action would have been routed elsewhere before the survey saw it. On its own, that version could not prove those zones
+never act. The reviewer walked the raw legal-action targets independently and got the same counts.
+
+The survey now reads the raw targets itself, as described in §2. Rerun, it gives the same result: hand 12,925,
+arsenal 1,777, banished 1,628, deck 207, graveyard and chain 0. No product code changed for this. As the reviewer
+notes, the sample is capped and deterministic, not exhaustive.
+
+**What the reviewer did not rerun:** the full-stack scripts, the root suite, the typechecks and the build. Those results
+are the author's evidence, above.
 
 ## Known limits
 

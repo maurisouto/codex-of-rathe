@@ -1,13 +1,13 @@
 // Board density: before the graveyard, banished, equipment and combat chain zones show art-only thumbnails, confirm
-// on the real engine which of them ever hold a card with a legal action (a selectable board object). Walks the same
-// sample as reachability.ts and, in every state, looks up where the board draws each on-board decision's object. Also
+// on the real engine which of them ever hold a card with a legal action. Walks the same sample as reachability.ts and,
+// in every state, looks up where each legal action's card is, from the raw legal actions (not the client's board
+// routing, which only draws some zones as selectable and so could hide an action elsewhere). Also
 // records the largest each zone gets, to pick representative puzzles for the browser check. Test tooling only.
 // Usage (from apps/api): npx tsx --tsconfig tsconfig.json ../../scripts/pitch-perfect/compact-zones-survey.ts
-import type { PitchPerfectJson } from "@gac/shared/pitch-perfect";
+import type { PitchPerfectEngineAction, PitchPerfectJson } from "@gac/shared/pitch-perfect";
 import { PITCH_PERFECT_PUZZLES } from "../../apps/api/src/server/pitch-perfect/content/puzzles";
 import { applySessionAction, startSession, type PitchPerfectSession } from "../../apps/api/src/server/pitch-perfect/session";
 import { publicLegalActions, toPublicView } from "../../apps/api/src/server/pitch-perfect/presentation";
-import { decisions } from "../../apps/web/src/features/pitch-perfect/select";
 
 const WIDTH = Number(process.env.REACH_WIDTH ?? 200);
 const DEPTH = 20;
@@ -33,11 +33,12 @@ for (const entry of PITCH_PERFECT_PUZZLES) {
       const chain = list(state.chainLinks).length || state.chain.length;
       const sizes = { graveyard: state.graveyard.length, banish: state.banish.length, chain, equipment: list(state.equipment).length };
       for (const [zone, size] of Object.entries(sizes)) if (size > (largest[zone]?.size ?? -1)) largest[zone] = { size, puzzle: puzzle.id };
-      const run = { state, catalog: view.catalog, runId: "survey", revision: 0, legalActions: publicLegalActions(session.state, session.lookedAt) };
-      for (const object of decisions(run).onBoard.keys()) {
-        if (!object.startsWith("card:")) continue;
-        const uid = object.slice("card:".length);
-        const zone = (["graveyard", "banish", "chain", "hand", "arsenal", "pitch", "deck"] as const).find((name) => (state[name] as (string | null)[]).includes(uid)) ?? "other";
+      // The card each legal action is taken with (a play, Dash I/O's top-card play, a discard, Uzuri's swap), once per state.
+      const uids = new Set(publicLegalActions(session.state, session.lookedAt).map((action) => action as PitchPerfectEngineAction)
+        .filter((action) => ["play", "io-play", "discard", "uzuri"].includes(action.kind) && action.card).map((action) => action.card!));
+      for (const uid of uids) {
+        const zone = (["graveyard", "banish", "chain", "hand", "arsenal", "pitch", "deck"] as const).find((name) => (state[name] as (string | null)[]).includes(uid))
+          ?? (list(state.chainLinks).some((link) => link.uid === uid) ? "chain" : "other");
         actionable[zone] = (actionable[zone] ?? 0) + 1;
         examples[zone] ??= `${puzzle.id} depth ${depth}: ${state.cards[uid]}`;
       }
