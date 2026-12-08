@@ -5,6 +5,7 @@
 //   2. Restoring the tab's saved run gets a transient 503; the screen offers to retry that GET and never
 //      starts a new run; the retry shows the saved run.
 const assert = require("node:assert/strict");
+const { perform, PAGE } = require("./direct-play.cjs");
 
 const CDP = process.env.PITCH_PERFECT_CDP_URL ?? "http://127.0.0.1:9333";
 const APP = process.env.PITCH_PERFECT_APP_URL ?? "http://localhost:3100";
@@ -59,26 +60,28 @@ async function main() {
 
   // 1. Network failure on an action, then restart.
   await goto(`/pitch-perfect/play/${PUZZLE}`);
-  await waitFor("!!document.querySelector('[data-action]')", "decision");
+  await waitFor("!!document.querySelector('[data-mark=legal]')", "decision");
   let failed = false;
   fault = (method, url) => (method === "POST" && url.endsWith("/actions") && !failed ? ((failed = true), "network") : null);
-  await evaluate("document.querySelector('[data-action][data-kind=card]').click()");
+  // A move taken on the board (direct play): the first legal action that is not Finish.
+  const move = () => evaluate(`(async () => { ${PAGE} return (await current()).legalActions.find((action) => action.kind !== 'finish'); })()`);
+  await perform({ evaluate }, await move(), { wait: false });
   await waitFor("!!document.querySelector('[role=alert]') && document.body.innerText.includes('Try again')", "network error");
   const firstRun = await evaluate(`sessionStorage.getItem('pitch-perfect-run:guest:${PUZZLE}') ?? Object.values(sessionStorage)[0]`);
   await click("Restart puzzle");
   await waitFor("[...document.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Restart puzzle' && b.closest('[role=dialog],[role=alertdialog]'))", "restart dialog");
   await evaluate("[...document.querySelectorAll('[role=dialog] button,[role=alertdialog] button')].find((b) => b.textContent.trim() === 'Restart puzzle').click()");
-  await waitFor(`Object.values(sessionStorage).some((id) => id !== ${JSON.stringify(firstRun)}) && !!document.querySelector('[data-action]:not([aria-disabled=true])')`, "restarted run");
+  await waitFor(`Object.values(sessionStorage).some((id) => id !== ${JSON.stringify(firstRun)}) && !!document.querySelector('[data-mark=legal]') && !document.querySelector('[aria-disabled=true]')`, "restarted run");
   const before = requests.filter((entry) => entry.endsWith("/actions")).length;
-  await evaluate("document.querySelector('[data-action][data-kind=card]').click()");
+  await perform({ evaluate }, await move(), { wait: false });
   await waitFor("/Actions taken\\s*1/i.test(document.body.innerText)", "move applied on the new run");
   const after = requests.filter((entry) => entry.endsWith("/actions")).length;
   assert.equal(after, before + 1, "the move on the restarted run was sent");
   report.push(`bug 1: network failure on an action, then restart -> new run accepted the next move (action POSTs ${before} -> ${after}); alert cleared: ${!(await evaluate("!!document.querySelector('[role=alert]')"))}`);
 
   // 2. Transient 503 restoring the saved run (completed first, so a start would count a new attempt).
-  await waitFor("!!document.querySelector('[data-action][data-kind=finish]')", "finish");
-  await evaluate("document.querySelector('[data-action][data-kind=finish]').click()");
+  await waitFor("!!document.querySelector('[data-subject=finish]')", "finish");
+  await evaluate("document.querySelector('[data-subject=finish]').click()");
   await waitFor("[...document.querySelectorAll('[role=dialog] button, div[role=presentation] button')].some((b) => b.textContent.trim() === 'Finish the turn')", "finish dialog");
   await click("Finish the turn");
   await waitFor("!!document.querySelector('#pitch-perfect-result')", "completed run");

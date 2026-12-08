@@ -6,5 +6,5 @@ export const metadata: Metadata = { title: "Pitch Perfect · Play" };
 
 export default async function PitchPerfectPlayPage({ params }: { params: Promise<{ puzzleId: string }> }) {
   const { puzzleId } = await params;
-  return <div className={styles.root}><PitchPerfectPlay puzzleId={puzzleId} /></div>;
+  return <div className={`${styles.root} ${styles.playRoot}`}><PitchPerfectPlay puzzleId={puzzleId} /></div>;
 }

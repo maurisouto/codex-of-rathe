@@ -4,6 +4,8 @@
 .root{
   --pp-obsidian:#14181E;--pp-graphite:#242B35;--pp-gold:#D9BC7A;--pp-ivory:#F2E8D5;--pp-ivory-dim:#BDB5A6;
   --pp-red:#D25B55;--pp-yellow:#E5BF57;--pp-blue:#568DCE;
+  /* Direct play (play-screen Stage B): green marks an object with a legal action, Gold a card that can pay. */
+  --pp-legal:#6FCF8E;
   color:var(--pp-ivory);line-height:1.5;min-width:0;padding:4px 20px 24px;border-radius:16px;
   background:
     radial-gradient(ellipse 60% 40% at 50% 0%,rgb(217 188 122 / 12%),transparent 70%),
@@ -65,10 +67,28 @@
 .stat strong{font-family:var(--font-mono),ui-monospace,monospace;font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--pp-ivory)}
 .stat[data-stat=resources] strong{color:var(--pp-gold)}
 .stat small{display:block;color:var(--pp-ivory-dim);font-size:.75rem}
-.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
-.column{display:flex;flex-direction:column;gap:16px;min-width:0}
+/* The information area (Stage E), one band above the playmat: objective and progress, beside the counters over the log. */
+.info{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);grid-template-areas:"objective stats" "objective log";gap:10px 14px;margin:14px 0;padding:14px;border:1px solid rgb(217 188 122 / 28%);border-radius:12px;background:rgb(20 24 30 / 60%)}
+.info .stats{grid-area:stats;margin:0;align-content:start;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+.info .objective{align-self:start}
+.objective{grid-area:objective;min-width:0;padding:8px 12px;border-left:3px solid var(--pp-gold);border-radius:8px;background:rgb(36 43 53 / 88%)}
+.objective .muted{margin:2px 0 0;font-size:.8rem}
+.objectiveText{margin:2px 0 6px;color:var(--pp-ivory);font-weight:600}
+.progress{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.progress span{font-size:.75rem;color:var(--pp-ivory-dim);text-transform:uppercase;letter-spacing:.08em}
+.progress strong{font-family:var(--font-mono),ui-monospace,monospace;font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--pp-ivory)}
+.progress small{font-size:1rem;color:var(--pp-ivory-dim)}
+.log{grid-area:log;min-width:0;border-top:1px solid rgb(217 188 122 / 20%);padding-top:8px}
+.log h2{margin:0;font-size:.95rem}
+.log .history{display:flex;flex-wrap:wrap;gap:4px 16px;padding-left:0;list-style:none;counter-reset:step}
+.log .history li{margin:0;counter-increment:step}
+.log .history li::before{content:counter(step) ". ";color:var(--pp-gold);font-family:var(--font-mono),ui-monospace,monospace}
+.log .empty{margin:4px 0 0}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr);grid-template-areas:"objective" "stats" "log"}}
 
 .decision h2{margin-top:0}
+.turnActions h2{margin:0 0 4px}
+.turnActions .groups{margin-top:10px}
 .section{margin-top:14px}
 .section h3{display:flex;align-items:center;gap:8px}
 .groups{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
@@ -86,9 +106,6 @@
 .toggle{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid rgb(242 232 213 / 40%);background:transparent;color:var(--pp-ivory);font:inherit;font-size:.9rem;cursor:pointer;flex:none}
 .toggle:hover{border-color:var(--pp-gold)}
 
-.zone{min-width:0}
-.zone > summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-family:var(--font-display),serif;letter-spacing:.04em;color:var(--pp-gold)}
-.cards{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 /* A 4 px stripe in the card's pitch colour beside the "Pitch N (Colour)" chip; cards without pitch get Gold 20%. */
 .card{--stripe:rgb(217 188 122 / 20%);display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px 10px 10px 14px;border:1px solid rgb(217 188 122 / 20%);border-left:4px solid var(--stripe);border-radius:10px;background:var(--pp-graphite);min-width:0}
 .card[data-pitch="1"]{--stripe:var(--pp-red)}
@@ -115,13 +132,121 @@
 .back{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:28px 10px 10px;border-radius:10px;border:1px solid rgb(217 188 122 / 40%);background:var(--pp-obsidian);box-shadow:inset 0 0 0 4px var(--pp-obsidian),inset 0 0 0 5px rgb(217 188 122 / 40%);text-align:center}
 .back::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;transform:translateX(-50%);background:var(--pp-gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .back strong{font-size:.9rem}.back small{color:var(--pp-ivory-dim)}
-.deckList{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.deckList .card{grid-template-columns:48px minmax(0,1fr)}
 .empty{color:var(--pp-ivory-dim);font-size:.9rem;margin:6px 0}
-.chain{list-style:none;padding:0;margin:8px 0 0;counter-reset:link}
-.chain li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgb(242 232 213 / 15%)}
 .history{margin:8px 0 0;padding-left:22px}
 .history li{margin:4px 0;overflow-wrap:anywhere}
+
+/* Play screen (redesign Stage A): a playmat board, with the turn panel beside it until the board takes actions
+   directly. The play page widens past the site frame so the board can follow the printed mat. */
+.playRoot{--play-w:min(1840px,calc(100vw - 32px));width:var(--play-w);margin-left:calc(50% - var(--play-w) / 2)}
+.playScreen{max-width:none;padding:12px 0 24px}
+.playGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.boardScroll{min-width:0;overflow-x:auto}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.side h2{margin-top:0}
+
+.playmat{
+  display:grid;gap:10px;min-width:800px;max-width:1380px;margin:0 auto;padding:14px;border-radius:14px;
+  border:1px solid rgb(217 188 122 / 28%);background:rgb(20 24 30 / 55%);align-items:start;
+  grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.4fr) repeat(2,minmax(0,1fr));
+  grid-template-areas:
+    "chain chain chain chain chain chain chain chain chain"
+    "head . arena stack stack stack . . graveyard"
+    "chest arms arena weaponLeft hero weaponRight . pitch deck"
+    "legs . arena . arsenal . . . banish"
+    ". . hand hand hand hand hand hand .";
+}
+.zoneSlot{position:relative;min-width:0;container-type:inline-size}
+.zoneSlot[data-zone=arena]{align-self:center}
+.playmat .zoneLabel{margin:0 0 4px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pp-gold);overflow-wrap:anywhere}
+.emptySlot{aspect-ratio:5/7;display:flex;align-items:center;justify-content:center;border:1px solid rgb(217 188 122 / 28%);border-radius:8px;background:rgb(36 43 53 / 55%);box-shadow:inset 0 0 0 3px rgb(20 24 30 / 60%),inset 0 0 0 4px rgb(217 188 122 / 14%)}
+.emptySlot span{font-family:var(--font-display),serif;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(.6rem,11cqw,.9rem);color:var(--pp-ivory-dim);text-align:center;padding:4px;overflow-wrap:anywhere}
+
+/* A board card: artwork, then its name and pitch in text over a stripe in its pitch colour. */
+.boardCard{--stripe:rgb(217 188 122 / 20%);margin:0;display:flex;flex-direction:column;min-width:0;border-radius:8px;cursor:zoom-in;transition:transform 140ms ease}
+.boardCard[data-pitch="1"]{--stripe:var(--pp-red)}
+.boardCard[data-pitch="2"]{--stripe:var(--pp-yellow)}
+.boardCard[data-pitch="3"]{--stripe:var(--pp-blue)}
+.boardCard .cardArt{border-radius:6px 6px 0 0;box-shadow:0 4px 14px rgb(0 0 0 / 45%)}
+.boardCard figcaption{display:flex;flex-direction:column;gap:1px;padding:4px 4px 3px;border-top:3px solid var(--stripe);border-radius:0 0 6px 6px;background:rgb(36 43 53 / 92%);font-size:.72rem;line-height:1.25;color:var(--pp-ivory-dim);min-width:0}
+.boardCard figcaption strong{color:var(--pp-ivory);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boardCard figcaption small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.68rem}
+.boardCard .pitch{gap:4px}.boardCard .pitch::before{width:8px;height:8px}
+.boardCard:hover,.boardCard:focus-visible{transform:translateY(-3px)}
+
+/* Marks for direct play: a glow around the art, and always a written chip in the caption, never colour alone. */
+.boardCard[role=button]{cursor:pointer}
+.boardCard[data-mark=legal] .cardArt{box-shadow:0 0 0 2px var(--pp-legal),0 0 14px 3px rgb(111 207 142 / 55%)}
+.boardCard[data-mark=pay] .cardArt{box-shadow:0 0 0 2px var(--pp-gold),0 0 14px 3px rgb(217 188 122 / 60%)}
+.boardCard[data-mark=selected] .cardArt{box-shadow:0 0 0 3px var(--pp-legal),0 0 18px 5px rgb(111 207 142 / 70%)}
+.boardCard[data-mark=selected]{transform:translateY(-6px)}
+.boardCard[data-mark=pitched]{opacity:.9}
+.markChip{align-self:flex-start;margin-top:2px;padding:0 6px;border-radius:9px;border:1px solid var(--pp-legal);color:var(--pp-ivory);font-size:.66rem;font-weight:600;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.markChip[data-chip=pay]{border-color:var(--pp-gold)}
+.markChip[data-chip=selected]{background:var(--pp-legal);color:var(--pp-obsidian)}
+.markChip[data-chip=pitched]{border:1px dashed var(--pp-ivory-dim);color:var(--pp-ivory-dim)}
+
+/* Resources over the pitch zone, like a stat tile: Ivory on Graphite; Gold edge while pitched cards are a preview. */
+.resourceCounter{display:grid;gap:0;min-width:0;margin:0 0 6px!important;padding:3px 8px;border:1px solid rgb(217 188 122 / 20%);border-radius:8px;background:var(--pp-graphite);color:var(--pp-ivory)}
+.resourceCounter[data-preview=true]{border-color:var(--pp-gold)}
+.resourceCounter span{font-size:.62rem;color:var(--pp-ivory-dim);text-transform:uppercase;letter-spacing:.06em;overflow-wrap:anywhere}
+.resourceCounter strong{font-family:var(--font-mono),ui-monospace,monospace;font-size:1.1rem;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--pp-ivory)}
+
+/* The selected decision in the side panel: what it still needs, then Cancel. */
+.selection{margin-top:12px;padding:12px;border:1px solid var(--pp-gold);border-radius:10px;background:rgb(20 24 30 / 55%)}
+.selection h3{margin:0 0 4px}
+.selection > p{margin:0 0 10px}
+.selection > .toggle{margin-top:10px}
+
+/* The choices dialog (Stage C): portaled outside the page, so it carries .root for the palette and focus ring. */
+.choicesBackdrop{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgb(10 12 16 / 72%);backdrop-filter:blur(2px)}
+.choices{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px;border:1px solid var(--pp-gold);border-radius:14px;background:linear-gradient(160deg,var(--pp-obsidian),var(--pp-graphite));box-shadow:0 24px 64px rgb(0 0 0 / 60%)}
+.choices h2{margin:2px 0 6px}
+.choicesPrompt{margin:0 0 12px;font-size:1.05rem}
+.choices .actions{margin-top:14px;justify-content:flex-end}
+
+.chainStrip{min-height:64px;padding-bottom:8px;border-bottom:1px solid rgb(217 188 122 / 40%)}
+.chainLinks{list-style:none;padding:0;margin:0;display:flex;gap:10px;overflow-x:auto}
+.chainLinks li{flex:none;width:clamp(76px,8.5%,124px)}
+.stackLayers{list-style:none;padding:0;margin:0;display:flex;gap:10px;justify-content:center}
+.stackLayers li{flex:none;width:clamp(76px,30%,124px)}
+.stackAbility{margin:0;padding:10px;border:1px dashed var(--pp-gold);border-radius:8px;color:var(--pp-ivory);text-align:center;font-weight:600}
+.stackAbility small{display:block;font-weight:400;color:var(--pp-ivory-dim);font-size:.75rem}
+.chainEmpty{margin:4px 0 0!important;color:var(--pp-ivory-dim);font-size:.85rem}
+
+.arenaCards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pile{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;max-height:calc(140cqw + 150px);overflow-y:auto}
+.pile li + li{margin-top:calc(-140cqw + 26px)}
+
+/* The deck pile: face-down backs never carry a pitch colour. A revealed top card sits on the pile, offset up and
+   to the left as if about to be drawn, inside the deck's own position. */
+.deckPile{position:relative;aspect-ratio:5/7}
+.deckPile > .back,.deckPile > .pileBase{position:absolute;top:0;left:0;width:calc(100% - 9px);aspect-ratio:5/7;min-height:0;padding:28px 6px 6px}
+.deckPile > :nth-child(2){translate:3px 3px}.deckPile > :nth-child(3){translate:6px 6px}.deckPile > :nth-child(4){translate:9px 9px}
+.deckPile > .back{padding:22px 4px 4px;gap:0;line-height:1.2}.deckPile > .back::before{top:7px}
+.deckPile > .back strong{font-size:.72rem}.deckPile > .back small{font-size:.68rem}
+.pileBase{border-radius:10px;border:1px solid rgb(217 188 122 / 40%);background:var(--pp-obsidian)}
+.deckPile:has(.deckTop){aspect-ratio:auto;padding:4px 0 10px}
+.deckPile:has(.deckTop) > .back,.deckPile:has(.deckTop) > .pileBase{left:12cqw;top:12cqw;width:calc(88cqw - 9px)}
+.deckTop{position:relative;z-index:2;width:82cqw;margin-left:6cqw;rotate:-4deg}
+.deckKnown{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+
+.handZone{padding-top:10px;min-height:80px}
+.fan{list-style:none;padding:0;margin:0;display:flex;justify-content:center}
+.fan li{flex:none;width:clamp(84px,14%,150px);margin:0 -.6%;transform-origin:50% 140%;transform:rotate(calc(var(--i) * 3deg)) translateY(var(--y));transition:transform 140ms ease}
+.fan li:hover,.fan li:focus-within{transform:translateY(-10px);z-index:2}
+
+/* Hover-to-enlarge: one panel beside the card (placed by placePreview), that the pointer can move onto. */
+.preview{position:fixed;top:12px;left:12px;z-index:60;width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:14px;border:1px solid rgb(217 188 122 / 45%);background:rgb(20 24 30 / 97%);box-shadow:0 18px 48px rgb(0 0 0 / 60%)}
+.preview .card{display:block;padding:0;border:0;background:transparent}
+.preview .card .cardArt{display:none}
+.preview .cardBody strong{font-family:var(--font-display),serif;font-size:1.2rem;color:var(--pp-gold)}
+.preview .cardMeta{font-size:.9rem}
+.preview .cardText{font-size:1rem;line-height:1.5}
+
+@media(max-width:1099px){.playGrid{grid-template-columns:minmax(0,1fr)}}
+/* Narrow screens are out of scope for the redesign; keep the enlarged card usable there as a bottom sheet. */
+@media(max-width:899px){.preview{inset:auto 12px 12px;width:auto;grid-template-columns:96px minmax(0,1fr);max-height:60vh;overflow:auto}}
 
 /* Result: the three states differ by text, glyph, size, fill and ornament, not by colour alone. */
 .badge{position:relative;isolation:isolate;overflow:hidden;display:inline-block;font-family:var(--font-display),serif;text-transform:uppercase;letter-spacing:.14em;font-weight:700;padding:6px 16px;border-radius:10px;margin:4px 0 8px}
@@ -139,6 +264,9 @@
 .ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--pp-gold))}
 .ornament::after{background:linear-gradient(90deg,var(--pp-gold),transparent)}
 .scoreGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;list-style:none;padding:0;margin:12px 0}
+/* Beside the board (Stage H) the score grid takes two columns, so the whole result fits a 900px-tall screen. */
+.side .scoreGrid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.boardCaption{margin:0 0 8px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pp-gold);text-align:center}
 
 /* Tables */
 .table{width:100%;border-collapse:collapse;font-size:.95rem}
@@ -159,7 +287,6 @@
 .hubTile{background:radial-gradient(ellipse 70% 45% at 50% 0%,rgb(217 188 122 / 20%),transparent 70%),linear-gradient(160deg,rgb(20 24 30 / 90%),rgb(36 43 53 / 90%) 55%,rgb(20 24 30 / 90%)),url("/assets/guess-panel.png") center/cover;background-blend-mode:normal,normal,soft-light}
 .hubCta{border-color:#D9BC7A!important;color:#F2E8D5!important;background:transparent!important}
 
-@media(max-width:899px){.layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:639px){
   .root{padding:4px 12px 20px}
   .main h1{font-size:1.45rem}
@@ -168,7 +295,6 @@
   .seal{height:80px}
   .steps{grid-template-columns:1fr}
   .puzzles{grid-template-columns:minmax(0,1fr)}
-  .cards{grid-template-columns:minmax(0,1fr)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
   .table tr{display:block;padding:8px 0;border-bottom:1px solid rgb(242 232 213 / 18%)}
