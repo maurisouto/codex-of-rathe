@@ -135,6 +135,28 @@ describe("Pitch Perfect board", () => {
     expect(html).toContain('aria-label="Weapon: empty"');
   });
 
+  it("shows graveyard, banished, chain and equipment as art only, with marks still in words", () => {
+    // A card played from the banished zone (Zap after Kano's look) is the case the engine allows: c1 is Playable there.
+    const run = { ...dashIoRun, state: { ...dashIoRun.state, hand: ["c3"], deck: [], graveyard: ["c2"], banish: ["c1"], chainLinks: [{ uid: "w1", card: "teklo-plasma-pistol" }] } };
+    const html = renderToStaticMarkup(createElement(Board, { run, play: { selection: null, onSelect: () => {} } }));
+    const zone = (name: string) => { const from = html.slice(html.indexOf(`data-zone="${name}"`)); return from.slice(0, from.indexOf("</section>")); };
+    for (const name of ["graveyard", "banish", "chain"]) {
+      expect(zone(name)).toContain('data-compact="true"');
+      expect(zone(name)).not.toContain("<figcaption");
+    }
+    for (const slot of ["head", "chest", "arms", "legs"]) expect(zone(slot)).toMatch(/class="[^"]*emptySlot[^"]*" data-compact="true"/);
+    // The name, pitch and mark stay in the accessible name; the mark is also written beside the art, and it is a button.
+    expect(zone("graveyard")).toContain('aria-label="Graveyard. Zipper Hit (Blue). Pitch 3 (Blue)"');
+    expect(zone("banish")).toMatch(/data-mark="legal" role="button" aria-label="Banished. Zero to Sixty \(Red\). Pitch 1 \(Red\). Playable"/);
+    expect(zone("banish")).toMatch(/data-chip="legal">Playable</);
+    expect(zone("chain")).toContain('aria-label="Chain link 1. Teklo Plasma Pistol. Chain link 1"');
+    // The hand, hero and weapons keep the full card.
+    for (const name of ["hand", "hero", "weaponLeft"]) {
+      expect(zone(name)).toContain("<figcaption");
+      expect(zone(name)).not.toContain("data-compact");
+    }
+  });
+
   it("mounts a revealed top card on the deck pile instead of a separate slot", () => {
     const html = renderToStaticMarkup(createElement(Deck, { run: dashIoRun }));
     expect(html).toMatch(/data-revealed-top="true"><figure[^>]*data-card-id="mini-forcefield-red"/);

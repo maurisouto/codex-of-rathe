@@ -86,17 +86,20 @@ function RunStats({ run }: { run: PitchPerfectRun }) {
 export type BoardPlay = { selection: Selection | null; onSelect: (next: Selection | null) => void };
 type Interact = (uid: string) => Interaction | undefined;
 
-/** A stack of face-up cards (graveyard, banished, pitched): every card stays reachable, newest on top. */
-function Pile({ run, uids, label, area, interact, children }: {
-  run: PitchPerfectRun; uids: (string | null)[]; label: string; area: string; interact?: Interact; children?: ReactNode;
+/**
+ * A stack of face-up cards (graveyard, banished, pitched): every card stays reachable, newest on top. A compact pile
+ * (graveyard, banished) lays its cards out as art-only thumbnails, so it takes a fraction of a card's height.
+ */
+function Pile({ run, uids, label, area, interact, compact = false, children }: {
+  run: PitchPerfectRun; uids: (string | null)[]; label: string; area: string; interact?: Interact; compact?: boolean; children?: ReactNode;
 }) {
   return <section className={styles.zoneSlot} data-zone={area} style={{ gridArea: area }} aria-label={`${label}: ${uids.length} ${uids.length === 1 ? "card" : "cards"}`}>
     {children}
-    {uids.length === 0 ? <EmptySlot label={label} /> : <>
+    {uids.length === 0 ? <EmptySlot label={label} compact={compact} /> : <>
       <p className={styles.zoneLabel} aria-hidden="true">{label} · {uids.length}</p>
-      <ol className={styles.pile}>{uids.map((uid, index) => {
+      <ol className={compact ? styles.thumbs : styles.pile}>{uids.map((uid, index) => {
         const card = cardOf(run, uid);
-        return <li key={uid ?? `hidden-${index}`}>{card ? <BoardCard card={card} label={label} interaction={uid ? interact?.(uid) : undefined} /> : <CardBack position={index + 1} />}</li>;
+        return <li key={uid ?? `hidden-${index}`}>{card ? <BoardCard card={card} label={label} interaction={uid ? interact?.(uid) : undefined} compact={compact} /> : <CardBack position={index + 1} />}</li>;
       })}</ol>
     </>}
   </section>;
@@ -115,10 +118,13 @@ function ResourceCounter({ run, pitched }: { run: PitchPerfectRun; pitched: stri
   </p>;
 }
 
-/** A single playmat position that holds at most one card (hero, a weapon slot), or its printed label when empty. */
-function Slot({ area, label, children }: { area: string; label: string; children?: ReactNode }) {
+/**
+ * A single playmat position that holds at most one card (hero, a weapon slot), or its printed label when empty. A
+ * compact position is a short strip while empty, so its row is not held at a card's height by an empty slot.
+ */
+function Slot({ area, label, compact = false, children }: { area: string; label: string; compact?: boolean; children?: ReactNode }) {
   return <section className={styles.zoneSlot} data-zone={area} style={{ gridArea: area }} aria-label={children ? label : `${label}: empty`}>
-    {children ?? <EmptySlot label={label} />}
+    {children ?? <EmptySlot label={label} compact={compact} />}
   </section>;
 }
 
@@ -156,6 +162,9 @@ export function Deck({ run, interact }: { run: PitchPerfectRun; interact?: Inter
  * slots with the arsenal below; pitch, then graveyard / deck / banished on the right; the hand fanned at the bottom.
  * Layers waiting to resolve (a Kano spell, a Dash I/O item, a hero ability) are drawn above the hero while they wait,
  * apart from the chain, which only ever holds attacks; once resolved the card is in the graveyard or the arena.
+ * The graveyard, banished, chain and equipment show art-only thumbnails (the full card opens on hover or focus), and
+ * empty equipment and arsenal positions are short strips, so those rows stay well under a card's height; the hand and
+ * the zones played from directly keep the full card.
  */
 export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay }) {
   const { state, catalog } = run;
@@ -198,7 +207,7 @@ export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay })
         {chain.length === 0 ? <p className={styles.chainEmpty}>No attacks on the chain.</p> :
           <ol className={styles.chainLinks}>{chain.map((link, index) => {
             const card = (link.card ? catalog[link.card] : undefined) ?? cardOf(run, link.uid);
-            return <li key={link.uid ?? `link-${index}`}>{card ? <BoardCard card={card} label={`Chain link ${index + 1}`} note={`Chain link ${index + 1}`} /> : <CardBack position={index + 1} />}</li>;
+            return <li key={link.uid ?? `link-${index}`}>{card ? <BoardCard card={card} label={`Chain link ${index + 1}`} note={`Chain link ${index + 1}`} compact /> : <CardBack position={index + 1} />}</li>;
           })}</ol>}
       </section>
       {stack.length > 0 && <section className={styles.zoneSlot} data-zone="stack" style={{ gridArea: "stack" }} aria-label={`Waiting to resolve: ${stack.length} ${stack.length === 1 ? "layer" : "layers"}`}>
@@ -209,7 +218,7 @@ export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay })
             : <p className={styles.stackAbility}>{titleCase(layer.kind)}<small>Waiting to resolve</small></p>}</li>;
         })}</ol>
       </section>}
-      {(["head", "chest", "arms", "legs"] as const).map((slot) => <Slot key={slot} area={slot} label={titleCase(slot)} />)}
+      {(["head", "chest", "arms", "legs"] as const).map((slot) => <Slot key={slot} area={slot} label={titleCase(slot)} compact />)}
       <section className={styles.zoneSlot} data-zone="arena" style={{ gridArea: "arena" }} aria-label={`Items and tokens: ${arena.length}`}>
         {arena.length === 0 ? <EmptySlot label="Items and tokens" /> : <>
           <p className={styles.zoneLabel} aria-hidden="true">Items and tokens · {arena.length}</p>
@@ -219,7 +228,7 @@ export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay })
       <Slot area="weaponLeft" label="Weapon">{weapon(0)}</Slot>
       <Slot area="hero" label="Hero">{hero ? <BoardCard card={hero} label="Hero" note={state.heroUsed === true ? "Ability used this turn" : undefined} interaction={object("hero")} /> : undefined}</Slot>
       <Slot area="weaponRight" label="Weapon">{weapon(1)}</Slot>
-      <Slot area="arsenal" label="Arsenal">{run.state.arsenal.length ? <ul className={styles.arenaCards}>{run.state.arsenal.map((uid) => {
+      <Slot area="arsenal" label="Arsenal" compact>{run.state.arsenal.length ? <ul className={styles.arenaCards}>{run.state.arsenal.map((uid) => {
         const card = cardOf(run, uid);
         return <li key={uid}>{card ? <BoardCard card={card} label="Arsenal" interaction={interact(uid)} /> : <CardBack position={1} />}</li>;
       })}</ul> : undefined}</Slot>
@@ -228,9 +237,9 @@ export function Board({ run, play }: { run: PitchPerfectRun; play?: BoardPlay })
         interact={(uid) => (pitched.includes(uid) ? { object: cardKey(uid), mark: "pitched" } : undefined)}>
         {run.status === "active" && <ResourceCounter run={run} pitched={pitched} />}
       </Pile>
-      <Pile run={run} uids={state.graveyard} label="Graveyard" area="graveyard" />
+      <Pile run={run} uids={state.graveyard} label="Graveyard" area="graveyard" compact />
       <Deck run={run} interact={interact} />
-      <Pile run={run} uids={state.banish} label="Banished" area="banish" interact={interact} />
+      <Pile run={run} uids={state.banish} label="Banished" area="banish" interact={interact} compact />
       <Hand run={run} pitched={pitched} interact={interact} />
     </div>
   </PreviewProvider>;

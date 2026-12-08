@@ -208,9 +208,13 @@ export type Interaction = { object: string; mark?: Mark | "pitched"; onActivate?
 
 /**
  * A card on the board: its artwork with its name and pitch written beneath, enlarged on hover or focus. A marked card
- * says so in its caption; one that can be activated is a button (click, Enter or Space).
+ * says so in its caption; one that can be activated is a button (click, Enter or Space). A compact card (graveyard,
+ * banished, combat chain, equipment) is its artwork alone, with no caption: its name, pitch and note are in its
+ * accessible name and in the enlarged card, and a mark is still written beside it.
  */
-export function BoardCard({ card, note, label, interaction }: { card: PitchPerfectPublicCard; note?: string; label?: string; interaction?: Interaction }) {
+export function BoardCard({ card, note, label, interaction, compact = false }: {
+  card: PitchPerfectPublicCard; note?: string; label?: string; interaction?: Interaction; compact?: boolean;
+}) {
   const preview = useContext(PreviewContext);
   const key = useId();
   const enter = (source: "card" | "focus", element: HTMLElement) => {
@@ -221,7 +225,8 @@ export function BoardCard({ card, note, label, interaction }: { card: PitchPerfe
   const mark = interaction?.mark;
   // Acting on a card closes its enlarged view, so the marks it changes (and the cards it covered) are in sight.
   const activate = interaction?.onActivate && (() => { preview?.dismiss(); interaction.onActivate!(); });
-  return <figure className={styles.boardCard} data-pitch={card.pitch ?? "none"} data-card-id={card.id} tabIndex={0}
+  const chip = mark && <span className={styles.markChip} data-chip={mark}>{MARK_LABELS[mark]}</span>;
+  return <figure className={styles.boardCard} data-pitch={card.pitch ?? "none"} data-card-id={card.id} data-compact={compact || undefined} tabIndex={0}
     data-object={interaction?.object} data-mark={mark} role={activate ? "button" : undefined}
     aria-label={[label, name, card.pitch !== null ? `Pitch ${card.pitch} (${pitchName(card.pitch)})` : "", note, mark && MARK_LABELS[mark]].filter(Boolean).join(". ")}
     aria-describedby="pitch-perfect-preview"
@@ -235,16 +240,16 @@ export function BoardCard({ card, note, label, interaction }: { card: PitchPerfe
     // Keyboard focus opens the preview; the focus a mouse click gives does not, or it would stay open over the board.
     onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) enter("focus", event.currentTarget); }} onBlur={() => preview?.leave("focus", key)}>
     <CardArt card={card} />
-    <figcaption aria-hidden="true">
+    {compact ? chip && <span className={styles.compactMark} aria-hidden="true">{chip}</span> : <figcaption aria-hidden="true">
       <strong>{name}</strong>
       {card.pitch !== null && <Pitch pitch={card.pitch} />}
       {note && <small>{note}</small>}
-      {mark && <span className={styles.markChip} data-chip={mark}>{MARK_LABELS[mark]}</span>}
-    </figcaption>
+      {chip}
+    </figcaption>}
   </figure>;
 }
 
-/** An empty playmat position, labelled like the printed mat. */
-export function EmptySlot({ label }: { label: string }) {
-  return <div className={styles.emptySlot}><span>{label}</span></div>;
+/** An empty playmat position, labelled like the printed mat; a compact one is a short labelled strip. */
+export function EmptySlot({ label, compact = false }: { label: string; compact?: boolean }) {
+  return <div className={styles.emptySlot} data-compact={compact || undefined}><span>{label}</span></div>;
 }
