@@ -11,8 +11,8 @@ which is reused as it is.
 PR: not opened from this session (the GitHub connector returned `403 Resource not accessible by integration`). The
 branch is pushed; open it from
 https://github.com/maurisouto/codex-of-rathe/compare/main...feat/pitch-perfect-board-density?expand=1 ·
-Review (rathe-revision) on `6d614d0`: **READY TO MERGE**, with no blocking finding (see
-[Cross-review](#cross-review)).
+Review (rathe-revision): **READY TO MERGE** on `6d614d0`, with no blocking finding. Its one non-blocking finding was
+fixed in `248581e`, which it reviewed as a delta and rated **READY TO MERGE** (see [Cross-review](#cross-review)).
 
 ## The cause
 
@@ -230,6 +230,9 @@ never act. The reviewer walked the raw legal-action targets independently and go
 The survey now reads the raw targets itself, as described in §2. Rerun, it gives the same result: hand 12,925,
 arsenal 1,777, banished 1,628, deck 207, graveyard and chain 0. No product code changed for this. As the reviewer
 notes, the sample is capped and deterministic, not exhaustive.
+
+rathe-revision reviewed that delta (`6d614d0..248581e`) and reported **READY TO MERGE**. Its own rerun of the survey
+gave the same counts; product code is unchanged, and the protected diff and diff check are clean.
 
 **What the reviewer did not rerun:** the full-stack scripts, the root suite, the typechecks and the build. Those results
 are the author's evidence, above.
